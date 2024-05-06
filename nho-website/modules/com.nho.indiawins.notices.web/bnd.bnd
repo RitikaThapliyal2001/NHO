@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.indiawins.notices.web
+Bundle-SymbolicName: com.nho.indiawins.tp.notices
+Bundle-Version: 1.0.0
+Export-Package: com.nho.indiawins.tp.notices.constants

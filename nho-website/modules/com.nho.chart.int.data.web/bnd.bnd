@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.chart.int.data.web
+Bundle-SymbolicName: com.nho.chart.data.web
+Bundle-Version: 1.0.0
+Export-Package: com.nho.chart.data.web.constants

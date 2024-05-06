@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.dashboard.web
+Bundle-SymbolicName: com.nho.dashboard.web
+Bundle-Version: 1.0.0
+Export-Package: com.nho.dashboard.web.constants

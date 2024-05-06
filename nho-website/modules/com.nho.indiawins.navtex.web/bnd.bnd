@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.indiawins.navtex.web
+Bundle-SymbolicName: com.nho.indiawins.navtex
+Bundle-Version: 1.0.0
+Export-Package: com.nho.indiawins.navtex.constants

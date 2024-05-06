@@ -1,0 +1,219 @@
+package com.nho.service.bridge.application;
+
+import java.util.Collections;
+import java.util.Set;
+
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.PathParam;
+import javax.ws.rs.Produces;
+import javax.ws.rs.QueryParam;
+import javax.ws.rs.core.Application;
+
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.mashape.unirest.http.HttpResponse;
+import com.mashape.unirest.http.Unirest;
+import com.mashape.unirest.http.exceptions.UnirestException;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
+
+/**
+ * @author yogeshchandra
+ */
+@Component(
+	property = {
+		JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/nho-headless",
+		JaxrsWhiteboardConstants.JAX_RS_NAME + "=NHO.Headless.Services"
+	},
+	service = Application.class
+)
+public class NhoServiceBridgeImplApplication extends Application {
+
+	public Set<Object> getSingletons() {
+		return Collections.<Object>singleton(this);
+	}
+
+	@GET
+	@Produces("text/plain")
+	public String working() {
+		return "It works!";
+	}
+
+	@GET
+	@Path("/map/combined")
+	@Produces("application/json")
+	public String generateMapCombinedDate() {
+		JSONArray combinedJsonArray = JSONFactoryUtil.createJSONArray();
+		JSONObject errorJsonObject = JSONFactoryUtil.createJSONObject();
+		try {
+			String authToken = getAuthenticationToken();
+			authToken = "Bearer " + authToken;
+			JSONObject navTexJson = JSONFactoryUtil.createJSONObject();
+			JSONObject navAreaJson = JSONFactoryUtil.createJSONObject();
+			JSONObject navTPNoticesJson = JSONFactoryUtil.createJSONObject();
+			JSONObject navOCChartJson = JSONFactoryUtil.createJSONObject();
+			JSONObject navENCCartJson = JSONFactoryUtil.createJSONObject();
+			navTexJson.put("NavTex",getNAVTexData(authToken));
+			navAreaJson.put("NavArea",getNAVAreaData(authToken));
+			navTPNoticesJson.put("NAVTP",getTPNoticesData(authToken));
+			navOCChartJson.put("OCCharts",getOCChartData(authToken));
+			navENCCartJson.put("ENCCharts",getENCChartData(authToken));
+			combinedJsonArray.put(navTexJson);
+			combinedJsonArray.put(navAreaJson);
+			combinedJsonArray.put(navTPNoticesJson);
+			combinedJsonArray.put(navOCChartJson);
+			combinedJsonArray.put(navENCCartJson);
+
+		}
+		catch(JSONException e){
+			errorJsonObject.put("statusCode",404);
+			errorJsonObject.put("message",e.getMessage());
+			combinedJsonArray.put(errorJsonObject);
+			e.printStackTrace();
+		}
+		return combinedJsonArray.toString();
+	}
+
+	private JSONArray getNAVTexData(String authToken) throws JSONException {
+
+		Unirest.setTimeouts(0, 0);
+		HttpResponse<String> response;
+		try {
+			response = Unirest
+					.get("http://nho.giksindia.com/o/c/indiawinsnavtexes/")
+					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
+					.asString();
+			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
+			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
+			if(jsonResObject.has("items")){
+				 JsonResItems = jsonResObject.getJSONArray("items");
+			}
+			return JsonResItems;
+		} catch (UnirestException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		return null;
+	}
+
+	private JSONArray getNAVAreaData(String authToken) throws JSONException {
+		Unirest.setTimeouts(0, 0);
+		HttpResponse<String> response;
+		try {
+			response = Unirest
+					.get("http://nho.giksindia.com/o/c/indiawinsnavareas/")
+					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
+					.asString();
+			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
+			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
+			if(jsonResObject.has("items")){
+				 JsonResItems = jsonResObject.getJSONArray("items");
+			}
+			return JsonResItems;
+		} catch (UnirestException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		return null;
+	}
+
+	private JSONArray getTPNoticesData(String authToken) throws JSONException {
+
+		Unirest.setTimeouts(0, 0);
+		HttpResponse<String> response;
+		try {
+			response = Unirest
+					.get("http://nho.giksindia.com/o/c/indiawinstpnoticeses/")
+					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
+					.asString();
+			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
+			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
+			if(jsonResObject.has("items")){
+				JsonResItems = jsonResObject.getJSONArray("items");
+			}
+			return JsonResItems;
+		} catch (UnirestException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		return null;
+	}
+
+	private JSONArray getOCChartData(String authToken) throws JSONException {
+
+		Unirest.setTimeouts(0, 0);
+		HttpResponse<String> response;
+		try {
+			response = Unirest
+					.get("http://nho.giksindia.com/o/c/occharts/")
+					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
+					.asString();
+			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
+			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
+			if(jsonResObject.has("items")){
+				 JsonResItems = jsonResObject.getJSONArray("items");
+			}
+			return JsonResItems;
+		} catch (UnirestException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		return null;
+	}
+
+
+	private JSONArray getENCChartData(String authToken) throws JSONException {
+
+		Unirest.setTimeouts(0, 0);
+		HttpResponse<String> response;
+		try {
+			response = Unirest
+					.get("http://nho.giksindia.com/o/c/ocencs/")
+					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
+					.asString();
+			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
+			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
+			if(jsonResObject.has("items")){
+				 JsonResItems = jsonResObject.getJSONArray("items");
+			}
+			return JsonResItems;
+		} catch (UnirestException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		return null;
+	}
+
+
+
+	private String getAuthenticationToken() throws JSONException {
+		Unirest.setTimeouts(0, 0);
+		try {
+			HttpResponse<String> response = Unirest.post("http://nho.giksindia.com/o/oauth2/token")
+					.header("Content-Type", "application/x-www-form-urlencoded")
+					.field("client_id", "id-5e75518f-50b0-d798-cd87-47697def7a")
+					.field("client_secret", "secret-cbec6aa7-d95c-a9f7-748d-3a0e6289e8b")
+					.field("grant_type", "client_credentials").asString();
+			JSONObject jsonObject = JSONFactoryUtil.createJSONObject(response.getBody());
+			_logger.info("Access token"+jsonObject.getString("access_token"));
+			return jsonObject.getString("access_token");
+		} catch (UnirestException | JSONException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	Log _logger = LogFactoryUtil.getLog(NhoServiceBridgeImplApplication.class.getName());
+}

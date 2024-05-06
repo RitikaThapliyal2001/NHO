@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.indiawins.navarea.web
+Bundle-SymbolicName: com.nho.indiawins.navarea.web
+Bundle-Version: 1.0.0
+Export-Package: com.nho.indiawins.navarea.web.constants
