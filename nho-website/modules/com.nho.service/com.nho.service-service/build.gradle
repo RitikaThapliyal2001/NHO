@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:com.nho.service:com.nho.service-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../com.nho.service-api/src/main/java"
+}
+
+group = "com.nho.service"
