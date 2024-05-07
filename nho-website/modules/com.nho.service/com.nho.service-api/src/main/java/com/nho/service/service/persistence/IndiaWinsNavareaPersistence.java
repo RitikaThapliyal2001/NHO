@@ -1,0 +1,156 @@
+/**
+ * SPDX-FileCopyrightText: (c) 2024 Liferay, Inc. https://liferay.com
+ * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
+ */
+
+package com.nho.service.service.persistence;
+
+import com.liferay.portal.kernel.service.persistence.BasePersistence;
+
+import com.nho.service.exception.NoSuchIndiaWinsNavareaException;
+import com.nho.service.model.IndiaWinsNavarea;
+
+import org.osgi.annotation.versioning.ProviderType;
+
+/**
+ * The persistence interface for the india wins navarea service.
+ *
+ * <p>
+ * Caching information and settings can be found in <code>portal.properties</code>
+ * </p>
+ *
+ * @author Brian Wing Shun Chan
+ * @see IndiaWinsNavareaUtil
+ * @generated
+ */
+@ProviderType
+public interface IndiaWinsNavareaPersistence
+	extends BasePersistence<IndiaWinsNavarea> {
+
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify or reference this interface directly. Always use {@link IndiaWinsNavareaUtil} to access the india wins navarea persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
+	 */
+
+	/**
+	 * Caches the india wins navarea in the entity cache if it is enabled.
+	 *
+	 * @param indiaWinsNavarea the india wins navarea
+	 */
+	public void cacheResult(IndiaWinsNavarea indiaWinsNavarea);
+
+	/**
+	 * Caches the india wins navareas in the entity cache if it is enabled.
+	 *
+	 * @param indiaWinsNavareas the india wins navareas
+	 */
+	public void cacheResult(java.util.List<IndiaWinsNavarea> indiaWinsNavareas);
+
+	/**
+	 * Creates a new india wins navarea with the primary key. Does not add the india wins navarea to the database.
+	 *
+	 * @param indiaWinsNavareaId the primary key for the new india wins navarea
+	 * @return the new india wins navarea
+	 */
+	public IndiaWinsNavarea create(long indiaWinsNavareaId);
+
+	/**
+	 * Removes the india wins navarea with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param indiaWinsNavareaId the primary key of the india wins navarea
+	 * @return the india wins navarea that was removed
+	 * @throws NoSuchIndiaWinsNavareaException if a india wins navarea with the primary key could not be found
+	 */
+	public IndiaWinsNavarea remove(long indiaWinsNavareaId)
+		throws NoSuchIndiaWinsNavareaException;
+
+	public IndiaWinsNavarea updateImpl(IndiaWinsNavarea indiaWinsNavarea);
+
+	/**
+	 * Returns the india wins navarea with the primary key or throws a <code>NoSuchIndiaWinsNavareaException</code> if it could not be found.
+	 *
+	 * @param indiaWinsNavareaId the primary key of the india wins navarea
+	 * @return the india wins navarea
+	 * @throws NoSuchIndiaWinsNavareaException if a india wins navarea with the primary key could not be found
+	 */
+	public IndiaWinsNavarea findByPrimaryKey(long indiaWinsNavareaId)
+		throws NoSuchIndiaWinsNavareaException;
+
+	/**
+	 * Returns the india wins navarea with the primary key or returns <code>null</code> if it could not be found.
+	 *
+	 * @param indiaWinsNavareaId the primary key of the india wins navarea
+	 * @return the india wins navarea, or <code>null</code> if a india wins navarea with the primary key could not be found
+	 */
+	public IndiaWinsNavarea fetchByPrimaryKey(long indiaWinsNavareaId);
+
+	/**
+	 * Returns all the india wins navareas.
+	 *
+	 * @return the india wins navareas
+	 */
+	public java.util.List<IndiaWinsNavarea> findAll();
+
+	/**
+	 * Returns a range of all the india wins navareas.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @return the range of india wins navareas
+	 */
+	public java.util.List<IndiaWinsNavarea> findAll(int start, int end);
+
+	/**
+	 * Returns an ordered range of all the india wins navareas.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of india wins navareas
+	 */
+	public java.util.List<IndiaWinsNavarea> findAll(
+		int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+			orderByComparator);
+
+	/**
+	 * Returns an ordered range of all the india wins navareas.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of india wins navareas
+	 */
+	public java.util.List<IndiaWinsNavarea> findAll(
+		int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+			orderByComparator,
+		boolean useFinderCache);
+
+	/**
+	 * Removes all the india wins navareas from the database.
+	 */
+	public void removeAll();
+
+	/**
+	 * Returns the number of india wins navareas.
+	 *
+	 * @return the number of india wins navareas
+	 */
+	public int countAll();
+
+}

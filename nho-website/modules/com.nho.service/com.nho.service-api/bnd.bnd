@@ -1,0 +1,10 @@
+Bundle-Name: com.nho.service-api
+Bundle-SymbolicName: com.nho.service.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.nho.service.exception,\
+	com.nho.service.model,\
+	com.nho.service.service,\
+	com.nho.service.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../com.nho.service-service/service.xml

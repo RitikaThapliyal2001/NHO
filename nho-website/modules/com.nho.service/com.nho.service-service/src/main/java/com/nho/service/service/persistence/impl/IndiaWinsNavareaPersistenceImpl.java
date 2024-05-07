@@ -1,0 +1,711 @@
+/**
+ * SPDX-FileCopyrightText: (c) 2024 Liferay, Inc. https://liferay.com
+ * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
+ */
+
+package com.nho.service.service.persistence.impl;
+
+import com.liferay.petra.string.StringBundler;
+import com.liferay.portal.kernel.configuration.Configuration;
+import com.liferay.portal.kernel.dao.orm.EntityCache;
+import com.liferay.portal.kernel.dao.orm.FinderCache;
+import com.liferay.portal.kernel.dao.orm.FinderPath;
+import com.liferay.portal.kernel.dao.orm.Query;
+import com.liferay.portal.kernel.dao.orm.QueryUtil;
+import com.liferay.portal.kernel.dao.orm.Session;
+import com.liferay.portal.kernel.dao.orm.SessionFactory;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.OrderByComparator;
+import com.liferay.portal.kernel.util.PropsKeys;
+import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.SetUtil;
+
+import com.nho.service.exception.NoSuchIndiaWinsNavareaException;
+import com.nho.service.model.IndiaWinsNavarea;
+import com.nho.service.model.IndiaWinsNavareaTable;
+import com.nho.service.model.impl.IndiaWinsNavareaImpl;
+import com.nho.service.model.impl.IndiaWinsNavareaModelImpl;
+import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
+import com.nho.service.service.persistence.IndiaWinsNavareaUtil;
+import com.nho.service.service.persistence.impl.constants.NHOPersistenceConstants;
+
+import java.io.Serializable;
+
+import java.lang.reflect.InvocationHandler;
+
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import javax.sql.DataSource;
+
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Deactivate;
+import org.osgi.service.component.annotations.Reference;
+
+/**
+ * The persistence implementation for the india wins navarea service.
+ *
+ * <p>
+ * Caching information and settings can be found in <code>portal.properties</code>
+ * </p>
+ *
+ * @author Brian Wing Shun Chan
+ * @generated
+ */
+@Component(service = IndiaWinsNavareaPersistence.class)
+public class IndiaWinsNavareaPersistenceImpl
+	extends BasePersistenceImpl<IndiaWinsNavarea>
+	implements IndiaWinsNavareaPersistence {
+
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify or reference this class directly. Always use <code>IndiaWinsNavareaUtil</code> to access the india wins navarea persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+	 */
+	public static final String FINDER_CLASS_NAME_ENTITY =
+		IndiaWinsNavareaImpl.class.getName();
+
+	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List1";
+
+	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List2";
+
+	private FinderPath _finderPathWithPaginationFindAll;
+	private FinderPath _finderPathWithoutPaginationFindAll;
+	private FinderPath _finderPathCountAll;
+
+	public IndiaWinsNavareaPersistenceImpl() {
+		Map<String, String> dbColumnNames = new HashMap<String, String>();
+
+		dbColumnNames.put("date", "date_");
+
+		setDBColumnNames(dbColumnNames);
+
+		setModelClass(IndiaWinsNavarea.class);
+
+		setModelImplClass(IndiaWinsNavareaImpl.class);
+		setModelPKClass(long.class);
+
+		setTable(IndiaWinsNavareaTable.INSTANCE);
+	}
+
+	/**
+	 * Caches the india wins navarea in the entity cache if it is enabled.
+	 *
+	 * @param indiaWinsNavarea the india wins navarea
+	 */
+	@Override
+	public void cacheResult(IndiaWinsNavarea indiaWinsNavarea) {
+		entityCache.putResult(
+			IndiaWinsNavareaImpl.class, indiaWinsNavarea.getPrimaryKey(),
+			indiaWinsNavarea);
+	}
+
+	private int _valueObjectFinderCacheListThreshold;
+
+	/**
+	 * Caches the india wins navareas in the entity cache if it is enabled.
+	 *
+	 * @param indiaWinsNavareas the india wins navareas
+	 */
+	@Override
+	public void cacheResult(List<IndiaWinsNavarea> indiaWinsNavareas) {
+		if ((_valueObjectFinderCacheListThreshold == 0) ||
+			((_valueObjectFinderCacheListThreshold > 0) &&
+			 (indiaWinsNavareas.size() >
+				 _valueObjectFinderCacheListThreshold))) {
+
+			return;
+		}
+
+		for (IndiaWinsNavarea indiaWinsNavarea : indiaWinsNavareas) {
+			if (entityCache.getResult(
+					IndiaWinsNavareaImpl.class,
+					indiaWinsNavarea.getPrimaryKey()) == null) {
+
+				cacheResult(indiaWinsNavarea);
+			}
+		}
+	}
+
+	/**
+	 * Clears the cache for all india wins navareas.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache() {
+		entityCache.clearCache(IndiaWinsNavareaImpl.class);
+
+		finderCache.clearCache(IndiaWinsNavareaImpl.class);
+	}
+
+	/**
+	 * Clears the cache for the india wins navarea.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache(IndiaWinsNavarea indiaWinsNavarea) {
+		entityCache.removeResult(IndiaWinsNavareaImpl.class, indiaWinsNavarea);
+	}
+
+	@Override
+	public void clearCache(List<IndiaWinsNavarea> indiaWinsNavareas) {
+		for (IndiaWinsNavarea indiaWinsNavarea : indiaWinsNavareas) {
+			entityCache.removeResult(
+				IndiaWinsNavareaImpl.class, indiaWinsNavarea);
+		}
+	}
+
+	@Override
+	public void clearCache(Set<Serializable> primaryKeys) {
+		finderCache.clearCache(IndiaWinsNavareaImpl.class);
+
+		for (Serializable primaryKey : primaryKeys) {
+			entityCache.removeResult(IndiaWinsNavareaImpl.class, primaryKey);
+		}
+	}
+
+	/**
+	 * Creates a new india wins navarea with the primary key. Does not add the india wins navarea to the database.
+	 *
+	 * @param indiaWinsNavareaId the primary key for the new india wins navarea
+	 * @return the new india wins navarea
+	 */
+	@Override
+	public IndiaWinsNavarea create(long indiaWinsNavareaId) {
+		IndiaWinsNavarea indiaWinsNavarea = new IndiaWinsNavareaImpl();
+
+		indiaWinsNavarea.setNew(true);
+		indiaWinsNavarea.setPrimaryKey(indiaWinsNavareaId);
+
+		indiaWinsNavarea.setCompanyId(CompanyThreadLocal.getCompanyId());
+
+		return indiaWinsNavarea;
+	}
+
+	/**
+	 * Removes the india wins navarea with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param indiaWinsNavareaId the primary key of the india wins navarea
+	 * @return the india wins navarea that was removed
+	 * @throws NoSuchIndiaWinsNavareaException if a india wins navarea with the primary key could not be found
+	 */
+	@Override
+	public IndiaWinsNavarea remove(long indiaWinsNavareaId)
+		throws NoSuchIndiaWinsNavareaException {
+
+		return remove((Serializable)indiaWinsNavareaId);
+	}
+
+	/**
+	 * Removes the india wins navarea with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param primaryKey the primary key of the india wins navarea
+	 * @return the india wins navarea that was removed
+	 * @throws NoSuchIndiaWinsNavareaException if a india wins navarea with the primary key could not be found
+	 */
+	@Override
+	public IndiaWinsNavarea remove(Serializable primaryKey)
+		throws NoSuchIndiaWinsNavareaException {
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			IndiaWinsNavarea indiaWinsNavarea = (IndiaWinsNavarea)session.get(
+				IndiaWinsNavareaImpl.class, primaryKey);
+
+			if (indiaWinsNavarea == null) {
+				if (_log.isDebugEnabled()) {
+					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+				}
+
+				throw new NoSuchIndiaWinsNavareaException(
+					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			return remove(indiaWinsNavarea);
+		}
+		catch (NoSuchIndiaWinsNavareaException noSuchEntityException) {
+			throw noSuchEntityException;
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+	}
+
+	@Override
+	protected IndiaWinsNavarea removeImpl(IndiaWinsNavarea indiaWinsNavarea) {
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (!session.contains(indiaWinsNavarea)) {
+				indiaWinsNavarea = (IndiaWinsNavarea)session.get(
+					IndiaWinsNavareaImpl.class,
+					indiaWinsNavarea.getPrimaryKeyObj());
+			}
+
+			if (indiaWinsNavarea != null) {
+				session.delete(indiaWinsNavarea);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		if (indiaWinsNavarea != null) {
+			clearCache(indiaWinsNavarea);
+		}
+
+		return indiaWinsNavarea;
+	}
+
+	@Override
+	public IndiaWinsNavarea updateImpl(IndiaWinsNavarea indiaWinsNavarea) {
+		boolean isNew = indiaWinsNavarea.isNew();
+
+		if (!(indiaWinsNavarea instanceof IndiaWinsNavareaModelImpl)) {
+			InvocationHandler invocationHandler = null;
+
+			if (ProxyUtil.isProxyClass(indiaWinsNavarea.getClass())) {
+				invocationHandler = ProxyUtil.getInvocationHandler(
+					indiaWinsNavarea);
+
+				throw new IllegalArgumentException(
+					"Implement ModelWrapper in indiaWinsNavarea proxy " +
+						invocationHandler.getClass());
+			}
+
+			throw new IllegalArgumentException(
+				"Implement ModelWrapper in custom IndiaWinsNavarea implementation " +
+					indiaWinsNavarea.getClass());
+		}
+
+		IndiaWinsNavareaModelImpl indiaWinsNavareaModelImpl =
+			(IndiaWinsNavareaModelImpl)indiaWinsNavarea;
+
+		ServiceContext serviceContext =
+			ServiceContextThreadLocal.getServiceContext();
+
+		Date date = new Date();
+
+		if (isNew && (indiaWinsNavarea.getCreateDate() == null)) {
+			if (serviceContext == null) {
+				indiaWinsNavarea.setCreateDate(date);
+			}
+			else {
+				indiaWinsNavarea.setCreateDate(
+					serviceContext.getCreateDate(date));
+			}
+		}
+
+		if (!indiaWinsNavareaModelImpl.hasSetModifiedDate()) {
+			if (serviceContext == null) {
+				indiaWinsNavarea.setModifiedDate(date);
+			}
+			else {
+				indiaWinsNavarea.setModifiedDate(
+					serviceContext.getModifiedDate(date));
+			}
+		}
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (isNew) {
+				session.save(indiaWinsNavarea);
+			}
+			else {
+				indiaWinsNavarea = (IndiaWinsNavarea)session.merge(
+					indiaWinsNavarea);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		entityCache.putResult(
+			IndiaWinsNavareaImpl.class, indiaWinsNavarea, false, true);
+
+		if (isNew) {
+			indiaWinsNavarea.setNew(false);
+		}
+
+		indiaWinsNavarea.resetOriginalValues();
+
+		return indiaWinsNavarea;
+	}
+
+	/**
+	 * Returns the india wins navarea with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
+	 *
+	 * @param primaryKey the primary key of the india wins navarea
+	 * @return the india wins navarea
+	 * @throws NoSuchIndiaWinsNavareaException if a india wins navarea with the primary key could not be found
+	 */
+	@Override
+	public IndiaWinsNavarea findByPrimaryKey(Serializable primaryKey)
+		throws NoSuchIndiaWinsNavareaException {
+
+		IndiaWinsNavarea indiaWinsNavarea = fetchByPrimaryKey(primaryKey);
+
+		if (indiaWinsNavarea == null) {
+			if (_log.isDebugEnabled()) {
+				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			throw new NoSuchIndiaWinsNavareaException(
+				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+		}
+
+		return indiaWinsNavarea;
+	}
+
+	/**
+	 * Returns the india wins navarea with the primary key or throws a <code>NoSuchIndiaWinsNavareaException</code> if it could not be found.
+	 *
+	 * @param indiaWinsNavareaId the primary key of the india wins navarea
+	 * @return the india wins navarea
+	 * @throws NoSuchIndiaWinsNavareaException if a india wins navarea with the primary key could not be found
+	 */
+	@Override
+	public IndiaWinsNavarea findByPrimaryKey(long indiaWinsNavareaId)
+		throws NoSuchIndiaWinsNavareaException {
+
+		return findByPrimaryKey((Serializable)indiaWinsNavareaId);
+	}
+
+	/**
+	 * Returns the india wins navarea with the primary key or returns <code>null</code> if it could not be found.
+	 *
+	 * @param indiaWinsNavareaId the primary key of the india wins navarea
+	 * @return the india wins navarea, or <code>null</code> if a india wins navarea with the primary key could not be found
+	 */
+	@Override
+	public IndiaWinsNavarea fetchByPrimaryKey(long indiaWinsNavareaId) {
+		return fetchByPrimaryKey((Serializable)indiaWinsNavareaId);
+	}
+
+	/**
+	 * Returns all the india wins navareas.
+	 *
+	 * @return the india wins navareas
+	 */
+	@Override
+	public List<IndiaWinsNavarea> findAll() {
+		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+	}
+
+	/**
+	 * Returns a range of all the india wins navareas.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @return the range of india wins navareas
+	 */
+	@Override
+	public List<IndiaWinsNavarea> findAll(int start, int end) {
+		return findAll(start, end, null);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins navareas.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of india wins navareas
+	 */
+	@Override
+	public List<IndiaWinsNavarea> findAll(
+		int start, int end,
+		OrderByComparator<IndiaWinsNavarea> orderByComparator) {
+
+		return findAll(start, end, orderByComparator, true);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins navareas.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of india wins navareas
+	 */
+	@Override
+	public List<IndiaWinsNavarea> findAll(
+		int start, int end,
+		OrderByComparator<IndiaWinsNavarea> orderByComparator,
+		boolean useFinderCache) {
+
+		FinderPath finderPath = null;
+		Object[] finderArgs = null;
+
+		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
+			(orderByComparator == null)) {
+
+			if (useFinderCache) {
+				finderPath = _finderPathWithoutPaginationFindAll;
+				finderArgs = FINDER_ARGS_EMPTY;
+			}
+		}
+		else if (useFinderCache) {
+			finderPath = _finderPathWithPaginationFindAll;
+			finderArgs = new Object[] {start, end, orderByComparator};
+		}
+
+		List<IndiaWinsNavarea> list = null;
+
+		if (useFinderCache) {
+			list = (List<IndiaWinsNavarea>)finderCache.getResult(
+				finderPath, finderArgs, this);
+		}
+
+		if (list == null) {
+			StringBundler sb = null;
+			String sql = null;
+
+			if (orderByComparator != null) {
+				sb = new StringBundler(
+					2 + (orderByComparator.getOrderByFields().length * 2));
+
+				sb.append(_SQL_SELECT_INDIAWINSNAVAREA);
+
+				appendOrderByComparator(
+					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+
+				sql = sb.toString();
+			}
+			else {
+				sql = _SQL_SELECT_INDIAWINSNAVAREA;
+
+				sql = sql.concat(IndiaWinsNavareaModelImpl.ORDER_BY_JPQL);
+			}
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				list = (List<IndiaWinsNavarea>)QueryUtil.list(
+					query, getDialect(), start, end);
+
+				cacheResult(list);
+
+				if (useFinderCache) {
+					finderCache.putResult(finderPath, finderArgs, list);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return list;
+	}
+
+	/**
+	 * Removes all the india wins navareas from the database.
+	 *
+	 */
+	@Override
+	public void removeAll() {
+		for (IndiaWinsNavarea indiaWinsNavarea : findAll()) {
+			remove(indiaWinsNavarea);
+		}
+	}
+
+	/**
+	 * Returns the number of india wins navareas.
+	 *
+	 * @return the number of india wins navareas
+	 */
+	@Override
+	public int countAll() {
+		Long count = (Long)finderCache.getResult(
+			_finderPathCountAll, FINDER_ARGS_EMPTY, this);
+
+		if (count == null) {
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(_SQL_COUNT_INDIAWINSNAVAREA);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(
+					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	@Override
+	public Set<String> getBadColumnNames() {
+		return _badColumnNames;
+	}
+
+	@Override
+	protected EntityCache getEntityCache() {
+		return entityCache;
+	}
+
+	@Override
+	protected String getPKDBName() {
+		return "indiaWinsNavareaId";
+	}
+
+	@Override
+	protected String getSelectSQL() {
+		return _SQL_SELECT_INDIAWINSNAVAREA;
+	}
+
+	@Override
+	protected Map<String, Integer> getTableColumnsMap() {
+		return IndiaWinsNavareaModelImpl.TABLE_COLUMNS_MAP;
+	}
+
+	/**
+	 * Initializes the india wins navarea persistence.
+	 */
+	@Activate
+	public void activate() {
+		_valueObjectFinderCacheListThreshold = GetterUtil.getInteger(
+			PropsUtil.get(PropsKeys.VALUE_OBJECT_FINDER_CACHE_LIST_THRESHOLD));
+
+		_finderPathWithPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathWithoutPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathCountAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
+			new String[0], new String[0], false);
+
+		IndiaWinsNavareaUtil.setPersistence(this);
+	}
+
+	@Deactivate
+	public void deactivate() {
+		IndiaWinsNavareaUtil.setPersistence(null);
+
+		entityCache.removeCache(IndiaWinsNavareaImpl.class.getName());
+	}
+
+	@Override
+	@Reference(
+		target = NHOPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
+		unbind = "-"
+	)
+	public void setConfiguration(Configuration configuration) {
+	}
+
+	@Override
+	@Reference(
+		target = NHOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setDataSource(DataSource dataSource) {
+		super.setDataSource(dataSource);
+	}
+
+	@Override
+	@Reference(
+		target = NHOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setSessionFactory(SessionFactory sessionFactory) {
+		super.setSessionFactory(sessionFactory);
+	}
+
+	@Reference
+	protected EntityCache entityCache;
+
+	@Reference
+	protected FinderCache finderCache;
+
+	private static final String _SQL_SELECT_INDIAWINSNAVAREA =
+		"SELECT indiaWinsNavarea FROM IndiaWinsNavarea indiaWinsNavarea";
+
+	private static final String _SQL_COUNT_INDIAWINSNAVAREA =
+		"SELECT COUNT(indiaWinsNavarea) FROM IndiaWinsNavarea indiaWinsNavarea";
+
+	private static final String _ORDER_BY_ENTITY_ALIAS = "indiaWinsNavarea.";
+
+	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
+		"No IndiaWinsNavarea exists with the primary key ";
+
+	private static final Log _log = LogFactoryUtil.getLog(
+		IndiaWinsNavareaPersistenceImpl.class);
+
+	private static final Set<String> _badColumnNames = SetUtil.fromArray(
+		new String[] {"date"});
+
+	@Override
+	protected FinderCache getFinderCache() {
+		return finderCache;
+	}
+
+}

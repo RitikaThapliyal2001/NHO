@@ -1,0 +1,172 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.nho.service.model.IndiaWinsNavarea">
+		<field name="indiaWinsNavareaId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="feature" type="String" />
+		<field name="radius" type="String" />
+		<field name="date" type="Date" />
+		<field name="Type" type="String" />
+		<field name="identifier" type="String" />
+		<field name="dtg" type="String" />
+		<field name="generalArea" type="String" />
+		<field name="latitude" type="String" />
+		<field name="longitude" type="String" />
+		<field name="place" type="String" />
+		<field name="charts" type="String" />
+		<field name="saveAsNavtex" type="String" />
+		<field name="message" type="String" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.nho.service.model.IndiaWinsNavtex">
+		<field name="indiaWinsNavtexId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="feature" type="String" />
+		<field name="type" type="String" />
+		<field name="radius" type="String" />
+		<field name="date" type="Date" />
+		<field name="BChar" type="String" />
+		<field name="identifier" type="String" />
+		<field name="station" type="String" />
+		<field name="latitude" type="String" />
+		<field name="longitude" type="String" />
+		<field name="place" type="String" />
+		<field name="charts" type="String" />
+		<field name="message" type="String" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.nho.service.model.IndiaWinsTAndPNotices">
+		<field name="indiaWinsTAndPNoticesId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="feature" type="String" />
+		<field name="date" type="Date" />
+		<field name="radius" type="String" />
+		<field name="source" type="String" />
+		<field name="identifier" type="String" />
+		<field name="latitude" type="String" />
+		<field name="longitude" type="String" />
+		<field name="place" type="String" />
+		<field name="charts" type="String" />
+		<field name="notice" type="String" />
+		<field name="message" type="String" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.nho.service.model.IntmChartInt">
+		<field name="intmChartIntId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="chartNum" type="String" />
+		<field name="intNum" type="String" />
+		<field name="editionTitle" type="String" />
+		<field name="publishedOn" type="String" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.nho.service.model.IntmMonthlyReport">
+		<field name="intmMonthlyReportId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="edition" type="String" />
+		<field name="year" type="String" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.nho.service.model.IntmSingleNotice">
+		<field name="intmSingleNoticeId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="edition" type="String" />
+		<field name="year" type="String" />
+		<field name="noticeNum" type="String" />
+		<field name="chartNum" type="String" />
+		<field name="PAndT" type="String" />
+		<field name="oldNoticeNum" type="String" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.nho.service.model.NauticalPublication">
+		<field name="nauticalPublicationId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="name" type="String" />
+		<field name="description" type="String" />
+		<field name="details" type="String" />
+		<field name="pubNum" type="String" />
+		<field name="edition" type="String" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.nho.service.model.OcChart">
+		<field name="ocChartId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="ChartNo" type="String" />
+		<field name="Int" type="String" />
+		<field name="folio" type="String" />
+		<field name="name" type="String" />
+		<field name="category" type="String" />
+		<field name="generalArea" type="String" />
+		<field name="dpub" type="String" />
+		<field name="reprint" type="String" />
+		<field name="edition" type="String" />
+		<field name="scale" type="String" />
+		<field name="enc" type="String" />
+		<field name="latFrom" type="String" />
+		<field name="longFrom" type="String" />
+		<field name="latTo" type="String" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.nho.service.model.OcEnc">
+		<field name="ocEncId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="category" type="String" />
+		<field name="EncNum" type="String" />
+		<field name="chartNum" type="String" />
+		<field name="name" type="String" />
+		<field name="scale" type="String" />
+		<field name="Dpub" type="Date" />
+		<field name="ENC" type="String" />
+		<field name="LongFrom" type="String" />
+		<field name="LatFrom" type="String" />
+		<field name="LatTo" type="String" />
+		<field name="LongTo" type="String" />
+		<field name="status" type="String" />
+	</model>
+</model-hints>
