@@ -1,2 +1,18 @@
-.com.nho.dashboard.web {
+
+.dashboard-cards {
+
+.cust-card{
+background-color: #002E72;
+
+.text-xs, .card-data{
+    color: #fff;;
+} 
 }
+
+}
+
+#chartdiv {
+    width: 100%;
+    max-width:100%;
+    height: 500px;
+  }

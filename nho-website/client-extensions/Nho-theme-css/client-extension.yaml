@@ -1,0 +1,8 @@
+assemble:
+    - from: build/buildTheme/img
+      into: static/assets
+NHO-theme-css:    
+    clayURL: css/clay.css
+    mainURL: css/main.css
+    name: NHO Theme CSS
+    type: themeCSS  
