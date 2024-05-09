@@ -45,6 +45,8 @@ public class IndiaWinsTAndPNoticesWrapper
 		attributes.put("feature", getFeature());
 		attributes.put("typeOfTAndPNotice", getTypeOfTAndPNotice());
 		attributes.put("dateOfCreation", getDateOfCreation());
+		attributes.put("radius", getRadius());
+		attributes.put("source", getSource());
 		attributes.put("dtg", getDtg());
 		attributes.put("identifier", getIdentifier());
 		attributes.put("generalArea", getGeneralArea());
@@ -122,6 +124,18 @@ public class IndiaWinsTAndPNoticesWrapper
 
 		if (dateOfCreation != null) {
 			setDateOfCreation(dateOfCreation);
+		}
+
+		String radius = (String)attributes.get("radius");
+
+		if (radius != null) {
+			setRadius(radius);
+		}
+
+		String source = (String)attributes.get("source");
+
+		if (source != null) {
+			setSource(source);
 		}
 
 		String dtg = (String)attributes.get("dtg");
@@ -383,6 +397,16 @@ public class IndiaWinsTAndPNoticesWrapper
 	}
 
 	/**
+	 * Returns the radius of this india wins t and p notices.
+	 *
+	 * @return the radius of this india wins t and p notices
+	 */
+	@Override
+	public String getRadius() {
+		return model.getRadius();
+	}
+
+	/**
 	 * Returns the save as navtex of this india wins t and p notices.
 	 *
 	 * @return the save as navtex of this india wins t and p notices
@@ -390,6 +414,16 @@ public class IndiaWinsTAndPNoticesWrapper
 	@Override
 	public String getSaveAsNavtex() {
 		return model.getSaveAsNavtex();
+	}
+
+	/**
+	 * Returns the source of this india wins t and p notices.
+	 *
+	 * @return the source of this india wins t and p notices
+	 */
+	@Override
+	public String getSource() {
+		return model.getSource();
 	}
 
 	/**
@@ -628,6 +662,16 @@ public class IndiaWinsTAndPNoticesWrapper
 	}
 
 	/**
+	 * Sets the radius of this india wins t and p notices.
+	 *
+	 * @param radius the radius of this india wins t and p notices
+	 */
+	@Override
+	public void setRadius(String radius) {
+		model.setRadius(radius);
+	}
+
+	/**
 	 * Sets the save as navtex of this india wins t and p notices.
 	 *
 	 * @param saveAsNavtex the save as navtex of this india wins t and p notices
@@ -635,6 +679,16 @@ public class IndiaWinsTAndPNoticesWrapper
 	@Override
 	public void setSaveAsNavtex(String saveAsNavtex) {
 		model.setSaveAsNavtex(saveAsNavtex);
+	}
+
+	/**
+	 * Sets the source of this india wins t and p notices.
+	 *
+	 * @param source the source of this india wins t and p notices
+	 */
+	@Override
+	public void setSource(String source) {
+		model.setSource(source);
 	}
 
 	/**

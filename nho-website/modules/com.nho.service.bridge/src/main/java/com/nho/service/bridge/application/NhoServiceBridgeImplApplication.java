@@ -1,6 +1,7 @@
 package com.nho.service.bridge.application;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Set;
 
 import javax.ws.rs.GET;
@@ -10,6 +11,8 @@ import javax.ws.rs.Produces;
 import javax.ws.rs.QueryParam;
 import javax.ws.rs.core.Application;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
@@ -20,6 +23,8 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.mashape.unirest.http.HttpResponse;
 import com.mashape.unirest.http.Unirest;
 import com.mashape.unirest.http.exceptions.UnirestException;
+import com.nho.service.model.*;
+import com.nho.service.service.*;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
 
@@ -27,11 +32,11 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
  * @author yogeshchandra
  */
 @Component(
-	property = {
-		JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/nho-headless",
-		JaxrsWhiteboardConstants.JAX_RS_NAME + "=NHO.Headless.Services"
-	},
-	service = Application.class
+		property = {
+				JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/nho-headless",
+				JaxrsWhiteboardConstants.JAX_RS_NAME + "=NHO.Headless.Services"
+		},
+		service = Application.class
 )
 public class NhoServiceBridgeImplApplication extends Application {
 
@@ -59,11 +64,11 @@ public class NhoServiceBridgeImplApplication extends Application {
 			JSONObject navTPNoticesJson = JSONFactoryUtil.createJSONObject();
 			JSONObject navOCChartJson = JSONFactoryUtil.createJSONObject();
 			JSONObject navENCCartJson = JSONFactoryUtil.createJSONObject();
-			navTexJson.put("NavTex",getNAVTexData(authToken));
-			navAreaJson.put("NavArea",getNAVAreaData(authToken));
-			navTPNoticesJson.put("NAVTP",getTPNoticesData(authToken));
-			navOCChartJson.put("OCCharts",getOCChartData(authToken));
-			navENCCartJson.put("ENCCharts",getENCChartData(authToken));
+			navTexJson.put("NavTex",getNAVTexData());
+			navAreaJson.put("NavArea",getNAVAreaData());
+			navTPNoticesJson.put("NAVTP",getTPNoticesData());
+			navOCChartJson.put("OCCharts",getOCChartData());
+			navENCCartJson.put("ENCCharts",getENCChartData());
 			combinedJsonArray.put(navTexJson);
 			combinedJsonArray.put(navAreaJson);
 			combinedJsonArray.put(navTPNoticesJson);
@@ -76,10 +81,130 @@ public class NhoServiceBridgeImplApplication extends Application {
 			errorJsonObject.put("message",e.getMessage());
 			combinedJsonArray.put(errorJsonObject);
 			e.printStackTrace();
+		} catch (JsonProcessingException e) {
+			throw new RuntimeException(e);
 		}
 		return combinedJsonArray.toString();
 	}
 
+	private JSONArray getNAVTexData() throws JsonProcessingException, JSONException {
+		List<IndiaWinsNavtex> indiaWinsNavtexes = IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexes(-1,-1);
+		JSONArray navTexJsonArray = JSONFactoryUtil.createJSONArray();
+		for(IndiaWinsNavtex  indiaWinsNavtex: indiaWinsNavtexes){
+
+			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+			jsonObject.put("feature",indiaWinsNavtex.getFeature());
+			jsonObject.put("radius",indiaWinsNavtex.getRadius());
+			jsonObject.put("types",indiaWinsNavtex.getTypeOfNavTex());
+			jsonObject.put("date",indiaWinsNavtex.getDateOfCreation());
+			jsonObject.put("dtg",indiaWinsNavtex.getDtg());
+			jsonObject.put("identifier",indiaWinsNavtex.getIdentifier());
+			jsonObject.put("general_area",indiaWinsNavtex.getGeneralArea());
+			jsonObject.put("longitude",indiaWinsNavtex.getLongitude());
+			jsonObject.put("latitude",indiaWinsNavtex.getLatitude());
+			jsonObject.put("place",indiaWinsNavtex.getPlace());
+			jsonObject.put("charts",indiaWinsNavtex.getCharts());
+			jsonObject.put("message",indiaWinsNavtex.getMessage());
+			jsonObject.put("status",indiaWinsNavtex.getStatus());
+			navTexJsonArray.put(jsonObject);
+		}
+		return navTexJsonArray;
+	}
+
+	private JSONArray getNAVAreaData() throws JsonProcessingException, JSONException {
+		List<IndiaWinsNavarea>  indiaWinsNavareas = IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareas(-1,-1);
+		JSONArray navAreaJsonArray = JSONFactoryUtil.createJSONArray();
+		for(IndiaWinsNavarea  indiaWinsNavarea: indiaWinsNavareas){
+			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+			jsonObject.put("feature",indiaWinsNavarea.getFeature());
+			jsonObject.put("radius",indiaWinsNavarea.getRadius());
+			jsonObject.put("types",indiaWinsNavarea.getNavAreaType());
+			jsonObject.put("date",indiaWinsNavarea.getDateOfCreation());
+			jsonObject.put("dtg",indiaWinsNavarea.getDtg());
+			jsonObject.put("identifier",indiaWinsNavarea.getIdentifier());
+			jsonObject.put("general_area",indiaWinsNavarea.getGeneralArea());
+			jsonObject.put("longitude",indiaWinsNavarea.getLongitude());
+			jsonObject.put("latitude",indiaWinsNavarea.getLatitude());
+			jsonObject.put("place",indiaWinsNavarea.getPlace());
+			jsonObject.put("charts",indiaWinsNavarea.getCharts());
+			jsonObject.put("message",indiaWinsNavarea.getMessage());
+			jsonObject.put("status",indiaWinsNavarea.getStatus());
+			navAreaJsonArray.put(jsonObject);
+		}
+		return navAreaJsonArray;
+	}
+
+	private JSONArray getTPNoticesData() throws JsonProcessingException, JSONException {
+		List<IndiaWinsTAndPNotices> indiaWinsTAndPNotices = IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticeses(-1,-1);
+		JSONArray tpJsonArray = JSONFactoryUtil.createJSONArray();
+		for(IndiaWinsTAndPNotices  indiaWinsTAndPNotice: indiaWinsTAndPNotices){
+			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+			jsonObject.put("feature",indiaWinsTAndPNotice.getFeature());
+			jsonObject.put("radius",indiaWinsTAndPNotice.getRadius());
+			jsonObject.put("source",indiaWinsTAndPNotice.getSource());
+			jsonObject.put("date",indiaWinsTAndPNotice.getDateOfCreation());
+			jsonObject.put("dtg",indiaWinsTAndPNotice.getDtg());
+			jsonObject.put("identifier",indiaWinsTAndPNotice.getIdentifier());
+			jsonObject.put("general_area",indiaWinsTAndPNotice.getGeneralArea());
+			jsonObject.put("longitude",indiaWinsTAndPNotice.getLongitude());
+			jsonObject.put("latitude",indiaWinsTAndPNotice.getLatitude());
+			jsonObject.put("place",indiaWinsTAndPNotice.getPlace());
+			jsonObject.put("charts",indiaWinsTAndPNotice.getCharts());
+			jsonObject.put("message",indiaWinsTAndPNotice.getMessage());
+			jsonObject.put("status",indiaWinsTAndPNotice.getStatus());
+			tpJsonArray.put(jsonObject);
+		}
+		return tpJsonArray;
+	}
+
+	private JSONArray getOCChartData() throws JsonProcessingException, JSONException {
+		List<OcChart> ocCharts = OcChartLocalServiceUtil.getOcCharts(-1,-1);
+		JSONArray ocCharsJsonArray = JSONFactoryUtil.createJSONArray();
+		for(OcChart  ocChart: ocCharts){
+			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+			jsonObject.put("chartNo",ocChart.getChartNo());
+			jsonObject.put("intValue" ,ocChart.getIntValue());
+			jsonObject.put("folio",ocChart.getFolio());
+			jsonObject.put("name" ,ocChart.getName());
+			jsonObject.put("category" ,ocChart.getCategory());
+			jsonObject.put("generalArea" ,ocChart.getGeneralArea());
+			jsonObject.put("dpub",ocChart.getDpub());
+			jsonObject.put("reprint" ,ocChart.getReprint());
+			jsonObject.put("edition",ocChart.getEdition());
+			jsonObject.put("scale" ,ocChart.getScale());
+			jsonObject.put("enc" ,ocChart.getEnc());
+			jsonObject.put("latFrom" ,ocChart.getLatFrom());
+			jsonObject.put("longFrom" ,ocChart.getLongFrom());
+			jsonObject.put("latTo" ,ocChart.getLatTo());
+			jsonObject.put("longTo" ,ocChart.getLongTo());
+			jsonObject.put("status" ,ocChart.getStatus());
+			ocCharsJsonArray.put(jsonObject);
+		}
+		return ocCharsJsonArray;
+	}
+
+	private JSONArray getENCChartData() throws JsonProcessingException, JSONException {
+		List<OcEnc> ocENcCharts = OcEncLocalServiceUtil.getOcEncs(-1,-1);
+		JSONArray ocEncChartsJsonArray = JSONFactoryUtil.createJSONArray();
+		for(OcEnc  ocEnc: ocENcCharts){
+			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+			jsonObject.put("category",ocEnc.getCategory());
+			jsonObject.put("EncNum" ,ocEnc.getEncNum());
+			jsonObject.put("chartNum" ,ocEnc.getChartNum());
+			jsonObject.put("name" ,ocEnc.getName());
+			jsonObject.put("scale" ,ocEnc.getScale());
+			jsonObject.put("Dpub",ocEnc.getDpub());
+			jsonObject.put("ENC" ,ocEnc.getEnc());
+			jsonObject.put("LongFrom" ,ocEnc.getLongFrom());
+			jsonObject.put("LatFrom" ,ocEnc.getLatFrom());
+			jsonObject.put("LatTo" ,ocEnc.getLatTo());
+			jsonObject.put("LongTo" ,ocEnc.getLongTo());
+			jsonObject.put("status" ,ocEnc.getStatus());
+			ocEncChartsJsonArray.put(jsonObject);
+		}
+		return ocEncChartsJsonArray;
+	}
+/*
 	private JSONArray getNAVTexData(String authToken) throws JSONException {
 
 		Unirest.setTimeouts(0, 0);
@@ -193,7 +318,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 		}
 
 		return null;
-	}
+	}*/
 
 
 

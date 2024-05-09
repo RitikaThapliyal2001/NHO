@@ -106,7 +106,7 @@ public class IndiaWinsNavareaModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_India_wins_navarea (indiaWinsNavareaId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,radius VARCHAR(75) null,dateOfCreation DATE null,navAreaType VARCHAR(75) null,identifier VARCHAR(75) null,dtg VARCHAR(75) null,generalArea VARCHAR(75) null,latitude VARCHAR(75) null,latitudeMinute VARCHAR(75) null,longitude VARCHAR(75) null,longitudeMinute VARCHAR(75) null,place VARCHAR(75) null,charts VARCHAR(75) null,saveAsNavtex VARCHAR(75) null,message VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_India_wins_navarea (indiaWinsNavareaId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,radius VARCHAR(75) null,dateOfCreation DATE null,navAreaType VARCHAR(75) null,identifier VARCHAR(75) null,dtg VARCHAR(75) null,generalArea VARCHAR(500) null,latitude VARCHAR(75) null,latitudeMinute VARCHAR(75) null,longitude VARCHAR(75) null,longitudeMinute VARCHAR(75) null,place VARCHAR(75) null,charts VARCHAR(500) null,saveAsNavtex VARCHAR(75) null,message TEXT null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_India_wins_navarea";

@@ -55,6 +55,12 @@ public class IndiaWinsTAndPNoticesTable
 	public final Column<IndiaWinsTAndPNoticesTable, Date> dateOfCreation =
 		createColumn(
 			"dateOfCreation", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, String> radius =
+		createColumn(
+			"radius", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, String> source =
+		createColumn(
+			"source", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> dtg = createColumn(
 		"dtg", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> identifier =

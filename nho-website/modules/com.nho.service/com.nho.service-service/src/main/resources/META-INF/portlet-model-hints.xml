@@ -15,15 +15,21 @@
 		<field name="navAreaType" type="String" />
 		<field name="identifier" type="String" />
 		<field name="dtg" type="String" />
-		<field name="generalArea" type="String" />
+		<field name="generalArea" type="String">
+			<hint name="max-length">500</hint>
+		</field>
 		<field name="latitude" type="String" />
 		<field name="latitudeMinute" type="String" />
 		<field name="longitude" type="String" />
 		<field name="longitudeMinute" type="String" />
 		<field name="place" type="String" />
-		<field name="charts" type="String" />
+		<field name="charts" type="String">
+			<hint name="max-length">500</hint>
+		</field>
 		<field name="saveAsNavtex" type="String" />
-		<field name="message" type="String" />
+		<field name="message" type="String">
+			<hint name="max-length">5000</hint>
+		</field>
 		<field name="status" type="String" />
 	</model>
 	<model name="com.nho.service.model.IndiaWinsNavtex">
@@ -37,17 +43,26 @@
 		<field name="feature" type="String" />
 		<field name="typeOfNavTex" type="String" />
 		<field name="dateOfCreation" type="Date" />
+		<field name="radius" type="String" />
 		<field name="dtg" type="String" />
 		<field name="identifier" type="String" />
-		<field name="generalArea" type="String" />
+		<field name="generalArea" type="String">
+			<hint name="max-length">500</hint>
+		</field>
 		<field name="latitude" type="String" />
 		<field name="latitudeMinute" type="String" />
 		<field name="longitude" type="String" />
 		<field name="longitudeMinute" type="String" />
-		<field name="place" type="String" />
-		<field name="charts" type="String" />
+		<field name="place" type="String">
+			<hint name="max-length">500</hint>
+		</field>
+		<field name="charts" type="String">
+			<hint name="max-length">500</hint>
+		</field>
 		<field name="saveAsNavtex" type="String" />
-		<field name="message" type="String" />
+		<field name="message" type="String">
+			<hint name="max-length">5000</hint>
+		</field>
 		<field name="status" type="String" />
 	</model>
 	<model name="com.nho.service.model.IndiaWinsTAndPNotices">
@@ -61,17 +76,27 @@
 		<field name="feature" type="String" />
 		<field name="typeOfTAndPNotice" type="String" />
 		<field name="dateOfCreation" type="Date" />
+		<field name="radius" type="String" />
+		<field name="source" type="String" />
 		<field name="dtg" type="String" />
 		<field name="identifier" type="String" />
-		<field name="generalArea" type="String" />
+		<field name="generalArea" type="String">
+			<hint name="max-length">500</hint>
+		</field>
 		<field name="latitude" type="String" />
 		<field name="latitudeMinute" type="String" />
 		<field name="longitude" type="String" />
 		<field name="longitudeMinute" type="String" />
-		<field name="place" type="String" />
-		<field name="charts" type="String" />
+		<field name="place" type="String">
+			<hint name="max-length">500</hint>
+		</field>
+		<field name="charts" type="String">
+			<hint name="max-length">500</hint>
+		</field>
 		<field name="saveAsNavtex" type="String" />
-		<field name="message" type="String" />
+		<field name="message" type="String">
+			<hint name="max-length">5000</hint>
+		</field>
 		<field name="status" type="String" />
 	</model>
 	<model name="com.nho.service.model.IntmChartInt">
@@ -125,7 +150,9 @@
 		<field name="createDate" type="Date" />
 		<field name="modifiedDate" type="Date" />
 		<field name="name" type="String" />
-		<field name="description" type="String" />
+		<field name="description" type="String">
+			<hint name="max-length">500</hint>
+		</field>
 		<field name="details" type="String" />
 		<field name="pubNum" type="String" />
 		<field name="edition" type="String" />

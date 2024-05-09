@@ -337,12 +337,14 @@ input[type="date"] {
 		saveAsNavtex = $("#navarea_as_navtex").val();
 		message = $("#message").val();
 		status = $("#status").val();
+		radius = $("radius").val();
 		$
 				.ajax({
 					type : "POST",
 					url : "${indiaWinsNavTexDataUrl}",
 					data : {
 						"<portlet:namespace/>feature" : feature,
+						"<portlet:namespace/>radius" : radius,
 						"<portlet:namespace/>navtexType" : navtexType,
 						"<portlet:namespace/>dateOfCreation" : dateOfCreation,
 						"<portlet:namespace/>dtg" : dtg,

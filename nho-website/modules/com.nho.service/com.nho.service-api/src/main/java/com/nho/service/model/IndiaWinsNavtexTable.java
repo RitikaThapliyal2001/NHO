@@ -47,6 +47,8 @@ public class IndiaWinsNavtexTable extends BaseTable<IndiaWinsNavtexTable> {
 	public final Column<IndiaWinsNavtexTable, Date> dateOfCreation =
 		createColumn(
 			"dateOfCreation", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, String> radius = createColumn(
+		"radius", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> dtg = createColumn(
 		"dtg", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> identifier = createColumn(

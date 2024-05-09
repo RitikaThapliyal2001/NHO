@@ -221,6 +221,21 @@ public interface IndiaWinsNavtexModel
 	public void setDateOfCreation(Date dateOfCreation);
 
 	/**
+	 * Returns the radius of this india wins navtex.
+	 *
+	 * @return the radius of this india wins navtex
+	 */
+	@AutoEscape
+	public String getRadius();
+
+	/**
+	 * Sets the radius of this india wins navtex.
+	 *
+	 * @param radius the radius of this india wins navtex
+	 */
+	public void setRadius(String radius);
+
+	/**
 	 * Returns the dtg of this india wins navtex.
 	 *
 	 * @return the dtg of this india wins navtex

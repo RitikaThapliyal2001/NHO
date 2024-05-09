@@ -56,7 +56,7 @@ public class IndiaWinsTAndPNoticesCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(45);
+		StringBundler sb = new StringBundler(49);
 
 		sb.append("{indiaWinsTAndPNoticesId=");
 		sb.append(indiaWinsTAndPNoticesId);
@@ -78,6 +78,10 @@ public class IndiaWinsTAndPNoticesCacheModel
 		sb.append(typeOfTAndPNotice);
 		sb.append(", dateOfCreation=");
 		sb.append(dateOfCreation);
+		sb.append(", radius=");
+		sb.append(radius);
+		sb.append(", source=");
+		sb.append(source);
 		sb.append(", dtg=");
 		sb.append(dtg);
 		sb.append(", identifier=");
@@ -159,6 +163,20 @@ public class IndiaWinsTAndPNoticesCacheModel
 		else {
 			indiaWinsTAndPNoticesImpl.setDateOfCreation(
 				new Date(dateOfCreation));
+		}
+
+		if (radius == null) {
+			indiaWinsTAndPNoticesImpl.setRadius("");
+		}
+		else {
+			indiaWinsTAndPNoticesImpl.setRadius(radius);
+		}
+
+		if (source == null) {
+			indiaWinsTAndPNoticesImpl.setSource("");
+		}
+		else {
+			indiaWinsTAndPNoticesImpl.setSource(source);
 		}
 
 		if (dtg == null) {
@@ -265,6 +283,8 @@ public class IndiaWinsTAndPNoticesCacheModel
 		feature = objectInput.readUTF();
 		typeOfTAndPNotice = objectInput.readUTF();
 		dateOfCreation = objectInput.readLong();
+		radius = objectInput.readUTF();
+		source = objectInput.readUTF();
 		dtg = objectInput.readUTF();
 		identifier = objectInput.readUTF();
 		generalArea = objectInput.readUTF();
@@ -314,6 +334,20 @@ public class IndiaWinsTAndPNoticesCacheModel
 		}
 
 		objectOutput.writeLong(dateOfCreation);
+
+		if (radius == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(radius);
+		}
+
+		if (source == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(source);
+		}
 
 		if (dtg == null) {
 			objectOutput.writeUTF("");
@@ -410,6 +444,8 @@ public class IndiaWinsTAndPNoticesCacheModel
 	public String feature;
 	public String typeOfTAndPNotice;
 	public long dateOfCreation;
+	public String radius;
+	public String source;
 	public String dtg;
 	public String identifier;
 	public String generalArea;

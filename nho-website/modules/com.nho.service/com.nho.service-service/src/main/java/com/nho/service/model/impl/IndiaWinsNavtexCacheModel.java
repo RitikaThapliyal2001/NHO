@@ -54,7 +54,7 @@ public class IndiaWinsNavtexCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(45);
+		StringBundler sb = new StringBundler(47);
 
 		sb.append("{indiaWinsNavtexId=");
 		sb.append(indiaWinsNavtexId);
@@ -76,6 +76,8 @@ public class IndiaWinsNavtexCacheModel
 		sb.append(typeOfNavTex);
 		sb.append(", dateOfCreation=");
 		sb.append(dateOfCreation);
+		sb.append(", radius=");
+		sb.append(radius);
 		sb.append(", dtg=");
 		sb.append(dtg);
 		sb.append(", identifier=");
@@ -154,6 +156,13 @@ public class IndiaWinsNavtexCacheModel
 		}
 		else {
 			indiaWinsNavtexImpl.setDateOfCreation(new Date(dateOfCreation));
+		}
+
+		if (radius == null) {
+			indiaWinsNavtexImpl.setRadius("");
+		}
+		else {
+			indiaWinsNavtexImpl.setRadius(radius);
 		}
 
 		if (dtg == null) {
@@ -260,6 +269,7 @@ public class IndiaWinsNavtexCacheModel
 		feature = objectInput.readUTF();
 		typeOfNavTex = objectInput.readUTF();
 		dateOfCreation = objectInput.readLong();
+		radius = objectInput.readUTF();
 		dtg = objectInput.readUTF();
 		identifier = objectInput.readUTF();
 		generalArea = objectInput.readUTF();
@@ -309,6 +319,13 @@ public class IndiaWinsNavtexCacheModel
 		}
 
 		objectOutput.writeLong(dateOfCreation);
+
+		if (radius == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(radius);
+		}
 
 		if (dtg == null) {
 			objectOutput.writeUTF("");
@@ -405,6 +422,7 @@ public class IndiaWinsNavtexCacheModel
 	public String feature;
 	public String typeOfNavTex;
 	public long dateOfCreation;
+	public String radius;
 	public String dtg;
 	public String identifier;
 	public String generalArea;

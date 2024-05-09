@@ -221,6 +221,36 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setDateOfCreation(Date dateOfCreation);
 
 	/**
+	 * Returns the radius of this india wins t and p notices.
+	 *
+	 * @return the radius of this india wins t and p notices
+	 */
+	@AutoEscape
+	public String getRadius();
+
+	/**
+	 * Sets the radius of this india wins t and p notices.
+	 *
+	 * @param radius the radius of this india wins t and p notices
+	 */
+	public void setRadius(String radius);
+
+	/**
+	 * Returns the source of this india wins t and p notices.
+	 *
+	 * @return the source of this india wins t and p notices
+	 */
+	@AutoEscape
+	public String getSource();
+
+	/**
+	 * Sets the source of this india wins t and p notices.
+	 *
+	 * @param source the source of this india wins t and p notices
+	 */
+	public void setSource(String source);
+
+	/**
 	 * Returns the dtg of this india wins t and p notices.
 	 *
 	 * @return the dtg of this india wins t and p notices

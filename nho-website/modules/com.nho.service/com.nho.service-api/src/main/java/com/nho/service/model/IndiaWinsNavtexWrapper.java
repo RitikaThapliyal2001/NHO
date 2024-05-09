@@ -43,6 +43,7 @@ public class IndiaWinsNavtexWrapper
 		attributes.put("feature", getFeature());
 		attributes.put("typeOfNavTex", getTypeOfNavTex());
 		attributes.put("dateOfCreation", getDateOfCreation());
+		attributes.put("radius", getRadius());
 		attributes.put("dtg", getDtg());
 		attributes.put("identifier", getIdentifier());
 		attributes.put("generalArea", getGeneralArea());
@@ -119,6 +120,12 @@ public class IndiaWinsNavtexWrapper
 
 		if (dateOfCreation != null) {
 			setDateOfCreation(dateOfCreation);
+		}
+
+		String radius = (String)attributes.get("radius");
+
+		if (radius != null) {
+			setRadius(radius);
 		}
 
 		String dtg = (String)attributes.get("dtg");
@@ -380,6 +387,16 @@ public class IndiaWinsNavtexWrapper
 	}
 
 	/**
+	 * Returns the radius of this india wins navtex.
+	 *
+	 * @return the radius of this india wins navtex
+	 */
+	@Override
+	public String getRadius() {
+		return model.getRadius();
+	}
+
+	/**
 	 * Returns the save as navtex of this india wins navtex.
 	 *
 	 * @return the save as navtex of this india wins navtex
@@ -622,6 +639,16 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public void setPrimaryKey(long primaryKey) {
 		model.setPrimaryKey(primaryKey);
+	}
+
+	/**
+	 * Sets the radius of this india wins navtex.
+	 *
+	 * @param radius the radius of this india wins navtex
+	 */
+	@Override
+	public void setRadius(String radius) {
+		model.setRadius(radius);
 	}
 
 	/**

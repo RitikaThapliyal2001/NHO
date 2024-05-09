@@ -201,6 +201,7 @@
 		<column name="feature" type="String"></column>
 		<column name="typeOfNavTex" type="String"></column>
 		<column name="dateOfCreation" type="Date"></column>
+		<column name="radius" type="String"></column>
 		<column name="dtg" type="String"></column>
 		<column name="identifier" type="String"></column>
 		<column name="generalArea" type="String"></column>
@@ -276,6 +277,8 @@
 		<column name="feature" type="String"></column>
 		<column name="typeOfTAndPNotice" type="String"></column>
 		<column name="dateOfCreation" type="Date"></column>
+		<column name="radius" type="String"></column>
+		<column name="source" type="String"></column>
 		<column name="dtg" type="String"></column>
 		<column name="identifier" type="String"></column>
 		<column name="generalArea" type="String"></column>
