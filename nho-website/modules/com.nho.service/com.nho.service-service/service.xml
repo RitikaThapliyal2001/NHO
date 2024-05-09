@@ -23,16 +23,16 @@
 		
 		<!-- other fields -->
 		<column name="category" type="String"></column>
-		<column name="EncNum" type="String"></column>
+		<column name="encNum" type="String"></column>
 		<column name="chartNum" type="String"></column>
 		<column name="name" type="String"></column>
 		<column name="scale" type="String"></column>
-		<column name="Dpub" type="Date"></column>
-		<column name="ENC" type="String"></column>
-		<column name="LongFrom" type="String"></column>
-		<column name="LatFrom" type="String"></column>
-		<column name="LatTo" type="String"></column>
-		<column name="LongTo" type="String"></column>
+		<column name="dpub" type="Date"></column>
+		<column name="enc" type="String"></column>
+		<column name="longFrom" type="String"></column>
+		<column name="latFrom" type="String"></column>
+		<column name="latTo" type="String"></column>
+		<column name="longTo" type="String"></column>
 		<column name="status" type="String"></column>
 	</entity>
 	<entity name="IntmChartInt" local-service="true"
@@ -161,8 +161,8 @@
 		<column name="modifiedDate" type="Date"></column>
 		
 					<!-- other fields -->
-		<column name="ChartNo" type="String"></column>
-		<column name="Int" type="String"></column>
+		<column name="chartNo" type="String"></column>
+		<column name="intValue" type="String"></column>
 		<column name="folio" type="String"></column>
 		<column name="name" type="String"></column>
 		<column name="category" type="String"></column>
@@ -175,6 +175,7 @@
 		<column name="latFrom" type="String"></column>
 		<column name="longFrom" type="String"></column>
 		<column name="latTo" type="String"></column>
+		<column name="longTo" type="String"></column>
 		<column name="status" type="String"></column>
 	</entity>
 	<entity name="IndiaWinsNavtex" local-service="true"
@@ -198,16 +199,18 @@
 		
 			<!-- other fields -->
 		<column name="feature" type="String"></column>
-		<column name="type" type="String"></column>
-		<column name="radius" type="String"></column>
-		<column name="date" type="Date"></column>
-		<column name="BChar" type="String"></column>
+		<column name="typeOfNavTex" type="String"></column>
+		<column name="dateOfCreation" type="Date"></column>
+		<column name="dtg" type="String"></column>
 		<column name="identifier" type="String"></column>
-		<column name="station" type="String"></column>
+		<column name="generalArea" type="String"></column>
 		<column name="latitude" type="String"></column>
+		<column name="latitudeMinute" type="String"></column>
 		<column name="longitude" type="String"></column>
+		<column name="longitudeMinute" type="String"></column>
 		<column name="place" type="String"></column>
 		<column name="charts" type="String"></column>
+		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
 		<column name="status" type="String"></column>
 	</entity>
@@ -233,13 +236,15 @@
 		<!-- other fields -->
 		<column name="feature" type="String"></column>
 		<column name="radius" type="String"></column>
-		<column name="date" type="Date"></column>
-		<column name="Type" type="String"></column>
+		<column name="dateOfCreation" type="Date"></column>
+		<column name="navAreaType" type="String"></column>
 		<column name="identifier" type="String"></column>
 		<column name="dtg" type="String"></column>
 		<column name="generalArea" type="String"></column>
 		<column name="latitude" type="String"></column>
+		<column name="latitudeMinute" type="String"></column>
 		<column name="longitude" type="String"></column>
+		<column name="longitudeMinute" type="String"></column>
 		<column name="place" type="String"></column>
 		<column name="charts" type="String"></column>
 		<column name="saveAsNavtex" type="String"></column>
@@ -269,15 +274,18 @@
 		
 			<!-- other fields -->
 		<column name="feature" type="String"></column>
-		<column name="date" type="Date"></column>
-		<column name="radius" type="String"></column>
-		<column name="source" type="String"></column>
+		<column name="typeOfTAndPNotice" type="String"></column>
+		<column name="dateOfCreation" type="Date"></column>
+		<column name="dtg" type="String"></column>
 		<column name="identifier" type="String"></column>
+		<column name="generalArea" type="String"></column>
 		<column name="latitude" type="String"></column>
+		<column name="latitudeMinute" type="String"></column>
 		<column name="longitude" type="String"></column>
+		<column name="longitudeMinute" type="String"></column>
 		<column name="place" type="String"></column>
 		<column name="charts" type="String"></column>
-		<column name="notice" type="String"></column>
+		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
 		<column name="status" type="String"></column>
 	</entity>

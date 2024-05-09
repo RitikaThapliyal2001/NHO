@@ -41,26 +41,37 @@ public class IndiaWinsNavtexTable extends BaseTable<IndiaWinsNavtexTable> {
 		"modifiedDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> feature = createColumn(
 		"feature", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsNavtexTable, String> type = createColumn(
-		"type_", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsNavtexTable, String> radius = createColumn(
-		"radius", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsNavtexTable, Date> date = createColumn(
-		"date_", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsNavtexTable, String> BChar = createColumn(
-		"BChar", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, String> typeOfNavTex =
+		createColumn(
+			"typeOfNavTex", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, Date> dateOfCreation =
+		createColumn(
+			"dateOfCreation", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, String> dtg = createColumn(
+		"dtg", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> identifier = createColumn(
 		"identifier", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsNavtexTable, String> station = createColumn(
-		"station", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, String> generalArea =
+		createColumn(
+			"generalArea", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> latitude = createColumn(
 		"latitude", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, String> latitudeMinute =
+		createColumn(
+			"latitudeMinute", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> longitude = createColumn(
 		"longitude", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, String> longitudeMinute =
+		createColumn(
+			"longitudeMinute", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> place = createColumn(
 		"place", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> charts = createColumn(
 		"charts", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, String> saveAsNavtex =
+		createColumn(
+			"saveAsNavtex", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> message = createColumn(
 		"message", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> status = createColumn(

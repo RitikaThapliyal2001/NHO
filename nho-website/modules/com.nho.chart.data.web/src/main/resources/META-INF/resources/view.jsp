@@ -1,4 +1,5 @@
 <%@ include file="/init.jsp" %>
+<portlet:resourceURL var ="chartDataUrl" id="/chart/data"></portlet:resourceURL>
     <title>ENCs Data Form</title>
     <style>
         .chart-data-top-heading{
@@ -136,7 +137,6 @@
     </style>
 <div class="chart-data">
     <h2 class="chart-data-top-heading">Chart Data</h2>
-    <form id="chartForm">
         <div id="hb_enc_form_meta_box" class="postbox">
             <div class="inside">
                 <table cellspacing="2" cellpadding="5" style="width: 100%;" class="form-table">
@@ -266,6 +266,48 @@
                 </table>
             </div>
         </div>
-        <input type="submit" value="Save" id="submit" class="button-primary" name="submit" fdprocessedid="9osca">
-    </form>
+        <button type="button" onclick="chartData();">
+				save
+			</button>
 </div>
+<script>
+function chartData(){
+	chartNum= $("#ChartNo").val();
+	INT= $("#INT").val();
+	folio= $("#Folio").val();
+	name= $("#name").val();
+	category= $("#Cat").val();
+	generalArea= $("#general").val();
+	Dpub= $("#Dpub").val();
+	reprint= $("#Reprint").val();
+	edition= $("#Edition").val();
+	scale= $("#Scale").val();
+	enc= $("#ENC").val();
+	latFrom= $("#LongFrom").val();
+	longFrom= $("#LongFrom").val();
+	latTo= $("#LatTo").val();
+	longTo= $("#LongTo").val();
+	 $.ajax({
+	   type: "POST",
+	   url: "${chartDataUrl}",
+	   data: {
+		   "<portlet:namespace/>chartNum": chartNum,
+		   "<portlet:namespace/>INT": INT,
+		   "<portlet:namespace/>folio": folio,
+		   "<portlet:namespace/>name": name,
+		   "<portlet:namespace/>category": category,
+		   "<portlet:namespace/>generalArea": generalArea,
+		   "<portlet:namespace/>Dpub": Dpub,
+		   "<portlet:namespace/>reprint": reprint,
+		   "<portlet:namespace/>edition": edition,
+		   "<portlet:namespace/>scale": scale,
+		   "<portlet:namespace/>enc": enc,
+		   "<portlet:namespace/>latFrom": latFrom,
+		   "<portlet:namespace/>longFrom": longFrom,
+		   "<portlet:namespace/>latTo": latTo,
+		   "<portlet:namespace/>longTo": longTo,
+	   },
+	   success: function (data) {
+	    },});
+}
+</script>

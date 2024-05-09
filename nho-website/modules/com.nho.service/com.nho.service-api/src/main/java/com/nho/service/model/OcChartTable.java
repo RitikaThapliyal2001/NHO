@@ -37,10 +37,10 @@ public class OcChartTable extends BaseTable<OcChartTable> {
 		"createDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<OcChartTable, Date> modifiedDate = createColumn(
 		"modifiedDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-	public final Column<OcChartTable, String> ChartNo = createColumn(
-		"ChartNo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<OcChartTable, String> Int = createColumn(
-		"Int", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcChartTable, String> chartNo = createColumn(
+		"chartNo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcChartTable, String> intValue = createColumn(
+		"intValue", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcChartTable, String> folio = createColumn(
 		"folio", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcChartTable, String> name = createColumn(
@@ -65,6 +65,8 @@ public class OcChartTable extends BaseTable<OcChartTable> {
 		"longFrom", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcChartTable, String> latTo = createColumn(
 		"latTo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcChartTable, String> longTo = createColumn(
+		"longTo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcChartTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 

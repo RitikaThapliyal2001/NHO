@@ -42,13 +42,15 @@ public class IndiaWinsNavareaWrapper
 		attributes.put("modifiedDate", getModifiedDate());
 		attributes.put("feature", getFeature());
 		attributes.put("radius", getRadius());
-		attributes.put("date", getDate());
-		attributes.put("Type", getType());
+		attributes.put("dateOfCreation", getDateOfCreation());
+		attributes.put("navAreaType", getNavAreaType());
 		attributes.put("identifier", getIdentifier());
 		attributes.put("dtg", getDtg());
 		attributes.put("generalArea", getGeneralArea());
 		attributes.put("latitude", getLatitude());
+		attributes.put("latitudeMinute", getLatitudeMinute());
 		attributes.put("longitude", getLongitude());
+		attributes.put("longitudeMinute", getLongitudeMinute());
 		attributes.put("place", getPlace());
 		attributes.put("charts", getCharts());
 		attributes.put("saveAsNavtex", getSaveAsNavtex());
@@ -114,16 +116,16 @@ public class IndiaWinsNavareaWrapper
 			setRadius(radius);
 		}
 
-		Date date = (Date)attributes.get("date");
+		Date dateOfCreation = (Date)attributes.get("dateOfCreation");
 
-		if (date != null) {
-			setDate(date);
+		if (dateOfCreation != null) {
+			setDateOfCreation(dateOfCreation);
 		}
 
-		String Type = (String)attributes.get("Type");
+		String navAreaType = (String)attributes.get("navAreaType");
 
-		if (Type != null) {
-			setType(Type);
+		if (navAreaType != null) {
+			setNavAreaType(navAreaType);
 		}
 
 		String identifier = (String)attributes.get("identifier");
@@ -150,10 +152,22 @@ public class IndiaWinsNavareaWrapper
 			setLatitude(latitude);
 		}
 
+		String latitudeMinute = (String)attributes.get("latitudeMinute");
+
+		if (latitudeMinute != null) {
+			setLatitudeMinute(latitudeMinute);
+		}
+
 		String longitude = (String)attributes.get("longitude");
 
 		if (longitude != null) {
 			setLongitude(longitude);
+		}
+
+		String longitudeMinute = (String)attributes.get("longitudeMinute");
+
+		if (longitudeMinute != null) {
+			setLongitudeMinute(longitudeMinute);
 		}
 
 		String place = (String)attributes.get("place");
@@ -223,13 +237,13 @@ public class IndiaWinsNavareaWrapper
 	}
 
 	/**
-	 * Returns the date of this india wins navarea.
+	 * Returns the date of creation of this india wins navarea.
 	 *
-	 * @return the date of this india wins navarea
+	 * @return the date of creation of this india wins navarea
 	 */
 	@Override
-	public Date getDate() {
-		return model.getDate();
+	public Date getDateOfCreation() {
+		return model.getDateOfCreation();
 	}
 
 	/**
@@ -303,6 +317,16 @@ public class IndiaWinsNavareaWrapper
 	}
 
 	/**
+	 * Returns the latitude minute of this india wins navarea.
+	 *
+	 * @return the latitude minute of this india wins navarea
+	 */
+	@Override
+	public String getLatitudeMinute() {
+		return model.getLatitudeMinute();
+	}
+
+	/**
 	 * Returns the longitude of this india wins navarea.
 	 *
 	 * @return the longitude of this india wins navarea
@@ -310,6 +334,16 @@ public class IndiaWinsNavareaWrapper
 	@Override
 	public String getLongitude() {
 		return model.getLongitude();
+	}
+
+	/**
+	 * Returns the longitude minute of this india wins navarea.
+	 *
+	 * @return the longitude minute of this india wins navarea
+	 */
+	@Override
+	public String getLongitudeMinute() {
+		return model.getLongitudeMinute();
 	}
 
 	/**
@@ -330,6 +364,16 @@ public class IndiaWinsNavareaWrapper
 	@Override
 	public Date getModifiedDate() {
 		return model.getModifiedDate();
+	}
+
+	/**
+	 * Returns the nav area type of this india wins navarea.
+	 *
+	 * @return the nav area type of this india wins navarea
+	 */
+	@Override
+	public String getNavAreaType() {
+		return model.getNavAreaType();
 	}
 
 	/**
@@ -380,16 +424,6 @@ public class IndiaWinsNavareaWrapper
 	@Override
 	public String getStatus() {
 		return model.getStatus();
-	}
-
-	/**
-	 * Returns the type of this india wins navarea.
-	 *
-	 * @return the type of this india wins navarea
-	 */
-	@Override
-	public String getType() {
-		return model.getType();
 	}
 
 	/**
@@ -458,13 +492,13 @@ public class IndiaWinsNavareaWrapper
 	}
 
 	/**
-	 * Sets the date of this india wins navarea.
+	 * Sets the date of creation of this india wins navarea.
 	 *
-	 * @param date the date of this india wins navarea
+	 * @param dateOfCreation the date of creation of this india wins navarea
 	 */
 	@Override
-	public void setDate(Date date) {
-		model.setDate(date);
+	public void setDateOfCreation(Date dateOfCreation) {
+		model.setDateOfCreation(dateOfCreation);
 	}
 
 	/**
@@ -538,6 +572,16 @@ public class IndiaWinsNavareaWrapper
 	}
 
 	/**
+	 * Sets the latitude minute of this india wins navarea.
+	 *
+	 * @param latitudeMinute the latitude minute of this india wins navarea
+	 */
+	@Override
+	public void setLatitudeMinute(String latitudeMinute) {
+		model.setLatitudeMinute(latitudeMinute);
+	}
+
+	/**
 	 * Sets the longitude of this india wins navarea.
 	 *
 	 * @param longitude the longitude of this india wins navarea
@@ -545,6 +589,16 @@ public class IndiaWinsNavareaWrapper
 	@Override
 	public void setLongitude(String longitude) {
 		model.setLongitude(longitude);
+	}
+
+	/**
+	 * Sets the longitude minute of this india wins navarea.
+	 *
+	 * @param longitudeMinute the longitude minute of this india wins navarea
+	 */
+	@Override
+	public void setLongitudeMinute(String longitudeMinute) {
+		model.setLongitudeMinute(longitudeMinute);
 	}
 
 	/**
@@ -565,6 +619,16 @@ public class IndiaWinsNavareaWrapper
 	@Override
 	public void setModifiedDate(Date modifiedDate) {
 		model.setModifiedDate(modifiedDate);
+	}
+
+	/**
+	 * Sets the nav area type of this india wins navarea.
+	 *
+	 * @param navAreaType the nav area type of this india wins navarea
+	 */
+	@Override
+	public void setNavAreaType(String navAreaType) {
+		model.setNavAreaType(navAreaType);
 	}
 
 	/**
@@ -615,16 +679,6 @@ public class IndiaWinsNavareaWrapper
 	@Override
 	public void setStatus(String status) {
 		model.setStatus(status);
-	}
-
-	/**
-	 * Sets the type of this india wins navarea.
-	 *
-	 * @param Type the type of this india wins navarea
-	 */
-	@Override
-	public void setType(String Type) {
-		model.setType(Type);
 	}
 
 	/**

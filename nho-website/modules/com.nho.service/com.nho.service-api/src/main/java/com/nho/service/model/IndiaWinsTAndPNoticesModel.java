@@ -192,48 +192,48 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setFeature(String feature);
 
 	/**
-	 * Returns the date of this india wins t and p notices.
+	 * Returns the type of t and p notice of this india wins t and p notices.
 	 *
-	 * @return the date of this india wins t and p notices
-	 */
-	public Date getDate();
-
-	/**
-	 * Sets the date of this india wins t and p notices.
-	 *
-	 * @param date the date of this india wins t and p notices
-	 */
-	public void setDate(Date date);
-
-	/**
-	 * Returns the radius of this india wins t and p notices.
-	 *
-	 * @return the radius of this india wins t and p notices
+	 * @return the type of t and p notice of this india wins t and p notices
 	 */
 	@AutoEscape
-	public String getRadius();
+	public String getTypeOfTAndPNotice();
 
 	/**
-	 * Sets the radius of this india wins t and p notices.
+	 * Sets the type of t and p notice of this india wins t and p notices.
 	 *
-	 * @param radius the radius of this india wins t and p notices
+	 * @param typeOfTAndPNotice the type of t and p notice of this india wins t and p notices
 	 */
-	public void setRadius(String radius);
+	public void setTypeOfTAndPNotice(String typeOfTAndPNotice);
 
 	/**
-	 * Returns the source of this india wins t and p notices.
+	 * Returns the date of creation of this india wins t and p notices.
 	 *
-	 * @return the source of this india wins t and p notices
+	 * @return the date of creation of this india wins t and p notices
+	 */
+	public Date getDateOfCreation();
+
+	/**
+	 * Sets the date of creation of this india wins t and p notices.
+	 *
+	 * @param dateOfCreation the date of creation of this india wins t and p notices
+	 */
+	public void setDateOfCreation(Date dateOfCreation);
+
+	/**
+	 * Returns the dtg of this india wins t and p notices.
+	 *
+	 * @return the dtg of this india wins t and p notices
 	 */
 	@AutoEscape
-	public String getSource();
+	public String getDtg();
 
 	/**
-	 * Sets the source of this india wins t and p notices.
+	 * Sets the dtg of this india wins t and p notices.
 	 *
-	 * @param source the source of this india wins t and p notices
+	 * @param dtg the dtg of this india wins t and p notices
 	 */
-	public void setSource(String source);
+	public void setDtg(String dtg);
 
 	/**
 	 * Returns the identifier of this india wins t and p notices.
@@ -251,6 +251,21 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setIdentifier(String identifier);
 
 	/**
+	 * Returns the general area of this india wins t and p notices.
+	 *
+	 * @return the general area of this india wins t and p notices
+	 */
+	@AutoEscape
+	public String getGeneralArea();
+
+	/**
+	 * Sets the general area of this india wins t and p notices.
+	 *
+	 * @param generalArea the general area of this india wins t and p notices
+	 */
+	public void setGeneralArea(String generalArea);
+
+	/**
 	 * Returns the latitude of this india wins t and p notices.
 	 *
 	 * @return the latitude of this india wins t and p notices
@@ -266,6 +281,21 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setLatitude(String latitude);
 
 	/**
+	 * Returns the latitude minute of this india wins t and p notices.
+	 *
+	 * @return the latitude minute of this india wins t and p notices
+	 */
+	@AutoEscape
+	public String getLatitudeMinute();
+
+	/**
+	 * Sets the latitude minute of this india wins t and p notices.
+	 *
+	 * @param latitudeMinute the latitude minute of this india wins t and p notices
+	 */
+	public void setLatitudeMinute(String latitudeMinute);
+
+	/**
 	 * Returns the longitude of this india wins t and p notices.
 	 *
 	 * @return the longitude of this india wins t and p notices
@@ -279,6 +309,21 @@ public interface IndiaWinsTAndPNoticesModel
 	 * @param longitude the longitude of this india wins t and p notices
 	 */
 	public void setLongitude(String longitude);
+
+	/**
+	 * Returns the longitude minute of this india wins t and p notices.
+	 *
+	 * @return the longitude minute of this india wins t and p notices
+	 */
+	@AutoEscape
+	public String getLongitudeMinute();
+
+	/**
+	 * Sets the longitude minute of this india wins t and p notices.
+	 *
+	 * @param longitudeMinute the longitude minute of this india wins t and p notices
+	 */
+	public void setLongitudeMinute(String longitudeMinute);
 
 	/**
 	 * Returns the place of this india wins t and p notices.
@@ -311,19 +356,19 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setCharts(String charts);
 
 	/**
-	 * Returns the notice of this india wins t and p notices.
+	 * Returns the save as navtex of this india wins t and p notices.
 	 *
-	 * @return the notice of this india wins t and p notices
+	 * @return the save as navtex of this india wins t and p notices
 	 */
 	@AutoEscape
-	public String getNotice();
+	public String getSaveAsNavtex();
 
 	/**
-	 * Sets the notice of this india wins t and p notices.
+	 * Sets the save as navtex of this india wins t and p notices.
 	 *
-	 * @param notice the notice of this india wins t and p notices
+	 * @param saveAsNavtex the save as navtex of this india wins t and p notices
 	 */
-	public void setNotice(String notice);
+	public void setSaveAsNavtex(String saveAsNavtex);
 
 	/**
 	 * Returns the message of this india wins t and p notices.

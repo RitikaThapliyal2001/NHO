@@ -192,63 +192,48 @@ public interface IndiaWinsNavtexModel
 	public void setFeature(String feature);
 
 	/**
-	 * Returns the type of this india wins navtex.
+	 * Returns the type of nav tex of this india wins navtex.
 	 *
-	 * @return the type of this india wins navtex
+	 * @return the type of nav tex of this india wins navtex
 	 */
 	@AutoEscape
-	public String getType();
+	public String getTypeOfNavTex();
 
 	/**
-	 * Sets the type of this india wins navtex.
+	 * Sets the type of nav tex of this india wins navtex.
 	 *
-	 * @param type the type of this india wins navtex
+	 * @param typeOfNavTex the type of nav tex of this india wins navtex
 	 */
-	public void setType(String type);
+	public void setTypeOfNavTex(String typeOfNavTex);
 
 	/**
-	 * Returns the radius of this india wins navtex.
+	 * Returns the date of creation of this india wins navtex.
 	 *
-	 * @return the radius of this india wins navtex
+	 * @return the date of creation of this india wins navtex
 	 */
-	@AutoEscape
-	public String getRadius();
+	public Date getDateOfCreation();
 
 	/**
-	 * Sets the radius of this india wins navtex.
+	 * Sets the date of creation of this india wins navtex.
 	 *
-	 * @param radius the radius of this india wins navtex
+	 * @param dateOfCreation the date of creation of this india wins navtex
 	 */
-	public void setRadius(String radius);
+	public void setDateOfCreation(Date dateOfCreation);
 
 	/**
-	 * Returns the date of this india wins navtex.
+	 * Returns the dtg of this india wins navtex.
 	 *
-	 * @return the date of this india wins navtex
-	 */
-	public Date getDate();
-
-	/**
-	 * Sets the date of this india wins navtex.
-	 *
-	 * @param date the date of this india wins navtex
-	 */
-	public void setDate(Date date);
-
-	/**
-	 * Returns the b char of this india wins navtex.
-	 *
-	 * @return the b char of this india wins navtex
+	 * @return the dtg of this india wins navtex
 	 */
 	@AutoEscape
-	public String getBChar();
+	public String getDtg();
 
 	/**
-	 * Sets the b char of this india wins navtex.
+	 * Sets the dtg of this india wins navtex.
 	 *
-	 * @param BChar the b char of this india wins navtex
+	 * @param dtg the dtg of this india wins navtex
 	 */
-	public void setBChar(String BChar);
+	public void setDtg(String dtg);
 
 	/**
 	 * Returns the identifier of this india wins navtex.
@@ -266,19 +251,19 @@ public interface IndiaWinsNavtexModel
 	public void setIdentifier(String identifier);
 
 	/**
-	 * Returns the station of this india wins navtex.
+	 * Returns the general area of this india wins navtex.
 	 *
-	 * @return the station of this india wins navtex
+	 * @return the general area of this india wins navtex
 	 */
 	@AutoEscape
-	public String getStation();
+	public String getGeneralArea();
 
 	/**
-	 * Sets the station of this india wins navtex.
+	 * Sets the general area of this india wins navtex.
 	 *
-	 * @param station the station of this india wins navtex
+	 * @param generalArea the general area of this india wins navtex
 	 */
-	public void setStation(String station);
+	public void setGeneralArea(String generalArea);
 
 	/**
 	 * Returns the latitude of this india wins navtex.
@@ -296,6 +281,21 @@ public interface IndiaWinsNavtexModel
 	public void setLatitude(String latitude);
 
 	/**
+	 * Returns the latitude minute of this india wins navtex.
+	 *
+	 * @return the latitude minute of this india wins navtex
+	 */
+	@AutoEscape
+	public String getLatitudeMinute();
+
+	/**
+	 * Sets the latitude minute of this india wins navtex.
+	 *
+	 * @param latitudeMinute the latitude minute of this india wins navtex
+	 */
+	public void setLatitudeMinute(String latitudeMinute);
+
+	/**
 	 * Returns the longitude of this india wins navtex.
 	 *
 	 * @return the longitude of this india wins navtex
@@ -309,6 +309,21 @@ public interface IndiaWinsNavtexModel
 	 * @param longitude the longitude of this india wins navtex
 	 */
 	public void setLongitude(String longitude);
+
+	/**
+	 * Returns the longitude minute of this india wins navtex.
+	 *
+	 * @return the longitude minute of this india wins navtex
+	 */
+	@AutoEscape
+	public String getLongitudeMinute();
+
+	/**
+	 * Sets the longitude minute of this india wins navtex.
+	 *
+	 * @param longitudeMinute the longitude minute of this india wins navtex
+	 */
+	public void setLongitudeMinute(String longitudeMinute);
 
 	/**
 	 * Returns the place of this india wins navtex.
@@ -339,6 +354,21 @@ public interface IndiaWinsNavtexModel
 	 * @param charts the charts of this india wins navtex
 	 */
 	public void setCharts(String charts);
+
+	/**
+	 * Returns the save as navtex of this india wins navtex.
+	 *
+	 * @return the save as navtex of this india wins navtex
+	 */
+	@AutoEscape
+	public String getSaveAsNavtex();
+
+	/**
+	 * Sets the save as navtex of this india wins navtex.
+	 *
+	 * @param saveAsNavtex the save as navtex of this india wins navtex
+	 */
+	public void setSaveAsNavtex(String saveAsNavtex);
 
 	/**
 	 * Returns the message of this india wins navtex.

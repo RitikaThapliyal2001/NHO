@@ -25,7 +25,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
-import com.liferay.portal.kernel.util.SetUtil;
 
 import com.nho.service.exception.NoSuchIndiaWinsNavtexException;
 import com.nho.service.model.IndiaWinsNavtex;
@@ -41,7 +40,6 @@ import java.io.Serializable;
 import java.lang.reflect.InvocationHandler;
 
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -87,13 +85,6 @@ public class IndiaWinsNavtexPersistenceImpl
 	private FinderPath _finderPathCountAll;
 
 	public IndiaWinsNavtexPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("type", "type_");
-		dbColumnNames.put("date", "date_");
-
-		setDBColumnNames(dbColumnNames);
-
 		setModelClass(IndiaWinsNavtex.class);
 
 		setModelImplClass(IndiaWinsNavtexImpl.class);
@@ -601,11 +592,6 @@ public class IndiaWinsNavtexPersistenceImpl
 	}
 
 	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
 	protected EntityCache getEntityCache() {
 		return entityCache;
 	}
@@ -700,9 +686,6 @@ public class IndiaWinsNavtexPersistenceImpl
 
 	private static final Log _log = LogFactoryUtil.getLog(
 		IndiaWinsNavtexPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"type", "date"});
 
 	@Override
 	protected FinderCache getFinderCache() {

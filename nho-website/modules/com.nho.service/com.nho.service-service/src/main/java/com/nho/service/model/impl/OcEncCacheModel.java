@@ -70,26 +70,26 @@ public class OcEncCacheModel implements CacheModel<OcEnc>, Externalizable {
 		sb.append(modifiedDate);
 		sb.append(", category=");
 		sb.append(category);
-		sb.append(", EncNum=");
-		sb.append(EncNum);
+		sb.append(", encNum=");
+		sb.append(encNum);
 		sb.append(", chartNum=");
 		sb.append(chartNum);
 		sb.append(", name=");
 		sb.append(name);
 		sb.append(", scale=");
 		sb.append(scale);
-		sb.append(", Dpub=");
-		sb.append(Dpub);
-		sb.append(", ENC=");
-		sb.append(ENC);
-		sb.append(", LongFrom=");
-		sb.append(LongFrom);
-		sb.append(", LatFrom=");
-		sb.append(LatFrom);
-		sb.append(", LatTo=");
-		sb.append(LatTo);
-		sb.append(", LongTo=");
-		sb.append(LongTo);
+		sb.append(", dpub=");
+		sb.append(dpub);
+		sb.append(", enc=");
+		sb.append(enc);
+		sb.append(", longFrom=");
+		sb.append(longFrom);
+		sb.append(", latFrom=");
+		sb.append(latFrom);
+		sb.append(", latTo=");
+		sb.append(latTo);
+		sb.append(", longTo=");
+		sb.append(longTo);
 		sb.append(", status=");
 		sb.append(status);
 		sb.append("}");
@@ -134,11 +134,11 @@ public class OcEncCacheModel implements CacheModel<OcEnc>, Externalizable {
 			ocEncImpl.setCategory(category);
 		}
 
-		if (EncNum == null) {
+		if (encNum == null) {
 			ocEncImpl.setEncNum("");
 		}
 		else {
-			ocEncImpl.setEncNum(EncNum);
+			ocEncImpl.setEncNum(encNum);
 		}
 
 		if (chartNum == null) {
@@ -162,46 +162,46 @@ public class OcEncCacheModel implements CacheModel<OcEnc>, Externalizable {
 			ocEncImpl.setScale(scale);
 		}
 
-		if (Dpub == Long.MIN_VALUE) {
+		if (dpub == Long.MIN_VALUE) {
 			ocEncImpl.setDpub(null);
 		}
 		else {
-			ocEncImpl.setDpub(new Date(Dpub));
+			ocEncImpl.setDpub(new Date(dpub));
 		}
 
-		if (ENC == null) {
-			ocEncImpl.setENC("");
+		if (enc == null) {
+			ocEncImpl.setEnc("");
 		}
 		else {
-			ocEncImpl.setENC(ENC);
+			ocEncImpl.setEnc(enc);
 		}
 
-		if (LongFrom == null) {
+		if (longFrom == null) {
 			ocEncImpl.setLongFrom("");
 		}
 		else {
-			ocEncImpl.setLongFrom(LongFrom);
+			ocEncImpl.setLongFrom(longFrom);
 		}
 
-		if (LatFrom == null) {
+		if (latFrom == null) {
 			ocEncImpl.setLatFrom("");
 		}
 		else {
-			ocEncImpl.setLatFrom(LatFrom);
+			ocEncImpl.setLatFrom(latFrom);
 		}
 
-		if (LatTo == null) {
+		if (latTo == null) {
 			ocEncImpl.setLatTo("");
 		}
 		else {
-			ocEncImpl.setLatTo(LatTo);
+			ocEncImpl.setLatTo(latTo);
 		}
 
-		if (LongTo == null) {
+		if (longTo == null) {
 			ocEncImpl.setLongTo("");
 		}
 		else {
-			ocEncImpl.setLongTo(LongTo);
+			ocEncImpl.setLongTo(longTo);
 		}
 
 		if (status == null) {
@@ -229,16 +229,16 @@ public class OcEncCacheModel implements CacheModel<OcEnc>, Externalizable {
 		createDate = objectInput.readLong();
 		modifiedDate = objectInput.readLong();
 		category = objectInput.readUTF();
-		EncNum = objectInput.readUTF();
+		encNum = objectInput.readUTF();
 		chartNum = objectInput.readUTF();
 		name = objectInput.readUTF();
 		scale = objectInput.readUTF();
-		Dpub = objectInput.readLong();
-		ENC = objectInput.readUTF();
-		LongFrom = objectInput.readUTF();
-		LatFrom = objectInput.readUTF();
-		LatTo = objectInput.readUTF();
-		LongTo = objectInput.readUTF();
+		dpub = objectInput.readLong();
+		enc = objectInput.readUTF();
+		longFrom = objectInput.readUTF();
+		latFrom = objectInput.readUTF();
+		latTo = objectInput.readUTF();
+		longTo = objectInput.readUTF();
 		status = objectInput.readUTF();
 	}
 
@@ -269,11 +269,11 @@ public class OcEncCacheModel implements CacheModel<OcEnc>, Externalizable {
 			objectOutput.writeUTF(category);
 		}
 
-		if (EncNum == null) {
+		if (encNum == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(EncNum);
+			objectOutput.writeUTF(encNum);
 		}
 
 		if (chartNum == null) {
@@ -297,41 +297,41 @@ public class OcEncCacheModel implements CacheModel<OcEnc>, Externalizable {
 			objectOutput.writeUTF(scale);
 		}
 
-		objectOutput.writeLong(Dpub);
+		objectOutput.writeLong(dpub);
 
-		if (ENC == null) {
+		if (enc == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(ENC);
+			objectOutput.writeUTF(enc);
 		}
 
-		if (LongFrom == null) {
+		if (longFrom == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(LongFrom);
+			objectOutput.writeUTF(longFrom);
 		}
 
-		if (LatFrom == null) {
+		if (latFrom == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(LatFrom);
+			objectOutput.writeUTF(latFrom);
 		}
 
-		if (LatTo == null) {
+		if (latTo == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(LatTo);
+			objectOutput.writeUTF(latTo);
 		}
 
-		if (LongTo == null) {
+		if (longTo == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(LongTo);
+			objectOutput.writeUTF(longTo);
 		}
 
 		if (status == null) {
@@ -350,18 +350,16 @@ public class OcEncCacheModel implements CacheModel<OcEnc>, Externalizable {
 	public long createDate;
 	public long modifiedDate;
 	public String category;
-	public String EncNum;
+	public String encNum;
 	public String chartNum;
 	public String name;
 	public String scale;
-	public long Dpub;
-
-	public String ENC;
-
-	public String LongFrom;
-	public String LatFrom;
-	public String LatTo;
-	public String LongTo;
+	public long dpub;
+	public String enc;
+	public String longFrom;
+	public String latFrom;
+	public String latTo;
+	public String longTo;
 	public String status;
 
 }

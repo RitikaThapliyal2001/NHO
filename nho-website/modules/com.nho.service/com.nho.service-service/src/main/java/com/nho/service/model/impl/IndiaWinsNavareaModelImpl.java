@@ -66,10 +66,11 @@ public class IndiaWinsNavareaModelImpl
 		{"companyId", Types.BIGINT}, {"userId", Types.BIGINT},
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
 		{"modifiedDate", Types.TIMESTAMP}, {"feature", Types.VARCHAR},
-		{"radius", Types.VARCHAR}, {"date_", Types.TIMESTAMP},
-		{"Type", Types.VARCHAR}, {"identifier", Types.VARCHAR},
+		{"radius", Types.VARCHAR}, {"dateOfCreation", Types.TIMESTAMP},
+		{"navAreaType", Types.VARCHAR}, {"identifier", Types.VARCHAR},
 		{"dtg", Types.VARCHAR}, {"generalArea", Types.VARCHAR},
-		{"latitude", Types.VARCHAR}, {"longitude", Types.VARCHAR},
+		{"latitude", Types.VARCHAR}, {"latitudeMinute", Types.VARCHAR},
+		{"longitude", Types.VARCHAR}, {"longitudeMinute", Types.VARCHAR},
 		{"place", Types.VARCHAR}, {"charts", Types.VARCHAR},
 		{"saveAsNavtex", Types.VARCHAR}, {"message", Types.VARCHAR},
 		{"status", Types.VARCHAR}
@@ -88,13 +89,15 @@ public class IndiaWinsNavareaModelImpl
 		TABLE_COLUMNS_MAP.put("modifiedDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("feature", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("radius", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("date_", Types.TIMESTAMP);
-		TABLE_COLUMNS_MAP.put("Type", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("dateOfCreation", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("navAreaType", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("identifier", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("dtg", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("generalArea", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("latitude", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("latitudeMinute", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("longitude", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("longitudeMinute", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("place", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("charts", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("saveAsNavtex", Types.VARCHAR);
@@ -103,7 +106,7 @@ public class IndiaWinsNavareaModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_India_wins_navarea (indiaWinsNavareaId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,radius VARCHAR(75) null,date_ DATE null,Type VARCHAR(75) null,identifier VARCHAR(75) null,dtg VARCHAR(75) null,generalArea VARCHAR(75) null,latitude VARCHAR(75) null,longitude VARCHAR(75) null,place VARCHAR(75) null,charts VARCHAR(75) null,saveAsNavtex VARCHAR(75) null,message VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_India_wins_navarea (indiaWinsNavareaId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,radius VARCHAR(75) null,dateOfCreation DATE null,navAreaType VARCHAR(75) null,identifier VARCHAR(75) null,dtg VARCHAR(75) null,generalArea VARCHAR(75) null,latitude VARCHAR(75) null,latitudeMinute VARCHAR(75) null,longitude VARCHAR(75) null,longitudeMinute VARCHAR(75) null,place VARCHAR(75) null,charts VARCHAR(75) null,saveAsNavtex VARCHAR(75) null,message VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_India_wins_navarea";
@@ -253,8 +256,10 @@ public class IndiaWinsNavareaModelImpl
 			attributeGetterFunctions.put(
 				"feature", IndiaWinsNavarea::getFeature);
 			attributeGetterFunctions.put("radius", IndiaWinsNavarea::getRadius);
-			attributeGetterFunctions.put("date", IndiaWinsNavarea::getDate);
-			attributeGetterFunctions.put("Type", IndiaWinsNavarea::getType);
+			attributeGetterFunctions.put(
+				"dateOfCreation", IndiaWinsNavarea::getDateOfCreation);
+			attributeGetterFunctions.put(
+				"navAreaType", IndiaWinsNavarea::getNavAreaType);
 			attributeGetterFunctions.put(
 				"identifier", IndiaWinsNavarea::getIdentifier);
 			attributeGetterFunctions.put("dtg", IndiaWinsNavarea::getDtg);
@@ -263,7 +268,11 @@ public class IndiaWinsNavareaModelImpl
 			attributeGetterFunctions.put(
 				"latitude", IndiaWinsNavarea::getLatitude);
 			attributeGetterFunctions.put(
+				"latitudeMinute", IndiaWinsNavarea::getLatitudeMinute);
+			attributeGetterFunctions.put(
 				"longitude", IndiaWinsNavarea::getLongitude);
+			attributeGetterFunctions.put(
+				"longitudeMinute", IndiaWinsNavarea::getLongitudeMinute);
 			attributeGetterFunctions.put("place", IndiaWinsNavarea::getPlace);
 			attributeGetterFunctions.put("charts", IndiaWinsNavarea::getCharts);
 			attributeGetterFunctions.put(
@@ -326,12 +335,13 @@ public class IndiaWinsNavareaModelImpl
 				(BiConsumer<IndiaWinsNavarea, String>)
 					IndiaWinsNavarea::setRadius);
 			attributeSetterBiConsumers.put(
-				"date",
-				(BiConsumer<IndiaWinsNavarea, Date>)IndiaWinsNavarea::setDate);
+				"dateOfCreation",
+				(BiConsumer<IndiaWinsNavarea, Date>)
+					IndiaWinsNavarea::setDateOfCreation);
 			attributeSetterBiConsumers.put(
-				"Type",
+				"navAreaType",
 				(BiConsumer<IndiaWinsNavarea, String>)
-					IndiaWinsNavarea::setType);
+					IndiaWinsNavarea::setNavAreaType);
 			attributeSetterBiConsumers.put(
 				"identifier",
 				(BiConsumer<IndiaWinsNavarea, String>)
@@ -348,9 +358,17 @@ public class IndiaWinsNavareaModelImpl
 				(BiConsumer<IndiaWinsNavarea, String>)
 					IndiaWinsNavarea::setLatitude);
 			attributeSetterBiConsumers.put(
+				"latitudeMinute",
+				(BiConsumer<IndiaWinsNavarea, String>)
+					IndiaWinsNavarea::setLatitudeMinute);
+			attributeSetterBiConsumers.put(
 				"longitude",
 				(BiConsumer<IndiaWinsNavarea, String>)
 					IndiaWinsNavarea::setLongitude);
+			attributeSetterBiConsumers.put(
+				"longitudeMinute",
+				(BiConsumer<IndiaWinsNavarea, String>)
+					IndiaWinsNavarea::setLongitudeMinute);
 			attributeSetterBiConsumers.put(
 				"place",
 				(BiConsumer<IndiaWinsNavarea, String>)
@@ -552,37 +570,37 @@ public class IndiaWinsNavareaModelImpl
 
 	@JSON
 	@Override
-	public Date getDate() {
-		return _date;
+	public Date getDateOfCreation() {
+		return _dateOfCreation;
 	}
 
 	@Override
-	public void setDate(Date date) {
+	public void setDateOfCreation(Date dateOfCreation) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_date = date;
+		_dateOfCreation = dateOfCreation;
 	}
 
 	@JSON
 	@Override
-	public String getType() {
-		if (_Type == null) {
+	public String getNavAreaType() {
+		if (_navAreaType == null) {
 			return "";
 		}
 		else {
-			return _Type;
+			return _navAreaType;
 		}
 	}
 
 	@Override
-	public void setType(String Type) {
+	public void setNavAreaType(String navAreaType) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_Type = Type;
+		_navAreaType = navAreaType;
 	}
 
 	@JSON
@@ -667,6 +685,26 @@ public class IndiaWinsNavareaModelImpl
 
 	@JSON
 	@Override
+	public String getLatitudeMinute() {
+		if (_latitudeMinute == null) {
+			return "";
+		}
+		else {
+			return _latitudeMinute;
+		}
+	}
+
+	@Override
+	public void setLatitudeMinute(String latitudeMinute) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_latitudeMinute = latitudeMinute;
+	}
+
+	@JSON
+	@Override
 	public String getLongitude() {
 		if (_longitude == null) {
 			return "";
@@ -683,6 +721,26 @@ public class IndiaWinsNavareaModelImpl
 		}
 
 		_longitude = longitude;
+	}
+
+	@JSON
+	@Override
+	public String getLongitudeMinute() {
+		if (_longitudeMinute == null) {
+			return "";
+		}
+		else {
+			return _longitudeMinute;
+		}
+	}
+
+	@Override
+	public void setLongitudeMinute(String longitudeMinute) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_longitudeMinute = longitudeMinute;
 	}
 
 	@JSON
@@ -850,13 +908,15 @@ public class IndiaWinsNavareaModelImpl
 		indiaWinsNavareaImpl.setModifiedDate(getModifiedDate());
 		indiaWinsNavareaImpl.setFeature(getFeature());
 		indiaWinsNavareaImpl.setRadius(getRadius());
-		indiaWinsNavareaImpl.setDate(getDate());
-		indiaWinsNavareaImpl.setType(getType());
+		indiaWinsNavareaImpl.setDateOfCreation(getDateOfCreation());
+		indiaWinsNavareaImpl.setNavAreaType(getNavAreaType());
 		indiaWinsNavareaImpl.setIdentifier(getIdentifier());
 		indiaWinsNavareaImpl.setDtg(getDtg());
 		indiaWinsNavareaImpl.setGeneralArea(getGeneralArea());
 		indiaWinsNavareaImpl.setLatitude(getLatitude());
+		indiaWinsNavareaImpl.setLatitudeMinute(getLatitudeMinute());
 		indiaWinsNavareaImpl.setLongitude(getLongitude());
+		indiaWinsNavareaImpl.setLongitudeMinute(getLongitudeMinute());
 		indiaWinsNavareaImpl.setPlace(getPlace());
 		indiaWinsNavareaImpl.setCharts(getCharts());
 		indiaWinsNavareaImpl.setSaveAsNavtex(getSaveAsNavtex());
@@ -890,10 +950,10 @@ public class IndiaWinsNavareaModelImpl
 			this.<String>getColumnOriginalValue("feature"));
 		indiaWinsNavareaImpl.setRadius(
 			this.<String>getColumnOriginalValue("radius"));
-		indiaWinsNavareaImpl.setDate(
-			this.<Date>getColumnOriginalValue("date_"));
-		indiaWinsNavareaImpl.setType(
-			this.<String>getColumnOriginalValue("Type"));
+		indiaWinsNavareaImpl.setDateOfCreation(
+			this.<Date>getColumnOriginalValue("dateOfCreation"));
+		indiaWinsNavareaImpl.setNavAreaType(
+			this.<String>getColumnOriginalValue("navAreaType"));
 		indiaWinsNavareaImpl.setIdentifier(
 			this.<String>getColumnOriginalValue("identifier"));
 		indiaWinsNavareaImpl.setDtg(this.<String>getColumnOriginalValue("dtg"));
@@ -901,8 +961,12 @@ public class IndiaWinsNavareaModelImpl
 			this.<String>getColumnOriginalValue("generalArea"));
 		indiaWinsNavareaImpl.setLatitude(
 			this.<String>getColumnOriginalValue("latitude"));
+		indiaWinsNavareaImpl.setLatitudeMinute(
+			this.<String>getColumnOriginalValue("latitudeMinute"));
 		indiaWinsNavareaImpl.setLongitude(
 			this.<String>getColumnOriginalValue("longitude"));
+		indiaWinsNavareaImpl.setLongitudeMinute(
+			this.<String>getColumnOriginalValue("longitudeMinute"));
 		indiaWinsNavareaImpl.setPlace(
 			this.<String>getColumnOriginalValue("place"));
 		indiaWinsNavareaImpl.setCharts(
@@ -1041,21 +1105,22 @@ public class IndiaWinsNavareaModelImpl
 			indiaWinsNavareaCacheModel.radius = null;
 		}
 
-		Date date = getDate();
+		Date dateOfCreation = getDateOfCreation();
 
-		if (date != null) {
-			indiaWinsNavareaCacheModel.date = date.getTime();
+		if (dateOfCreation != null) {
+			indiaWinsNavareaCacheModel.dateOfCreation =
+				dateOfCreation.getTime();
 		}
 		else {
-			indiaWinsNavareaCacheModel.date = Long.MIN_VALUE;
+			indiaWinsNavareaCacheModel.dateOfCreation = Long.MIN_VALUE;
 		}
 
-		indiaWinsNavareaCacheModel.Type = getType();
+		indiaWinsNavareaCacheModel.navAreaType = getNavAreaType();
 
-		String Type = indiaWinsNavareaCacheModel.Type;
+		String navAreaType = indiaWinsNavareaCacheModel.navAreaType;
 
-		if ((Type != null) && (Type.length() == 0)) {
-			indiaWinsNavareaCacheModel.Type = null;
+		if ((navAreaType != null) && (navAreaType.length() == 0)) {
+			indiaWinsNavareaCacheModel.navAreaType = null;
 		}
 
 		indiaWinsNavareaCacheModel.identifier = getIdentifier();
@@ -1090,12 +1155,28 @@ public class IndiaWinsNavareaModelImpl
 			indiaWinsNavareaCacheModel.latitude = null;
 		}
 
+		indiaWinsNavareaCacheModel.latitudeMinute = getLatitudeMinute();
+
+		String latitudeMinute = indiaWinsNavareaCacheModel.latitudeMinute;
+
+		if ((latitudeMinute != null) && (latitudeMinute.length() == 0)) {
+			indiaWinsNavareaCacheModel.latitudeMinute = null;
+		}
+
 		indiaWinsNavareaCacheModel.longitude = getLongitude();
 
 		String longitude = indiaWinsNavareaCacheModel.longitude;
 
 		if ((longitude != null) && (longitude.length() == 0)) {
 			indiaWinsNavareaCacheModel.longitude = null;
+		}
+
+		indiaWinsNavareaCacheModel.longitudeMinute = getLongitudeMinute();
+
+		String longitudeMinute = indiaWinsNavareaCacheModel.longitudeMinute;
+
+		if ((longitudeMinute != null) && (longitudeMinute.length() == 0)) {
+			indiaWinsNavareaCacheModel.longitudeMinute = null;
 		}
 
 		indiaWinsNavareaCacheModel.place = getPlace();
@@ -1210,13 +1291,15 @@ public class IndiaWinsNavareaModelImpl
 	private boolean _setModifiedDate;
 	private String _feature;
 	private String _radius;
-	private Date _date;
-	private String _Type;
+	private Date _dateOfCreation;
+	private String _navAreaType;
 	private String _identifier;
 	private String _dtg;
 	private String _generalArea;
 	private String _latitude;
+	private String _latitudeMinute;
 	private String _longitude;
+	private String _longitudeMinute;
 	private String _place;
 	private String _charts;
 	private String _saveAsNavtex;
@@ -1224,8 +1307,6 @@ public class IndiaWinsNavareaModelImpl
 	private String _status;
 
 	public <T> T getColumnValue(String columnName) {
-		columnName = _attributeNames.getOrDefault(columnName, columnName);
-
 		Function<IndiaWinsNavarea, Object> function =
 			AttributeGetterFunctionsHolder._attributeGetterFunctions.get(
 				columnName);
@@ -1262,28 +1343,20 @@ public class IndiaWinsNavareaModelImpl
 		_columnOriginalValues.put("modifiedDate", _modifiedDate);
 		_columnOriginalValues.put("feature", _feature);
 		_columnOriginalValues.put("radius", _radius);
-		_columnOriginalValues.put("date_", _date);
-		_columnOriginalValues.put("Type", _Type);
+		_columnOriginalValues.put("dateOfCreation", _dateOfCreation);
+		_columnOriginalValues.put("navAreaType", _navAreaType);
 		_columnOriginalValues.put("identifier", _identifier);
 		_columnOriginalValues.put("dtg", _dtg);
 		_columnOriginalValues.put("generalArea", _generalArea);
 		_columnOriginalValues.put("latitude", _latitude);
+		_columnOriginalValues.put("latitudeMinute", _latitudeMinute);
 		_columnOriginalValues.put("longitude", _longitude);
+		_columnOriginalValues.put("longitudeMinute", _longitudeMinute);
 		_columnOriginalValues.put("place", _place);
 		_columnOriginalValues.put("charts", _charts);
 		_columnOriginalValues.put("saveAsNavtex", _saveAsNavtex);
 		_columnOriginalValues.put("message", _message);
 		_columnOriginalValues.put("status", _status);
-	}
-
-	private static final Map<String, String> _attributeNames;
-
-	static {
-		Map<String, String> attributeNames = new HashMap<>();
-
-		attributeNames.put("date_", "date");
-
-		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -1315,9 +1388,9 @@ public class IndiaWinsNavareaModelImpl
 
 		columnBitmasks.put("radius", 256L);
 
-		columnBitmasks.put("date_", 512L);
+		columnBitmasks.put("dateOfCreation", 512L);
 
-		columnBitmasks.put("Type", 1024L);
+		columnBitmasks.put("navAreaType", 1024L);
 
 		columnBitmasks.put("identifier", 2048L);
 
@@ -1327,17 +1400,21 @@ public class IndiaWinsNavareaModelImpl
 
 		columnBitmasks.put("latitude", 16384L);
 
-		columnBitmasks.put("longitude", 32768L);
+		columnBitmasks.put("latitudeMinute", 32768L);
 
-		columnBitmasks.put("place", 65536L);
+		columnBitmasks.put("longitude", 65536L);
 
-		columnBitmasks.put("charts", 131072L);
+		columnBitmasks.put("longitudeMinute", 131072L);
 
-		columnBitmasks.put("saveAsNavtex", 262144L);
+		columnBitmasks.put("place", 262144L);
 
-		columnBitmasks.put("message", 524288L);
+		columnBitmasks.put("charts", 524288L);
 
-		columnBitmasks.put("status", 1048576L);
+		columnBitmasks.put("saveAsNavtex", 1048576L);
+
+		columnBitmasks.put("message", 2097152L);
+
+		columnBitmasks.put("status", 4194304L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

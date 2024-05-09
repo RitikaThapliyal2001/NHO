@@ -66,11 +66,12 @@ public class IndiaWinsNavtexModelImpl
 		{"companyId", Types.BIGINT}, {"userId", Types.BIGINT},
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
 		{"modifiedDate", Types.TIMESTAMP}, {"feature", Types.VARCHAR},
-		{"type_", Types.VARCHAR}, {"radius", Types.VARCHAR},
-		{"date_", Types.TIMESTAMP}, {"BChar", Types.VARCHAR},
-		{"identifier", Types.VARCHAR}, {"station", Types.VARCHAR},
-		{"latitude", Types.VARCHAR}, {"longitude", Types.VARCHAR},
-		{"place", Types.VARCHAR}, {"charts", Types.VARCHAR},
+		{"typeOfNavTex", Types.VARCHAR}, {"dateOfCreation", Types.TIMESTAMP},
+		{"dtg", Types.VARCHAR}, {"identifier", Types.VARCHAR},
+		{"generalArea", Types.VARCHAR}, {"latitude", Types.VARCHAR},
+		{"latitudeMinute", Types.VARCHAR}, {"longitude", Types.VARCHAR},
+		{"longitudeMinute", Types.VARCHAR}, {"place", Types.VARCHAR},
+		{"charts", Types.VARCHAR}, {"saveAsNavtex", Types.VARCHAR},
 		{"message", Types.VARCHAR}, {"status", Types.VARCHAR}
 	};
 
@@ -86,22 +87,24 @@ public class IndiaWinsNavtexModelImpl
 		TABLE_COLUMNS_MAP.put("createDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("modifiedDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("feature", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("type_", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("radius", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("date_", Types.TIMESTAMP);
-		TABLE_COLUMNS_MAP.put("BChar", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("typeOfNavTex", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("dateOfCreation", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("dtg", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("identifier", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("station", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("generalArea", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("latitude", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("latitudeMinute", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("longitude", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("longitudeMinute", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("place", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("charts", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("saveAsNavtex", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("message", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_India_wins_navtex (indiaWinsNavtexId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,type_ VARCHAR(75) null,radius VARCHAR(75) null,date_ DATE null,BChar VARCHAR(75) null,identifier VARCHAR(75) null,station VARCHAR(75) null,latitude VARCHAR(75) null,longitude VARCHAR(75) null,place VARCHAR(75) null,charts VARCHAR(75) null,message VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_India_wins_navtex (indiaWinsNavtexId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,typeOfNavTex VARCHAR(75) null,dateOfCreation DATE null,dtg VARCHAR(75) null,identifier VARCHAR(75) null,generalArea VARCHAR(75) null,latitude VARCHAR(75) null,latitudeMinute VARCHAR(75) null,longitude VARCHAR(75) null,longitudeMinute VARCHAR(75) null,place VARCHAR(75) null,charts VARCHAR(75) null,saveAsNavtex VARCHAR(75) null,message VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_India_wins_navtex";
@@ -250,20 +253,27 @@ public class IndiaWinsNavtexModelImpl
 				"modifiedDate", IndiaWinsNavtex::getModifiedDate);
 			attributeGetterFunctions.put(
 				"feature", IndiaWinsNavtex::getFeature);
-			attributeGetterFunctions.put("type", IndiaWinsNavtex::getType);
-			attributeGetterFunctions.put("radius", IndiaWinsNavtex::getRadius);
-			attributeGetterFunctions.put("date", IndiaWinsNavtex::getDate);
-			attributeGetterFunctions.put("BChar", IndiaWinsNavtex::getBChar);
+			attributeGetterFunctions.put(
+				"typeOfNavTex", IndiaWinsNavtex::getTypeOfNavTex);
+			attributeGetterFunctions.put(
+				"dateOfCreation", IndiaWinsNavtex::getDateOfCreation);
+			attributeGetterFunctions.put("dtg", IndiaWinsNavtex::getDtg);
 			attributeGetterFunctions.put(
 				"identifier", IndiaWinsNavtex::getIdentifier);
 			attributeGetterFunctions.put(
-				"station", IndiaWinsNavtex::getStation);
+				"generalArea", IndiaWinsNavtex::getGeneralArea);
 			attributeGetterFunctions.put(
 				"latitude", IndiaWinsNavtex::getLatitude);
 			attributeGetterFunctions.put(
+				"latitudeMinute", IndiaWinsNavtex::getLatitudeMinute);
+			attributeGetterFunctions.put(
 				"longitude", IndiaWinsNavtex::getLongitude);
+			attributeGetterFunctions.put(
+				"longitudeMinute", IndiaWinsNavtex::getLongitudeMinute);
 			attributeGetterFunctions.put("place", IndiaWinsNavtex::getPlace);
 			attributeGetterFunctions.put("charts", IndiaWinsNavtex::getCharts);
+			attributeGetterFunctions.put(
+				"saveAsNavtex", IndiaWinsNavtex::getSaveAsNavtex);
 			attributeGetterFunctions.put(
 				"message", IndiaWinsNavtex::getMessage);
 			attributeGetterFunctions.put("status", IndiaWinsNavtex::getStatus);
@@ -315,34 +325,40 @@ public class IndiaWinsNavtexModelImpl
 				(BiConsumer<IndiaWinsNavtex, String>)
 					IndiaWinsNavtex::setFeature);
 			attributeSetterBiConsumers.put(
-				"type",
-				(BiConsumer<IndiaWinsNavtex, String>)IndiaWinsNavtex::setType);
-			attributeSetterBiConsumers.put(
-				"radius",
+				"typeOfNavTex",
 				(BiConsumer<IndiaWinsNavtex, String>)
-					IndiaWinsNavtex::setRadius);
+					IndiaWinsNavtex::setTypeOfNavTex);
 			attributeSetterBiConsumers.put(
-				"date",
-				(BiConsumer<IndiaWinsNavtex, Date>)IndiaWinsNavtex::setDate);
+				"dateOfCreation",
+				(BiConsumer<IndiaWinsNavtex, Date>)
+					IndiaWinsNavtex::setDateOfCreation);
 			attributeSetterBiConsumers.put(
-				"BChar",
-				(BiConsumer<IndiaWinsNavtex, String>)IndiaWinsNavtex::setBChar);
+				"dtg",
+				(BiConsumer<IndiaWinsNavtex, String>)IndiaWinsNavtex::setDtg);
 			attributeSetterBiConsumers.put(
 				"identifier",
 				(BiConsumer<IndiaWinsNavtex, String>)
 					IndiaWinsNavtex::setIdentifier);
 			attributeSetterBiConsumers.put(
-				"station",
+				"generalArea",
 				(BiConsumer<IndiaWinsNavtex, String>)
-					IndiaWinsNavtex::setStation);
+					IndiaWinsNavtex::setGeneralArea);
 			attributeSetterBiConsumers.put(
 				"latitude",
 				(BiConsumer<IndiaWinsNavtex, String>)
 					IndiaWinsNavtex::setLatitude);
 			attributeSetterBiConsumers.put(
+				"latitudeMinute",
+				(BiConsumer<IndiaWinsNavtex, String>)
+					IndiaWinsNavtex::setLatitudeMinute);
+			attributeSetterBiConsumers.put(
 				"longitude",
 				(BiConsumer<IndiaWinsNavtex, String>)
 					IndiaWinsNavtex::setLongitude);
+			attributeSetterBiConsumers.put(
+				"longitudeMinute",
+				(BiConsumer<IndiaWinsNavtex, String>)
+					IndiaWinsNavtex::setLongitudeMinute);
 			attributeSetterBiConsumers.put(
 				"place",
 				(BiConsumer<IndiaWinsNavtex, String>)IndiaWinsNavtex::setPlace);
@@ -350,6 +366,10 @@ public class IndiaWinsNavtexModelImpl
 				"charts",
 				(BiConsumer<IndiaWinsNavtex, String>)
 					IndiaWinsNavtex::setCharts);
+			attributeSetterBiConsumers.put(
+				"saveAsNavtex",
+				(BiConsumer<IndiaWinsNavtex, String>)
+					IndiaWinsNavtex::setSaveAsNavtex);
 			attributeSetterBiConsumers.put(
 				"message",
 				(BiConsumer<IndiaWinsNavtex, String>)
@@ -519,77 +539,57 @@ public class IndiaWinsNavtexModelImpl
 
 	@JSON
 	@Override
-	public String getType() {
-		if (_type == null) {
+	public String getTypeOfNavTex() {
+		if (_typeOfNavTex == null) {
 			return "";
 		}
 		else {
-			return _type;
+			return _typeOfNavTex;
 		}
 	}
 
 	@Override
-	public void setType(String type) {
+	public void setTypeOfNavTex(String typeOfNavTex) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_type = type;
+		_typeOfNavTex = typeOfNavTex;
 	}
 
 	@JSON
 	@Override
-	public String getRadius() {
-		if (_radius == null) {
-			return "";
-		}
-		else {
-			return _radius;
-		}
+	public Date getDateOfCreation() {
+		return _dateOfCreation;
 	}
 
 	@Override
-	public void setRadius(String radius) {
+	public void setDateOfCreation(Date dateOfCreation) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_radius = radius;
+		_dateOfCreation = dateOfCreation;
 	}
 
 	@JSON
 	@Override
-	public Date getDate() {
-		return _date;
-	}
-
-	@Override
-	public void setDate(Date date) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_date = date;
-	}
-
-	@JSON
-	@Override
-	public String getBChar() {
-		if (_BChar == null) {
+	public String getDtg() {
+		if (_dtg == null) {
 			return "";
 		}
 		else {
-			return _BChar;
+			return _dtg;
 		}
 	}
 
 	@Override
-	public void setBChar(String BChar) {
+	public void setDtg(String dtg) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_BChar = BChar;
+		_dtg = dtg;
 	}
 
 	@JSON
@@ -614,22 +614,22 @@ public class IndiaWinsNavtexModelImpl
 
 	@JSON
 	@Override
-	public String getStation() {
-		if (_station == null) {
+	public String getGeneralArea() {
+		if (_generalArea == null) {
 			return "";
 		}
 		else {
-			return _station;
+			return _generalArea;
 		}
 	}
 
 	@Override
-	public void setStation(String station) {
+	public void setGeneralArea(String generalArea) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_station = station;
+		_generalArea = generalArea;
 	}
 
 	@JSON
@@ -654,6 +654,26 @@ public class IndiaWinsNavtexModelImpl
 
 	@JSON
 	@Override
+	public String getLatitudeMinute() {
+		if (_latitudeMinute == null) {
+			return "";
+		}
+		else {
+			return _latitudeMinute;
+		}
+	}
+
+	@Override
+	public void setLatitudeMinute(String latitudeMinute) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_latitudeMinute = latitudeMinute;
+	}
+
+	@JSON
+	@Override
 	public String getLongitude() {
 		if (_longitude == null) {
 			return "";
@@ -670,6 +690,26 @@ public class IndiaWinsNavtexModelImpl
 		}
 
 		_longitude = longitude;
+	}
+
+	@JSON
+	@Override
+	public String getLongitudeMinute() {
+		if (_longitudeMinute == null) {
+			return "";
+		}
+		else {
+			return _longitudeMinute;
+		}
+	}
+
+	@Override
+	public void setLongitudeMinute(String longitudeMinute) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_longitudeMinute = longitudeMinute;
 	}
 
 	@JSON
@@ -710,6 +750,26 @@ public class IndiaWinsNavtexModelImpl
 		}
 
 		_charts = charts;
+	}
+
+	@JSON
+	@Override
+	public String getSaveAsNavtex() {
+		if (_saveAsNavtex == null) {
+			return "";
+		}
+		else {
+			return _saveAsNavtex;
+		}
+	}
+
+	@Override
+	public void setSaveAsNavtex(String saveAsNavtex) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_saveAsNavtex = saveAsNavtex;
 	}
 
 	@JSON
@@ -816,16 +876,18 @@ public class IndiaWinsNavtexModelImpl
 		indiaWinsNavtexImpl.setCreateDate(getCreateDate());
 		indiaWinsNavtexImpl.setModifiedDate(getModifiedDate());
 		indiaWinsNavtexImpl.setFeature(getFeature());
-		indiaWinsNavtexImpl.setType(getType());
-		indiaWinsNavtexImpl.setRadius(getRadius());
-		indiaWinsNavtexImpl.setDate(getDate());
-		indiaWinsNavtexImpl.setBChar(getBChar());
+		indiaWinsNavtexImpl.setTypeOfNavTex(getTypeOfNavTex());
+		indiaWinsNavtexImpl.setDateOfCreation(getDateOfCreation());
+		indiaWinsNavtexImpl.setDtg(getDtg());
 		indiaWinsNavtexImpl.setIdentifier(getIdentifier());
-		indiaWinsNavtexImpl.setStation(getStation());
+		indiaWinsNavtexImpl.setGeneralArea(getGeneralArea());
 		indiaWinsNavtexImpl.setLatitude(getLatitude());
+		indiaWinsNavtexImpl.setLatitudeMinute(getLatitudeMinute());
 		indiaWinsNavtexImpl.setLongitude(getLongitude());
+		indiaWinsNavtexImpl.setLongitudeMinute(getLongitudeMinute());
 		indiaWinsNavtexImpl.setPlace(getPlace());
 		indiaWinsNavtexImpl.setCharts(getCharts());
+		indiaWinsNavtexImpl.setSaveAsNavtex(getSaveAsNavtex());
 		indiaWinsNavtexImpl.setMessage(getMessage());
 		indiaWinsNavtexImpl.setStatus(getStatus());
 
@@ -854,25 +916,29 @@ public class IndiaWinsNavtexModelImpl
 			this.<Date>getColumnOriginalValue("modifiedDate"));
 		indiaWinsNavtexImpl.setFeature(
 			this.<String>getColumnOriginalValue("feature"));
-		indiaWinsNavtexImpl.setType(
-			this.<String>getColumnOriginalValue("type_"));
-		indiaWinsNavtexImpl.setRadius(
-			this.<String>getColumnOriginalValue("radius"));
-		indiaWinsNavtexImpl.setDate(this.<Date>getColumnOriginalValue("date_"));
-		indiaWinsNavtexImpl.setBChar(
-			this.<String>getColumnOriginalValue("BChar"));
+		indiaWinsNavtexImpl.setTypeOfNavTex(
+			this.<String>getColumnOriginalValue("typeOfNavTex"));
+		indiaWinsNavtexImpl.setDateOfCreation(
+			this.<Date>getColumnOriginalValue("dateOfCreation"));
+		indiaWinsNavtexImpl.setDtg(this.<String>getColumnOriginalValue("dtg"));
 		indiaWinsNavtexImpl.setIdentifier(
 			this.<String>getColumnOriginalValue("identifier"));
-		indiaWinsNavtexImpl.setStation(
-			this.<String>getColumnOriginalValue("station"));
+		indiaWinsNavtexImpl.setGeneralArea(
+			this.<String>getColumnOriginalValue("generalArea"));
 		indiaWinsNavtexImpl.setLatitude(
 			this.<String>getColumnOriginalValue("latitude"));
+		indiaWinsNavtexImpl.setLatitudeMinute(
+			this.<String>getColumnOriginalValue("latitudeMinute"));
 		indiaWinsNavtexImpl.setLongitude(
 			this.<String>getColumnOriginalValue("longitude"));
+		indiaWinsNavtexImpl.setLongitudeMinute(
+			this.<String>getColumnOriginalValue("longitudeMinute"));
 		indiaWinsNavtexImpl.setPlace(
 			this.<String>getColumnOriginalValue("place"));
 		indiaWinsNavtexImpl.setCharts(
 			this.<String>getColumnOriginalValue("charts"));
+		indiaWinsNavtexImpl.setSaveAsNavtex(
+			this.<String>getColumnOriginalValue("saveAsNavtex"));
 		indiaWinsNavtexImpl.setMessage(
 			this.<String>getColumnOriginalValue("message"));
 		indiaWinsNavtexImpl.setStatus(
@@ -997,37 +1063,29 @@ public class IndiaWinsNavtexModelImpl
 			indiaWinsNavtexCacheModel.feature = null;
 		}
 
-		indiaWinsNavtexCacheModel.type = getType();
+		indiaWinsNavtexCacheModel.typeOfNavTex = getTypeOfNavTex();
 
-		String type = indiaWinsNavtexCacheModel.type;
+		String typeOfNavTex = indiaWinsNavtexCacheModel.typeOfNavTex;
 
-		if ((type != null) && (type.length() == 0)) {
-			indiaWinsNavtexCacheModel.type = null;
+		if ((typeOfNavTex != null) && (typeOfNavTex.length() == 0)) {
+			indiaWinsNavtexCacheModel.typeOfNavTex = null;
 		}
 
-		indiaWinsNavtexCacheModel.radius = getRadius();
+		Date dateOfCreation = getDateOfCreation();
 
-		String radius = indiaWinsNavtexCacheModel.radius;
-
-		if ((radius != null) && (radius.length() == 0)) {
-			indiaWinsNavtexCacheModel.radius = null;
-		}
-
-		Date date = getDate();
-
-		if (date != null) {
-			indiaWinsNavtexCacheModel.date = date.getTime();
+		if (dateOfCreation != null) {
+			indiaWinsNavtexCacheModel.dateOfCreation = dateOfCreation.getTime();
 		}
 		else {
-			indiaWinsNavtexCacheModel.date = Long.MIN_VALUE;
+			indiaWinsNavtexCacheModel.dateOfCreation = Long.MIN_VALUE;
 		}
 
-		indiaWinsNavtexCacheModel.BChar = getBChar();
+		indiaWinsNavtexCacheModel.dtg = getDtg();
 
-		String BChar = indiaWinsNavtexCacheModel.BChar;
+		String dtg = indiaWinsNavtexCacheModel.dtg;
 
-		if ((BChar != null) && (BChar.length() == 0)) {
-			indiaWinsNavtexCacheModel.BChar = null;
+		if ((dtg != null) && (dtg.length() == 0)) {
+			indiaWinsNavtexCacheModel.dtg = null;
 		}
 
 		indiaWinsNavtexCacheModel.identifier = getIdentifier();
@@ -1038,12 +1096,12 @@ public class IndiaWinsNavtexModelImpl
 			indiaWinsNavtexCacheModel.identifier = null;
 		}
 
-		indiaWinsNavtexCacheModel.station = getStation();
+		indiaWinsNavtexCacheModel.generalArea = getGeneralArea();
 
-		String station = indiaWinsNavtexCacheModel.station;
+		String generalArea = indiaWinsNavtexCacheModel.generalArea;
 
-		if ((station != null) && (station.length() == 0)) {
-			indiaWinsNavtexCacheModel.station = null;
+		if ((generalArea != null) && (generalArea.length() == 0)) {
+			indiaWinsNavtexCacheModel.generalArea = null;
 		}
 
 		indiaWinsNavtexCacheModel.latitude = getLatitude();
@@ -1054,12 +1112,28 @@ public class IndiaWinsNavtexModelImpl
 			indiaWinsNavtexCacheModel.latitude = null;
 		}
 
+		indiaWinsNavtexCacheModel.latitudeMinute = getLatitudeMinute();
+
+		String latitudeMinute = indiaWinsNavtexCacheModel.latitudeMinute;
+
+		if ((latitudeMinute != null) && (latitudeMinute.length() == 0)) {
+			indiaWinsNavtexCacheModel.latitudeMinute = null;
+		}
+
 		indiaWinsNavtexCacheModel.longitude = getLongitude();
 
 		String longitude = indiaWinsNavtexCacheModel.longitude;
 
 		if ((longitude != null) && (longitude.length() == 0)) {
 			indiaWinsNavtexCacheModel.longitude = null;
+		}
+
+		indiaWinsNavtexCacheModel.longitudeMinute = getLongitudeMinute();
+
+		String longitudeMinute = indiaWinsNavtexCacheModel.longitudeMinute;
+
+		if ((longitudeMinute != null) && (longitudeMinute.length() == 0)) {
+			indiaWinsNavtexCacheModel.longitudeMinute = null;
 		}
 
 		indiaWinsNavtexCacheModel.place = getPlace();
@@ -1076,6 +1150,14 @@ public class IndiaWinsNavtexModelImpl
 
 		if ((charts != null) && (charts.length() == 0)) {
 			indiaWinsNavtexCacheModel.charts = null;
+		}
+
+		indiaWinsNavtexCacheModel.saveAsNavtex = getSaveAsNavtex();
+
+		String saveAsNavtex = indiaWinsNavtexCacheModel.saveAsNavtex;
+
+		if ((saveAsNavtex != null) && (saveAsNavtex.length() == 0)) {
+			indiaWinsNavtexCacheModel.saveAsNavtex = null;
 		}
 
 		indiaWinsNavtexCacheModel.message = getMessage();
@@ -1164,22 +1246,22 @@ public class IndiaWinsNavtexModelImpl
 	private Date _modifiedDate;
 	private boolean _setModifiedDate;
 	private String _feature;
-	private String _type;
-	private String _radius;
-	private Date _date;
-	private String _BChar;
+	private String _typeOfNavTex;
+	private Date _dateOfCreation;
+	private String _dtg;
 	private String _identifier;
-	private String _station;
+	private String _generalArea;
 	private String _latitude;
+	private String _latitudeMinute;
 	private String _longitude;
+	private String _longitudeMinute;
 	private String _place;
 	private String _charts;
+	private String _saveAsNavtex;
 	private String _message;
 	private String _status;
 
 	public <T> T getColumnValue(String columnName) {
-		columnName = _attributeNames.getOrDefault(columnName, columnName);
-
 		Function<IndiaWinsNavtex, Object> function =
 			AttributeGetterFunctionsHolder._attributeGetterFunctions.get(
 				columnName);
@@ -1215,29 +1297,20 @@ public class IndiaWinsNavtexModelImpl
 		_columnOriginalValues.put("createDate", _createDate);
 		_columnOriginalValues.put("modifiedDate", _modifiedDate);
 		_columnOriginalValues.put("feature", _feature);
-		_columnOriginalValues.put("type_", _type);
-		_columnOriginalValues.put("radius", _radius);
-		_columnOriginalValues.put("date_", _date);
-		_columnOriginalValues.put("BChar", _BChar);
+		_columnOriginalValues.put("typeOfNavTex", _typeOfNavTex);
+		_columnOriginalValues.put("dateOfCreation", _dateOfCreation);
+		_columnOriginalValues.put("dtg", _dtg);
 		_columnOriginalValues.put("identifier", _identifier);
-		_columnOriginalValues.put("station", _station);
+		_columnOriginalValues.put("generalArea", _generalArea);
 		_columnOriginalValues.put("latitude", _latitude);
+		_columnOriginalValues.put("latitudeMinute", _latitudeMinute);
 		_columnOriginalValues.put("longitude", _longitude);
+		_columnOriginalValues.put("longitudeMinute", _longitudeMinute);
 		_columnOriginalValues.put("place", _place);
 		_columnOriginalValues.put("charts", _charts);
+		_columnOriginalValues.put("saveAsNavtex", _saveAsNavtex);
 		_columnOriginalValues.put("message", _message);
 		_columnOriginalValues.put("status", _status);
-	}
-
-	private static final Map<String, String> _attributeNames;
-
-	static {
-		Map<String, String> attributeNames = new HashMap<>();
-
-		attributeNames.put("type_", "type");
-		attributeNames.put("date_", "date");
-
-		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -1267,29 +1340,33 @@ public class IndiaWinsNavtexModelImpl
 
 		columnBitmasks.put("feature", 128L);
 
-		columnBitmasks.put("type_", 256L);
+		columnBitmasks.put("typeOfNavTex", 256L);
 
-		columnBitmasks.put("radius", 512L);
+		columnBitmasks.put("dateOfCreation", 512L);
 
-		columnBitmasks.put("date_", 1024L);
+		columnBitmasks.put("dtg", 1024L);
 
-		columnBitmasks.put("BChar", 2048L);
+		columnBitmasks.put("identifier", 2048L);
 
-		columnBitmasks.put("identifier", 4096L);
+		columnBitmasks.put("generalArea", 4096L);
 
-		columnBitmasks.put("station", 8192L);
+		columnBitmasks.put("latitude", 8192L);
 
-		columnBitmasks.put("latitude", 16384L);
+		columnBitmasks.put("latitudeMinute", 16384L);
 
 		columnBitmasks.put("longitude", 32768L);
 
-		columnBitmasks.put("place", 65536L);
+		columnBitmasks.put("longitudeMinute", 65536L);
 
-		columnBitmasks.put("charts", 131072L);
+		columnBitmasks.put("place", 131072L);
 
-		columnBitmasks.put("message", 262144L);
+		columnBitmasks.put("charts", 262144L);
 
-		columnBitmasks.put("status", 524288L);
+		columnBitmasks.put("saveAsNavtex", 524288L);
+
+		columnBitmasks.put("message", 1048576L);
+
+		columnBitmasks.put("status", 2097152L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

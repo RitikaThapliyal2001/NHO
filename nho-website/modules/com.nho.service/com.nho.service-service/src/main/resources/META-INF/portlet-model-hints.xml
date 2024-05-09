@@ -11,13 +11,15 @@
 		<field name="modifiedDate" type="Date" />
 		<field name="feature" type="String" />
 		<field name="radius" type="String" />
-		<field name="date" type="Date" />
-		<field name="Type" type="String" />
+		<field name="dateOfCreation" type="Date" />
+		<field name="navAreaType" type="String" />
 		<field name="identifier" type="String" />
 		<field name="dtg" type="String" />
 		<field name="generalArea" type="String" />
 		<field name="latitude" type="String" />
+		<field name="latitudeMinute" type="String" />
 		<field name="longitude" type="String" />
+		<field name="longitudeMinute" type="String" />
 		<field name="place" type="String" />
 		<field name="charts" type="String" />
 		<field name="saveAsNavtex" type="String" />
@@ -33,16 +35,18 @@
 		<field name="createDate" type="Date" />
 		<field name="modifiedDate" type="Date" />
 		<field name="feature" type="String" />
-		<field name="type" type="String" />
-		<field name="radius" type="String" />
-		<field name="date" type="Date" />
-		<field name="BChar" type="String" />
+		<field name="typeOfNavTex" type="String" />
+		<field name="dateOfCreation" type="Date" />
+		<field name="dtg" type="String" />
 		<field name="identifier" type="String" />
-		<field name="station" type="String" />
+		<field name="generalArea" type="String" />
 		<field name="latitude" type="String" />
+		<field name="latitudeMinute" type="String" />
 		<field name="longitude" type="String" />
+		<field name="longitudeMinute" type="String" />
 		<field name="place" type="String" />
 		<field name="charts" type="String" />
+		<field name="saveAsNavtex" type="String" />
 		<field name="message" type="String" />
 		<field name="status" type="String" />
 	</model>
@@ -55,15 +59,18 @@
 		<field name="createDate" type="Date" />
 		<field name="modifiedDate" type="Date" />
 		<field name="feature" type="String" />
-		<field name="date" type="Date" />
-		<field name="radius" type="String" />
-		<field name="source" type="String" />
+		<field name="typeOfTAndPNotice" type="String" />
+		<field name="dateOfCreation" type="Date" />
+		<field name="dtg" type="String" />
 		<field name="identifier" type="String" />
+		<field name="generalArea" type="String" />
 		<field name="latitude" type="String" />
+		<field name="latitudeMinute" type="String" />
 		<field name="longitude" type="String" />
+		<field name="longitudeMinute" type="String" />
 		<field name="place" type="String" />
 		<field name="charts" type="String" />
-		<field name="notice" type="String" />
+		<field name="saveAsNavtex" type="String" />
 		<field name="message" type="String" />
 		<field name="status" type="String" />
 	</model>
@@ -132,8 +139,8 @@
 		<field name="userName" type="String" />
 		<field name="createDate" type="Date" />
 		<field name="modifiedDate" type="Date" />
-		<field name="ChartNo" type="String" />
-		<field name="Int" type="String" />
+		<field name="chartNo" type="String" />
+		<field name="intValue" type="String" />
 		<field name="folio" type="String" />
 		<field name="name" type="String" />
 		<field name="category" type="String" />
@@ -146,6 +153,7 @@
 		<field name="latFrom" type="String" />
 		<field name="longFrom" type="String" />
 		<field name="latTo" type="String" />
+		<field name="longTo" type="String" />
 		<field name="status" type="String" />
 	</model>
 	<model name="com.nho.service.model.OcEnc">
@@ -157,16 +165,16 @@
 		<field name="createDate" type="Date" />
 		<field name="modifiedDate" type="Date" />
 		<field name="category" type="String" />
-		<field name="EncNum" type="String" />
+		<field name="encNum" type="String" />
 		<field name="chartNum" type="String" />
 		<field name="name" type="String" />
 		<field name="scale" type="String" />
-		<field name="Dpub" type="Date" />
-		<field name="ENC" type="String" />
-		<field name="LongFrom" type="String" />
-		<field name="LatFrom" type="String" />
-		<field name="LatTo" type="String" />
-		<field name="LongTo" type="String" />
+		<field name="dpub" type="Date" />
+		<field name="enc" type="String" />
+		<field name="longFrom" type="String" />
+		<field name="latFrom" type="String" />
+		<field name="latTo" type="String" />
+		<field name="longTo" type="String" />
 		<field name="status" type="String" />
 	</model>
 </model-hints>
