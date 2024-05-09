@@ -39,28 +39,26 @@ public class OcEncTable extends BaseTable<OcEncTable> {
 		"modifiedDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<OcEncTable, String> category = createColumn(
 		"category", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<OcEncTable, String> EncNum = createColumn(
-		"EncNum", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcEncTable, String> encNum = createColumn(
+		"encNum", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcEncTable, String> chartNum = createColumn(
 		"chartNum", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcEncTable, String> name = createColumn(
 		"name", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcEncTable, String> scale = createColumn(
 		"scale", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<OcEncTable, Date> Dpub = createColumn(
-		"Dpub", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-
-	public final Column<OcEncTable, String> ENC = createColumn(
-		"ENC", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-
-	public final Column<OcEncTable, String> LongFrom = createColumn(
-		"LongFrom", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<OcEncTable, String> LatFrom = createColumn(
-		"LatFrom", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<OcEncTable, String> LatTo = createColumn(
-		"LatTo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<OcEncTable, String> LongTo = createColumn(
-		"LongTo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcEncTable, Date> dpub = createColumn(
+		"dpub", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<OcEncTable, String> enc = createColumn(
+		"enc", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcEncTable, String> longFrom = createColumn(
+		"longFrom", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcEncTable, String> latFrom = createColumn(
+		"latFrom", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcEncTable, String> latTo = createColumn(
+		"latTo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcEncTable, String> longTo = createColumn(
+		"longTo", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcEncTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 

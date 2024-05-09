@@ -40,8 +40,8 @@ public class OcChartWrapper
 		attributes.put("userName", getUserName());
 		attributes.put("createDate", getCreateDate());
 		attributes.put("modifiedDate", getModifiedDate());
-		attributes.put("ChartNo", getChartNo());
-		attributes.put("Int", getInt());
+		attributes.put("chartNo", getChartNo());
+		attributes.put("intValue", getIntValue());
 		attributes.put("folio", getFolio());
 		attributes.put("name", getName());
 		attributes.put("category", getCategory());
@@ -54,6 +54,7 @@ public class OcChartWrapper
 		attributes.put("latFrom", getLatFrom());
 		attributes.put("longFrom", getLongFrom());
 		attributes.put("latTo", getLatTo());
+		attributes.put("longTo", getLongTo());
 		attributes.put("status", getStatus());
 
 		return attributes;
@@ -103,16 +104,16 @@ public class OcChartWrapper
 			setModifiedDate(modifiedDate);
 		}
 
-		String ChartNo = (String)attributes.get("ChartNo");
+		String chartNo = (String)attributes.get("chartNo");
 
-		if (ChartNo != null) {
-			setChartNo(ChartNo);
+		if (chartNo != null) {
+			setChartNo(chartNo);
 		}
 
-		String Int = (String)attributes.get("Int");
+		String intValue = (String)attributes.get("intValue");
 
-		if (Int != null) {
-			setInt(Int);
+		if (intValue != null) {
+			setIntValue(intValue);
 		}
 
 		String folio = (String)attributes.get("folio");
@@ -185,6 +186,12 @@ public class OcChartWrapper
 
 		if (latTo != null) {
 			setLatTo(latTo);
+		}
+
+		String longTo = (String)attributes.get("longTo");
+
+		if (longTo != null) {
+			setLongTo(longTo);
 		}
 
 		String status = (String)attributes.get("status");
@@ -300,13 +307,13 @@ public class OcChartWrapper
 	}
 
 	/**
-	 * Returns the int of this oc chart.
+	 * Returns the int value of this oc chart.
 	 *
-	 * @return the int of this oc chart
+	 * @return the int value of this oc chart
 	 */
 	@Override
-	public String getInt() {
-		return model.getInt();
+	public String getIntValue() {
+		return model.getIntValue();
 	}
 
 	/**
@@ -337,6 +344,16 @@ public class OcChartWrapper
 	@Override
 	public String getLongFrom() {
 		return model.getLongFrom();
+	}
+
+	/**
+	 * Returns the long to of this oc chart.
+	 *
+	 * @return the long to of this oc chart
+	 */
+	@Override
+	public String getLongTo() {
+		return model.getLongTo();
 	}
 
 	/**
@@ -457,11 +474,11 @@ public class OcChartWrapper
 	/**
 	 * Sets the chart no of this oc chart.
 	 *
-	 * @param ChartNo the chart no of this oc chart
+	 * @param chartNo the chart no of this oc chart
 	 */
 	@Override
-	public void setChartNo(String ChartNo) {
-		model.setChartNo(ChartNo);
+	public void setChartNo(String chartNo) {
+		model.setChartNo(chartNo);
 	}
 
 	/**
@@ -545,13 +562,13 @@ public class OcChartWrapper
 	}
 
 	/**
-	 * Sets the int of this oc chart.
+	 * Sets the int value of this oc chart.
 	 *
-	 * @param Int the int of this oc chart
+	 * @param intValue the int value of this oc chart
 	 */
 	@Override
-	public void setInt(String Int) {
-		model.setInt(Int);
+	public void setIntValue(String intValue) {
+		model.setIntValue(intValue);
 	}
 
 	/**
@@ -582,6 +599,16 @@ public class OcChartWrapper
 	@Override
 	public void setLongFrom(String longFrom) {
 		model.setLongFrom(longFrom);
+	}
+
+	/**
+	 * Sets the long to of this oc chart.
+	 *
+	 * @param longTo the long to of this oc chart
+	 */
+	@Override
+	public void setLongTo(String longTo) {
+		model.setLongTo(longTo);
 	}
 
 	/**

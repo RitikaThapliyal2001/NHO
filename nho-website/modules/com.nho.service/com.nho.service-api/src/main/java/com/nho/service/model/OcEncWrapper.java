@@ -40,16 +40,16 @@ public class OcEncWrapper
 		attributes.put("createDate", getCreateDate());
 		attributes.put("modifiedDate", getModifiedDate());
 		attributes.put("category", getCategory());
-		attributes.put("EncNum", getEncNum());
+		attributes.put("encNum", getEncNum());
 		attributes.put("chartNum", getChartNum());
 		attributes.put("name", getName());
 		attributes.put("scale", getScale());
-		attributes.put("Dpub", getDpub());
-		attributes.put("ENC", getENC());
-		attributes.put("LongFrom", getLongFrom());
-		attributes.put("LatFrom", getLatFrom());
-		attributes.put("LatTo", getLatTo());
-		attributes.put("LongTo", getLongTo());
+		attributes.put("dpub", getDpub());
+		attributes.put("enc", getEnc());
+		attributes.put("longFrom", getLongFrom());
+		attributes.put("latFrom", getLatFrom());
+		attributes.put("latTo", getLatTo());
+		attributes.put("longTo", getLongTo());
 		attributes.put("status", getStatus());
 
 		return attributes;
@@ -105,10 +105,10 @@ public class OcEncWrapper
 			setCategory(category);
 		}
 
-		String EncNum = (String)attributes.get("EncNum");
+		String encNum = (String)attributes.get("encNum");
 
-		if (EncNum != null) {
-			setEncNum(EncNum);
+		if (encNum != null) {
+			setEncNum(encNum);
 		}
 
 		String chartNum = (String)attributes.get("chartNum");
@@ -129,40 +129,40 @@ public class OcEncWrapper
 			setScale(scale);
 		}
 
-		Date Dpub = (Date)attributes.get("Dpub");
+		Date dpub = (Date)attributes.get("dpub");
 
-		if (Dpub != null) {
-			setDpub(Dpub);
+		if (dpub != null) {
+			setDpub(dpub);
 		}
 
-		String ENC = (String)attributes.get("ENC");
+		String enc = (String)attributes.get("enc");
 
-		if (ENC != null) {
-			setENC(ENC);
+		if (enc != null) {
+			setEnc(enc);
 		}
 
-		String LongFrom = (String)attributes.get("LongFrom");
+		String longFrom = (String)attributes.get("longFrom");
 
-		if (LongFrom != null) {
-			setLongFrom(LongFrom);
+		if (longFrom != null) {
+			setLongFrom(longFrom);
 		}
 
-		String LatFrom = (String)attributes.get("LatFrom");
+		String latFrom = (String)attributes.get("latFrom");
 
-		if (LatFrom != null) {
-			setLatFrom(LatFrom);
+		if (latFrom != null) {
+			setLatFrom(latFrom);
 		}
 
-		String LatTo = (String)attributes.get("LatTo");
+		String latTo = (String)attributes.get("latTo");
 
-		if (LatTo != null) {
-			setLatTo(LatTo);
+		if (latTo != null) {
+			setLatTo(latTo);
 		}
 
-		String LongTo = (String)attributes.get("LongTo");
+		String longTo = (String)attributes.get("longTo");
 
-		if (LongTo != null) {
-			setLongTo(LongTo);
+		if (longTo != null) {
+			setLongTo(longTo);
 		}
 
 		String status = (String)attributes.get("status");
@@ -233,8 +233,8 @@ public class OcEncWrapper
 	 * @return the enc of this oc enc
 	 */
 	@Override
-	public String getENC() {
-		return model.getENC();
+	public String getEnc() {
+		return model.getEnc();
 	}
 
 	/**
@@ -435,31 +435,31 @@ public class OcEncWrapper
 	/**
 	 * Sets the dpub of this oc enc.
 	 *
-	 * @param Dpub the dpub of this oc enc
+	 * @param dpub the dpub of this oc enc
 	 */
 	@Override
-	public void setDpub(Date Dpub) {
-		model.setDpub(Dpub);
+	public void setDpub(Date dpub) {
+		model.setDpub(dpub);
 	}
 
 	/**
 	 * Sets the enc of this oc enc.
 	 *
-	 * @param ENC the enc of this oc enc
+	 * @param enc the enc of this oc enc
 	 */
 	@Override
-	public void setENC(String ENC) {
-		model.setENC(ENC);
+	public void setEnc(String enc) {
+		model.setEnc(enc);
 	}
 
 	/**
 	 * Sets the enc num of this oc enc.
 	 *
-	 * @param EncNum the enc num of this oc enc
+	 * @param encNum the enc num of this oc enc
 	 */
 	@Override
-	public void setEncNum(String EncNum) {
-		model.setEncNum(EncNum);
+	public void setEncNum(String encNum) {
+		model.setEncNum(encNum);
 	}
 
 	/**
@@ -475,41 +475,41 @@ public class OcEncWrapper
 	/**
 	 * Sets the lat from of this oc enc.
 	 *
-	 * @param LatFrom the lat from of this oc enc
+	 * @param latFrom the lat from of this oc enc
 	 */
 	@Override
-	public void setLatFrom(String LatFrom) {
-		model.setLatFrom(LatFrom);
+	public void setLatFrom(String latFrom) {
+		model.setLatFrom(latFrom);
 	}
 
 	/**
 	 * Sets the lat to of this oc enc.
 	 *
-	 * @param LatTo the lat to of this oc enc
+	 * @param latTo the lat to of this oc enc
 	 */
 	@Override
-	public void setLatTo(String LatTo) {
-		model.setLatTo(LatTo);
+	public void setLatTo(String latTo) {
+		model.setLatTo(latTo);
 	}
 
 	/**
 	 * Sets the long from of this oc enc.
 	 *
-	 * @param LongFrom the long from of this oc enc
+	 * @param longFrom the long from of this oc enc
 	 */
 	@Override
-	public void setLongFrom(String LongFrom) {
-		model.setLongFrom(LongFrom);
+	public void setLongFrom(String longFrom) {
+		model.setLongFrom(longFrom);
 	}
 
 	/**
 	 * Sets the long to of this oc enc.
 	 *
-	 * @param LongTo the long to of this oc enc
+	 * @param longTo the long to of this oc enc
 	 */
 	@Override
-	public void setLongTo(String LongTo) {
-		model.setLongTo(LongTo);
+	public void setLongTo(String longTo) {
+		model.setLongTo(longTo);
 	}
 
 	/**

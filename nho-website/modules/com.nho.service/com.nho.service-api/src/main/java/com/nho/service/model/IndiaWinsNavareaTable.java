@@ -45,10 +45,12 @@ public class IndiaWinsNavareaTable extends BaseTable<IndiaWinsNavareaTable> {
 		"feature", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> radius = createColumn(
 		"radius", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsNavareaTable, Date> date = createColumn(
-		"date_", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsNavareaTable, String> Type = createColumn(
-		"Type", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavareaTable, Date> dateOfCreation =
+		createColumn(
+			"dateOfCreation", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavareaTable, String> navAreaType =
+		createColumn(
+			"navAreaType", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> identifier =
 		createColumn(
 			"identifier", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
@@ -59,8 +61,15 @@ public class IndiaWinsNavareaTable extends BaseTable<IndiaWinsNavareaTable> {
 			"generalArea", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> latitude = createColumn(
 		"latitude", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavareaTable, String> latitudeMinute =
+		createColumn(
+			"latitudeMinute", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> longitude = createColumn(
 		"longitude", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavareaTable, String> longitudeMinute =
+		createColumn(
+			"longitudeMinute", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> place = createColumn(
 		"place", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> charts = createColumn(

@@ -1,7 +1,5 @@
 <%@ include file="/init.jsp" %>
-
-<%@ include file="/init.jsp" %>
-
+<portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
 <title>INTM Monthly Data Form</title>
 <style>
     /* Form rows */
@@ -166,7 +164,7 @@ input[type="date"] {
                     <div class="col-sm-6">
                         <label for="types">Type</label>
                         <div class="form-group form-float">
-                            <select name="types" style="width:100%;" fdprocessedid="tkoymn">
+                            <select name="types" style="width:100%;" fdprocessedid="tkoymn" id="navtex-type">
                                 <option value="" hidden="">Select Type</option>
                                 <option value="Survey Operation">Survey Operation</option>
                                 <option value="Firing">Firing</option>
@@ -226,8 +224,8 @@ input[type="date"] {
                         <div class="form-group form-float">
                             <label for="latitude" style="display: block;">Latitude</label>
                             <div class="input-group">
-                                <input name="lat_degree[]" type="number" required="" placeholder="Degree" fdprocessedid="1b0g1">
-                                <input name="lat_minute[]" type="text" required="" placeholder="Minute" fdprocessedid="kv5e1">
+                                <input name="lat_degree[]" type="number" id="latitute" required="" placeholder="Degree" fdprocessedid="1b0g1">
+                                <input name="lat_minute[]" type="text" id="latitude-minute" required="" placeholder="Minute" fdprocessedid="kv5e1">
                                 <span class="input-group-addon">
                                     <span class="add_content_file"><i class="fas fa-plus"></i></span>
                                 </span>
@@ -238,8 +236,8 @@ input[type="date"] {
                         <div class="form-group form-float longitudeTab">
                             <label for="longitude" style="display: block;">Longitude</label>
                             <div class="input-group">
-                                <input name="lng_degree[]" type="number" required="" placeholder="Degree" fdprocessedid="1jsjpq">
-                                <input name="lng_minute[]" type="text" required="" placeholder="Minute" fdprocessedid="zz791">
+                                <input name="lng_degree[]" type="number" id="longitude" required="" placeholder="Degree" fdprocessedid="1jsjpq">
+                                <input name="lng_minute[]" type="text" id="longitude-minute" required="" placeholder="Minute" fdprocessedid="zz791">
                                 <span class="input-group-addon">
                                     <span class="add_content_file"><i class="fas fa-plus"></i></span>
                                 </span>
@@ -279,9 +277,12 @@ input[type="date"] {
                             <label for="navarea_as_navtex">Save as navtex</label>
                         </div>
                     </div>
-                                <div class="col-sm-12">
-                        <label for="nav_message">Message</label>
-                    </div>
+                    <div class="col-md-12">
+							<div class="form-group">
+								<p class="tab-form-main-heading">Message</p>
+								<textarea rows="3" class="form-control" id="message" maxlength="255"  placeholder="" style="border-radius: 5px; width: 100%"></textarea>
+							</div>
+					</div>
                     <div class="col-sm-12">
                         <label for="status">Status</label>
                         <div class="form-group form-float">
@@ -291,13 +292,11 @@ input[type="date"] {
                             </select>
                         </div>
                     </div>
-                        <div class="col-md-12">
-                            <textarea id="myTextarea"></textarea>
-                        </div>
             </div>
             </div>
         </div>
     </div>
+      <input type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="button-primary" name="submit" fdprocessedid="9osca">
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
@@ -321,4 +320,47 @@ input[type="date"] {
             $(this).parent('.input-group').remove();
         });
     });
-        </script>
+        
+	function indiaWinsNavTexData() {
+		feature = $("input[name='feature']:checked").val();
+		navtexType = $("#navtex-type").val();
+		dateOfCreation = $("#date datepicker").val();
+		dtg = $("#dtg").val();
+		identifier = $("#identifier").val();
+		generalArea = $("#general_area").val();
+		latitute = $("#latitute").val();
+		latitudeMinute = $("#latitude-minute").val();
+		longitude = $("#longitude").val();
+		longitudeMinute = $("#longitude-minute").val();
+		place = $("#place").val();
+		charts = $("#charts").val();
+		saveAsNavtex = $("#navarea_as_navtex").val();
+		message = $("#message").val();
+		status = $("#status").val();
+		$
+				.ajax({
+					type : "POST",
+					url : "${indiaWinsNavTexDataUrl}",
+					data : {
+						"<portlet:namespace/>feature" : feature,
+						"<portlet:namespace/>navtexType" : navtexType,
+						"<portlet:namespace/>dateOfCreation" : dateOfCreation,
+						"<portlet:namespace/>dtg" : dtg,
+						"<portlet:namespace/>identifier" : identifier,
+						"<portlet:namespace/>generalArea" : generalArea,
+						"<portlet:namespace/>latitute" : latitute,
+						"<portlet:namespace/>latitudeMinute" : latitudeMinute,
+						"<portlet:namespace/>longitude" : longitude,
+						"<portlet:namespace/>longitudeMinute" : longitudeMinute,
+						"<portlet:namespace/>place" : place,
+						"<portlet:namespace/>charts" : charts,
+						"<portlet:namespace/>saveAsNavtex" : saveAsNavtex,
+						"<portlet:namespace/>message" : message,
+						"<portlet:namespace/>status" : status,
+
+					},
+					success : function(data) {
+					},
+				});
+	}
+				</script>

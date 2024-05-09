@@ -207,33 +207,33 @@ public interface IndiaWinsNavareaModel
 	public void setRadius(String radius);
 
 	/**
-	 * Returns the date of this india wins navarea.
+	 * Returns the date of creation of this india wins navarea.
 	 *
-	 * @return the date of this india wins navarea
+	 * @return the date of creation of this india wins navarea
 	 */
-	public Date getDate();
+	public Date getDateOfCreation();
 
 	/**
-	 * Sets the date of this india wins navarea.
+	 * Sets the date of creation of this india wins navarea.
 	 *
-	 * @param date the date of this india wins navarea
+	 * @param dateOfCreation the date of creation of this india wins navarea
 	 */
-	public void setDate(Date date);
+	public void setDateOfCreation(Date dateOfCreation);
 
 	/**
-	 * Returns the type of this india wins navarea.
+	 * Returns the nav area type of this india wins navarea.
 	 *
-	 * @return the type of this india wins navarea
+	 * @return the nav area type of this india wins navarea
 	 */
 	@AutoEscape
-	public String getType();
+	public String getNavAreaType();
 
 	/**
-	 * Sets the type of this india wins navarea.
+	 * Sets the nav area type of this india wins navarea.
 	 *
-	 * @param Type the type of this india wins navarea
+	 * @param navAreaType the nav area type of this india wins navarea
 	 */
-	public void setType(String Type);
+	public void setNavAreaType(String navAreaType);
 
 	/**
 	 * Returns the identifier of this india wins navarea.
@@ -296,6 +296,21 @@ public interface IndiaWinsNavareaModel
 	public void setLatitude(String latitude);
 
 	/**
+	 * Returns the latitude minute of this india wins navarea.
+	 *
+	 * @return the latitude minute of this india wins navarea
+	 */
+	@AutoEscape
+	public String getLatitudeMinute();
+
+	/**
+	 * Sets the latitude minute of this india wins navarea.
+	 *
+	 * @param latitudeMinute the latitude minute of this india wins navarea
+	 */
+	public void setLatitudeMinute(String latitudeMinute);
+
+	/**
 	 * Returns the longitude of this india wins navarea.
 	 *
 	 * @return the longitude of this india wins navarea
@@ -309,6 +324,21 @@ public interface IndiaWinsNavareaModel
 	 * @param longitude the longitude of this india wins navarea
 	 */
 	public void setLongitude(String longitude);
+
+	/**
+	 * Returns the longitude minute of this india wins navarea.
+	 *
+	 * @return the longitude minute of this india wins navarea
+	 */
+	@AutoEscape
+	public String getLongitudeMinute();
+
+	/**
+	 * Sets the longitude minute of this india wins navarea.
+	 *
+	 * @param longitudeMinute the longitude minute of this india wins navarea
+	 */
+	public void setLongitudeMinute(String longitudeMinute);
 
 	/**
 	 * Returns the place of this india wins navarea.

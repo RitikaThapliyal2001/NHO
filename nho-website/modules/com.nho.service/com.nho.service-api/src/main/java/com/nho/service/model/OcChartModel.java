@@ -187,24 +187,24 @@ public interface OcChartModel
 	/**
 	 * Sets the chart no of this oc chart.
 	 *
-	 * @param ChartNo the chart no of this oc chart
+	 * @param chartNo the chart no of this oc chart
 	 */
-	public void setChartNo(String ChartNo);
+	public void setChartNo(String chartNo);
 
 	/**
-	 * Returns the int of this oc chart.
+	 * Returns the int value of this oc chart.
 	 *
-	 * @return the int of this oc chart
+	 * @return the int value of this oc chart
 	 */
 	@AutoEscape
-	public String getInt();
+	public String getIntValue();
 
 	/**
-	 * Sets the int of this oc chart.
+	 * Sets the int value of this oc chart.
 	 *
-	 * @param Int the int of this oc chart
+	 * @param intValue the int value of this oc chart
 	 */
-	public void setInt(String Int);
+	public void setIntValue(String intValue);
 
 	/**
 	 * Returns the folio of this oc chart.
@@ -385,6 +385,21 @@ public interface OcChartModel
 	 * @param latTo the lat to of this oc chart
 	 */
 	public void setLatTo(String latTo);
+
+	/**
+	 * Returns the long to of this oc chart.
+	 *
+	 * @return the long to of this oc chart
+	 */
+	@AutoEscape
+	public String getLongTo();
+
+	/**
+	 * Sets the long to of this oc chart.
+	 *
+	 * @param longTo the long to of this oc chart
+	 */
+	public void setLongTo(String longTo);
 
 	/**
 	 * Returns the status of this oc chart.

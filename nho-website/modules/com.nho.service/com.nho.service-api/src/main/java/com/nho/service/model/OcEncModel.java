@@ -202,9 +202,9 @@ public interface OcEncModel
 	/**
 	 * Sets the enc num of this oc enc.
 	 *
-	 * @param EncNum the enc num of this oc enc
+	 * @param encNum the enc num of this oc enc
 	 */
-	public void setEncNum(String EncNum);
+	public void setEncNum(String encNum);
 
 	/**
 	 * Returns the chart num of this oc enc.
@@ -261,9 +261,9 @@ public interface OcEncModel
 	/**
 	 * Sets the dpub of this oc enc.
 	 *
-	 * @param Dpub the dpub of this oc enc
+	 * @param dpub the dpub of this oc enc
 	 */
-	public void setDpub(Date Dpub);
+	public void setDpub(Date dpub);
 
 	/**
 	 * Returns the enc of this oc enc.
@@ -271,14 +271,14 @@ public interface OcEncModel
 	 * @return the enc of this oc enc
 	 */
 	@AutoEscape
-	public String getENC();
+	public String getEnc();
 
 	/**
 	 * Sets the enc of this oc enc.
 	 *
-	 * @param ENC the enc of this oc enc
+	 * @param enc the enc of this oc enc
 	 */
-	public void setENC(String ENC);
+	public void setEnc(String enc);
 
 	/**
 	 * Returns the long from of this oc enc.
@@ -291,9 +291,9 @@ public interface OcEncModel
 	/**
 	 * Sets the long from of this oc enc.
 	 *
-	 * @param LongFrom the long from of this oc enc
+	 * @param longFrom the long from of this oc enc
 	 */
-	public void setLongFrom(String LongFrom);
+	public void setLongFrom(String longFrom);
 
 	/**
 	 * Returns the lat from of this oc enc.
@@ -306,9 +306,9 @@ public interface OcEncModel
 	/**
 	 * Sets the lat from of this oc enc.
 	 *
-	 * @param LatFrom the lat from of this oc enc
+	 * @param latFrom the lat from of this oc enc
 	 */
-	public void setLatFrom(String LatFrom);
+	public void setLatFrom(String latFrom);
 
 	/**
 	 * Returns the lat to of this oc enc.
@@ -321,9 +321,9 @@ public interface OcEncModel
 	/**
 	 * Sets the lat to of this oc enc.
 	 *
-	 * @param LatTo the lat to of this oc enc
+	 * @param latTo the lat to of this oc enc
 	 */
-	public void setLatTo(String LatTo);
+	public void setLatTo(String latTo);
 
 	/**
 	 * Returns the long to of this oc enc.
@@ -336,9 +336,9 @@ public interface OcEncModel
 	/**
 	 * Sets the long to of this oc enc.
 	 *
-	 * @param LongTo the long to of this oc enc
+	 * @param longTo the long to of this oc enc
 	 */
-	public void setLongTo(String LongTo);
+	public void setLongTo(String longTo);
 
 	/**
 	 * Returns the status of this oc enc.

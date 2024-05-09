@@ -56,7 +56,7 @@ public class IndiaWinsNavareaCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(43);
+		StringBundler sb = new StringBundler(47);
 
 		sb.append("{indiaWinsNavareaId=");
 		sb.append(indiaWinsNavareaId);
@@ -76,10 +76,10 @@ public class IndiaWinsNavareaCacheModel
 		sb.append(feature);
 		sb.append(", radius=");
 		sb.append(radius);
-		sb.append(", date=");
-		sb.append(date);
-		sb.append(", Type=");
-		sb.append(Type);
+		sb.append(", dateOfCreation=");
+		sb.append(dateOfCreation);
+		sb.append(", navAreaType=");
+		sb.append(navAreaType);
 		sb.append(", identifier=");
 		sb.append(identifier);
 		sb.append(", dtg=");
@@ -88,8 +88,12 @@ public class IndiaWinsNavareaCacheModel
 		sb.append(generalArea);
 		sb.append(", latitude=");
 		sb.append(latitude);
+		sb.append(", latitudeMinute=");
+		sb.append(latitudeMinute);
 		sb.append(", longitude=");
 		sb.append(longitude);
+		sb.append(", longitudeMinute=");
+		sb.append(longitudeMinute);
 		sb.append(", place=");
 		sb.append(place);
 		sb.append(", charts=");
@@ -149,18 +153,18 @@ public class IndiaWinsNavareaCacheModel
 			indiaWinsNavareaImpl.setRadius(radius);
 		}
 
-		if (date == Long.MIN_VALUE) {
-			indiaWinsNavareaImpl.setDate(null);
+		if (dateOfCreation == Long.MIN_VALUE) {
+			indiaWinsNavareaImpl.setDateOfCreation(null);
 		}
 		else {
-			indiaWinsNavareaImpl.setDate(new Date(date));
+			indiaWinsNavareaImpl.setDateOfCreation(new Date(dateOfCreation));
 		}
 
-		if (Type == null) {
-			indiaWinsNavareaImpl.setType("");
+		if (navAreaType == null) {
+			indiaWinsNavareaImpl.setNavAreaType("");
 		}
 		else {
-			indiaWinsNavareaImpl.setType(Type);
+			indiaWinsNavareaImpl.setNavAreaType(navAreaType);
 		}
 
 		if (identifier == null) {
@@ -191,11 +195,25 @@ public class IndiaWinsNavareaCacheModel
 			indiaWinsNavareaImpl.setLatitude(latitude);
 		}
 
+		if (latitudeMinute == null) {
+			indiaWinsNavareaImpl.setLatitudeMinute("");
+		}
+		else {
+			indiaWinsNavareaImpl.setLatitudeMinute(latitudeMinute);
+		}
+
 		if (longitude == null) {
 			indiaWinsNavareaImpl.setLongitude("");
 		}
 		else {
 			indiaWinsNavareaImpl.setLongitude(longitude);
+		}
+
+		if (longitudeMinute == null) {
+			indiaWinsNavareaImpl.setLongitudeMinute("");
+		}
+		else {
+			indiaWinsNavareaImpl.setLongitudeMinute(longitudeMinute);
 		}
 
 		if (place == null) {
@@ -252,13 +270,15 @@ public class IndiaWinsNavareaCacheModel
 		modifiedDate = objectInput.readLong();
 		feature = objectInput.readUTF();
 		radius = objectInput.readUTF();
-		date = objectInput.readLong();
-		Type = objectInput.readUTF();
+		dateOfCreation = objectInput.readLong();
+		navAreaType = objectInput.readUTF();
 		identifier = objectInput.readUTF();
 		dtg = objectInput.readUTF();
 		generalArea = objectInput.readUTF();
 		latitude = objectInput.readUTF();
+		latitudeMinute = objectInput.readUTF();
 		longitude = objectInput.readUTF();
+		longitudeMinute = objectInput.readUTF();
 		place = objectInput.readUTF();
 		charts = objectInput.readUTF();
 		saveAsNavtex = objectInput.readUTF();
@@ -300,13 +320,13 @@ public class IndiaWinsNavareaCacheModel
 			objectOutput.writeUTF(radius);
 		}
 
-		objectOutput.writeLong(date);
+		objectOutput.writeLong(dateOfCreation);
 
-		if (Type == null) {
+		if (navAreaType == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(Type);
+			objectOutput.writeUTF(navAreaType);
 		}
 
 		if (identifier == null) {
@@ -337,11 +357,25 @@ public class IndiaWinsNavareaCacheModel
 			objectOutput.writeUTF(latitude);
 		}
 
+		if (latitudeMinute == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(latitudeMinute);
+		}
+
 		if (longitude == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
 			objectOutput.writeUTF(longitude);
+		}
+
+		if (longitudeMinute == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(longitudeMinute);
 		}
 
 		if (place == null) {
@@ -389,13 +423,15 @@ public class IndiaWinsNavareaCacheModel
 	public long modifiedDate;
 	public String feature;
 	public String radius;
-	public long date;
-	public String Type;
+	public long dateOfCreation;
+	public String navAreaType;
 	public String identifier;
 	public String dtg;
 	public String generalArea;
 	public String latitude;
+	public String latitudeMinute;
 	public String longitude;
+	public String longitudeMinute;
 	public String place;
 	public String charts;
 	public String saveAsNavtex;

@@ -1,4 +1,5 @@
 <%@ include file="/init.jsp" %>
+<portlet:resourceURL var ="chartIntDataUrl" id="/chart/int/data"></portlet:resourceURL>
     <title>ENCs Data Form</title>
     <style>
         .chart-int-top-heading{
@@ -194,3 +195,22 @@
         <input type="submit" value="Save" id="submit" class="button-primary" name="submit" fdprocessedid="9osca">
     </form>
 </div>
+<script>
+function chartIntData(){
+	chartNum= $("#ChartNo").val();
+	intNum= $("#INT").val();
+	editionTitle= $("#Folio").val();
+	publishedOn= $("#name").val();
+	 $.ajax({
+	   type: "POST",
+	   url: "${chartIntDataUrl}",
+	   data: {
+		   "<portlet:namespace/>chartNum": chartNum,
+		   "<portlet:namespace/>intNum": intNum,
+		   "<portlet:namespace/>editionTitle": editionTitle,
+		   "<portlet:namespace/>publishedOn": publishedOn,
+	   },
+	   success: function (data) {
+	 });
+}}
+</script>

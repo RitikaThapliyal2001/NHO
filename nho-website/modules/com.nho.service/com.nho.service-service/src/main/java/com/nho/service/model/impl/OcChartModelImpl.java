@@ -65,14 +65,15 @@ public class OcChartModelImpl
 		{"ocChartId", Types.BIGINT}, {"groupId", Types.BIGINT},
 		{"companyId", Types.BIGINT}, {"userId", Types.BIGINT},
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
-		{"modifiedDate", Types.TIMESTAMP}, {"ChartNo", Types.VARCHAR},
-		{"Int", Types.VARCHAR}, {"folio", Types.VARCHAR},
+		{"modifiedDate", Types.TIMESTAMP}, {"chartNo", Types.VARCHAR},
+		{"intValue", Types.VARCHAR}, {"folio", Types.VARCHAR},
 		{"name", Types.VARCHAR}, {"category", Types.VARCHAR},
 		{"generalArea", Types.VARCHAR}, {"dpub", Types.VARCHAR},
 		{"reprint", Types.VARCHAR}, {"edition", Types.VARCHAR},
 		{"scale", Types.VARCHAR}, {"enc", Types.VARCHAR},
 		{"latFrom", Types.VARCHAR}, {"longFrom", Types.VARCHAR},
-		{"latTo", Types.VARCHAR}, {"status", Types.VARCHAR}
+		{"latTo", Types.VARCHAR}, {"longTo", Types.VARCHAR},
+		{"status", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -86,8 +87,8 @@ public class OcChartModelImpl
 		TABLE_COLUMNS_MAP.put("userName", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("createDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("modifiedDate", Types.TIMESTAMP);
-		TABLE_COLUMNS_MAP.put("ChartNo", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("Int", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("chartNo", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("intValue", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("folio", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("name", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("category", Types.VARCHAR);
@@ -100,11 +101,12 @@ public class OcChartModelImpl
 		TABLE_COLUMNS_MAP.put("latFrom", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("longFrom", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("latTo", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("longTo", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_oc_chart (ocChartId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,ChartNo VARCHAR(75) null,Int VARCHAR(75) null,folio VARCHAR(75) null,name VARCHAR(75) null,category VARCHAR(75) null,generalArea VARCHAR(75) null,dpub VARCHAR(75) null,reprint VARCHAR(75) null,edition VARCHAR(75) null,scale VARCHAR(75) null,enc VARCHAR(75) null,latFrom VARCHAR(75) null,longFrom VARCHAR(75) null,latTo VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_oc_chart (ocChartId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,chartNo VARCHAR(75) null,intValue VARCHAR(75) null,folio VARCHAR(75) null,name VARCHAR(75) null,category VARCHAR(75) null,generalArea VARCHAR(75) null,dpub VARCHAR(75) null,reprint VARCHAR(75) null,edition VARCHAR(75) null,scale VARCHAR(75) null,enc VARCHAR(75) null,latFrom VARCHAR(75) null,longFrom VARCHAR(75) null,latTo VARCHAR(75) null,longTo VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table nho_oc_chart";
 
@@ -242,8 +244,8 @@ public class OcChartModelImpl
 			attributeGetterFunctions.put("createDate", OcChart::getCreateDate);
 			attributeGetterFunctions.put(
 				"modifiedDate", OcChart::getModifiedDate);
-			attributeGetterFunctions.put("ChartNo", OcChart::getChartNo);
-			attributeGetterFunctions.put("Int", OcChart::getInt);
+			attributeGetterFunctions.put("chartNo", OcChart::getChartNo);
+			attributeGetterFunctions.put("intValue", OcChart::getIntValue);
 			attributeGetterFunctions.put("folio", OcChart::getFolio);
 			attributeGetterFunctions.put("name", OcChart::getName);
 			attributeGetterFunctions.put("category", OcChart::getCategory);
@@ -257,6 +259,7 @@ public class OcChartModelImpl
 			attributeGetterFunctions.put("latFrom", OcChart::getLatFrom);
 			attributeGetterFunctions.put("longFrom", OcChart::getLongFrom);
 			attributeGetterFunctions.put("latTo", OcChart::getLatTo);
+			attributeGetterFunctions.put("longTo", OcChart::getLongTo);
 			attributeGetterFunctions.put("status", OcChart::getStatus);
 
 			_attributeGetterFunctions = Collections.unmodifiableMap(
@@ -291,9 +294,9 @@ public class OcChartModelImpl
 				"modifiedDate",
 				(BiConsumer<OcChart, Date>)OcChart::setModifiedDate);
 			attributeSetterBiConsumers.put(
-				"ChartNo", (BiConsumer<OcChart, String>)OcChart::setChartNo);
+				"chartNo", (BiConsumer<OcChart, String>)OcChart::setChartNo);
 			attributeSetterBiConsumers.put(
-				"Int", (BiConsumer<OcChart, String>)OcChart::setInt);
+				"intValue", (BiConsumer<OcChart, String>)OcChart::setIntValue);
 			attributeSetterBiConsumers.put(
 				"folio", (BiConsumer<OcChart, String>)OcChart::setFolio);
 			attributeSetterBiConsumers.put(
@@ -319,6 +322,8 @@ public class OcChartModelImpl
 				"longFrom", (BiConsumer<OcChart, String>)OcChart::setLongFrom);
 			attributeSetterBiConsumers.put(
 				"latTo", (BiConsumer<OcChart, String>)OcChart::setLatTo);
+			attributeSetterBiConsumers.put(
+				"longTo", (BiConsumer<OcChart, String>)OcChart::setLongTo);
 			attributeSetterBiConsumers.put(
 				"status", (BiConsumer<OcChart, String>)OcChart::setStatus);
 
@@ -463,41 +468,41 @@ public class OcChartModelImpl
 	@JSON
 	@Override
 	public String getChartNo() {
-		if (_ChartNo == null) {
+		if (_chartNo == null) {
 			return "";
 		}
 		else {
-			return _ChartNo;
+			return _chartNo;
 		}
 	}
 
 	@Override
-	public void setChartNo(String ChartNo) {
+	public void setChartNo(String chartNo) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_ChartNo = ChartNo;
+		_chartNo = chartNo;
 	}
 
 	@JSON
 	@Override
-	public String getInt() {
-		if (_Int == null) {
+	public String getIntValue() {
+		if (_intValue == null) {
 			return "";
 		}
 		else {
-			return _Int;
+			return _intValue;
 		}
 	}
 
 	@Override
-	public void setInt(String Int) {
+	public void setIntValue(String intValue) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_Int = Int;
+		_intValue = intValue;
 	}
 
 	@JSON
@@ -742,6 +747,26 @@ public class OcChartModelImpl
 
 	@JSON
 	@Override
+	public String getLongTo() {
+		if (_longTo == null) {
+			return "";
+		}
+		else {
+			return _longTo;
+		}
+	}
+
+	@Override
+	public void setLongTo(String longTo) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_longTo = longTo;
+	}
+
+	@JSON
+	@Override
 	public String getStatus() {
 		if (_status == null) {
 			return "";
@@ -824,7 +849,7 @@ public class OcChartModelImpl
 		ocChartImpl.setCreateDate(getCreateDate());
 		ocChartImpl.setModifiedDate(getModifiedDate());
 		ocChartImpl.setChartNo(getChartNo());
-		ocChartImpl.setInt(getInt());
+		ocChartImpl.setIntValue(getIntValue());
 		ocChartImpl.setFolio(getFolio());
 		ocChartImpl.setName(getName());
 		ocChartImpl.setCategory(getCategory());
@@ -837,6 +862,7 @@ public class OcChartModelImpl
 		ocChartImpl.setLatFrom(getLatFrom());
 		ocChartImpl.setLongFrom(getLongFrom());
 		ocChartImpl.setLatTo(getLatTo());
+		ocChartImpl.setLongTo(getLongTo());
 		ocChartImpl.setStatus(getStatus());
 
 		ocChartImpl.resetOriginalValues();
@@ -860,8 +886,9 @@ public class OcChartModelImpl
 			this.<Date>getColumnOriginalValue("createDate"));
 		ocChartImpl.setModifiedDate(
 			this.<Date>getColumnOriginalValue("modifiedDate"));
-		ocChartImpl.setChartNo(this.<String>getColumnOriginalValue("ChartNo"));
-		ocChartImpl.setInt(this.<String>getColumnOriginalValue("Int"));
+		ocChartImpl.setChartNo(this.<String>getColumnOriginalValue("chartNo"));
+		ocChartImpl.setIntValue(
+			this.<String>getColumnOriginalValue("intValue"));
 		ocChartImpl.setFolio(this.<String>getColumnOriginalValue("folio"));
 		ocChartImpl.setName(this.<String>getColumnOriginalValue("name"));
 		ocChartImpl.setCategory(
@@ -877,6 +904,7 @@ public class OcChartModelImpl
 		ocChartImpl.setLongFrom(
 			this.<String>getColumnOriginalValue("longFrom"));
 		ocChartImpl.setLatTo(this.<String>getColumnOriginalValue("latTo"));
+		ocChartImpl.setLongTo(this.<String>getColumnOriginalValue("longTo"));
 		ocChartImpl.setStatus(this.<String>getColumnOriginalValue("status"));
 
 		return ocChartImpl;
@@ -989,20 +1017,20 @@ public class OcChartModelImpl
 			ocChartCacheModel.modifiedDate = Long.MIN_VALUE;
 		}
 
-		ocChartCacheModel.ChartNo = getChartNo();
+		ocChartCacheModel.chartNo = getChartNo();
 
-		String ChartNo = ocChartCacheModel.ChartNo;
+		String chartNo = ocChartCacheModel.chartNo;
 
-		if ((ChartNo != null) && (ChartNo.length() == 0)) {
-			ocChartCacheModel.ChartNo = null;
+		if ((chartNo != null) && (chartNo.length() == 0)) {
+			ocChartCacheModel.chartNo = null;
 		}
 
-		ocChartCacheModel.Int = getInt();
+		ocChartCacheModel.intValue = getIntValue();
 
-		String Int = ocChartCacheModel.Int;
+		String intValue = ocChartCacheModel.intValue;
 
-		if ((Int != null) && (Int.length() == 0)) {
-			ocChartCacheModel.Int = null;
+		if ((intValue != null) && (intValue.length() == 0)) {
+			ocChartCacheModel.intValue = null;
 		}
 
 		ocChartCacheModel.folio = getFolio();
@@ -1101,6 +1129,14 @@ public class OcChartModelImpl
 			ocChartCacheModel.latTo = null;
 		}
 
+		ocChartCacheModel.longTo = getLongTo();
+
+		String longTo = ocChartCacheModel.longTo;
+
+		if ((longTo != null) && (longTo.length() == 0)) {
+			ocChartCacheModel.longTo = null;
+		}
+
 		ocChartCacheModel.status = getStatus();
 
 		String status = ocChartCacheModel.status;
@@ -1178,8 +1214,8 @@ public class OcChartModelImpl
 	private Date _createDate;
 	private Date _modifiedDate;
 	private boolean _setModifiedDate;
-	private String _ChartNo;
-	private String _Int;
+	private String _chartNo;
+	private String _intValue;
 	private String _folio;
 	private String _name;
 	private String _category;
@@ -1192,6 +1228,7 @@ public class OcChartModelImpl
 	private String _latFrom;
 	private String _longFrom;
 	private String _latTo;
+	private String _longTo;
 	private String _status;
 
 	public <T> T getColumnValue(String columnName) {
@@ -1229,8 +1266,8 @@ public class OcChartModelImpl
 		_columnOriginalValues.put("userName", _userName);
 		_columnOriginalValues.put("createDate", _createDate);
 		_columnOriginalValues.put("modifiedDate", _modifiedDate);
-		_columnOriginalValues.put("ChartNo", _ChartNo);
-		_columnOriginalValues.put("Int", _Int);
+		_columnOriginalValues.put("chartNo", _chartNo);
+		_columnOriginalValues.put("intValue", _intValue);
 		_columnOriginalValues.put("folio", _folio);
 		_columnOriginalValues.put("name", _name);
 		_columnOriginalValues.put("category", _category);
@@ -1243,6 +1280,7 @@ public class OcChartModelImpl
 		_columnOriginalValues.put("latFrom", _latFrom);
 		_columnOriginalValues.put("longFrom", _longFrom);
 		_columnOriginalValues.put("latTo", _latTo);
+		_columnOriginalValues.put("longTo", _longTo);
 		_columnOriginalValues.put("status", _status);
 	}
 
@@ -1271,9 +1309,9 @@ public class OcChartModelImpl
 
 		columnBitmasks.put("modifiedDate", 64L);
 
-		columnBitmasks.put("ChartNo", 128L);
+		columnBitmasks.put("chartNo", 128L);
 
-		columnBitmasks.put("Int", 256L);
+		columnBitmasks.put("intValue", 256L);
 
 		columnBitmasks.put("folio", 512L);
 
@@ -1299,7 +1337,9 @@ public class OcChartModelImpl
 
 		columnBitmasks.put("latTo", 1048576L);
 
-		columnBitmasks.put("status", 2097152L);
+		columnBitmasks.put("longTo", 2097152L);
+
+		columnBitmasks.put("status", 4194304L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

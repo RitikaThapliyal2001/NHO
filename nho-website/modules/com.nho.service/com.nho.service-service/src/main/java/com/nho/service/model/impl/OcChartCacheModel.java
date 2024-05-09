@@ -52,7 +52,7 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(45);
+		StringBundler sb = new StringBundler(47);
 
 		sb.append("{ocChartId=");
 		sb.append(ocChartId);
@@ -68,10 +68,10 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 		sb.append(createDate);
 		sb.append(", modifiedDate=");
 		sb.append(modifiedDate);
-		sb.append(", ChartNo=");
-		sb.append(ChartNo);
-		sb.append(", Int=");
-		sb.append(Int);
+		sb.append(", chartNo=");
+		sb.append(chartNo);
+		sb.append(", intValue=");
+		sb.append(intValue);
 		sb.append(", folio=");
 		sb.append(folio);
 		sb.append(", name=");
@@ -96,6 +96,8 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 		sb.append(longFrom);
 		sb.append(", latTo=");
 		sb.append(latTo);
+		sb.append(", longTo=");
+		sb.append(longTo);
 		sb.append(", status=");
 		sb.append(status);
 		sb.append("}");
@@ -133,18 +135,18 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 			ocChartImpl.setModifiedDate(new Date(modifiedDate));
 		}
 
-		if (ChartNo == null) {
+		if (chartNo == null) {
 			ocChartImpl.setChartNo("");
 		}
 		else {
-			ocChartImpl.setChartNo(ChartNo);
+			ocChartImpl.setChartNo(chartNo);
 		}
 
-		if (Int == null) {
-			ocChartImpl.setInt("");
+		if (intValue == null) {
+			ocChartImpl.setIntValue("");
 		}
 		else {
-			ocChartImpl.setInt(Int);
+			ocChartImpl.setIntValue(intValue);
 		}
 
 		if (folio == null) {
@@ -231,6 +233,13 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 			ocChartImpl.setLatTo(latTo);
 		}
 
+		if (longTo == null) {
+			ocChartImpl.setLongTo("");
+		}
+		else {
+			ocChartImpl.setLongTo(longTo);
+		}
+
 		if (status == null) {
 			ocChartImpl.setStatus("");
 		}
@@ -255,8 +264,8 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 		userName = objectInput.readUTF();
 		createDate = objectInput.readLong();
 		modifiedDate = objectInput.readLong();
-		ChartNo = objectInput.readUTF();
-		Int = objectInput.readUTF();
+		chartNo = objectInput.readUTF();
+		intValue = objectInput.readUTF();
 		folio = objectInput.readUTF();
 		name = objectInput.readUTF();
 		category = objectInput.readUTF();
@@ -269,6 +278,7 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 		latFrom = objectInput.readUTF();
 		longFrom = objectInput.readUTF();
 		latTo = objectInput.readUTF();
+		longTo = objectInput.readUTF();
 		status = objectInput.readUTF();
 	}
 
@@ -292,18 +302,18 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 		objectOutput.writeLong(createDate);
 		objectOutput.writeLong(modifiedDate);
 
-		if (ChartNo == null) {
+		if (chartNo == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(ChartNo);
+			objectOutput.writeUTF(chartNo);
 		}
 
-		if (Int == null) {
+		if (intValue == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(Int);
+			objectOutput.writeUTF(intValue);
 		}
 
 		if (folio == null) {
@@ -390,6 +400,13 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 			objectOutput.writeUTF(latTo);
 		}
 
+		if (longTo == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(longTo);
+		}
+
 		if (status == null) {
 			objectOutput.writeUTF("");
 		}
@@ -405,8 +422,8 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 	public String userName;
 	public long createDate;
 	public long modifiedDate;
-	public String ChartNo;
-	public String Int;
+	public String chartNo;
+	public String intValue;
 	public String folio;
 	public String name;
 	public String category;
@@ -419,6 +436,7 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 	public String latFrom;
 	public String longFrom;
 	public String latTo;
+	public String longTo;
 	public String status;
 
 }

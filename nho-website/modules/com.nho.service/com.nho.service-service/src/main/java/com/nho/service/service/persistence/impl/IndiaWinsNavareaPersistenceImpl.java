@@ -25,7 +25,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
-import com.liferay.portal.kernel.util.SetUtil;
 
 import com.nho.service.exception.NoSuchIndiaWinsNavareaException;
 import com.nho.service.model.IndiaWinsNavarea;
@@ -41,7 +40,6 @@ import java.io.Serializable;
 import java.lang.reflect.InvocationHandler;
 
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -87,12 +85,6 @@ public class IndiaWinsNavareaPersistenceImpl
 	private FinderPath _finderPathCountAll;
 
 	public IndiaWinsNavareaPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("date", "date_");
-
-		setDBColumnNames(dbColumnNames);
-
 		setModelClass(IndiaWinsNavarea.class);
 
 		setModelImplClass(IndiaWinsNavareaImpl.class);
@@ -600,11 +592,6 @@ public class IndiaWinsNavareaPersistenceImpl
 	}
 
 	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
 	protected EntityCache getEntityCache() {
 		return entityCache;
 	}
@@ -699,9 +686,6 @@ public class IndiaWinsNavareaPersistenceImpl
 
 	private static final Log _log = LogFactoryUtil.getLog(
 		IndiaWinsNavareaPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"date"});
 
 	@Override
 	protected FinderCache getFinderCache() {

@@ -48,31 +48,42 @@ public class IndiaWinsTAndPNoticesTable
 	public final Column<IndiaWinsTAndPNoticesTable, String> feature =
 		createColumn(
 			"feature", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsTAndPNoticesTable, Date> date = createColumn(
-		"date_", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsTAndPNoticesTable, String> radius =
+	public final Column<IndiaWinsTAndPNoticesTable, String> typeOfTAndPNotice =
 		createColumn(
-			"radius", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsTAndPNoticesTable, String> source =
+			"typeOfTAndPNotice", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, Date> dateOfCreation =
 		createColumn(
-			"source", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+			"dateOfCreation", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, String> dtg = createColumn(
+		"dtg", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> identifier =
 		createColumn(
 			"identifier", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, String> generalArea =
+		createColumn(
+			"generalArea", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> latitude =
 		createColumn(
 			"latitude", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, String> latitudeMinute =
+		createColumn(
+			"latitudeMinute", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> longitude =
 		createColumn(
 			"longitude", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, String> longitudeMinute =
+		createColumn(
+			"longitudeMinute", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> place =
 		createColumn("place", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> charts =
 		createColumn(
 			"charts", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IndiaWinsTAndPNoticesTable, String> notice =
+	public final Column<IndiaWinsTAndPNoticesTable, String> saveAsNavtex =
 		createColumn(
-			"notice", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+			"saveAsNavtex", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> message =
 		createColumn(
 			"message", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

@@ -1,4 +1,5 @@
 <%@ include file="/init.jsp" %>
+<portlet:resourceURL var ="encDataUrl" id="/enc/data/url"></portlet:resourceURL>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -242,9 +243,43 @@
                 </table>
             </div>
         </div>
-        <input type="submit" value="Save" id="submit" class="button-primary" name="submit" fdprocessedid="9osca">
+        <input type="submit" value="Save" id="submit" class="button-primary" onClick='encData();' name="submit" fdprocessedid="9osca">
     </form>
 </div>
 
 </body>
 </html>
+<script>
+function encData(){
+	encNum= $("#ENCNo").val();
+	chartNum= $("#ChartNo").val();
+	name= $("#name").val();
+	scale= $("#Scale").val();
+	dpub= $("#Dpub").val();
+	category= $("#Cat").val();
+	enc= $("#ENC").val();
+	latFrom= $("#LatFrom").val();
+	longFrom= $("#LongFrom").val();
+	latTo= $("#LatTo").val();
+	longTo= $("#LongTo").val();
+	 $.ajax({
+	   type: "POST",
+	   url: "${encDataUrl}",
+	   data: {
+		   "<portlet:namespace/>encNum": encNum,
+		   "<portlet:namespace/>chartNum": chartNum,
+		   "<portlet:namespace/>name": name,
+		   "<portlet:namespace/>scale": scale,
+		   "<portlet:namespace/>dpub": dpub,
+		   "<portlet:namespace/>category": category,
+		   "<portlet:namespace/>enc": enc,
+		   "<portlet:namespace/>latFrom": latFrom,
+		   "<portlet:namespace/>longFrom": longFrom,
+		   "<portlet:namespace/>latTo": latTo,
+		   "<portlet:namespace/>longTo": longTo,
+	   },
+	   success: function (data) {
+	    },});
+}
+</script>
+

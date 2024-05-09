@@ -65,11 +65,11 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 		{"companyId", Types.BIGINT}, {"userId", Types.BIGINT},
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
 		{"modifiedDate", Types.TIMESTAMP}, {"category", Types.VARCHAR},
-		{"EncNum", Types.VARCHAR}, {"chartNum", Types.VARCHAR},
+		{"encNum", Types.VARCHAR}, {"chartNum", Types.VARCHAR},
 		{"name", Types.VARCHAR}, {"scale", Types.VARCHAR},
-		{"Dpub", Types.TIMESTAMP}, {"ENC", Types.VARCHAR},
-		{"LongFrom", Types.VARCHAR}, {"LatFrom", Types.VARCHAR},
-		{"LatTo", Types.VARCHAR}, {"LongTo", Types.VARCHAR},
+		{"dpub", Types.TIMESTAMP}, {"enc", Types.VARCHAR},
+		{"longFrom", Types.VARCHAR}, {"latFrom", Types.VARCHAR},
+		{"latTo", Types.VARCHAR}, {"longTo", Types.VARCHAR},
 		{"status", Types.VARCHAR}
 	};
 
@@ -85,21 +85,21 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 		TABLE_COLUMNS_MAP.put("createDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("modifiedDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("category", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("EncNum", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("encNum", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("chartNum", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("name", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("scale", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("Dpub", Types.TIMESTAMP);
-		TABLE_COLUMNS_MAP.put("ENC", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("LongFrom", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("LatFrom", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("LatTo", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("LongTo", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("dpub", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("enc", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("longFrom", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("latFrom", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("latTo", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("longTo", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_oc_enc (ocEncId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,category VARCHAR(75) null,EncNum VARCHAR(75) null,chartNum VARCHAR(75) null,name VARCHAR(75) null,scale VARCHAR(75) null,Dpub DATE null,ENC VARCHAR(75) null,LongFrom VARCHAR(75) null,LatFrom VARCHAR(75) null,LatTo VARCHAR(75) null,LongTo VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_oc_enc (ocEncId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,category VARCHAR(75) null,encNum VARCHAR(75) null,chartNum VARCHAR(75) null,name VARCHAR(75) null,scale VARCHAR(75) null,dpub DATE null,enc VARCHAR(75) null,longFrom VARCHAR(75) null,latFrom VARCHAR(75) null,latTo VARCHAR(75) null,longTo VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table nho_oc_enc";
 
@@ -233,16 +233,16 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 			attributeGetterFunctions.put(
 				"modifiedDate", OcEnc::getModifiedDate);
 			attributeGetterFunctions.put("category", OcEnc::getCategory);
-			attributeGetterFunctions.put("EncNum", OcEnc::getEncNum);
+			attributeGetterFunctions.put("encNum", OcEnc::getEncNum);
 			attributeGetterFunctions.put("chartNum", OcEnc::getChartNum);
 			attributeGetterFunctions.put("name", OcEnc::getName);
 			attributeGetterFunctions.put("scale", OcEnc::getScale);
-			attributeGetterFunctions.put("Dpub", OcEnc::getDpub);
-			attributeGetterFunctions.put("ENC", OcEnc::getENC);
-			attributeGetterFunctions.put("LongFrom", OcEnc::getLongFrom);
-			attributeGetterFunctions.put("LatFrom", OcEnc::getLatFrom);
-			attributeGetterFunctions.put("LatTo", OcEnc::getLatTo);
-			attributeGetterFunctions.put("LongTo", OcEnc::getLongTo);
+			attributeGetterFunctions.put("dpub", OcEnc::getDpub);
+			attributeGetterFunctions.put("enc", OcEnc::getEnc);
+			attributeGetterFunctions.put("longFrom", OcEnc::getLongFrom);
+			attributeGetterFunctions.put("latFrom", OcEnc::getLatFrom);
+			attributeGetterFunctions.put("latTo", OcEnc::getLatTo);
+			attributeGetterFunctions.put("longTo", OcEnc::getLongTo);
 			attributeGetterFunctions.put("status", OcEnc::getStatus);
 
 			_attributeGetterFunctions = Collections.unmodifiableMap(
@@ -278,7 +278,7 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 			attributeSetterBiConsumers.put(
 				"category", (BiConsumer<OcEnc, String>)OcEnc::setCategory);
 			attributeSetterBiConsumers.put(
-				"EncNum", (BiConsumer<OcEnc, String>)OcEnc::setEncNum);
+				"encNum", (BiConsumer<OcEnc, String>)OcEnc::setEncNum);
 			attributeSetterBiConsumers.put(
 				"chartNum", (BiConsumer<OcEnc, String>)OcEnc::setChartNum);
 			attributeSetterBiConsumers.put(
@@ -286,17 +286,17 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 			attributeSetterBiConsumers.put(
 				"scale", (BiConsumer<OcEnc, String>)OcEnc::setScale);
 			attributeSetterBiConsumers.put(
-				"Dpub", (BiConsumer<OcEnc, Date>)OcEnc::setDpub);
+				"dpub", (BiConsumer<OcEnc, Date>)OcEnc::setDpub);
 			attributeSetterBiConsumers.put(
-				"ENC", (BiConsumer<OcEnc, String>)OcEnc::setENC);
+				"enc", (BiConsumer<OcEnc, String>)OcEnc::setEnc);
 			attributeSetterBiConsumers.put(
-				"LongFrom", (BiConsumer<OcEnc, String>)OcEnc::setLongFrom);
+				"longFrom", (BiConsumer<OcEnc, String>)OcEnc::setLongFrom);
 			attributeSetterBiConsumers.put(
-				"LatFrom", (BiConsumer<OcEnc, String>)OcEnc::setLatFrom);
+				"latFrom", (BiConsumer<OcEnc, String>)OcEnc::setLatFrom);
 			attributeSetterBiConsumers.put(
-				"LatTo", (BiConsumer<OcEnc, String>)OcEnc::setLatTo);
+				"latTo", (BiConsumer<OcEnc, String>)OcEnc::setLatTo);
 			attributeSetterBiConsumers.put(
-				"LongTo", (BiConsumer<OcEnc, String>)OcEnc::setLongTo);
+				"longTo", (BiConsumer<OcEnc, String>)OcEnc::setLongTo);
 			attributeSetterBiConsumers.put(
 				"status", (BiConsumer<OcEnc, String>)OcEnc::setStatus);
 
@@ -461,21 +461,21 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 	@JSON
 	@Override
 	public String getEncNum() {
-		if (_EncNum == null) {
+		if (_encNum == null) {
 			return "";
 		}
 		else {
-			return _EncNum;
+			return _encNum;
 		}
 	}
 
 	@Override
-	public void setEncNum(String EncNum) {
+	public void setEncNum(String encNum) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_EncNum = EncNum;
+		_encNum = encNum;
 	}
 
 	@JSON
@@ -541,116 +541,116 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 	@JSON
 	@Override
 	public Date getDpub() {
-		return _Dpub;
+		return _dpub;
 	}
 
 	@Override
-	public void setDpub(Date Dpub) {
+	public void setDpub(Date dpub) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_Dpub = Dpub;
+		_dpub = dpub;
 	}
 
 	@JSON
 	@Override
-	public String getENC() {
-		if (_ENC == null) {
+	public String getEnc() {
+		if (_enc == null) {
 			return "";
 		}
 		else {
-			return _ENC;
+			return _enc;
 		}
 	}
 
 	@Override
-	public void setENC(String ENC) {
+	public void setEnc(String enc) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_ENC = ENC;
+		_enc = enc;
 	}
 
 	@JSON
 	@Override
 	public String getLongFrom() {
-		if (_LongFrom == null) {
+		if (_longFrom == null) {
 			return "";
 		}
 		else {
-			return _LongFrom;
+			return _longFrom;
 		}
 	}
 
 	@Override
-	public void setLongFrom(String LongFrom) {
+	public void setLongFrom(String longFrom) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_LongFrom = LongFrom;
+		_longFrom = longFrom;
 	}
 
 	@JSON
 	@Override
 	public String getLatFrom() {
-		if (_LatFrom == null) {
+		if (_latFrom == null) {
 			return "";
 		}
 		else {
-			return _LatFrom;
+			return _latFrom;
 		}
 	}
 
 	@Override
-	public void setLatFrom(String LatFrom) {
+	public void setLatFrom(String latFrom) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_LatFrom = LatFrom;
+		_latFrom = latFrom;
 	}
 
 	@JSON
 	@Override
 	public String getLatTo() {
-		if (_LatTo == null) {
+		if (_latTo == null) {
 			return "";
 		}
 		else {
-			return _LatTo;
+			return _latTo;
 		}
 	}
 
 	@Override
-	public void setLatTo(String LatTo) {
+	public void setLatTo(String latTo) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_LatTo = LatTo;
+		_latTo = latTo;
 	}
 
 	@JSON
 	@Override
 	public String getLongTo() {
-		if (_LongTo == null) {
+		if (_longTo == null) {
 			return "";
 		}
 		else {
-			return _LongTo;
+			return _longTo;
 		}
 	}
 
 	@Override
-	public void setLongTo(String LongTo) {
+	public void setLongTo(String longTo) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_LongTo = LongTo;
+		_longTo = longTo;
 	}
 
 	@JSON
@@ -742,7 +742,7 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 		ocEncImpl.setName(getName());
 		ocEncImpl.setScale(getScale());
 		ocEncImpl.setDpub(getDpub());
-		ocEncImpl.setENC(getENC());
+		ocEncImpl.setEnc(getEnc());
 		ocEncImpl.setLongFrom(getLongFrom());
 		ocEncImpl.setLatFrom(getLatFrom());
 		ocEncImpl.setLatTo(getLatTo());
@@ -768,16 +768,16 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 		ocEncImpl.setModifiedDate(
 			this.<Date>getColumnOriginalValue("modifiedDate"));
 		ocEncImpl.setCategory(this.<String>getColumnOriginalValue("category"));
-		ocEncImpl.setEncNum(this.<String>getColumnOriginalValue("EncNum"));
+		ocEncImpl.setEncNum(this.<String>getColumnOriginalValue("encNum"));
 		ocEncImpl.setChartNum(this.<String>getColumnOriginalValue("chartNum"));
 		ocEncImpl.setName(this.<String>getColumnOriginalValue("name"));
 		ocEncImpl.setScale(this.<String>getColumnOriginalValue("scale"));
-		ocEncImpl.setDpub(this.<Date>getColumnOriginalValue("Dpub"));
-		ocEncImpl.setENC(this.<String>getColumnOriginalValue("ENC"));
-		ocEncImpl.setLongFrom(this.<String>getColumnOriginalValue("LongFrom"));
-		ocEncImpl.setLatFrom(this.<String>getColumnOriginalValue("LatFrom"));
-		ocEncImpl.setLatTo(this.<String>getColumnOriginalValue("LatTo"));
-		ocEncImpl.setLongTo(this.<String>getColumnOriginalValue("LongTo"));
+		ocEncImpl.setDpub(this.<Date>getColumnOriginalValue("dpub"));
+		ocEncImpl.setEnc(this.<String>getColumnOriginalValue("enc"));
+		ocEncImpl.setLongFrom(this.<String>getColumnOriginalValue("longFrom"));
+		ocEncImpl.setLatFrom(this.<String>getColumnOriginalValue("latFrom"));
+		ocEncImpl.setLatTo(this.<String>getColumnOriginalValue("latTo"));
+		ocEncImpl.setLongTo(this.<String>getColumnOriginalValue("longTo"));
 		ocEncImpl.setStatus(this.<String>getColumnOriginalValue("status"));
 
 		return ocEncImpl;
@@ -898,12 +898,12 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 			ocEncCacheModel.category = null;
 		}
 
-		ocEncCacheModel.EncNum = getEncNum();
+		ocEncCacheModel.encNum = getEncNum();
 
-		String EncNum = ocEncCacheModel.EncNum;
+		String encNum = ocEncCacheModel.encNum;
 
-		if ((EncNum != null) && (EncNum.length() == 0)) {
-			ocEncCacheModel.EncNum = null;
+		if ((encNum != null) && (encNum.length() == 0)) {
+			ocEncCacheModel.encNum = null;
 		}
 
 		ocEncCacheModel.chartNum = getChartNum();
@@ -930,53 +930,53 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 			ocEncCacheModel.scale = null;
 		}
 
-		Date Dpub = getDpub();
+		Date dpub = getDpub();
 
-		if (Dpub != null) {
-			ocEncCacheModel.Dpub = Dpub.getTime();
+		if (dpub != null) {
+			ocEncCacheModel.dpub = dpub.getTime();
 		}
 		else {
-			ocEncCacheModel.Dpub = Long.MIN_VALUE;
+			ocEncCacheModel.dpub = Long.MIN_VALUE;
 		}
 
-		ocEncCacheModel.ENC = getENC();
+		ocEncCacheModel.enc = getEnc();
 
-		String ENC = ocEncCacheModel.ENC;
+		String enc = ocEncCacheModel.enc;
 
-		if ((ENC != null) && (ENC.length() == 0)) {
-			ocEncCacheModel.ENC = null;
+		if ((enc != null) && (enc.length() == 0)) {
+			ocEncCacheModel.enc = null;
 		}
 
-		ocEncCacheModel.LongFrom = getLongFrom();
+		ocEncCacheModel.longFrom = getLongFrom();
 
-		String LongFrom = ocEncCacheModel.LongFrom;
+		String longFrom = ocEncCacheModel.longFrom;
 
-		if ((LongFrom != null) && (LongFrom.length() == 0)) {
-			ocEncCacheModel.LongFrom = null;
+		if ((longFrom != null) && (longFrom.length() == 0)) {
+			ocEncCacheModel.longFrom = null;
 		}
 
-		ocEncCacheModel.LatFrom = getLatFrom();
+		ocEncCacheModel.latFrom = getLatFrom();
 
-		String LatFrom = ocEncCacheModel.LatFrom;
+		String latFrom = ocEncCacheModel.latFrom;
 
-		if ((LatFrom != null) && (LatFrom.length() == 0)) {
-			ocEncCacheModel.LatFrom = null;
+		if ((latFrom != null) && (latFrom.length() == 0)) {
+			ocEncCacheModel.latFrom = null;
 		}
 
-		ocEncCacheModel.LatTo = getLatTo();
+		ocEncCacheModel.latTo = getLatTo();
 
-		String LatTo = ocEncCacheModel.LatTo;
+		String latTo = ocEncCacheModel.latTo;
 
-		if ((LatTo != null) && (LatTo.length() == 0)) {
-			ocEncCacheModel.LatTo = null;
+		if ((latTo != null) && (latTo.length() == 0)) {
+			ocEncCacheModel.latTo = null;
 		}
 
-		ocEncCacheModel.LongTo = getLongTo();
+		ocEncCacheModel.longTo = getLongTo();
 
-		String LongTo = ocEncCacheModel.LongTo;
+		String longTo = ocEncCacheModel.longTo;
 
-		if ((LongTo != null) && (LongTo.length() == 0)) {
-			ocEncCacheModel.LongTo = null;
+		if ((longTo != null) && (longTo.length() == 0)) {
+			ocEncCacheModel.longTo = null;
 		}
 
 		ocEncCacheModel.status = getStatus();
@@ -1056,18 +1056,16 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 	private Date _modifiedDate;
 	private boolean _setModifiedDate;
 	private String _category;
-	private String _EncNum;
+	private String _encNum;
 	private String _chartNum;
 	private String _name;
 	private String _scale;
-	private Date _Dpub;
-
-	private String _ENC;
-
-	private String _LongFrom;
-	private String _LatFrom;
-	private String _LatTo;
-	private String _LongTo;
+	private Date _dpub;
+	private String _enc;
+	private String _longFrom;
+	private String _latFrom;
+	private String _latTo;
+	private String _longTo;
 	private String _status;
 
 	public <T> T getColumnValue(String columnName) {
@@ -1106,16 +1104,16 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 		_columnOriginalValues.put("createDate", _createDate);
 		_columnOriginalValues.put("modifiedDate", _modifiedDate);
 		_columnOriginalValues.put("category", _category);
-		_columnOriginalValues.put("EncNum", _EncNum);
+		_columnOriginalValues.put("encNum", _encNum);
 		_columnOriginalValues.put("chartNum", _chartNum);
 		_columnOriginalValues.put("name", _name);
 		_columnOriginalValues.put("scale", _scale);
-		_columnOriginalValues.put("Dpub", _Dpub);
-		_columnOriginalValues.put("ENC", _ENC);
-		_columnOriginalValues.put("LongFrom", _LongFrom);
-		_columnOriginalValues.put("LatFrom", _LatFrom);
-		_columnOriginalValues.put("LatTo", _LatTo);
-		_columnOriginalValues.put("LongTo", _LongTo);
+		_columnOriginalValues.put("dpub", _dpub);
+		_columnOriginalValues.put("enc", _enc);
+		_columnOriginalValues.put("longFrom", _longFrom);
+		_columnOriginalValues.put("latFrom", _latFrom);
+		_columnOriginalValues.put("latTo", _latTo);
+		_columnOriginalValues.put("longTo", _longTo);
 		_columnOriginalValues.put("status", _status);
 	}
 
@@ -1146,7 +1144,7 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 
 		columnBitmasks.put("category", 128L);
 
-		columnBitmasks.put("EncNum", 256L);
+		columnBitmasks.put("encNum", 256L);
 
 		columnBitmasks.put("chartNum", 512L);
 
@@ -1154,17 +1152,17 @@ public class OcEncModelImpl extends BaseModelImpl<OcEnc> implements OcEncModel {
 
 		columnBitmasks.put("scale", 2048L);
 
-		columnBitmasks.put("Dpub", 4096L);
+		columnBitmasks.put("dpub", 4096L);
 
-		columnBitmasks.put("ENC", 8192L);
+		columnBitmasks.put("enc", 8192L);
 
-		columnBitmasks.put("LongFrom", 16384L);
+		columnBitmasks.put("longFrom", 16384L);
 
-		columnBitmasks.put("LatFrom", 32768L);
+		columnBitmasks.put("latFrom", 32768L);
 
-		columnBitmasks.put("LatTo", 65536L);
+		columnBitmasks.put("latTo", 65536L);
 
-		columnBitmasks.put("LongTo", 131072L);
+		columnBitmasks.put("longTo", 131072L);
 
 		columnBitmasks.put("status", 262144L);
 
