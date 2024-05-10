@@ -1,20 +1,63 @@
 @font-face {
-    font-family: "OpenSans";
-    src: local("Inter"), url("../assets/fonts/OpenSans-Bold.ttf") format("ttf"),
-      url("../assets/fonts/OpenSans-Bold.ttf") format("ttf");
-    font-style: normal;
-    font-display: swap;
+	font-family: "OpenSans";
+	src: local("Inter"), url("../assets/fonts/OpenSans-Bold.ttf") format("ttf"),
+		url("../assets/fonts/OpenSans-Bold.ttf") format("ttf");
+	font-style: normal;
+	font-display: swap;
 }
 
-body{
-	font-family: var(--font-family-base);		
-	overflow-x:hidden;
-	a:active, a:focus, a:focus-visible, a:visited {
+body {
+	font-family: var(--font-family-base);
+	overflow-x: hidden;
+
+	a:active,
+	a:focus,
+	a:focus-visible,
+	a:visited {
 		outline: none;
-		text-decoration:none;
+		text-decoration: none;
 	}
 }
-.signed-in.private-page{
-	overflow-x:hidden;
+
+.signed-in.private-page {
+	overflow-x: hidden !important;
 
 }
+
+// form css
+
+ input[type="text"],
+ input[type="number"],
+ input[type="date"], select {
+	padding: 8px 9px 8px 9px;
+    border-radius: 3px ;
+    border: 1px solid #002E72;
+	width: 100%;
+	margin-bottom: 15px;
+}
+label{
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 24px;
+	color: #002E72;
+	
+	width: 100%;
+}
+
+.btn .btn-primary{
+	width: 400px;
+    padding: 10px 30px 10px 30px;
+    border-radius: 5px;
+	background-color: #002E72;
+	color: #fff;
+}
+.btn .btn-primary:hover{
+	width: 400px;
+    padding: 10px 30px 10px 30px;
+    border-radius: 5px;
+	background-color: #FEA802;
+	color: #fff;
+}
+
+
+// end form css
