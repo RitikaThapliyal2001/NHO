@@ -71,7 +71,7 @@
                 
             </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="chartData();">
+        <button type="button" class="btn btn-primary sub" onclick="chartData();">
 				save
 			</button>
 </div>
