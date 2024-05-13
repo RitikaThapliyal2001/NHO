@@ -1,9 +1,24 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <%@ include file="/init.jsp" %>
+
+<style>
+.indiaWinsNavTexDataform .form-group .input-group.latlonginput input{
+ width:50%;
+}
+.indiaWinsNavTexDataform .input_fields_wrap input{
+width:22% ;
+}
+.indiaWinsNavTexDataform .input_fields_wrap .input-group{
+gap:20px
+}
+
+
+
+</style>
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
 
-    <div class="INTM-Monthly-Data postbox">
+    <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
             <div id="navarea-from-table">
@@ -87,7 +102,7 @@
                     <div class="col-sm-6">
                         <div class="form-group form-float">
                             <label for="latitude" style="display: block;">Latitude</label>
-                            <div class="input-group">
+                            <div class="input-group latlonginput">
                                 <input name="lat_degree[]" type="number" id="latitute" required="" placeholder="Degree" fdprocessedid="1b0g1">
                                 <input name="lat_minute[]" type="text" id="latitude-minute" required="" placeholder="Minute" fdprocessedid="kv5e1">
                                 
@@ -97,14 +112,21 @@
                     <div class="col-sm-6">
                         <div class="form-group form-float longitudeTab">
                             <label for="longitude" style="display: block;">Longitude</label>
-                            <div class="input-group">
+                            <div class="input-group latlonginput">
                                 <input name="lng_degree[]" type="number" class="w-30" id="longitude" required="" placeholder="Degree" fdprocessedid="1jsjpq">
                                 <input name="lng_minute[]" type="text" class="w-30" id="longitude-minute" required="" placeholder="Minute" fdprocessedid="zz791">
-                                <span class="input-group-addon">
-                                    <span class="add_content_file" onclick="addInputFields()"><i class="fas fa-plus"></i></span>
-                                </span>
+                                
                             </div>
                         </div>
+                    </div>
+                    <div class="col-md-12">
+                    <div class="d-flex justify-content-end align-items-center">
+                    <button class="btn btn-primary mb-3" onclick="addInputFields()">Add more
+                    <span class="input-group-addon">
+                                    <span class="add_content_file" ><i class="fas fa-plus"></i></span>
+                                </span>
+                                </button>
+                    </div>
                     </div>
                     <div class="col-md-12 input_fields_wrap" id="inputrow">
                     
@@ -218,19 +240,22 @@
 	function addInputFields() {
 		  // Create a new row
 		  var newRow = document.createElement('div');
-		  newRow.className = 'input-group';
+		  newRow.classList.add('input-group', 'mb-3')
 
 		  // Create four input fields
 		  for (var i = 1; i <= 4; i++) {
 		    var input = document.createElement('input');
 		    input.type = 'text';
-		    input.placeholder = 'Input ' + i;
 		    newRow.appendChild(input);
 		  }
 
 		  // Create a remove button
+		  
 		  var removeButton = document.createElement('button');
-		  removeButton.textContent = 'Remove';
+		  removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
+		  var removeIcon =document.createElement('i');
+		  removeIcon.classList.add('fas','fa-times');
+		  removeButton.appendChild(removeIcon);
 		  removeButton.onclick = function() {
 		    newRow.remove(); // Remove the entire row when the remove button is clicked
 		  };
