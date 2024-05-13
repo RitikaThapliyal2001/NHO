@@ -65,6 +65,23 @@
 		</field>
 		<field name="status" type="String" />
 	</model>
+	<model name="com.nho.service.model.IndiaWinsNavtexAdd">
+		<field name="indiaWinsNavtexAddId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="latitude" type="String" />
+		<field name="latitudeMinute" type="String" />
+		<field name="latitudeAndLatitudeMin" type="String" />
+		<field name="longitude" type="String" />
+		<field name="longitudeMinute" type="String" />
+		<field name="longitudeAndLongitudeMinute" type="String" />
+		<field name="counter" type="String" />
+		<field name="indiaWinsNavtexId" type="long" />
+	</model>
 	<model name="com.nho.service.model.IndiaWinsTAndPNotices">
 		<field name="indiaWinsTAndPNoticesId" type="long" />
 		<field name="groupId" type="long" />

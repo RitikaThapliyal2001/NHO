@@ -17,6 +17,7 @@ gap:20px
 
 </style>
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
+<portlet:resourceURL var ="indiaWinsNavTexDataofMultipleFieldUrl" id="/india/wins/nav/tex/data/of/mul/field"></portlet:resourceURL>
 
     <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
         <div id="hb_navarea_form_meta_box" class="postbox ">
@@ -178,11 +179,12 @@ gap:20px
                             </select>
                         </div>
                     </div>
+                     <input id="navTexFormCounter" type="hidden" name="navTexFormCounter" value="1">
             </div>
             </div>
         </div>
     </div>
-      <input type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="button-primary" name="submit" fdprocessedid="9osca">
+      <input type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();indiaWinsNavTexDataofMultipleField();" class="button-primary" name="submit" fdprocessedid="9osca">
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
@@ -190,7 +192,6 @@ gap:20px
             selector: '#myTextarea',
             branding: false
         });
-     
         
 	function indiaWinsNavTexData() {
 		feature = $("input[name='feature']:checked").val();
@@ -237,20 +238,79 @@ gap:20px
 				});
 	}
 	
+	function indiaWinsNavTexDataofMultipleField() {
+		var addedFieldValues = [];
+		  counterForLatitide=1;
+		  if(navTexFormCounter==2){
+			  counterForLatitide=counterForLatitide+4;
+		  }else  if(navTexFormCounter==3){
+			  counterForLatitide=counterForLatitide+8;
+		  }else  if(navTexFormCounter==4){
+			  counterForLatitide=counterForLatitide+12;
+		  }else  if(navTexFormCounter==5){
+			  counterForLatitide=counterForLatitide+16;
+		  }else  if(navTexFormCounter==6){
+			  counterForLatitide=counterForLatitide+20;
+		  }
+		navTexFormCounter = $("#navTexFormCounter").val();
+		console.log(navTexFormCounter);
+		latitute = $("#latitute").val();
+		console.log(latitute);
+		latitudeMinute = $("#latitude-minute").val();
+		longitude = $("#longitude").val();
+		longitudeMinute = $("#longitude-minute").val();
+		var data = []; // Initialize an empty array to store latitude and longitude data
+		for ( var i = 1; i <=counterForLatitide; i++) {
+			var vaiuesOfAddedField=$("#addFormField"+i).val();
+			addedFieldValues.push(vaiuesOfAddedField);
+			console.log("addedFieldValues------"+addedFieldValues);
+		}		
+		var valueOfData=addedFieldValues.toString();
+		console.log("addedFieldValues------"+addedFieldValues);
+			$.ajax({
+						type : "POST",
+						url : "${indiaWinsNavTexDataofMultipleFieldUrl}",
+						data : {
+							"<portlet:namespace/>latitute" : latitute,
+							"<portlet:namespace/>latitudeMinute" : latitudeMinute,
+							"<portlet:namespace/>longitude" : longitude,
+							"<portlet:namespace/>longitudeMinute" : longitudeMinute,
+							"<portlet:namespace/>valueOfData" : valueOfData,
+							"<portlet:namespace/>counter": navTexFormCounter,
+						},
+						success : function(data) {
+						},
+					});
+		
+	}
+	
 	function addInputFields() {
-		  // Create a new row
+     	  /*counter value for save*/
+		  navTexFormCounter=$("#navTexFormCounter").val();
+     	  counterForLatitide=1;
+		  if(navTexFormCounter==2){
+			  counterForLatitide=counterForLatitide+4;
+		  }else  if(navTexFormCounter==3){
+			  counterForLatitide=counterForLatitide+8;
+		  }else  if(navTexFormCounter==4){
+			  counterForLatitide=counterForLatitide+12;
+		  }else  if(navTexFormCounter==5){
+			  counterForLatitide=counterForLatitide+16;
+		  }else  if(navTexFormCounter==6){
+			  counterForLatitide=counterForLatitide+20;
+		  }
+		// Create a new row
 		  var newRow = document.createElement('div');
 		  newRow.classList.add('input-group', 'mb-3')
-
 		  // Create four input fields
 		  for (var i = 1; i <= 4; i++) {
 		    var input = document.createElement('input');
 		    input.type = 'text';
+		    input.id = 'addFormField'+counterForLatitide;
 		    newRow.appendChild(input);
+		    counterForLatitide++;
 		  }
-
 		  // Create a remove button
-		  
 		  var removeButton = document.createElement('button');
 		  removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
 		  var removeIcon =document.createElement('i');
@@ -259,6 +319,9 @@ gap:20px
 		  removeButton.onclick = function() {
 		    newRow.remove(); // Remove the entire row when the remove button is clicked
 		  };
+		  //increaing value of counter	
+		  navTexFormCounter++;
+		  $("#navTexFormCounter").val(navTexFormCounter); 
 
 		  // Append the remove button to the row
 		  newRow.appendChild(removeButton);
@@ -266,7 +329,5 @@ gap:20px
 		  // Append the row to the container
 		  document.getElementById('inputrow').appendChild(newRow);
 		}
-
-
 	
-				</script>
+</script>

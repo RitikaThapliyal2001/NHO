@@ -36,6 +36,7 @@ import com.nho.service.model.IndiaWinsNavtex;
 import com.nho.service.service.IndiaWinsNavtexLocalService;
 import com.nho.service.service.IndiaWinsNavtexLocalServiceUtil;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
+import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
 import com.nho.service.service.persistence.IndiaWinsTAndPNoticesPersistence;
 import com.nho.service.service.persistence.IntmChartIntPersistence;
@@ -458,6 +459,9 @@ public abstract class IndiaWinsNavtexLocalServiceBaseImpl
 
 	@Reference
 	protected IndiaWinsNavtexPersistence indiaWinsNavtexPersistence;
+
+	@Reference
+	protected IndiaWinsNavtexAddPersistence indiaWinsNavtexAddPersistence;
 
 	@Reference
 	protected IndiaWinsTAndPNoticesPersistence indiaWinsTAndPNoticesPersistence;

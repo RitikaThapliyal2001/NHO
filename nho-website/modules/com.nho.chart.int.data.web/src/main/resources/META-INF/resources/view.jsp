@@ -192,15 +192,17 @@
                 </table>
                 </div>
         </div>
-        <input type="submit" value="Save" id="submit" class="button-primary" name="submit" fdprocessedid="9osca">
+        <input type="submit" value="Save" id="submit" onClick="chartIntData();" class="button-primary" name="submit" fdprocessedid="9osca">
     </form>
 </div>
 <script>
 function chartIntData(){
-	chartNum= $("#ChartNo").val();
-	intNum= $("#INT").val();
-	editionTitle= $("#Folio").val();
-	publishedOn= $("#name").val();
+	debugger;
+	chartNum= $("#chart_no").val();
+	intNum= $("#int_no").val();
+	editionTitle= $("#edition").val();
+	publishedOn= $("#edate").val();
+	status=$("#status").val();
 	 $.ajax({
 	   type: "POST",
 	   url: "${chartIntDataUrl}",
@@ -209,8 +211,9 @@ function chartIntData(){
 		   "<portlet:namespace/>intNum": intNum,
 		   "<portlet:namespace/>editionTitle": editionTitle,
 		   "<portlet:namespace/>publishedOn": publishedOn,
+		   "<portlet:namespace/>status": status,
 	   },
 	   success: function (data) {
-	 });
-}}
+	    },});
+}
 </script>
