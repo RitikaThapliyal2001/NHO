@@ -21,6 +21,7 @@ import com.nho.service.model.NauticalPublication;
 import com.nho.service.service.NauticalPublicationService;
 import com.nho.service.service.NauticalPublicationServiceUtil;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
+import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
 import com.nho.service.service.persistence.IndiaWinsTAndPNoticesPersistence;
 import com.nho.service.service.persistence.IntmChartIntPersistence;
@@ -122,6 +123,9 @@ public abstract class NauticalPublicationServiceBaseImpl
 
 	@Reference
 	protected IndiaWinsNavtexPersistence indiaWinsNavtexPersistence;
+
+	@Reference
+	protected IndiaWinsNavtexAddPersistence indiaWinsNavtexAddPersistence;
 
 	@Reference
 	protected IndiaWinsTAndPNoticesPersistence indiaWinsTAndPNoticesPersistence;

@@ -50,6 +50,7 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		try {
 			navTexData = IndiaWinsNavtexLocalServiceUtil.createIndiaWinsNavtex(CounterLocalServiceUtil.increment());
 		} catch (Exception e) {
+			e.printStackTrace();
 		}
 		navTexData.setFeature(feature);
 		navTexData.setTypeOfNavTex(navtexType);

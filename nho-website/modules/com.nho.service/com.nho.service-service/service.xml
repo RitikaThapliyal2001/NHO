@@ -215,6 +215,42 @@
 		<column name="message" type="String"></column>
 		<column name="status" type="String"></column>
 	</entity>
+
+
+	<entity name="IndiaWinsNavtexAdd" local-service="true"
+		table="nho_india_wins_navtex_Add">
+
+
+
+		<!-- PK fields -->
+
+		<column name="indiaWinsNavtexAddId" primary="true"
+			type="long">
+		</column>
+
+		<!-- Group instance -->
+
+		<column name="groupId" type="long"></column>
+
+		<!-- Audit fields -->
+
+		<column name="companyId" type="long"></column>
+		<column name="userId" type="long"></column>
+		<column name="userName" type="String"></column>
+		<column name="createDate" type="Date"></column>
+		<column name="modifiedDate" type="Date"></column>
+		
+		<!-- other fields -->
+		<column name="latitude" type="String"></column>
+		<column name="latitudeMinute" type="String"></column>
+		<column name="latitudeAndLatitudeMin" type="String"></column>
+		<column name="longitude" type="String"></column>
+		<column name="longitudeMinute" type="String"></column>
+		<column name="longitudeAndLongitudeMinute" type="String"></column>
+		<column name="counter" type="String"></column>
+		<column name="indiaWinsNavtexId" type="long"></column>
+	</entity>
+
 	<entity name="IndiaWinsNavarea" local-service="true"
 		table="nho_India_wins_navarea">
 

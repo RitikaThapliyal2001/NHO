@@ -95,6 +95,24 @@ create table nho_Intm_single_notice (
 	status VARCHAR(75) null
 );
 
+create table nho_india_wins_navtex_Add (
+	indiaWinsNavtexAddId LONG not null primary key,
+	groupId LONG,
+	companyId LONG,
+	userId LONG,
+	userName VARCHAR(75) null,
+	createDate DATE null,
+	modifiedDate DATE null,
+	latitude VARCHAR(75) null,
+	latitudeMinute VARCHAR(75) null,
+	latitudeAndLatitudeMin VARCHAR(75) null,
+	longitude VARCHAR(75) null,
+	longitudeMinute VARCHAR(75) null,
+	longitudeAndLongitudeMinute VARCHAR(75) null,
+	counter VARCHAR(75) null,
+	indiaWinsNavtexId LONG
+);
+
 create table nho_india_wins_t_and_p_notice (
 	indiaWinsTAndPNoticesId LONG not null primary key,
 	groupId LONG,

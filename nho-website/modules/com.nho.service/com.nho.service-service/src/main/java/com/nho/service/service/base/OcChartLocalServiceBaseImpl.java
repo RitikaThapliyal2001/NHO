@@ -36,6 +36,7 @@ import com.nho.service.model.OcChart;
 import com.nho.service.service.OcChartLocalService;
 import com.nho.service.service.OcChartLocalServiceUtil;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
+import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
 import com.nho.service.service.persistence.IndiaWinsTAndPNoticesPersistence;
 import com.nho.service.service.persistence.IntmChartIntPersistence;
@@ -444,6 +445,9 @@ public abstract class OcChartLocalServiceBaseImpl
 
 	@Reference
 	protected IndiaWinsNavtexPersistence indiaWinsNavtexPersistence;
+
+	@Reference
+	protected IndiaWinsNavtexAddPersistence indiaWinsNavtexAddPersistence;
 
 	@Reference
 	protected IndiaWinsTAndPNoticesPersistence indiaWinsTAndPNoticesPersistence;
