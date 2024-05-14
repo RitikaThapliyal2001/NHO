@@ -38,9 +38,14 @@ gap:20px
 
                             <input type="radio" id="arc" name="feature" value="arc"><label for="arc">ARC</label>
 
-                            <input id="radius" name="radius" type="text" style="width:40%;float:right;display:none;" value="" class="code" placeholder="Radius">
                         </div>
                     </div>
+              <div class="col-md-6 hide radius">
+				<div class="form-group">
+					<p class="tab-form-main-heading">radius</p>
+					<input type="text" class="form-control" id="radius" value="" placeholder=""/>	
+				</div>
+			 </div>
                     <div class="col-sm-6">
                         <label for="types">Type</label>
                         <div class="form-group form-float">
@@ -209,14 +214,13 @@ gap:20px
 		saveAsNavtex = $("#navarea_as_navtex").val();
 		message = $("#message").val();
 		status = $("#status").val();
-		radius = $("radius").val();
+		radius = $("#radius").val();
 		$
 				.ajax({
 					type : "POST",
 					url : "${indiaWinsNavTexDataUrl}",
 					data : {
 						"<portlet:namespace/>feature" : feature,
-						"<portlet:namespace/>radius" : radius,
 						"<portlet:namespace/>navtexType" : navtexType,
 						"<portlet:namespace/>dateOfCreation" : dateOfCreation,
 						"<portlet:namespace/>dtg" : dtg,
@@ -231,6 +235,7 @@ gap:20px
 						"<portlet:namespace/>saveAsNavtex" : saveAsNavtex,
 						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>status" : status,
+						"<portlet:namespace/>radius" : radius,
 
 					},
 					success : function(data) {
@@ -329,5 +334,14 @@ gap:20px
 		  // Append the row to the container
 		  document.getElementById('inputrow').appendChild(newRow);
 		}
+	
+     /*for showing radius field in click of circle and arc*/
+	$("input[name='feature']").change(function() {
+		   if($(this).val() == "circle" || $(this).val() == "arc" ){
+		      $(".radius").removeClass("hide");
+		   }else{
+			   $(".radius").addClass("hide");
+		   }
+		});
 	
 </script>
