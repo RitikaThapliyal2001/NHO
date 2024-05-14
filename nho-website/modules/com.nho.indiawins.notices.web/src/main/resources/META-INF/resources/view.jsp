@@ -1,152 +1,40 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsTAndPNoticesDataUrl" id="/india/wins/t/and/p/notices/data"></portlet:resourceURL>
-<title>INTM Monthly Data Form</title>
+
 <style>
-    /* Form rows */
-.row {
-    margin-bottom: 20px;
-    display: flex;
-    justify-content: space-between;
+.indiaWinsNotice .form-group .input-group.latlonginput input{
+ width:50%;
 }
-
-.col-sm-6 {
-    width: calc(50% - 10px);
+.indiaWinsNotice .input_fields_wrap input{
+width:22% ;
 }
-
-#coordinates .form-group{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+.indiaWinsNotice .input_fields_wrap .input-group{
+gap:20px
 }
-
-/* Form inputs */
-input[type="text"],
-input[type="number"],
-select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-sizing: border-box;
-    margin-top: 5px;
-}
-
-input[type="radio"],
-input[type="checkbox"] {
-    margin-right: 5px;
-    border: 1px solid #7e8993;
-    border-radius: 4px;
-    background: #fff;
-    color: #555;
-    clear: none;
-    cursor: pointer;
-    display: inline-block;
-    line-height: 0;
-    height: 1rem;
-    margin: -.25rem .25rem 0 0;
-    outline: 0;
-    padding: 0!important;
-    text-align: center;
-    vertical-align: middle;
-    width: 1rem;
-    min-width: 1rem;
-}
-
-/* Submit button */
-input[type="submit"] {
-    background-color: #4CAF50;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-input[type="submit"]:hover {
-    background-color: #45a049;
-}
-.postbox {
-    position: relative;
-    min-width: 255px;
-    border: 1px solid #ccd0d4;
-    box-shadow: 0 1px 1px rgba(0,0,0,.04);
-    background: #fff
-}
-
-#trackback_url {
-    width: 99%
-}
-
-#normal-sortables .postbox .submit {
-    background: transparent none;
-    border: 0 none;
-    float: right;
-    padding: 0 12px;
-    margin: 0
-}
-
-.category-add input[type=text],.category-add select {
-    width: 100%;
-    max-width: 260px;
-    vertical-align: baseline
-}
-.wpbody-content{
-    padding-bottom: 65px;
-    float: left;
-    width: 100%;
-    overflow: visible !important;
-}
-.postbox .inside {
-    padding: 0 12px 12px;
-    line-height: 1.4;
-    font-size: 13px
-}
-
-.stuffbox .inside {
-    padding: 0;
-    line-height: 1.4;
-    font-size: 13px;
-    margin-top: 0
-}
-
-.postbox .inside {
-    margin: 11px 0;
-    position: relative;
-}
-input[type="date"] {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-sizing: border-box;
-    margin-top: 5px;
-    background-repeat: no-repeat;
-    appearance: none;
-}
-.input-group-addon {
+.indiaWinsNotice .radioGroup{
     display: flex;
     align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+}
+.indiaWinsNotice .radioGroup label{
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
-.add_content_file {
-    cursor: pointer;
-}
-.INTM-Monthly-Data{
-    margin: 0 auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
+
 
 </style>
-    <div class="INTM-Monthly-Data postbox">
+    <div class="INTM-Monthly-Data postbox indiaWinsNotice">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
             <div id="navarea-from-table">
                 <div class="row clearfix">
                     <div class="col-sm-6">
                         <label for="feature">Feature</label>
-                        <div class="form-group form-float">
+                        <div class="form-group form-float radioGroup">
                             <input type="radio" id="misc" name="feature" value="misc">
                             <label for="misc">Misc</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -223,28 +111,35 @@ input[type="date"] {
                     <div class="col-sm-6">
                         <div class="form-group form-float">
                             <label for="latitude" style="display: block;">Latitude</label>
-                            <div class="input-group">
+                            <div class="input-group latlonginput">
                                 <input name="lat_degree[]" type="number" id="latitute" required="" placeholder="Degree" fdprocessedid="1b0g1">
                                 <input name="lat_minute[]" type="text" id="latitude-minute" required="" placeholder="Minute" fdprocessedid="kv5e1">
-                                <span class="input-group-addon">
-                                    <span class="add_content_file"><i class="fas fa-plus"></i></span>
-                                </span>
+                                
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="form-group form-float longitudeTab">
                             <label for="longitude" style="display: block;">Longitude</label>
-                            <div class="input-group">
+                            <div class="input-group latlonginput">
                                 <input name="lng_degree[]" type="number" id="longitude" required="" placeholder="Degree" fdprocessedid="1jsjpq">
                                 <input name="lng_minute[]" type="text" id="longitude-minute" required="" placeholder="Minute" fdprocessedid="zz791">
-                                <span class="input-group-addon">
-                                    <span class="add_content_file"><i class="fas fa-plus"></i></span>
-                                </span>
+                                
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12 input_fields_wrap"></div>
+                    <div class="col-md-12">
+                    <div class="d-flex justify-content-end align-items-center">
+                    <button class="btn btn-primary mb-3" onclick="addInputFields()">Add more
+                    <span class="input-group-addon">
+                                    <span class="add_content_file" ><i class="fas fa-plus"></i></span>
+                                </span>
+                                </button>
+                    </div>
+                    </div>
+                    <div class="col-md-12 input_fields_wrap" id="inputrow">
+                    
+                    </div>
                 </div>
 
                     <div class="row clearfix">
@@ -291,7 +186,7 @@ input[type="date"] {
                             </select>
                         </div>
                     </div>
-                <input type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData();" class="button-primary" name="submit" fdprocessedid="9osca">
+                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData();" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
             </div>
             </div>
         </div>
@@ -361,4 +256,36 @@ input[type="date"] {
    					},
    				});
    	}
+       
+       
+       function addInputFields() {
+ 		  // Create a new row
+ 		  var newRow = document.createElement('div');
+ 		  newRow.classList.add('input-group', 'mb-3')
+
+ 		  // Create four input fields
+ 		  for (var i = 1; i <= 4; i++) {
+ 		    var input = document.createElement('input');
+ 		    input.type = 'text';
+ 		    newRow.appendChild(input);
+ 		  }
+
+ 		  // Create a remove button
+ 		  
+ 		  var removeButton = document.createElement('button');
+ 		  removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
+ 		  var removeIcon =document.createElement('i');
+ 		  removeIcon.classList.add('fas','fa-times');
+ 		  removeButton.appendChild(removeIcon);
+ 		  removeButton.onclick = function() {
+ 		    newRow.remove(); // Remove the entire row when the remove button is clicked
+ 		  };
+
+ 		  // Append the remove button to the row
+ 		  newRow.appendChild(removeButton);
+
+ 		  // Append the row to the container
+ 		  document.getElementById('inputrow').appendChild(newRow);
+ 		}
+
         </script>
