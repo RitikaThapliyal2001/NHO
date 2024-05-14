@@ -107,8 +107,8 @@ public class IndiaWinsNavTexDataofMultipleFieldResourceCommand implements MVCRes
 			locDataCounter++;
 		}
 		_log.info("JSON ARRAY--" + locDataArray.toString());
-		navTexDataOfMultiple.setCounter(locDataArray.toString());
-		IndiaWinsNavtexAddLocalServiceUtil.updateIndiaWinsNavtexAdd(navTexDataOfMultiple);
+//		navTexDataOfMultiple.setCounter(locDataArray.toString());
+//		IndiaWinsNavtexAddLocalServiceUtil.updateIndiaWinsNavtexAdd(navTexDataOfMultiple);
 		_log.info("IndiaWins NavTex multiple data of Resource Command ended with the updated values");
 		return false;
 	}

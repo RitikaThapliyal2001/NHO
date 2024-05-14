@@ -45,6 +45,7 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		String saveAsNavtex = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "saveAsNavtex"));
 		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
+		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
 
 		IndiaWinsNavtex navTexData = null;
 		try {
@@ -73,6 +74,7 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		navTexData.setSaveAsNavtex(saveAsNavtex);
 		navTexData.setMessage(message);
 		navTexData.setStatus(status);
+		navTexData.setRadius(radius);
 		IndiaWinsNavtexLocalServiceUtil.updateIndiaWinsNavtex(navTexData);
 		_log.info("IndiaWins NavTex Resource Command ended with the updated values");
 		return false;
