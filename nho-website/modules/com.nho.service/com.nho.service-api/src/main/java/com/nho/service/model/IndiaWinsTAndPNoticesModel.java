@@ -430,6 +430,21 @@ public interface IndiaWinsTAndPNoticesModel
 	 */
 	public void setStatus(String status);
 
+	/**
+	 * Returns the coordinates of this india wins t and p notices.
+	 *
+	 * @return the coordinates of this india wins t and p notices
+	 */
+	@AutoEscape
+	public String getCoordinates();
+
+	/**
+	 * Sets the coordinates of this india wins t and p notices.
+	 *
+	 * @param coordinates the coordinates of this india wins t and p notices
+	 */
+	public void setCoordinates(String coordinates);
+
 	@Override
 	public IndiaWinsTAndPNotices cloneWithOriginalValues();
 

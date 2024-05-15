@@ -78,6 +78,9 @@ public class IndiaWinsNavtexTable extends BaseTable<IndiaWinsNavtexTable> {
 		"message", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavtexTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavtexTable, String> coordinates =
+		createColumn(
+			"coordinates", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private IndiaWinsNavtexTable() {
 		super("nho_India_wins_navtex", IndiaWinsNavtexTable::new);

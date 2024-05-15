@@ -96,6 +96,9 @@ public class IndiaWinsTAndPNoticesTable
 	public final Column<IndiaWinsTAndPNoticesTable, String> status =
 		createColumn(
 			"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, String> coordinates =
+		createColumn(
+			"coordinates", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private IndiaWinsTAndPNoticesTable() {
 		super("nho_india_wins_t_and_p_notice", IndiaWinsTAndPNoticesTable::new);

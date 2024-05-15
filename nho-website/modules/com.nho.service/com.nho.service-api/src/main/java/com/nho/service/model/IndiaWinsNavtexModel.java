@@ -415,6 +415,21 @@ public interface IndiaWinsNavtexModel
 	 */
 	public void setStatus(String status);
 
+	/**
+	 * Returns the coordinates of this india wins navtex.
+	 *
+	 * @return the coordinates of this india wins navtex
+	 */
+	@AutoEscape
+	public String getCoordinates();
+
+	/**
+	 * Sets the coordinates of this india wins navtex.
+	 *
+	 * @param coordinates the coordinates of this india wins navtex
+	 */
+	public void setCoordinates(String coordinates);
+
 	@Override
 	public IndiaWinsNavtex cloneWithOriginalValues();
 

@@ -415,6 +415,21 @@ public interface IndiaWinsNavareaModel
 	 */
 	public void setStatus(String status);
 
+	/**
+	 * Returns the coordinates of this india wins navarea.
+	 *
+	 * @return the coordinates of this india wins navarea
+	 */
+	@AutoEscape
+	public String getCoordinates();
+
+	/**
+	 * Sets the coordinates of this india wins navarea.
+	 *
+	 * @param coordinates the coordinates of this india wins navarea
+	 */
+	public void setCoordinates(String coordinates);
+
 	@Override
 	public IndiaWinsNavarea cloneWithOriginalValues();
 
