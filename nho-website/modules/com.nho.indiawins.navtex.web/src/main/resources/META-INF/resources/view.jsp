@@ -1,6 +1,7 @@
-
+ <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <%@ include file="/init.jsp" %>
+
 
 <style>
 .indiaWinsNavTexDataform .form-group .input-group.latlonginput input{
@@ -10,10 +11,12 @@
 width:22% ;
 }
 .indiaWinsNavTexDataform .input_fields_wrap .input-group{
-gap:20px
+gap:15px
 }
 
-
+.ck.ck-powered-by{
+display:none;
+}
 
 </style>
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
@@ -171,8 +174,8 @@ gap:20px
                     </div>
                     <div class="col-md-12">
 							<div class="form-group">
-								<p class="tab-form-main-heading">Message</p>
-								<textarea rows="3" class="form-control" id="message" maxlength="255"  placeholder="" style="border-radius: 5px; width: 100%"></textarea>
+								<label for="message">Message</label>
+								<div id="message"></div>
 							</div>
 					</div>
                     <div class="col-sm-12">
@@ -189,7 +192,10 @@ gap:20px
             </div>
         </div>
     </div>
-      <input type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();indiaWinsNavTexDataofMultipleField();" class="button-primary" name="submit" fdprocessedid="9osca">
+      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();indiaWinsNavTexDataofMultipleField();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
+   
+   
+   <%@ include file="/table.jsp" %>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
@@ -306,7 +312,7 @@ gap:20px
 		  }
 		// Create a new row
 		  var newRow = document.createElement('div');
-		  newRow.classList.add('input-group', 'mb-3')
+		  newRow.classList.add('input-group', 'mb-3');
 		  // Create four input fields
 		  for (var i = 1; i <= 4; i++) {
 		    var input = document.createElement('input');
@@ -344,4 +350,16 @@ gap:20px
 		   }
 		});
 	
+	
+	
+	
+	
+	
+	//editor script
+	
+	ClassicEditor
+            .create( document.querySelector( '#message' ) )
+            .catch( error => {
+                console.error( error );
+            } );
 </script>
