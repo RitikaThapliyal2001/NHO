@@ -1,3 +1,4 @@
+<script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsTAndPNoticesDataUrl" id="/india/wins/t/and/p/notices/data"></portlet:resourceURL>
@@ -10,7 +11,7 @@
 width:22% ;
 }
 .indiaWinsNotice .input_fields_wrap .input-group{
-gap:20px
+gap:15px
 }
 .indiaWinsNotice .radioGroup{
     display: flex;
@@ -24,7 +25,9 @@ gap:20px
     padding-bottom: 0;
 }
 
-
+.ck.ck-powered-by{
+display:none;
+}
 
 </style>
     <div class="INTM-Monthly-Data postbox indiaWinsNotice">
@@ -173,8 +176,8 @@ gap:20px
                         </div>
                     <div class="col-md-12">
 							<div class="form-group">
-								<p class="tab-form-main-heading">Message</p>
-								<textarea rows="3" class="form-control" id="message" maxlength="255"  placeholder="" style="border-radius: 5px; width: 100%"></textarea>
+								<label for="message">Message</label>
+								<div id="message"> </div>
 							</div>
 					</div>
                     <div class="col-sm-12">
@@ -288,4 +291,11 @@ gap:20px
  		  document.getElementById('inputrow').appendChild(newRow);
  		}
 
+       
+       
+       ClassicEditor
+       .create( document.querySelector( '#message' ) )
+       .catch( error => {
+           console.error( error );
+       } );
         </script>
