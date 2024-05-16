@@ -319,6 +319,14 @@ public class IndiaWinsTAndPNoticesLocalServiceWrapper
 			primaryKeyObj);
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IndiaWinsTAndPNotices>
+		getTandPNoticeData_byStatus(String status) {
+
+		return _indiaWinsTAndPNoticesLocalService.getTandPNoticeData_byStatus(
+			status);
+	}
+
 	/**
 	 * Updates the india wins t and p notices in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

@@ -203,6 +203,10 @@ public interface NauticalPublicationLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<NauticalPublication> getNaticalPublicationData_byStatus(
+		String status);
+
 	/**
 	 * Returns the nautical publication with the primary key.
 	 *

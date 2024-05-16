@@ -58,6 +58,7 @@ public class IndiaWinsTAndPNoticesWrapper
 		attributes.put("charts", getCharts());
 		attributes.put("saveAsNavtex", getSaveAsNavtex());
 		attributes.put("message", getMessage());
+		attributes.put("statusOfTAndPNotice", getStatusOfTAndPNotice());
 		attributes.put("status", getStatus());
 		attributes.put("coordinates", getCoordinates());
 
@@ -203,6 +204,13 @@ public class IndiaWinsTAndPNoticesWrapper
 
 		if (message != null) {
 			setMessage(message);
+		}
+
+		String statusOfTAndPNotice = (String)attributes.get(
+			"statusOfTAndPNotice");
+
+		if (statusOfTAndPNotice != null) {
+			setStatusOfTAndPNotice(statusOfTAndPNotice);
 		}
 
 		String status = (String)attributes.get("status");
@@ -451,6 +459,16 @@ public class IndiaWinsTAndPNoticesWrapper
 	@Override
 	public String getStatus() {
 		return model.getStatus();
+	}
+
+	/**
+	 * Returns the status of t and p notice of this india wins t and p notices.
+	 *
+	 * @return the status of t and p notice of this india wins t and p notices
+	 */
+	@Override
+	public String getStatusOfTAndPNotice() {
+		return model.getStatusOfTAndPNotice();
 	}
 
 	/**
@@ -726,6 +744,16 @@ public class IndiaWinsTAndPNoticesWrapper
 	@Override
 	public void setStatus(String status) {
 		model.setStatus(status);
+	}
+
+	/**
+	 * Sets the status of t and p notice of this india wins t and p notices.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice of this india wins t and p notices
+	 */
+	@Override
+	public void setStatusOfTAndPNotice(String statusOfTAndPNotice) {
+		model.setStatusOfTAndPNotice(statusOfTAndPNotice);
 	}
 
 	/**

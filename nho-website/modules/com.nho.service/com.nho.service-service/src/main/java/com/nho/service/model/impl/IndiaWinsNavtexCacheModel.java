@@ -54,7 +54,7 @@ public class IndiaWinsNavtexCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(49);
+		StringBundler sb = new StringBundler(51);
 
 		sb.append("{indiaWinsNavtexId=");
 		sb.append(indiaWinsNavtexId);
@@ -100,6 +100,8 @@ public class IndiaWinsNavtexCacheModel
 		sb.append(saveAsNavtex);
 		sb.append(", message=");
 		sb.append(message);
+		sb.append(", statusofNavtex=");
+		sb.append(statusofNavtex);
 		sb.append(", status=");
 		sb.append(status);
 		sb.append(", coordinates=");
@@ -244,6 +246,13 @@ public class IndiaWinsNavtexCacheModel
 			indiaWinsNavtexImpl.setMessage(message);
 		}
 
+		if (statusofNavtex == null) {
+			indiaWinsNavtexImpl.setStatusofNavtex("");
+		}
+		else {
+			indiaWinsNavtexImpl.setStatusofNavtex(statusofNavtex);
+		}
+
 		if (status == null) {
 			indiaWinsNavtexImpl.setStatus("");
 		}
@@ -290,6 +299,7 @@ public class IndiaWinsNavtexCacheModel
 		charts = objectInput.readUTF();
 		saveAsNavtex = objectInput.readUTF();
 		message = objectInput.readUTF();
+		statusofNavtex = objectInput.readUTF();
 		status = objectInput.readUTF();
 		coordinates = objectInput.readUTF();
 	}
@@ -414,6 +424,13 @@ public class IndiaWinsNavtexCacheModel
 			objectOutput.writeUTF(message);
 		}
 
+		if (statusofNavtex == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(statusofNavtex);
+		}
+
 		if (status == null) {
 			objectOutput.writeUTF("");
 		}
@@ -451,6 +468,7 @@ public class IndiaWinsNavtexCacheModel
 	public String charts;
 	public String saveAsNavtex;
 	public String message;
+	public String statusofNavtex;
 	public String status;
 	public String coordinates;
 

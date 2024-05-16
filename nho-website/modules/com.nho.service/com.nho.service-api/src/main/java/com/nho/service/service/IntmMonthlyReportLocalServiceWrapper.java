@@ -293,6 +293,14 @@ public class IntmMonthlyReportLocalServiceWrapper
 		return _intmMonthlyReportLocalService.getIntmMonthlyReportsCount();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IntmMonthlyReport>
+		getIntMonthlyReportData_byStatus(String status) {
+
+		return _intmMonthlyReportLocalService.getIntMonthlyReportData_byStatus(
+			status);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

@@ -13,10 +13,12 @@ import com.liferay.portal.kernel.util.Validator;
 import com.nho.indiawins.navarea.web.constants.IndiaWinsNavAreaPortletKeys;
 import com.nho.service.model.IndiaWinsNavarea;
 import com.nho.service.service.IndiaWinsNavareaLocalServiceUtil;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
@@ -71,19 +73,19 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 			}
 		}
 		int con = 1;
+		JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
 		for (double[] pair : pairs) {
-			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
 			if (con % 2 != 0) {
 				jsonObject.put("lat", (pair[0] + ", " + (pair.length > 1 ? pair[1] : "null")));
-				jsoArray.put(jsonObject);
 			} else {
 				jsonObject.put("long", (pair[0] + ", " + (pair.length > 1 ? pair[1] : "null")));
 				jsoArray.put(jsonObject);
+				jsonObject = JSONFactoryUtil.createJSONObject();
 			}
+
 			con++;
 		}
 		System.out.println("Json Array----" + jsoArray);
-
 		IndiaWinsNavarea navAreaData = null;
 		try {
 			navAreaData = IndiaWinsNavareaLocalServiceUtil.createIndiaWinsNavarea(CounterLocalServiceUtil.increment());

@@ -233,6 +233,10 @@ public interface IntmMonthlyReportLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getIntmMonthlyReportsCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IntmMonthlyReport> getIntMonthlyReportData_byStatus(
+		String status);
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

@@ -6,18 +6,19 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
-
+import com.nho.service.model.IntmMonthlyReport;
 import com.nho.service.service.base.IntmMonthlyReportLocalServiceBaseImpl;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
 /**
  * @author Brian Wing Shun Chan
  */
-@Component(
-	property = "model.class.name=com.nho.service.model.IntmMonthlyReport",
-	service = AopService.class
-)
-public class IntmMonthlyReportLocalServiceImpl
-	extends IntmMonthlyReportLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.nho.service.model.IntmMonthlyReport", service = AopService.class)
+public class IntmMonthlyReportLocalServiceImpl extends IntmMonthlyReportLocalServiceBaseImpl {
+	public List<IntmMonthlyReport> getIntMonthlyReportData_byStatus(String status) {
+		return intmMonthlyReportPersistence.findBygetIntMonthlyReportData_byStatus(status);
+	}
 }

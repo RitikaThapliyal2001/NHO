@@ -55,6 +55,7 @@ public class IndiaWinsNavtexWrapper
 		attributes.put("charts", getCharts());
 		attributes.put("saveAsNavtex", getSaveAsNavtex());
 		attributes.put("message", getMessage());
+		attributes.put("statusofNavtex", getStatusofNavtex());
 		attributes.put("status", getStatus());
 		attributes.put("coordinates", getCoordinates());
 
@@ -193,6 +194,12 @@ public class IndiaWinsNavtexWrapper
 
 		if (message != null) {
 			setMessage(message);
+		}
+
+		String statusofNavtex = (String)attributes.get("statusofNavtex");
+
+		if (statusofNavtex != null) {
+			setStatusofNavtex(statusofNavtex);
 		}
 
 		String status = (String)attributes.get("status");
@@ -431,6 +438,16 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public String getStatus() {
 		return model.getStatus();
+	}
+
+	/**
+	 * Returns the statusof navtex of this india wins navtex.
+	 *
+	 * @return the statusof navtex of this india wins navtex
+	 */
+	@Override
+	public String getStatusofNavtex() {
+		return model.getStatusofNavtex();
 	}
 
 	/**
@@ -696,6 +713,16 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public void setStatus(String status) {
 		model.setStatus(status);
+	}
+
+	/**
+	 * Sets the statusof navtex of this india wins navtex.
+	 *
+	 * @param statusofNavtex the statusof navtex of this india wins navtex
+	 */
+	@Override
+	public void setStatusofNavtex(String statusofNavtex) {
+		model.setStatusofNavtex(statusofNavtex);
 	}
 
 	/**

@@ -220,6 +220,12 @@ public class IndiaWinsNavtexLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static List<IndiaWinsNavtex> getIndiaWinNavtexData_byStatus(
+		String status) {
+
+		return getService().getIndiaWinNavtexData_byStatus(status);
+	}
+
 	/**
 	 * Returns the india wins navtex with the primary key.
 	 *

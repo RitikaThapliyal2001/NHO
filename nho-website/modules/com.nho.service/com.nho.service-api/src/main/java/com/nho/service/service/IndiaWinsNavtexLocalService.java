@@ -199,6 +199,9 @@ public interface IndiaWinsNavtexLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiaWinsNavtex> getIndiaWinNavtexData_byStatus(String status);
+
 	/**
 	 * Returns the india wins navtex with the primary key.
 	 *

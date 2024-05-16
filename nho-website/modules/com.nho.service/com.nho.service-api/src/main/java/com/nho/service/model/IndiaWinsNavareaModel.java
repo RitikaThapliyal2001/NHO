@@ -401,6 +401,21 @@ public interface IndiaWinsNavareaModel
 	public void setMessage(String message);
 
 	/**
+	 * Returns the status of navarea of this india wins navarea.
+	 *
+	 * @return the status of navarea of this india wins navarea
+	 */
+	@AutoEscape
+	public String getStatusOfNavarea();
+
+	/**
+	 * Sets the status of navarea of this india wins navarea.
+	 *
+	 * @param statusOfNavarea the status of navarea of this india wins navarea
+	 */
+	public void setStatusOfNavarea(String statusOfNavarea);
+
+	/**
 	 * Returns the status of this india wins navarea.
 	 *
 	 * @return the status of this india wins navarea

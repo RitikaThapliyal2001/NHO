@@ -79,6 +79,10 @@ public class IndiaWinsNavareaTable extends BaseTable<IndiaWinsNavareaTable> {
 			"saveAsNavtex", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> message = createColumn(
 		"message", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavareaTable, String> statusOfNavarea =
+		createColumn(
+			"statusOfNavarea", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> coordinates =

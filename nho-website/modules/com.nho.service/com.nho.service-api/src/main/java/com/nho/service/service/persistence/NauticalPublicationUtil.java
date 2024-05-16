@@ -115,6 +115,195 @@ public class NauticalPublicationUtil {
 	}
 
 	/**
+	 * Returns all the nautical publications where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the matching nautical publications
+	 */
+	public static List<NauticalPublication>
+		findBygetNaticalPublicationData_byStatus(String status) {
+
+		return getPersistence().findBygetNaticalPublicationData_byStatus(
+			status);
+	}
+
+	/**
+	 * Returns a range of all the nautical publications where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>NauticalPublicationModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of nautical publications
+	 * @param end the upper bound of the range of nautical publications (not inclusive)
+	 * @return the range of matching nautical publications
+	 */
+	public static List<NauticalPublication>
+		findBygetNaticalPublicationData_byStatus(
+			String status, int start, int end) {
+
+		return getPersistence().findBygetNaticalPublicationData_byStatus(
+			status, start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the nautical publications where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>NauticalPublicationModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of nautical publications
+	 * @param end the upper bound of the range of nautical publications (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching nautical publications
+	 */
+	public static List<NauticalPublication>
+		findBygetNaticalPublicationData_byStatus(
+			String status, int start, int end,
+			OrderByComparator<NauticalPublication> orderByComparator) {
+
+		return getPersistence().findBygetNaticalPublicationData_byStatus(
+			status, start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the nautical publications where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>NauticalPublicationModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of nautical publications
+	 * @param end the upper bound of the range of nautical publications (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching nautical publications
+	 */
+	public static List<NauticalPublication>
+		findBygetNaticalPublicationData_byStatus(
+			String status, int start, int end,
+			OrderByComparator<NauticalPublication> orderByComparator,
+			boolean useFinderCache) {
+
+		return getPersistence().findBygetNaticalPublicationData_byStatus(
+			status, start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Returns the first nautical publication in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching nautical publication
+	 * @throws NoSuchNauticalPublicationException if a matching nautical publication could not be found
+	 */
+	public static NauticalPublication
+			findBygetNaticalPublicationData_byStatus_First(
+				String status,
+				OrderByComparator<NauticalPublication> orderByComparator)
+		throws com.nho.service.exception.NoSuchNauticalPublicationException {
+
+		return getPersistence().findBygetNaticalPublicationData_byStatus_First(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the first nautical publication in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching nautical publication, or <code>null</code> if a matching nautical publication could not be found
+	 */
+	public static NauticalPublication
+		fetchBygetNaticalPublicationData_byStatus_First(
+			String status,
+			OrderByComparator<NauticalPublication> orderByComparator) {
+
+		return getPersistence().fetchBygetNaticalPublicationData_byStatus_First(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the last nautical publication in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching nautical publication
+	 * @throws NoSuchNauticalPublicationException if a matching nautical publication could not be found
+	 */
+	public static NauticalPublication
+			findBygetNaticalPublicationData_byStatus_Last(
+				String status,
+				OrderByComparator<NauticalPublication> orderByComparator)
+		throws com.nho.service.exception.NoSuchNauticalPublicationException {
+
+		return getPersistence().findBygetNaticalPublicationData_byStatus_Last(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the last nautical publication in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching nautical publication, or <code>null</code> if a matching nautical publication could not be found
+	 */
+	public static NauticalPublication
+		fetchBygetNaticalPublicationData_byStatus_Last(
+			String status,
+			OrderByComparator<NauticalPublication> orderByComparator) {
+
+		return getPersistence().fetchBygetNaticalPublicationData_byStatus_Last(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the nautical publications before and after the current nautical publication in the ordered set where status = &#63;.
+	 *
+	 * @param nauticalPublicationId the primary key of the current nautical publication
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next nautical publication
+	 * @throws NoSuchNauticalPublicationException if a nautical publication with the primary key could not be found
+	 */
+	public static NauticalPublication[]
+			findBygetNaticalPublicationData_byStatus_PrevAndNext(
+				long nauticalPublicationId, String status,
+				OrderByComparator<NauticalPublication> orderByComparator)
+		throws com.nho.service.exception.NoSuchNauticalPublicationException {
+
+		return getPersistence().
+			findBygetNaticalPublicationData_byStatus_PrevAndNext(
+				nauticalPublicationId, status, orderByComparator);
+	}
+
+	/**
+	 * Removes all the nautical publications where status = &#63; from the database.
+	 *
+	 * @param status the status
+	 */
+	public static void removeBygetNaticalPublicationData_byStatus(
+		String status) {
+
+		getPersistence().removeBygetNaticalPublicationData_byStatus(status);
+	}
+
+	/**
+	 * Returns the number of nautical publications where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the number of matching nautical publications
+	 */
+	public static int countBygetNaticalPublicationData_byStatus(String status) {
+		return getPersistence().countBygetNaticalPublicationData_byStatus(
+			status);
+	}
+
+	/**
 	 * Caches the nautical publication in the entity cache if it is enabled.
 	 *
 	 * @param nauticalPublication the nautical publication

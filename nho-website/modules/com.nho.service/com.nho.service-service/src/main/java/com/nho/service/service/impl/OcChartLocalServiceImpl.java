@@ -6,17 +6,20 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
-
+import com.nho.service.model.OcChart;
 import com.nho.service.service.base.OcChartLocalServiceBaseImpl;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
 /**
  * @author Brian Wing Shun Chan
  */
-@Component(
-	property = "model.class.name=com.nho.service.model.OcChart",
-	service = AopService.class
-)
+@Component(property = "model.class.name=com.nho.service.model.OcChart", service = AopService.class)
 public class OcChartLocalServiceImpl extends OcChartLocalServiceBaseImpl {
+	public List<OcChart> getOcChartData_byStatus(String status) {
+		return ocChartPersistence.findBygetOcChartData_byStatus(status);
+
+	}
 }

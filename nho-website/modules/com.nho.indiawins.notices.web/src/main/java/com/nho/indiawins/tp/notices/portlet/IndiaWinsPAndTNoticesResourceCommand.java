@@ -72,19 +72,23 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 				;
 			}
 		}
+		
 		int con = 1;
+		JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+		
 		for (double[] pair : pairs) {
-			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
 			if (con % 2 != 0) {
 				jsonObject.put("lat", (pair[0] + ", " + (pair.length > 1 ? pair[1] : "null")));
-				jsoArray.put(jsonObject);
 			} else {
 				jsonObject.put("long", (pair[0] + ", " + (pair.length > 1 ? pair[1] : "null")));
 				jsoArray.put(jsonObject);
+				jsonObject = JSONFactoryUtil.createJSONObject();
 			}
+			
 			con++;
 		}
 		System.out.println("Json Array----" + jsoArray);
+		
 		IndiaWinsTAndPNotices noticeData = null;
 		try {
 			noticeData = IndiaWinsTAndPNoticesLocalServiceUtil

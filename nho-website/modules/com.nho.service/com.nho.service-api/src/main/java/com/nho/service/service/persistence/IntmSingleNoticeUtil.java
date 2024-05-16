@@ -112,6 +112,182 @@ public class IntmSingleNoticeUtil {
 	}
 
 	/**
+	 * Returns all the intm single notices where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the matching intm single notices
+	 */
+	public static List<IntmSingleNotice> findBygetIntSingleNoticeData_byStatus(
+		String status) {
+
+		return getPersistence().findBygetIntSingleNoticeData_byStatus(status);
+	}
+
+	/**
+	 * Returns a range of all the intm single notices where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmSingleNoticeModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm single notices
+	 * @param end the upper bound of the range of intm single notices (not inclusive)
+	 * @return the range of matching intm single notices
+	 */
+	public static List<IntmSingleNotice> findBygetIntSingleNoticeData_byStatus(
+		String status, int start, int end) {
+
+		return getPersistence().findBygetIntSingleNoticeData_byStatus(
+			status, start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the intm single notices where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmSingleNoticeModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm single notices
+	 * @param end the upper bound of the range of intm single notices (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching intm single notices
+	 */
+	public static List<IntmSingleNotice> findBygetIntSingleNoticeData_byStatus(
+		String status, int start, int end,
+		OrderByComparator<IntmSingleNotice> orderByComparator) {
+
+		return getPersistence().findBygetIntSingleNoticeData_byStatus(
+			status, start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the intm single notices where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmSingleNoticeModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm single notices
+	 * @param end the upper bound of the range of intm single notices (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching intm single notices
+	 */
+	public static List<IntmSingleNotice> findBygetIntSingleNoticeData_byStatus(
+		String status, int start, int end,
+		OrderByComparator<IntmSingleNotice> orderByComparator,
+		boolean useFinderCache) {
+
+		return getPersistence().findBygetIntSingleNoticeData_byStatus(
+			status, start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Returns the first intm single notice in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching intm single notice
+	 * @throws NoSuchIntmSingleNoticeException if a matching intm single notice could not be found
+	 */
+	public static IntmSingleNotice findBygetIntSingleNoticeData_byStatus_First(
+			String status,
+			OrderByComparator<IntmSingleNotice> orderByComparator)
+		throws com.nho.service.exception.NoSuchIntmSingleNoticeException {
+
+		return getPersistence().findBygetIntSingleNoticeData_byStatus_First(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the first intm single notice in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching intm single notice, or <code>null</code> if a matching intm single notice could not be found
+	 */
+	public static IntmSingleNotice fetchBygetIntSingleNoticeData_byStatus_First(
+		String status, OrderByComparator<IntmSingleNotice> orderByComparator) {
+
+		return getPersistence().fetchBygetIntSingleNoticeData_byStatus_First(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the last intm single notice in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching intm single notice
+	 * @throws NoSuchIntmSingleNoticeException if a matching intm single notice could not be found
+	 */
+	public static IntmSingleNotice findBygetIntSingleNoticeData_byStatus_Last(
+			String status,
+			OrderByComparator<IntmSingleNotice> orderByComparator)
+		throws com.nho.service.exception.NoSuchIntmSingleNoticeException {
+
+		return getPersistence().findBygetIntSingleNoticeData_byStatus_Last(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the last intm single notice in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching intm single notice, or <code>null</code> if a matching intm single notice could not be found
+	 */
+	public static IntmSingleNotice fetchBygetIntSingleNoticeData_byStatus_Last(
+		String status, OrderByComparator<IntmSingleNotice> orderByComparator) {
+
+		return getPersistence().fetchBygetIntSingleNoticeData_byStatus_Last(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the intm single notices before and after the current intm single notice in the ordered set where status = &#63;.
+	 *
+	 * @param intmSingleNoticeId the primary key of the current intm single notice
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next intm single notice
+	 * @throws NoSuchIntmSingleNoticeException if a intm single notice with the primary key could not be found
+	 */
+	public static IntmSingleNotice[]
+			findBygetIntSingleNoticeData_byStatus_PrevAndNext(
+				long intmSingleNoticeId, String status,
+				OrderByComparator<IntmSingleNotice> orderByComparator)
+		throws com.nho.service.exception.NoSuchIntmSingleNoticeException {
+
+		return getPersistence().
+			findBygetIntSingleNoticeData_byStatus_PrevAndNext(
+				intmSingleNoticeId, status, orderByComparator);
+	}
+
+	/**
+	 * Removes all the intm single notices where status = &#63; from the database.
+	 *
+	 * @param status the status
+	 */
+	public static void removeBygetIntSingleNoticeData_byStatus(String status) {
+		getPersistence().removeBygetIntSingleNoticeData_byStatus(status);
+	}
+
+	/**
+	 * Returns the number of intm single notices where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the number of matching intm single notices
+	 */
+	public static int countBygetIntSingleNoticeData_byStatus(String status) {
+		return getPersistence().countBygetIntSingleNoticeData_byStatus(status);
+	}
+
+	/**
 	 * Caches the intm single notice in the entity cache if it is enabled.
 	 *
 	 * @param intmSingleNotice the intm single notice

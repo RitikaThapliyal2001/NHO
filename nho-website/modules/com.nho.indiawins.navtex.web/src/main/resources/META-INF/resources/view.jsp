@@ -76,7 +76,7 @@ width:100% !important;
                     <div class="col-sm-6">
                         <label for="date">Date</label>
                         <div class="form-group form-float">
-                            <input id="date datepicker" name="date" type="date" style="width: 100%" value="" class="code">
+                            <input id="datedatepicker" name="date" type="date" style="width: 100%" value="" class="code">
                         </div>
                     </div>
                     <div class="col-sm-6">
@@ -223,7 +223,7 @@ width:100% !important;
     	coditionForLoop=counterInIndiaWinsNavTexForAdd*4;
 		feature = $("input[name='feature']:checked").val();
 		navtexType = $("#navtex-type").val();
-		dateOfCreation = $("#date datepicker").val();
+		dateOfCreation = $("#datedatepicker").val();
 		dtg = $("#dtg").val();
 		identifier = $("#identifier").val();
 		generalArea = $("#general_area").val();

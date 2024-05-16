@@ -10,11 +10,9 @@
 		<column name="ocEncId" primary="true" type="long"></column>
 
 		<!-- Group instance -->
-
 		<column name="groupId" type="long"></column>
 
 		<!-- Audit fields -->
-
 		<column name="companyId" type="long"></column>
 		<column name="userId" type="long"></column>
 		<column name="userName" type="String"></column>
@@ -34,26 +32,27 @@
 		<column name="latTo" type="String"></column>
 		<column name="longTo" type="String"></column>
 		<column name="status" type="String"></column>
+		
+		<!--fider For fetch values -->
+		<finder name="getOcEncData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IntmChartInt" local-service="true"
 		table="nho_Intm_chart_iInt">
 
 		<!-- PK fields -->
-
 		<column name="intmChartIntId" primary="true" type="long"></column>
 
 		<!-- Group instance -->
-
 		<column name="groupId" type="long"></column>
 
 		<!-- Audit fields -->
-
 		<column name="companyId" type="long"></column>
 		<column name="userId" type="long"></column>
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
 		
 		<!-- other fields -->
 		<column name="chartNum" type="String"></column>
@@ -61,6 +60,12 @@
 		<column name="editionTitle" type="String"></column>
 		<column name="publishedOn" type="String"></column>
 		<column name="status" type="String"></column>
+		
+			<!--fider For fetch values -->
+		<finder name="getIntChartData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
+		
 	</entity>
 	<entity name="IntmSingleNotice" local-service="true"
 		table="nho_Intm_single_notice">
@@ -88,6 +93,11 @@
 		<column name="PAndT" type="String"></column>
 		<column name="oldNoticeNum" type="String"></column>
 		<column name="status" type="String"></column>
+		
+			<!--fider For fetch values -->
+		<finder name="getIntSingleNoticeData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IntmMonthlyReport" local-service="true"
 		table="nho_Intm_monthly_report">
@@ -112,6 +122,12 @@
 		<column name="edition" type="String"></column>
 		<column name="year" type="String"></column>
 		<column name="status" type="String"></column>
+		
+				<!--fider For fetch values -->
+		<finder name="getIntMonthlyReportData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
+		
 	</entity>
 	<entity name="NauticalPublication" local-service="true"
 		table="nho_nautical_publication">
@@ -141,6 +157,11 @@
 		<column name="pubNum" type="String"></column>
 		<column name="edition" type="String"></column>
 		<column name="status" type="String"></column>
+		
+				<!--fider For fetch values -->
+		<finder name="getNaticalPublicationData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
 	</entity>
 	<entity name="OcChart" local-service="true" table="nho_oc_chart">
 
@@ -177,6 +198,11 @@
 		<column name="latTo" type="String"></column>
 		<column name="longTo" type="String"></column>
 		<column name="status" type="String"></column>
+		
+		<finder name="getOcChartData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
+		
 	</entity>
 	<entity name="IndiaWinsNavtex" local-service="true"
 		table="nho_India_wins_navtex">
@@ -213,8 +239,16 @@
 		<column name="charts" type="String"></column>
 		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
+		<column name="statusofNavtex" type="String"></column>
 		<column name="status" type="String"></column>
 		<column name="coordinates" type="String"></column>
+		
+		
+			<!--fider For fetch values -->
+		<finder name="getIndiaWinNavtexData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
+		
 	</entity>
 
 
@@ -287,8 +321,14 @@
 		<column name="charts" type="String"></column>
 		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
+		<column name="statusOfNavarea" type="String"></column>
 		<column name="status" type="String"></column>
 		<column name="coordinates" type="String"></column>
+		
+			<!--fider For fetch values -->
+		<finder name="getIndiaWinNavareaData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IndiaWinsTAndPNotices" local-service="true"
 		table="nho_india_wins_t_and_p_notice">
@@ -328,7 +368,13 @@
 		<column name="charts" type="String"></column>
 		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
+		<column name="statusOfTAndPNotice" type="String"></column>
 		<column name="status" type="String"></column>
 		<column name="coordinates" type="String"></column>
+		
+		<!--fider For fetch values -->
+		<finder name="getTandPNoticeData_byStatus" return-type="Collection">
+			<finder-column name="status"></finder-column>
+		</finder>
 	</entity>
 </service-builder>

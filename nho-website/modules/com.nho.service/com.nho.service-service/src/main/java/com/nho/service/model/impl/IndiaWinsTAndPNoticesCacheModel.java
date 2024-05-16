@@ -56,7 +56,7 @@ public class IndiaWinsTAndPNoticesCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(51);
+		StringBundler sb = new StringBundler(53);
 
 		sb.append("{indiaWinsTAndPNoticesId=");
 		sb.append(indiaWinsTAndPNoticesId);
@@ -104,6 +104,8 @@ public class IndiaWinsTAndPNoticesCacheModel
 		sb.append(saveAsNavtex);
 		sb.append(", message=");
 		sb.append(message);
+		sb.append(", statusOfTAndPNotice=");
+		sb.append(statusOfTAndPNotice);
 		sb.append(", status=");
 		sb.append(status);
 		sb.append(", coordinates=");
@@ -258,6 +260,14 @@ public class IndiaWinsTAndPNoticesCacheModel
 			indiaWinsTAndPNoticesImpl.setMessage(message);
 		}
 
+		if (statusOfTAndPNotice == null) {
+			indiaWinsTAndPNoticesImpl.setStatusOfTAndPNotice("");
+		}
+		else {
+			indiaWinsTAndPNoticesImpl.setStatusOfTAndPNotice(
+				statusOfTAndPNotice);
+		}
+
 		if (status == null) {
 			indiaWinsTAndPNoticesImpl.setStatus("");
 		}
@@ -305,6 +315,7 @@ public class IndiaWinsTAndPNoticesCacheModel
 		charts = objectInput.readUTF();
 		saveAsNavtex = objectInput.readUTF();
 		message = objectInput.readUTF();
+		statusOfTAndPNotice = objectInput.readUTF();
 		status = objectInput.readUTF();
 		coordinates = objectInput.readUTF();
 	}
@@ -436,6 +447,13 @@ public class IndiaWinsTAndPNoticesCacheModel
 			objectOutput.writeUTF(message);
 		}
 
+		if (statusOfTAndPNotice == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(statusOfTAndPNotice);
+		}
+
 		if (status == null) {
 			objectOutput.writeUTF("");
 		}
@@ -474,6 +492,7 @@ public class IndiaWinsTAndPNoticesCacheModel
 	public String charts;
 	public String saveAsNavtex;
 	public String message;
+	public String statusOfTAndPNotice;
 	public String status;
 	public String coordinates;
 

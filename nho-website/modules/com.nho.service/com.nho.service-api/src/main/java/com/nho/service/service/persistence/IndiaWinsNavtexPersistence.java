@@ -34,6 +34,150 @@ public interface IndiaWinsNavtexPersistence
 	 */
 
 	/**
+	 * Returns all the india wins navtexes where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the matching india wins navtexes
+	 */
+	public java.util.List<IndiaWinsNavtex> findBygetIndiaWinNavtexData_byStatus(
+		String status);
+
+	/**
+	 * Returns a range of all the india wins navtexes where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavtexModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of india wins navtexes
+	 * @param end the upper bound of the range of india wins navtexes (not inclusive)
+	 * @return the range of matching india wins navtexes
+	 */
+	public java.util.List<IndiaWinsNavtex> findBygetIndiaWinNavtexData_byStatus(
+		String status, int start, int end);
+
+	/**
+	 * Returns an ordered range of all the india wins navtexes where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavtexModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of india wins navtexes
+	 * @param end the upper bound of the range of india wins navtexes (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching india wins navtexes
+	 */
+	public java.util.List<IndiaWinsNavtex> findBygetIndiaWinNavtexData_byStatus(
+		String status, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavtex>
+			orderByComparator);
+
+	/**
+	 * Returns an ordered range of all the india wins navtexes where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavtexModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of india wins navtexes
+	 * @param end the upper bound of the range of india wins navtexes (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching india wins navtexes
+	 */
+	public java.util.List<IndiaWinsNavtex> findBygetIndiaWinNavtexData_byStatus(
+		String status, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavtex>
+			orderByComparator,
+		boolean useFinderCache);
+
+	/**
+	 * Returns the first india wins navtex in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex findBygetIndiaWinNavtexData_byStatus_First(
+			String status,
+			com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavtex>
+				orderByComparator)
+		throws NoSuchIndiaWinsNavtexException;
+
+	/**
+	 * Returns the first india wins navtex in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex fetchBygetIndiaWinNavtexData_byStatus_First(
+		String status,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavtex>
+			orderByComparator);
+
+	/**
+	 * Returns the last india wins navtex in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex findBygetIndiaWinNavtexData_byStatus_Last(
+			String status,
+			com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavtex>
+				orderByComparator)
+		throws NoSuchIndiaWinsNavtexException;
+
+	/**
+	 * Returns the last india wins navtex in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex fetchBygetIndiaWinNavtexData_byStatus_Last(
+		String status,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavtex>
+			orderByComparator);
+
+	/**
+	 * Returns the india wins navtexes before and after the current india wins navtex in the ordered set where status = &#63;.
+	 *
+	 * @param indiaWinsNavtexId the primary key of the current india wins navtex
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a india wins navtex with the primary key could not be found
+	 */
+	public IndiaWinsNavtex[] findBygetIndiaWinNavtexData_byStatus_PrevAndNext(
+			long indiaWinsNavtexId, String status,
+			com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavtex>
+				orderByComparator)
+		throws NoSuchIndiaWinsNavtexException;
+
+	/**
+	 * Removes all the india wins navtexes where status = &#63; from the database.
+	 *
+	 * @param status the status
+	 */
+	public void removeBygetIndiaWinNavtexData_byStatus(String status);
+
+	/**
+	 * Returns the number of india wins navtexes where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the number of matching india wins navtexes
+	 */
+	public int countBygetIndiaWinNavtexData_byStatus(String status);
+
+	/**
 	 * Caches the india wins navtex in the entity cache if it is enabled.
 	 *
 	 * @param indiaWinsNavtex the india wins navtex

@@ -34,6 +34,154 @@ public interface IntmMonthlyReportPersistence
 	 */
 
 	/**
+	 * Returns all the intm monthly reports where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the matching intm monthly reports
+	 */
+	public java.util.List<IntmMonthlyReport>
+		findBygetIntMonthlyReportData_byStatus(String status);
+
+	/**
+	 * Returns a range of all the intm monthly reports where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmMonthlyReportModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm monthly reports
+	 * @param end the upper bound of the range of intm monthly reports (not inclusive)
+	 * @return the range of matching intm monthly reports
+	 */
+	public java.util.List<IntmMonthlyReport>
+		findBygetIntMonthlyReportData_byStatus(
+			String status, int start, int end);
+
+	/**
+	 * Returns an ordered range of all the intm monthly reports where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmMonthlyReportModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm monthly reports
+	 * @param end the upper bound of the range of intm monthly reports (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching intm monthly reports
+	 */
+	public java.util.List<IntmMonthlyReport>
+		findBygetIntMonthlyReportData_byStatus(
+			String status, int start, int end,
+			com.liferay.portal.kernel.util.OrderByComparator<IntmMonthlyReport>
+				orderByComparator);
+
+	/**
+	 * Returns an ordered range of all the intm monthly reports where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmMonthlyReportModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm monthly reports
+	 * @param end the upper bound of the range of intm monthly reports (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching intm monthly reports
+	 */
+	public java.util.List<IntmMonthlyReport>
+		findBygetIntMonthlyReportData_byStatus(
+			String status, int start, int end,
+			com.liferay.portal.kernel.util.OrderByComparator<IntmMonthlyReport>
+				orderByComparator,
+			boolean useFinderCache);
+
+	/**
+	 * Returns the first intm monthly report in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching intm monthly report
+	 * @throws NoSuchIntmMonthlyReportException if a matching intm monthly report could not be found
+	 */
+	public IntmMonthlyReport findBygetIntMonthlyReportData_byStatus_First(
+			String status,
+			com.liferay.portal.kernel.util.OrderByComparator<IntmMonthlyReport>
+				orderByComparator)
+		throws NoSuchIntmMonthlyReportException;
+
+	/**
+	 * Returns the first intm monthly report in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching intm monthly report, or <code>null</code> if a matching intm monthly report could not be found
+	 */
+	public IntmMonthlyReport fetchBygetIntMonthlyReportData_byStatus_First(
+		String status,
+		com.liferay.portal.kernel.util.OrderByComparator<IntmMonthlyReport>
+			orderByComparator);
+
+	/**
+	 * Returns the last intm monthly report in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching intm monthly report
+	 * @throws NoSuchIntmMonthlyReportException if a matching intm monthly report could not be found
+	 */
+	public IntmMonthlyReport findBygetIntMonthlyReportData_byStatus_Last(
+			String status,
+			com.liferay.portal.kernel.util.OrderByComparator<IntmMonthlyReport>
+				orderByComparator)
+		throws NoSuchIntmMonthlyReportException;
+
+	/**
+	 * Returns the last intm monthly report in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching intm monthly report, or <code>null</code> if a matching intm monthly report could not be found
+	 */
+	public IntmMonthlyReport fetchBygetIntMonthlyReportData_byStatus_Last(
+		String status,
+		com.liferay.portal.kernel.util.OrderByComparator<IntmMonthlyReport>
+			orderByComparator);
+
+	/**
+	 * Returns the intm monthly reports before and after the current intm monthly report in the ordered set where status = &#63;.
+	 *
+	 * @param intmMonthlyReportId the primary key of the current intm monthly report
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next intm monthly report
+	 * @throws NoSuchIntmMonthlyReportException if a intm monthly report with the primary key could not be found
+	 */
+	public IntmMonthlyReport[]
+			findBygetIntMonthlyReportData_byStatus_PrevAndNext(
+				long intmMonthlyReportId, String status,
+				com.liferay.portal.kernel.util.OrderByComparator
+					<IntmMonthlyReport> orderByComparator)
+		throws NoSuchIntmMonthlyReportException;
+
+	/**
+	 * Removes all the intm monthly reports where status = &#63; from the database.
+	 *
+	 * @param status the status
+	 */
+	public void removeBygetIntMonthlyReportData_byStatus(String status);
+
+	/**
+	 * Returns the number of intm monthly reports where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the number of matching intm monthly reports
+	 */
+	public int countBygetIntMonthlyReportData_byStatus(String status);
+
+	/**
 	 * Caches the intm monthly report in the entity cache if it is enabled.
 	 *
 	 * @param intmMonthlyReport the intm monthly report

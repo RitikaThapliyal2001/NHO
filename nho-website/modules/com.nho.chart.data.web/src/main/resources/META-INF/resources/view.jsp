@@ -75,6 +75,7 @@
 				save
 			</button>
 </div>
+<%@ include file="/table.jsp" %>
 <script>
 function chartData(){
 	chartNum= $("#ChartNo").val();

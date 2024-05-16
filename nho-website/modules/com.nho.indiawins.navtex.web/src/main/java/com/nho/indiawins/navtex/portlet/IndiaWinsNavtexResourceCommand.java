@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.nho.indiawins.navtex.constants.IndiaWinsNavtexPortletKeys;
+import com.nho.indiawins.navtex.constants.IndiaWinsNavtexWorkflowConstants;
 import com.nho.service.model.IndiaWinsNavtex;
 import com.nho.service.service.IndiaWinsNavtexLocalServiceUtil;
 
@@ -72,15 +73,17 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 			}
 		}
 		int con = 1;
+		JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+		
 		for (double[] pair : pairs) {
-			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
 			if (con % 2 != 0) {
 				jsonObject.put("lat", (pair[0] + ", " + (pair.length > 1 ? pair[1] : "null")));
-				jsoArray.put(jsonObject);
 			} else {
 				jsonObject.put("long", (pair[0] + ", " + (pair.length > 1 ? pair[1] : "null")));
 				jsoArray.put(jsonObject);
+				jsonObject = JSONFactoryUtil.createJSONObject();
 			}
+			
 			con++;
 		}
 		System.out.println("Json Array----" + jsoArray);
@@ -111,9 +114,10 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		navTexData.setCharts(charts);
 		navTexData.setSaveAsNavtex(saveAsNavtex);
 		navTexData.setMessage(message);
-		navTexData.setStatus(status);
+		navTexData.setStatusofNavtex(status);
 		navTexData.setRadius(radius);
 		navTexData.setCoordinates(jsoArray.toString());
+		navTexData.setStatus(IndiaWinsNavtexWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsNavtexLocalServiceUtil.updateIndiaWinsNavtex(navTexData);
 		_log.info("IndiaWins NavTex Resource Command ended with the updated values");
 		return false;

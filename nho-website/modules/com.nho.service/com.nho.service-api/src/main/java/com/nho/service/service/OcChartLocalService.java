@@ -207,6 +207,9 @@ public interface OcChartLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public OcChart getOcChart(long ocChartId) throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<OcChart> getOcChartData_byStatus(String status);
+
 	/**
 	 * Returns a range of all the oc charts.
 	 *

@@ -293,6 +293,14 @@ public class IntmSingleNoticeLocalServiceWrapper
 		return _intmSingleNoticeLocalService.getIntmSingleNoticesCount();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IntmSingleNotice>
+		getIntSingleNoticeData_byStatus(String status) {
+
+		return _intmSingleNoticeLocalService.getIntSingleNoticeData_byStatus(
+			status);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

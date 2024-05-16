@@ -6,17 +6,19 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
-
+import com.nho.service.model.OcEnc;
 import com.nho.service.service.base.OcEncLocalServiceBaseImpl;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
 /**
  * @author Brian Wing Shun Chan
  */
-@Component(
-	property = "model.class.name=com.nho.service.model.OcEnc",
-	service = AopService.class
-)
+@Component(property = "model.class.name=com.nho.service.model.OcEnc", service = AopService.class)
 public class OcEncLocalServiceImpl extends OcEncLocalServiceBaseImpl {
+	public List<OcEnc> getOcEncData_byStatus(String status) {
+		return ocEncPersistence.findBygetOcEncData_byStatus(status);
+	}
 }

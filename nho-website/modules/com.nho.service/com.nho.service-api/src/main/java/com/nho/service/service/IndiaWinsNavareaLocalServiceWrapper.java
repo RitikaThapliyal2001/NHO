@@ -249,6 +249,14 @@ public class IndiaWinsNavareaLocalServiceWrapper
 			getIndexableActionableDynamicQuery();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IndiaWinsNavarea>
+		getIndiaWinNavareaData_byStatus(String status) {
+
+		return _indiaWinsNavareaLocalService.getIndiaWinNavareaData_byStatus(
+			status);
+	}
+
 	/**
 	 * Returns the india wins navarea with the primary key.
 	 *

@@ -223,6 +223,12 @@ public class NauticalPublicationLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static List<NauticalPublication> getNaticalPublicationData_byStatus(
+		String status) {
+
+		return getService().getNaticalPublicationData_byStatus(status);
+	}
+
 	/**
 	 * Returns the nautical publication with the primary key.
 	 *

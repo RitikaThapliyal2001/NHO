@@ -6,18 +6,19 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
-
+import com.nho.service.model.NauticalPublication;
 import com.nho.service.service.base.NauticalPublicationLocalServiceBaseImpl;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
 /**
  * @author Brian Wing Shun Chan
  */
-@Component(
-	property = "model.class.name=com.nho.service.model.NauticalPublication",
-	service = AopService.class
-)
-public class NauticalPublicationLocalServiceImpl
-	extends NauticalPublicationLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.nho.service.model.NauticalPublication", service = AopService.class)
+public class NauticalPublicationLocalServiceImpl extends NauticalPublicationLocalServiceBaseImpl {
+	public List<NauticalPublication> getNaticalPublicationData_byStatus(String status) {
+		return nauticalPublicationPersistence.findBygetNaticalPublicationData_byStatus(status);
+	}
 }

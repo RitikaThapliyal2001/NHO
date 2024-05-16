@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.dao.orm.EntityCache;
 import com.liferay.portal.kernel.dao.orm.FinderCache;
 import com.liferay.portal.kernel.dao.orm.FinderPath;
 import com.liferay.portal.kernel.dao.orm.Query;
+import com.liferay.portal.kernel.dao.orm.QueryPos;
 import com.liferay.portal.kernel.dao.orm.QueryUtil;
 import com.liferay.portal.kernel.dao.orm.Session;
 import com.liferay.portal.kernel.dao.orm.SessionFactory;
@@ -42,6 +43,7 @@ import java.lang.reflect.InvocationHandler;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 import javax.sql.DataSource;
@@ -83,6 +85,562 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 	private FinderPath _finderPathWithPaginationFindAll;
 	private FinderPath _finderPathWithoutPaginationFindAll;
 	private FinderPath _finderPathCountAll;
+	private FinderPath
+		_finderPathWithPaginationFindBygetTandPNoticeData_byStatus;
+	private FinderPath
+		_finderPathWithoutPaginationFindBygetTandPNoticeData_byStatus;
+	private FinderPath _finderPathCountBygetTandPNoticeData_byStatus;
+
+	/**
+	 * Returns all the india wins t and p noticeses where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the matching india wins t and p noticeses
+	 */
+	@Override
+	public List<IndiaWinsTAndPNotices> findBygetTandPNoticeData_byStatus(
+		String status) {
+
+		return findBygetTandPNoticeData_byStatus(
+			status, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+	}
+
+	/**
+	 * Returns a range of all the india wins t and p noticeses where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @return the range of matching india wins t and p noticeses
+	 */
+	@Override
+	public List<IndiaWinsTAndPNotices> findBygetTandPNoticeData_byStatus(
+		String status, int start, int end) {
+
+		return findBygetTandPNoticeData_byStatus(status, start, end, null);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins t and p noticeses where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching india wins t and p noticeses
+	 */
+	@Override
+	public List<IndiaWinsTAndPNotices> findBygetTandPNoticeData_byStatus(
+		String status, int start, int end,
+		OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		return findBygetTandPNoticeData_byStatus(
+			status, start, end, orderByComparator, true);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins t and p noticeses where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching india wins t and p noticeses
+	 */
+	@Override
+	public List<IndiaWinsTAndPNotices> findBygetTandPNoticeData_byStatus(
+		String status, int start, int end,
+		OrderByComparator<IndiaWinsTAndPNotices> orderByComparator,
+		boolean useFinderCache) {
+
+		status = Objects.toString(status, "");
+
+		FinderPath finderPath = null;
+		Object[] finderArgs = null;
+
+		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
+			(orderByComparator == null)) {
+
+			if (useFinderCache) {
+				finderPath =
+					_finderPathWithoutPaginationFindBygetTandPNoticeData_byStatus;
+				finderArgs = new Object[] {status};
+			}
+		}
+		else if (useFinderCache) {
+			finderPath =
+				_finderPathWithPaginationFindBygetTandPNoticeData_byStatus;
+			finderArgs = new Object[] {status, start, end, orderByComparator};
+		}
+
+		List<IndiaWinsTAndPNotices> list = null;
+
+		if (useFinderCache) {
+			list = (List<IndiaWinsTAndPNotices>)finderCache.getResult(
+				finderPath, finderArgs, this);
+
+			if ((list != null) && !list.isEmpty()) {
+				for (IndiaWinsTAndPNotices indiaWinsTAndPNotices : list) {
+					if (!status.equals(indiaWinsTAndPNotices.getStatus())) {
+						list = null;
+
+						break;
+					}
+				}
+			}
+		}
+
+		if (list == null) {
+			StringBundler sb = null;
+
+			if (orderByComparator != null) {
+				sb = new StringBundler(
+					3 + (orderByComparator.getOrderByFields().length * 2));
+			}
+			else {
+				sb = new StringBundler(3);
+			}
+
+			sb.append(_SQL_SELECT_INDIAWINSTANDPNOTICES_WHERE);
+
+			boolean bindStatus = false;
+
+			if (status.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETTANDPNOTICEDATA_BYSTATUS_STATUS_3);
+			}
+			else {
+				bindStatus = true;
+
+				sb.append(_FINDER_COLUMN_GETTANDPNOTICEDATA_BYSTATUS_STATUS_2);
+			}
+
+			if (orderByComparator != null) {
+				appendOrderByComparator(
+					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+			}
+			else {
+				sb.append(IndiaWinsTAndPNoticesModelImpl.ORDER_BY_JPQL);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindStatus) {
+					queryPos.add(status);
+				}
+
+				list = (List<IndiaWinsTAndPNotices>)QueryUtil.list(
+					query, getDialect(), start, end);
+
+				cacheResult(list);
+
+				if (useFinderCache) {
+					finderCache.putResult(finderPath, finderArgs, list);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return list;
+	}
+
+	/**
+	 * Returns the first india wins t and p notices in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices findBygetTandPNoticeData_byStatus_First(
+			String status,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws NoSuchIndiaWinsTAndPNoticesException {
+
+		IndiaWinsTAndPNotices indiaWinsTAndPNotices =
+			fetchBygetTandPNoticeData_byStatus_First(status, orderByComparator);
+
+		if (indiaWinsTAndPNotices != null) {
+			return indiaWinsTAndPNotices;
+		}
+
+		StringBundler sb = new StringBundler(4);
+
+		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+		sb.append("status=");
+		sb.append(status);
+
+		sb.append("}");
+
+		throw new NoSuchIndiaWinsTAndPNoticesException(sb.toString());
+	}
+
+	/**
+	 * Returns the first india wins t and p notices in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices fetchBygetTandPNoticeData_byStatus_First(
+		String status,
+		OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		List<IndiaWinsTAndPNotices> list = findBygetTandPNoticeData_byStatus(
+			status, 0, 1, orderByComparator);
+
+		if (!list.isEmpty()) {
+			return list.get(0);
+		}
+
+		return null;
+	}
+
+	/**
+	 * Returns the last india wins t and p notices in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices findBygetTandPNoticeData_byStatus_Last(
+			String status,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws NoSuchIndiaWinsTAndPNoticesException {
+
+		IndiaWinsTAndPNotices indiaWinsTAndPNotices =
+			fetchBygetTandPNoticeData_byStatus_Last(status, orderByComparator);
+
+		if (indiaWinsTAndPNotices != null) {
+			return indiaWinsTAndPNotices;
+		}
+
+		StringBundler sb = new StringBundler(4);
+
+		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+		sb.append("status=");
+		sb.append(status);
+
+		sb.append("}");
+
+		throw new NoSuchIndiaWinsTAndPNoticesException(sb.toString());
+	}
+
+	/**
+	 * Returns the last india wins t and p notices in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices fetchBygetTandPNoticeData_byStatus_Last(
+		String status,
+		OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		int count = countBygetTandPNoticeData_byStatus(status);
+
+		if (count == 0) {
+			return null;
+		}
+
+		List<IndiaWinsTAndPNotices> list = findBygetTandPNoticeData_byStatus(
+			status, count - 1, count, orderByComparator);
+
+		if (!list.isEmpty()) {
+			return list.get(0);
+		}
+
+		return null;
+	}
+
+	/**
+	 * Returns the india wins t and p noticeses before and after the current india wins t and p notices in the ordered set where status = &#63;.
+	 *
+	 * @param indiaWinsTAndPNoticesId the primary key of the current india wins t and p notices
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a india wins t and p notices with the primary key could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices[]
+			findBygetTandPNoticeData_byStatus_PrevAndNext(
+				long indiaWinsTAndPNoticesId, String status,
+				OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws NoSuchIndiaWinsTAndPNoticesException {
+
+		status = Objects.toString(status, "");
+
+		IndiaWinsTAndPNotices indiaWinsTAndPNotices = findByPrimaryKey(
+			indiaWinsTAndPNoticesId);
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			IndiaWinsTAndPNotices[] array = new IndiaWinsTAndPNoticesImpl[3];
+
+			array[0] = getBygetTandPNoticeData_byStatus_PrevAndNext(
+				session, indiaWinsTAndPNotices, status, orderByComparator,
+				true);
+
+			array[1] = indiaWinsTAndPNotices;
+
+			array[2] = getBygetTandPNoticeData_byStatus_PrevAndNext(
+				session, indiaWinsTAndPNotices, status, orderByComparator,
+				false);
+
+			return array;
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+	}
+
+	protected IndiaWinsTAndPNotices
+		getBygetTandPNoticeData_byStatus_PrevAndNext(
+			Session session, IndiaWinsTAndPNotices indiaWinsTAndPNotices,
+			String status,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator,
+			boolean previous) {
+
+		StringBundler sb = null;
+
+		if (orderByComparator != null) {
+			sb = new StringBundler(
+				4 + (orderByComparator.getOrderByConditionFields().length * 3) +
+					(orderByComparator.getOrderByFields().length * 3));
+		}
+		else {
+			sb = new StringBundler(3);
+		}
+
+		sb.append(_SQL_SELECT_INDIAWINSTANDPNOTICES_WHERE);
+
+		boolean bindStatus = false;
+
+		if (status.isEmpty()) {
+			sb.append(_FINDER_COLUMN_GETTANDPNOTICEDATA_BYSTATUS_STATUS_3);
+		}
+		else {
+			bindStatus = true;
+
+			sb.append(_FINDER_COLUMN_GETTANDPNOTICEDATA_BYSTATUS_STATUS_2);
+		}
+
+		if (orderByComparator != null) {
+			String[] orderByConditionFields =
+				orderByComparator.getOrderByConditionFields();
+
+			if (orderByConditionFields.length > 0) {
+				sb.append(WHERE_AND);
+			}
+
+			for (int i = 0; i < orderByConditionFields.length; i++) {
+				sb.append(_ORDER_BY_ENTITY_ALIAS);
+				sb.append(orderByConditionFields[i]);
+
+				if ((i + 1) < orderByConditionFields.length) {
+					if (orderByComparator.isAscending() ^ previous) {
+						sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+					}
+					else {
+						sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+					}
+				}
+				else {
+					if (orderByComparator.isAscending() ^ previous) {
+						sb.append(WHERE_GREATER_THAN);
+					}
+					else {
+						sb.append(WHERE_LESSER_THAN);
+					}
+				}
+			}
+
+			sb.append(ORDER_BY_CLAUSE);
+
+			String[] orderByFields = orderByComparator.getOrderByFields();
+
+			for (int i = 0; i < orderByFields.length; i++) {
+				sb.append(_ORDER_BY_ENTITY_ALIAS);
+				sb.append(orderByFields[i]);
+
+				if ((i + 1) < orderByFields.length) {
+					if (orderByComparator.isAscending() ^ previous) {
+						sb.append(ORDER_BY_ASC_HAS_NEXT);
+					}
+					else {
+						sb.append(ORDER_BY_DESC_HAS_NEXT);
+					}
+				}
+				else {
+					if (orderByComparator.isAscending() ^ previous) {
+						sb.append(ORDER_BY_ASC);
+					}
+					else {
+						sb.append(ORDER_BY_DESC);
+					}
+				}
+			}
+		}
+		else {
+			sb.append(IndiaWinsTAndPNoticesModelImpl.ORDER_BY_JPQL);
+		}
+
+		String sql = sb.toString();
+
+		Query query = session.createQuery(sql);
+
+		query.setFirstResult(0);
+		query.setMaxResults(2);
+
+		QueryPos queryPos = QueryPos.getInstance(query);
+
+		if (bindStatus) {
+			queryPos.add(status);
+		}
+
+		if (orderByComparator != null) {
+			for (Object orderByConditionValue :
+					orderByComparator.getOrderByConditionValues(
+						indiaWinsTAndPNotices)) {
+
+				queryPos.add(orderByConditionValue);
+			}
+		}
+
+		List<IndiaWinsTAndPNotices> list = query.list();
+
+		if (list.size() == 2) {
+			return list.get(1);
+		}
+		else {
+			return null;
+		}
+	}
+
+	/**
+	 * Removes all the india wins t and p noticeses where status = &#63; from the database.
+	 *
+	 * @param status the status
+	 */
+	@Override
+	public void removeBygetTandPNoticeData_byStatus(String status) {
+		for (IndiaWinsTAndPNotices indiaWinsTAndPNotices :
+				findBygetTandPNoticeData_byStatus(
+					status, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null)) {
+
+			remove(indiaWinsTAndPNotices);
+		}
+	}
+
+	/**
+	 * Returns the number of india wins t and p noticeses where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the number of matching india wins t and p noticeses
+	 */
+	@Override
+	public int countBygetTandPNoticeData_byStatus(String status) {
+		status = Objects.toString(status, "");
+
+		FinderPath finderPath = _finderPathCountBygetTandPNoticeData_byStatus;
+
+		Object[] finderArgs = new Object[] {status};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_INDIAWINSTANDPNOTICES_WHERE);
+
+			boolean bindStatus = false;
+
+			if (status.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETTANDPNOTICEDATA_BYSTATUS_STATUS_3);
+			}
+			else {
+				bindStatus = true;
+
+				sb.append(_FINDER_COLUMN_GETTANDPNOTICEDATA_BYSTATUS_STATUS_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindStatus) {
+					queryPos.add(status);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETTANDPNOTICEDATA_BYSTATUS_STATUS_2 =
+			"indiaWinsTAndPNotices.status = ?";
+
+	private static final String
+		_FINDER_COLUMN_GETTANDPNOTICEDATA_BYSTATUS_STATUS_3 =
+			"(indiaWinsTAndPNotices.status IS NULL OR indiaWinsTAndPNotices.status = '')";
 
 	public IndiaWinsTAndPNoticesPersistenceImpl() {
 		setModelClass(IndiaWinsTAndPNotices.class);
@@ -367,8 +925,8 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 		}
 
 		entityCache.putResult(
-			IndiaWinsTAndPNoticesImpl.class, indiaWinsTAndPNotices, false,
-			true);
+			IndiaWinsTAndPNoticesImpl.class, indiaWinsTAndPNoticesModelImpl,
+			false, true);
 
 		if (isNew) {
 			indiaWinsTAndPNotices.setNew(false);
@@ -654,6 +1212,29 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
 			new String[0], new String[0], false);
 
+		_finderPathWithPaginationFindBygetTandPNoticeData_byStatus =
+			new FinderPath(
+				FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+				"findBygetTandPNoticeData_byStatus",
+				new String[] {
+					String.class.getName(), Integer.class.getName(),
+					Integer.class.getName(), OrderByComparator.class.getName()
+				},
+				new String[] {"status"}, true);
+
+		_finderPathWithoutPaginationFindBygetTandPNoticeData_byStatus =
+			new FinderPath(
+				FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+				"findBygetTandPNoticeData_byStatus",
+				new String[] {String.class.getName()}, new String[] {"status"},
+				true);
+
+		_finderPathCountBygetTandPNoticeData_byStatus = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetTandPNoticeData_byStatus",
+			new String[] {String.class.getName()}, new String[] {"status"},
+			false);
+
 		IndiaWinsTAndPNoticesUtil.setPersistence(this);
 	}
 
@@ -699,14 +1280,23 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 	private static final String _SQL_SELECT_INDIAWINSTANDPNOTICES =
 		"SELECT indiaWinsTAndPNotices FROM IndiaWinsTAndPNotices indiaWinsTAndPNotices";
 
+	private static final String _SQL_SELECT_INDIAWINSTANDPNOTICES_WHERE =
+		"SELECT indiaWinsTAndPNotices FROM IndiaWinsTAndPNotices indiaWinsTAndPNotices WHERE ";
+
 	private static final String _SQL_COUNT_INDIAWINSTANDPNOTICES =
 		"SELECT COUNT(indiaWinsTAndPNotices) FROM IndiaWinsTAndPNotices indiaWinsTAndPNotices";
+
+	private static final String _SQL_COUNT_INDIAWINSTANDPNOTICES_WHERE =
+		"SELECT COUNT(indiaWinsTAndPNotices) FROM IndiaWinsTAndPNotices indiaWinsTAndPNotices WHERE ";
 
 	private static final String _ORDER_BY_ENTITY_ALIAS =
 		"indiaWinsTAndPNotices.";
 
 	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
 		"No IndiaWinsTAndPNotices exists with the primary key ";
+
+	private static final String _NO_SUCH_ENTITY_WITH_KEY =
+		"No IndiaWinsTAndPNotices exists with the key {";
 
 	private static final Log _log = LogFactoryUtil.getLog(
 		IndiaWinsTAndPNoticesPersistenceImpl.class);
