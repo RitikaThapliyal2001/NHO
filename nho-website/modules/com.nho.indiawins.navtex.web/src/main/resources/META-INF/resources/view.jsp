@@ -17,6 +17,9 @@ gap:15px
 .ck.ck-powered-by{
 display:none;
 }
+.indiaWinsNavTexDataform .charts-list input{
+width:100% !important;
+}
 
 </style>
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
@@ -29,16 +32,16 @@ display:none;
                     <div class="col-md-6">
                         <label for="feature">Feature</label>
                         <div class="form-group form-float d-flex">
-                            <input type="radio" id="misc" name="feature" value="misc">
-                            <label for="misc">Misc</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <input type="radio" id="misc" class="radio-field" name="feature" value="misc">
+                            <label for="misc">Misc</label>
 
-                            <input type="radio" id="point" name="feature" value="point"><label for="point">Point</label>&nbsp;&nbsp;&nbsp;
+                            <input type="radio" class="radio-field" id="point" name="feature" value="point"><label for="point">Point</label>
 
-                            <input type="radio" id="circle" name="feature" value="circle"><label for="circle">Circle</label>&nbsp;&nbsp;&nbsp;
+                            <input type="radio"  class="radio-field" id="circle" name="feature" value="circle"><label for="circle">Circle</label>
 
-                            <input type="radio" id="polygon" name="feature" value="polygon" checked=""><label for="polygon">Polygon</label>&nbsp;&nbsp;&nbsp;
+                            <input type="radio"  class="radio-field" id="polygon" name="feature" value="polygon" checked=""><label for="polygon">Polygon</label>
 
-                            <input type="radio" id="arc" name="feature" value="arc"><label for="arc">ARC</label>
+                            <input type="radio"  class="radio-field" id="arc" name="feature" value="arc"><label for="arc">ARC</label>
 
                         </div>
                     </div>
@@ -111,8 +114,8 @@ display:none;
                         <div class="form-group form-float">
                             <label for="latitude" style="display: block;">Latitude</label>
                             <div class="input-group latlonginput">
-                                <input name="lat_degree[]" type="number" id="latitute" required="" placeholder="Degree" fdprocessedid="1b0g1">
-                                <input name="lat_minute[]" type="text" id="latitude-minute" required="" placeholder="Minute" fdprocessedid="kv5e1">
+                                <input name="lat_degree[]" type="number" id="latitute" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
+                                <input name="lat_minute[]" type="text" id="latitude-minute" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
                                 
                             </div>
                         </div>
@@ -121,15 +124,15 @@ display:none;
                         <div class="form-group form-float longitudeTab">
                             <label for="longitude" style="display: block;">Longitude</label>
                             <div class="input-group latlonginput">
-                                <input name="lng_degree[]" type="number" class="w-30" id="longitude" required="" placeholder="Degree" fdprocessedid="1jsjpq">
-                                <input name="lng_minute[]" type="text" class="w-30" id="longitude-minute" required="" placeholder="Minute" fdprocessedid="zz791">
+                                <input name="lng_degree[]" type="number" class="w-30" id="longitude" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
+                                <input name="lng_minute[]" type="text" class="w-30" id="longitude-minute" required="" placeholder="Minute" fdprocessedid="zz791" required>
                                 
                             </div>
                         </div>
                     </div>
                     <div class="col-md-12">
                     <div class="d-flex justify-content-end align-items-center">
-                    <button class="btn btn-primary mb-3" onclick="addInputFields()">Add more
+                    <button class="btn btn-primary mb-3" onclick="addInputFields()" id="addMoreButton">Add more
                     <span class="input-group-addon">
                                     <span class="add_content_file" ><i class="fas fa-plus"></i></span>
                                 </span>
@@ -197,7 +200,17 @@ display:none;
    <%@ include file="/table.jsp" %>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
+    
+    
+    $(document).ready(function () {
+    	var selector = $('#charts');
+		selector.selectize({
+		  plugins: ['remove_button']
+		});
+
+    });
         tinymce.init({
             selector: '#myTextarea',
             branding: false
@@ -310,4 +323,31 @@ display:none;
             .catch( error => {
                 console.error( error );
             } );
+	
+	
+	//hide button on radio checked
+	
+	
+document.addEventListener("DOMContentLoaded", function() {
+    // Get all radio buttons with class radio-field
+    var radioButtons = document.querySelectorAll('.radio-field');
+    // Get the button to hide/show
+    var addMoreButton = document.getElementById('addMoreButton');
+
+    // Add change event listener to each radio button
+    radioButtons.forEach(function(radioButton) {
+        radioButton.addEventListener('change', function() {
+            // If the second radio button is checked
+            if (document.getElementById('circle').checked) {
+                // Hide the button
+                addMoreButton.style.display = 'none';
+            } else {
+                // Otherwise, show the button
+                addMoreButton.style.display = 'block';
+            }
+        });
+    });
+});
+
+		
 </script>
