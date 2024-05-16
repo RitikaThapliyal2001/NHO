@@ -49,10 +49,16 @@ display:none;
 
                             <input type="radio" id="arc" name="feature" value="arc"><label for="arc">ARC</label>
 
-                            <input id="radius" name="radius" type="text" style="width:40%;float:right;display:none;" value="" class="code" placeholder="Radius">
                         </div>
                     </div>
-                    <div class="col-sm-6">
+					<div class="col-md-6 hide radius">
+						<div class="form-group">
+							<p class="tab-form-main-heading">radius</p>
+							<input type="text" class="form-control" id="radius" value=""
+								placeholder="" />
+						</div>
+					</div>
+					<div class="col-sm-6">
                         <label for="types">Type</label>
                         <div class="form-group form-float">
                             <select name="types" style="width:100%;" fdprocessedid="tkoymn" id="notice-type">
@@ -189,6 +195,7 @@ display:none;
                             </select>
                         </div>
                     </div>
+                    <input id="numberOfPandTForAdd" type="hidden" name="numberOfPandTForAdd" value="">
                 <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData();" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
             </div>
             </div>
@@ -219,6 +226,9 @@ display:none;
     });
         
        function indiaWinsTAndPNoticesData() {
+    	   debugger;
+    	counterInPandTForAdd=$("#numberOfPandTForAdd").val();
+       	coditionForLoop=counterInPandTForAdd*4;
    		feature = $("input[name='feature']:checked").val();
    		noticeType = $("#notice-type").val();
    		dateOfCreation = $("#date datepicker").val();
@@ -234,6 +244,19 @@ display:none;
    		saveAsNavtex = $("#navarea_as_navtex").val();
    		message = $("#message").val();
    		status = $("#status").val();
+   		radius = $("#radius").val();
+		var addedFieldValues = []; // Initialize an empty array to store values
+	 	addedFieldValues.push(latitute);
+		addedFieldValues.push(latitudeMinute);
+		addedFieldValues.push(longitude);
+		addedFieldValues.push(longitudeMinute);
+		for (var j = 1; j <=coditionForLoop; j++) {
+		    var vaiuesOfAddedField=$("#inputField_"+j).val();
+			addedFieldValues.push(vaiuesOfAddedField);
+			console.log("addedFieldValues------"+addedFieldValues);
+		  }
+   	    var valueOfData=addedFieldValues.toString();
+   		console.log("addedFieldValues------"+addedFieldValues);
    		$
    				.ajax({
    					type : "POST",
@@ -254,48 +277,58 @@ display:none;
    						"<portlet:namespace/>saveAsNavtex" : saveAsNavtex,
    						"<portlet:namespace/>message" : message,
    						"<portlet:namespace/>status" : status,
+						"<portlet:namespace/>radius" : radius,
+						"<portlet:namespace/>valueOfData": valueOfData,
    					},
    					success : function(data) {
    					},
    				});
    	}
        
-       
+       let counterInNavtex = 1; // To keep track of the number of added input fields
        function addInputFields() {
- 		  // Create a new row
- 		  var newRow = document.createElement('div');
- 		  newRow.classList.add('input-group', 'mb-3')
+    	   debugger;
+    	  counterInPandTForAdd=$("#numberOfPandTForAdd").val();
+    	  counterInPandTForAdd++;
+          $("#numberOfPandTForAdd").val(counterInPandTForAdd);
+           const row = document.createElement("div");
+           row.setAttribute("class", "input-row");
 
- 		  // Create four input fields
- 		  for (var i = 1; i <= 4; i++) {
- 		    var input = document.createElement('input');
- 		    input.type = 'text';
- 		    newRow.appendChild(input);
- 		  }
+           // Create four input fields with unique IDs
+           for (let i = 0; i < 4; i++) {
+               const input = document.createElement("input");
+               const inputId = "inputField_" + (counterInNavtex + i);
+               input.setAttribute("type", "text");
+               input.setAttribute("id", inputId);
+               input.setAttribute("class", "input-field");
+               input.setAttribute("placeholder", "Input " + (i + 1));
+               row.appendChild(input);
+           }
+           const removeButton = document.createElement("button");
+           removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
+    	    var removeIcon =document.createElement('i');
+    	    removeIcon.classList.add('fas','fa-times');
+           removeButton.appendChild(removeIcon);
+           removeButton.onclick = function() {
+           inputrow.removeChild(row); // Remove the row when the remove button is clicked
+           };
+           row.appendChild(removeButton);
+           document.getElementById('inputrow').appendChild(row);
+           counterInNavtex = counterInNavtex + 4; // Increment the counter for next set of input fields
+       }
 
- 		  // Create a remove button
- 		  
- 		  var removeButton = document.createElement('button');
- 		  removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
- 		  var removeIcon =document.createElement('i');
- 		  removeIcon.classList.add('fas','fa-times');
- 		  removeButton.appendChild(removeIcon);
- 		  removeButton.onclick = function() {
- 		    newRow.remove(); // Remove the entire row when the remove button is clicked
- 		  };
-
- 		  // Append the remove button to the row
- 		  newRow.appendChild(removeButton);
-
- 		  // Append the row to the container
- 		  document.getElementById('inputrow').appendChild(newRow);
- 		}
-
-       
-       
        ClassicEditor
        .create( document.querySelector( '#message' ) )
        .catch( error => {
            console.error( error );
        } );
+       
+       /*for showing radius field in click of circle and arc by ritika thapliyal*/
+   	$("input[name='feature']").change(function() {
+   		   if($(this).val() == "circle" || $(this).val() == "arc" ){
+   		      $(".radius").removeClass("hide");
+   		   }else{
+   			   $(".radius").addClass("hide");
+   		   }
+   		});
         </script>

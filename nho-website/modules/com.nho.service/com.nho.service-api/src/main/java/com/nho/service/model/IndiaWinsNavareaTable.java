@@ -81,6 +81,9 @@ public class IndiaWinsNavareaTable extends BaseTable<IndiaWinsNavareaTable> {
 		"message", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsNavareaTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsNavareaTable, String> coordinates =
+		createColumn(
+			"coordinates", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private IndiaWinsNavareaTable() {
 		super("nho_India_wins_navarea", IndiaWinsNavareaTable::new);

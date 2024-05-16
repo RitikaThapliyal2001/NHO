@@ -1,6 +1,9 @@
 package com.nho.indiawins.tp.notices.portlet;
 
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
@@ -13,6 +16,8 @@ import com.nho.service.service.IndiaWinsTAndPNoticesLocalServiceUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -45,7 +50,41 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		String saveAsNavtex = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "saveAsNavtex"));
 		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
+		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
+		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
+		String[] dataOfAddedFields = valueOfData.split(",");
+		double[] doubles = new double[dataOfAddedFields.length];
+		JSONArray jsoArray = new JSONFactoryUtil().createJSONArray();
+		for (int i = 0; i < dataOfAddedFields.length; i++) {
+			doubles[i] = Double.parseDouble(dataOfAddedFields[i]);
+		}
 
+		List<double[]> pairs = new ArrayList<>();
+
+		for (int i = 0; i < doubles.length; i += 2) {
+			if (i + 1 < doubles.length) {
+				double[] pair = { doubles[i], doubles[i + 1] };
+				pairs.add(pair);
+			} else {
+				// Handle the case when the array length is odd
+				double[] single = { doubles[i] };
+				pairs.add(single);
+				;
+			}
+		}
+		int con = 1;
+		for (double[] pair : pairs) {
+			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+			if (con % 2 != 0) {
+				jsonObject.put("lat", (pair[0] + ", " + (pair.length > 1 ? pair[1] : "null")));
+				jsoArray.put(jsonObject);
+			} else {
+				jsonObject.put("long", (pair[0] + ", " + (pair.length > 1 ? pair[1] : "null")));
+				jsoArray.put(jsonObject);
+			}
+			con++;
+		}
+		System.out.println("Json Array----" + jsoArray);
 		IndiaWinsTAndPNotices noticeData = null;
 		try {
 			noticeData = IndiaWinsTAndPNoticesLocalServiceUtil
@@ -73,6 +112,8 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		noticeData.setSaveAsNavtex(saveAsNavtex);
 		noticeData.setMessage(message);
 		noticeData.setStatus(status);
+		noticeData.setRadius(radius);
+		noticeData.setCoordinates(jsoArray.toString());
 		IndiaWinsTAndPNoticesLocalServiceUtil.updateIndiaWinsTAndPNotices(noticeData);
 		_log.info("IndiaWinsPAndTNotices Resource Command ended with the updated values");
 		return false;

@@ -56,7 +56,7 @@ public class IndiaWinsNavareaCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(47);
+		StringBundler sb = new StringBundler(49);
 
 		sb.append("{indiaWinsNavareaId=");
 		sb.append(indiaWinsNavareaId);
@@ -104,6 +104,8 @@ public class IndiaWinsNavareaCacheModel
 		sb.append(message);
 		sb.append(", status=");
 		sb.append(status);
+		sb.append(", coordinates=");
+		sb.append(coordinates);
 		sb.append("}");
 
 		return sb.toString();
@@ -251,6 +253,13 @@ public class IndiaWinsNavareaCacheModel
 			indiaWinsNavareaImpl.setStatus(status);
 		}
 
+		if (coordinates == null) {
+			indiaWinsNavareaImpl.setCoordinates("");
+		}
+		else {
+			indiaWinsNavareaImpl.setCoordinates(coordinates);
+		}
+
 		indiaWinsNavareaImpl.resetOriginalValues();
 
 		return indiaWinsNavareaImpl;
@@ -284,6 +293,7 @@ public class IndiaWinsNavareaCacheModel
 		saveAsNavtex = objectInput.readUTF();
 		message = objectInput.readUTF();
 		status = objectInput.readUTF();
+		coordinates = objectInput.readUTF();
 	}
 
 	@Override
@@ -412,6 +422,13 @@ public class IndiaWinsNavareaCacheModel
 		else {
 			objectOutput.writeUTF(status);
 		}
+
+		if (coordinates == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(coordinates);
+		}
 	}
 
 	public long indiaWinsNavareaId;
@@ -437,5 +454,6 @@ public class IndiaWinsNavareaCacheModel
 	public String saveAsNavtex;
 	public String message;
 	public String status;
+	public String coordinates;
 
 }

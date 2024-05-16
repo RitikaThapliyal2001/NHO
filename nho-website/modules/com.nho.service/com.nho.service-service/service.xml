@@ -214,6 +214,7 @@
 		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
 		<column name="status" type="String"></column>
+		<column name="coordinates" type="String"></column>
 	</entity>
 
 
@@ -287,6 +288,7 @@
 		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
 		<column name="status" type="String"></column>
+		<column name="coordinates" type="String"></column>
 	</entity>
 	<entity name="IndiaWinsTAndPNotices" local-service="true"
 		table="nho_india_wins_t_and_p_notice">
@@ -327,5 +329,6 @@
 		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
 		<column name="status" type="String"></column>
+		<column name="coordinates" type="String"></column>
 	</entity>
 </service-builder>

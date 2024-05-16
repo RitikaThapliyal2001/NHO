@@ -21,7 +21,8 @@ create table nho_India_wins_navarea (
 	charts VARCHAR(500) null,
 	saveAsNavtex VARCHAR(75) null,
 	message TEXT null,
-	status VARCHAR(75) null
+	status VARCHAR(75) null,
+	coordinates TEXT null
 );
 
 create table nho_India_wins_navtex (
@@ -47,7 +48,8 @@ create table nho_India_wins_navtex (
 	charts VARCHAR(500) null,
 	saveAsNavtex VARCHAR(75) null,
 	message TEXT null,
-	status VARCHAR(75) null
+	status VARCHAR(75) null,
+	coordinates TEXT null
 );
 
 create table nho_Intm_chart_iInt (
@@ -137,7 +139,8 @@ create table nho_india_wins_t_and_p_notice (
 	charts VARCHAR(500) null,
 	saveAsNavtex VARCHAR(75) null,
 	message TEXT null,
-	status VARCHAR(75) null
+	status VARCHAR(75) null,
+	coordinates TEXT null
 );
 
 create table nho_nautical_publication (

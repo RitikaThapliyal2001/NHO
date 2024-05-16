@@ -31,6 +31,9 @@
 			<hint name="max-length">5000</hint>
 		</field>
 		<field name="status" type="String" />
+		<field name="coordinates" type="String">
+			<hint name="max-length">5000</hint>
+		</field>
 	</model>
 	<model name="com.nho.service.model.IndiaWinsNavtex">
 		<field name="indiaWinsNavtexId" type="long" />
@@ -64,6 +67,9 @@
 			<hint name="max-length">5000</hint>
 		</field>
 		<field name="status" type="String" />
+		<field name="coordinates" type="String">
+			<hint name="max-length">5000</hint>
+		</field>
 	</model>
 	<model name="com.nho.service.model.IndiaWinsNavtexAdd">
 		<field name="indiaWinsNavtexAddId" type="long" />
@@ -115,6 +121,9 @@
 			<hint name="max-length">5000</hint>
 		</field>
 		<field name="status" type="String" />
+		<field name="coordinates" type="String">
+			<hint name="max-length">5000</hint>
+		</field>
 	</model>
 	<model name="com.nho.service.model.IntmChartInt">
 		<field name="intmChartIntId" type="long" />

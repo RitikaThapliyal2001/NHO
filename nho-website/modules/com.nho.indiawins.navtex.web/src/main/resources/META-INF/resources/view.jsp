@@ -20,7 +20,6 @@ display:none;
 
 </style>
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
-<portlet:resourceURL var ="indiaWinsNavTexDataofMultipleFieldUrl" id="/india/wins/nav/tex/data/of/mul/field"></portlet:resourceURL>
 
     <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
         <div id="hb_navarea_form_meta_box" class="postbox ">
@@ -187,12 +186,12 @@ display:none;
                             </select>
                         </div>
                     </div>
-                     <input id="navTexFormCounter" type="hidden" name="navTexFormCounter" value="1">
+                     <input id=numberOfNavTexForAdd type="hidden" name="numberOfNavTexForAdd" value="">
             </div>
             </div>
         </div>
     </div>
-      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();indiaWinsNavTexDataofMultipleField();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
+      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
    
    
    <%@ include file="/table.jsp" %>
@@ -204,7 +203,11 @@ display:none;
             branding: false
         });
         
+        /*for save the data in backend by ritika thapliyal*/
 	function indiaWinsNavTexData() {
+        	debugger;
+		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
+    	coditionForLoop=counterInIndiaWinsNavTexForAdd*4;
 		feature = $("input[name='feature']:checked").val();
 		navtexType = $("#navtex-type").val();
 		dateOfCreation = $("#date datepicker").val();
@@ -221,6 +224,18 @@ display:none;
 		message = $("#message").val();
 		status = $("#status").val();
 		radius = $("#radius").val();
+		var addedFieldValues = []; // Initialize an empty array to store values
+	 	addedFieldValues.push(latitute);
+		addedFieldValues.push(latitudeMinute);
+		addedFieldValues.push(longitude);
+		addedFieldValues.push(longitudeMinute);
+		for (var j = 1; j <=coditionForLoop; j++) {
+		    var vaiuesOfAddedField=$("#inputField_"+j).val();
+			addedFieldValues.push(vaiuesOfAddedField);
+			console.log("addedFieldValues------"+addedFieldValues);
+		  }
+   	    var valueOfData=addedFieldValues.toString();
+   		console.log("addedFieldValues------"+addedFieldValues);
 		$
 				.ajax({
 					type : "POST",
@@ -242,106 +257,45 @@ display:none;
 						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>status" : status,
 						"<portlet:namespace/>radius" : radius,
-
+						"<portlet:namespace/>valueOfData": valueOfData,
 					},
 					success : function(data) {
 					},
 				});
 	}
 	
-	function indiaWinsNavTexDataofMultipleField() {
-		var addedFieldValues = [];
-		  counterForLatitide=1;
-		  if(navTexFormCounter==2){
-			  counterForLatitide=counterForLatitide+4;
-		  }else  if(navTexFormCounter==3){
-			  counterForLatitide=counterForLatitide+8;
-		  }else  if(navTexFormCounter==4){
-			  counterForLatitide=counterForLatitide+12;
-		  }else  if(navTexFormCounter==5){
-			  counterForLatitide=counterForLatitide+16;
-		  }else  if(navTexFormCounter==6){
-			  counterForLatitide=counterForLatitide+20;
-		  }
-		navTexFormCounter = $("#navTexFormCounter").val();
-		console.log(navTexFormCounter);
-		latitute = $("#latitute").val();
-		console.log(latitute);
-		latitudeMinute = $("#latitude-minute").val();
-		longitude = $("#longitude").val();
-		longitudeMinute = $("#longitude-minute").val();
-		var data = []; // Initialize an empty array to store latitude and longitude data
-		for ( var i = 1; i <=counterForLatitide; i++) {
-			var vaiuesOfAddedField=$("#addFormField"+i).val();
-			addedFieldValues.push(vaiuesOfAddedField);
-			console.log("addedFieldValues------"+addedFieldValues);
-		}		
-		var valueOfData=addedFieldValues.toString();
-		console.log("addedFieldValues------"+addedFieldValues);
-			$.ajax({
-						type : "POST",
-						url : "${indiaWinsNavTexDataofMultipleFieldUrl}",
-						data : {
-							"<portlet:namespace/>latitute" : latitute,
-							"<portlet:namespace/>latitudeMinute" : latitudeMinute,
-							"<portlet:namespace/>longitude" : longitude,
-							"<portlet:namespace/>longitudeMinute" : longitudeMinute,
-							"<portlet:namespace/>valueOfData" : valueOfData,
-							"<portlet:namespace/>counter": navTexFormCounter,
-						},
-						success : function(data) {
-						},
-					});
-		
-	}
-	
-	function addInputFields() {
-     	  /*counter value for save*/
-		  navTexFormCounter=$("#navTexFormCounter").val();
-     	  counterForLatitide=1;
-		  if(navTexFormCounter==2){
-			  counterForLatitide=counterForLatitide+4;
-		  }else  if(navTexFormCounter==3){
-			  counterForLatitide=counterForLatitide+8;
-		  }else  if(navTexFormCounter==4){
-			  counterForLatitide=counterForLatitide+12;
-		  }else  if(navTexFormCounter==5){
-			  counterForLatitide=counterForLatitide+16;
-		  }else  if(navTexFormCounter==6){
-			  counterForLatitide=counterForLatitide+20;
-		  }
-		// Create a new row
-		  var newRow = document.createElement('div');
-		  newRow.classList.add('input-group', 'mb-3');
-		  // Create four input fields
-		  for (var i = 1; i <= 4; i++) {
-		    var input = document.createElement('input');
-		    input.type = 'text';
-		    input.id = 'addFormField'+counterForLatitide;
-		    newRow.appendChild(input);
-		    counterForLatitide++;
-		  }
-		  // Create a remove button
-		  var removeButton = document.createElement('button');
-		  removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
-		  var removeIcon =document.createElement('i');
-		  removeIcon.classList.add('fas','fa-times');
-		  removeButton.appendChild(removeIcon);
-		  removeButton.onclick = function() {
-		    newRow.remove(); // Remove the entire row when the remove button is clicked
-		  };
-		  //increaing value of counter	
-		  navTexFormCounter++;
-		  $("#navTexFormCounter").val(navTexFormCounter); 
+    let counterForNavtex = 1; // To keep track of the number of added input fields
+    function addInputFields() {
+       counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
+       counterInIndiaWinsNavTexForAdd++;
+       $("#numberOfNavTexForAdd").val(counterInIndiaWinsNavTexForAdd);
+        const row = document.createElement("div");
+        row.setAttribute("class", "input-row");
 
-		  // Append the remove button to the row
-		  newRow.appendChild(removeButton);
-
-		  // Append the row to the container
-		  document.getElementById('inputrow').appendChild(newRow);
-		}
+        // Create four input fields with unique IDs
+        for (let i = 0; i < 4; i++) {
+            const input = document.createElement("input");
+            const inputId = "inputField_" + (counterForNavtex + i);
+            input.setAttribute("type", "text");
+            input.setAttribute("id", inputId);
+            input.setAttribute("class", "input-field");
+            input.setAttribute("placeholder", "Input " + (i + 1));
+            row.appendChild(input);
+        }
+        const removeButton = document.createElement("button");
+        removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
+ 	    var removeIcon =document.createElement('i');
+ 	    removeIcon.classList.add('fas','fa-times');
+        removeButton.appendChild(removeIcon);
+        removeButton.onclick = function() {
+        inputrow.removeChild(row); // Remove the row when the remove button is clicked
+        };
+        row.appendChild(removeButton);
+        document.getElementById('inputrow').appendChild(row);
+        counterForNavtex = counterForNavtex + 4; // Increment the counter for next set of input fields
+    }
 	
-     /*for showing radius field in click of circle and arc*/
+     /*for showing radius field in click of circle and arc by ritika thapliyal*/
 	$("input[name='feature']").change(function() {
 		   if($(this).val() == "circle" || $(this).val() == "arc" ){
 		      $(".radius").removeClass("hide");
@@ -349,14 +303,8 @@ display:none;
 			   $(".radius").addClass("hide");
 		   }
 		});
-	
-	
-	
-	
-	
-	
+     
 	//editor script
-	
 	ClassicEditor
             .create( document.querySelector( '#message' ) )
             .catch( error => {

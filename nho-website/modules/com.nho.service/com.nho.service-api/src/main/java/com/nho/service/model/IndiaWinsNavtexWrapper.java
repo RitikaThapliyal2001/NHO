@@ -56,6 +56,7 @@ public class IndiaWinsNavtexWrapper
 		attributes.put("saveAsNavtex", getSaveAsNavtex());
 		attributes.put("message", getMessage());
 		attributes.put("status", getStatus());
+		attributes.put("coordinates", getCoordinates());
 
 		return attributes;
 	}
@@ -199,6 +200,12 @@ public class IndiaWinsNavtexWrapper
 		if (status != null) {
 			setStatus(status);
 		}
+
+		String coordinates = (String)attributes.get("coordinates");
+
+		if (coordinates != null) {
+			setCoordinates(coordinates);
+		}
 	}
 
 	@Override
@@ -224,6 +231,16 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public long getCompanyId() {
 		return model.getCompanyId();
+	}
+
+	/**
+	 * Returns the coordinates of this india wins navtex.
+	 *
+	 * @return the coordinates of this india wins navtex
+	 */
+	@Override
+	public String getCoordinates() {
+		return model.getCoordinates();
 	}
 
 	/**
@@ -479,6 +496,16 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public void setCompanyId(long companyId) {
 		model.setCompanyId(companyId);
+	}
+
+	/**
+	 * Sets the coordinates of this india wins navtex.
+	 *
+	 * @param coordinates the coordinates of this india wins navtex
+	 */
+	@Override
+	public void setCoordinates(String coordinates) {
+		model.setCoordinates(coordinates);
 	}
 
 	/**
