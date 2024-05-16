@@ -100,8 +100,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("dtg",indiaWinsNavtex.getDtg());
 			jsonObject.put("identifier",indiaWinsNavtex.getIdentifier());
 			jsonObject.put("general_area",indiaWinsNavtex.getGeneralArea());
-			jsonObject.put("longitude",indiaWinsNavtex.getLongitude());
-			jsonObject.put("latitude",indiaWinsNavtex.getLatitude());
+			jsonObject.put("coordinates",indiaWinsNavtex.getCoordinates());
 			jsonObject.put("place",indiaWinsNavtex.getPlace());
 			jsonObject.put("charts",indiaWinsNavtex.getCharts());
 			jsonObject.put("message",indiaWinsNavtex.getMessage());
@@ -123,8 +122,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("dtg",indiaWinsNavarea.getDtg());
 			jsonObject.put("identifier",indiaWinsNavarea.getIdentifier());
 			jsonObject.put("general_area",indiaWinsNavarea.getGeneralArea());
-			jsonObject.put("longitude",indiaWinsNavarea.getLongitude());
-			jsonObject.put("latitude",indiaWinsNavarea.getLatitude());
+			jsonObject.put("coordinates",indiaWinsNavarea.getCoordinates());
 			jsonObject.put("place",indiaWinsNavarea.getPlace());
 			jsonObject.put("charts",indiaWinsNavarea.getCharts());
 			jsonObject.put("message",indiaWinsNavarea.getMessage());
@@ -146,8 +144,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("dtg",indiaWinsTAndPNotice.getDtg());
 			jsonObject.put("identifier",indiaWinsTAndPNotice.getIdentifier());
 			jsonObject.put("general_area",indiaWinsTAndPNotice.getGeneralArea());
-			jsonObject.put("longitude",indiaWinsTAndPNotice.getLongitude());
-			jsonObject.put("latitude",indiaWinsTAndPNotice.getLatitude());
+			jsonObject.put("coordinates",indiaWinsTAndPNotice.getCoordinates());
 			jsonObject.put("place",indiaWinsTAndPNotice.getPlace());
 			jsonObject.put("charts",indiaWinsTAndPNotice.getCharts());
 			jsonObject.put("message",indiaWinsTAndPNotice.getMessage());
@@ -173,8 +170,6 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("edition",ocChart.getEdition());
 			jsonObject.put("scale" ,ocChart.getScale());
 			jsonObject.put("enc" ,ocChart.getEnc());
-			jsonObject.put("latFrom" ,ocChart.getLatFrom());
-			jsonObject.put("longFrom" ,ocChart.getLongFrom());
 			jsonObject.put("latTo" ,ocChart.getLatTo());
 			jsonObject.put("longTo" ,ocChart.getLongTo());
 			jsonObject.put("status" ,ocChart.getStatus());
