@@ -198,6 +198,9 @@ public interface IntmChartIntLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IntmChartInt> getIntChartData_byStatus(String status);
+
 	/**
 	 * Returns the intm chart int with the primary key.
 	 *

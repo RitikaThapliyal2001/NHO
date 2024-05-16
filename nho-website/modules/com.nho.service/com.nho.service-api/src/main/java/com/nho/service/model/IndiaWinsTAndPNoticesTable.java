@@ -93,6 +93,10 @@ public class IndiaWinsTAndPNoticesTable
 	public final Column<IndiaWinsTAndPNoticesTable, String> message =
 		createColumn(
 			"message", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IndiaWinsTAndPNoticesTable, String>
+		statusOfTAndPNotice = createColumn(
+			"statusOfTAndPNotice", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<IndiaWinsTAndPNoticesTable, String> status =
 		createColumn(
 			"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

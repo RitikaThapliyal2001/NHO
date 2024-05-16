@@ -262,6 +262,12 @@ public class IntmSingleNoticeLocalServiceUtil {
 		return getService().getIntmSingleNoticesCount();
 	}
 
+	public static List<IntmSingleNotice> getIntSingleNoticeData_byStatus(
+		String status) {
+
+		return getService().getIntSingleNoticeData_byStatus(status);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

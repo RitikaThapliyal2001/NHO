@@ -245,6 +245,13 @@ public class OcChartLocalServiceWrapper
 		return _ocChartLocalService.getOcChart(ocChartId);
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.OcChart>
+		getOcChartData_byStatus(String status) {
+
+		return _ocChartLocalService.getOcChartData_byStatus(status);
+	}
+
 	/**
 	 * Returns a range of all the oc charts.
 	 *

@@ -73,7 +73,8 @@ public class IndiaWinsNavareaModelImpl
 		{"longitude", Types.VARCHAR}, {"longitudeMinute", Types.VARCHAR},
 		{"place", Types.VARCHAR}, {"charts", Types.VARCHAR},
 		{"saveAsNavtex", Types.VARCHAR}, {"message", Types.VARCHAR},
-		{"status", Types.VARCHAR}, {"coordinates", Types.VARCHAR}
+		{"statusOfNavarea", Types.VARCHAR}, {"status", Types.VARCHAR},
+		{"coordinates", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -102,12 +103,13 @@ public class IndiaWinsNavareaModelImpl
 		TABLE_COLUMNS_MAP.put("charts", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("saveAsNavtex", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("message", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("statusOfNavarea", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("coordinates", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_India_wins_navarea (indiaWinsNavareaId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,radius VARCHAR(75) null,dateOfCreation DATE null,navAreaType VARCHAR(75) null,identifier VARCHAR(75) null,dtg VARCHAR(75) null,generalArea VARCHAR(500) null,latitude VARCHAR(75) null,latitudeMinute VARCHAR(75) null,longitude VARCHAR(75) null,longitudeMinute VARCHAR(75) null,place VARCHAR(75) null,charts VARCHAR(500) null,saveAsNavtex VARCHAR(75) null,message TEXT null,status VARCHAR(75) null,coordinates TEXT null)";
+		"create table nho_India_wins_navarea (indiaWinsNavareaId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,radius VARCHAR(75) null,dateOfCreation DATE null,navAreaType VARCHAR(75) null,identifier VARCHAR(75) null,dtg VARCHAR(75) null,generalArea VARCHAR(500) null,latitude VARCHAR(75) null,latitudeMinute VARCHAR(75) null,longitude VARCHAR(75) null,longitudeMinute VARCHAR(75) null,place VARCHAR(75) null,charts VARCHAR(500) null,saveAsNavtex VARCHAR(75) null,message TEXT null,statusOfNavarea VARCHAR(75) null,status VARCHAR(75) null,coordinates TEXT null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_India_wins_navarea";
@@ -125,11 +127,17 @@ public class IndiaWinsNavareaModelImpl
 	public static final String TX_MANAGER = "liferayTransactionManager";
 
 	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long STATUS_COLUMN_BITMASK = 1L;
+
+	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long INDIAWINSNAVAREAID_COLUMN_BITMASK = 1L;
+	public static final long INDIAWINSNAVAREAID_COLUMN_BITMASK = 2L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -280,6 +288,8 @@ public class IndiaWinsNavareaModelImpl
 				"saveAsNavtex", IndiaWinsNavarea::getSaveAsNavtex);
 			attributeGetterFunctions.put(
 				"message", IndiaWinsNavarea::getMessage);
+			attributeGetterFunctions.put(
+				"statusOfNavarea", IndiaWinsNavarea::getStatusOfNavarea);
 			attributeGetterFunctions.put("status", IndiaWinsNavarea::getStatus);
 			attributeGetterFunctions.put(
 				"coordinates", IndiaWinsNavarea::getCoordinates);
@@ -388,6 +398,10 @@ public class IndiaWinsNavareaModelImpl
 				"message",
 				(BiConsumer<IndiaWinsNavarea, String>)
 					IndiaWinsNavarea::setMessage);
+			attributeSetterBiConsumers.put(
+				"statusOfNavarea",
+				(BiConsumer<IndiaWinsNavarea, String>)
+					IndiaWinsNavarea::setStatusOfNavarea);
 			attributeSetterBiConsumers.put(
 				"status",
 				(BiConsumer<IndiaWinsNavarea, String>)
@@ -832,6 +846,26 @@ public class IndiaWinsNavareaModelImpl
 
 	@JSON
 	@Override
+	public String getStatusOfNavarea() {
+		if (_statusOfNavarea == null) {
+			return "";
+		}
+		else {
+			return _statusOfNavarea;
+		}
+	}
+
+	@Override
+	public void setStatusOfNavarea(String statusOfNavarea) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_statusOfNavarea = statusOfNavarea;
+	}
+
+	@JSON
+	@Override
 	public String getStatus() {
 		if (_status == null) {
 			return "";
@@ -848,6 +882,15 @@ public class IndiaWinsNavareaModelImpl
 		}
 
 		_status = status;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public String getOriginalStatus() {
+		return getColumnOriginalValue("status");
 	}
 
 	@JSON
@@ -948,6 +991,7 @@ public class IndiaWinsNavareaModelImpl
 		indiaWinsNavareaImpl.setCharts(getCharts());
 		indiaWinsNavareaImpl.setSaveAsNavtex(getSaveAsNavtex());
 		indiaWinsNavareaImpl.setMessage(getMessage());
+		indiaWinsNavareaImpl.setStatusOfNavarea(getStatusOfNavarea());
 		indiaWinsNavareaImpl.setStatus(getStatus());
 		indiaWinsNavareaImpl.setCoordinates(getCoordinates());
 
@@ -1003,6 +1047,8 @@ public class IndiaWinsNavareaModelImpl
 			this.<String>getColumnOriginalValue("saveAsNavtex"));
 		indiaWinsNavareaImpl.setMessage(
 			this.<String>getColumnOriginalValue("message"));
+		indiaWinsNavareaImpl.setStatusOfNavarea(
+			this.<String>getColumnOriginalValue("statusOfNavarea"));
 		indiaWinsNavareaImpl.setStatus(
 			this.<String>getColumnOriginalValue("status"));
 		indiaWinsNavareaImpl.setCoordinates(
@@ -1241,6 +1287,14 @@ public class IndiaWinsNavareaModelImpl
 			indiaWinsNavareaCacheModel.message = null;
 		}
 
+		indiaWinsNavareaCacheModel.statusOfNavarea = getStatusOfNavarea();
+
+		String statusOfNavarea = indiaWinsNavareaCacheModel.statusOfNavarea;
+
+		if ((statusOfNavarea != null) && (statusOfNavarea.length() == 0)) {
+			indiaWinsNavareaCacheModel.statusOfNavarea = null;
+		}
+
 		indiaWinsNavareaCacheModel.status = getStatus();
 
 		String status = indiaWinsNavareaCacheModel.status;
@@ -1342,6 +1396,7 @@ public class IndiaWinsNavareaModelImpl
 	private String _charts;
 	private String _saveAsNavtex;
 	private String _message;
+	private String _statusOfNavarea;
 	private String _status;
 	private String _coordinates;
 
@@ -1395,6 +1450,7 @@ public class IndiaWinsNavareaModelImpl
 		_columnOriginalValues.put("charts", _charts);
 		_columnOriginalValues.put("saveAsNavtex", _saveAsNavtex);
 		_columnOriginalValues.put("message", _message);
+		_columnOriginalValues.put("statusOfNavarea", _statusOfNavarea);
 		_columnOriginalValues.put("status", _status);
 		_columnOriginalValues.put("coordinates", _coordinates);
 	}
@@ -1454,9 +1510,11 @@ public class IndiaWinsNavareaModelImpl
 
 		columnBitmasks.put("message", 2097152L);
 
-		columnBitmasks.put("status", 4194304L);
+		columnBitmasks.put("statusOfNavarea", 4194304L);
 
-		columnBitmasks.put("coordinates", 8388608L);
+		columnBitmasks.put("status", 8388608L);
+
+		columnBitmasks.put("coordinates", 16777216L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

@@ -33,6 +33,150 @@ public interface IntmChartIntPersistence extends BasePersistence<IntmChartInt> {
 	 */
 
 	/**
+	 * Returns all the intm chart ints where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the matching intm chart ints
+	 */
+	public java.util.List<IntmChartInt> findBygetIntChartData_byStatus(
+		String status);
+
+	/**
+	 * Returns a range of all the intm chart ints where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmChartIntModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm chart ints
+	 * @param end the upper bound of the range of intm chart ints (not inclusive)
+	 * @return the range of matching intm chart ints
+	 */
+	public java.util.List<IntmChartInt> findBygetIntChartData_byStatus(
+		String status, int start, int end);
+
+	/**
+	 * Returns an ordered range of all the intm chart ints where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmChartIntModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm chart ints
+	 * @param end the upper bound of the range of intm chart ints (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching intm chart ints
+	 */
+	public java.util.List<IntmChartInt> findBygetIntChartData_byStatus(
+		String status, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<IntmChartInt>
+			orderByComparator);
+
+	/**
+	 * Returns an ordered range of all the intm chart ints where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IntmChartIntModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of intm chart ints
+	 * @param end the upper bound of the range of intm chart ints (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching intm chart ints
+	 */
+	public java.util.List<IntmChartInt> findBygetIntChartData_byStatus(
+		String status, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<IntmChartInt>
+			orderByComparator,
+		boolean useFinderCache);
+
+	/**
+	 * Returns the first intm chart int in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching intm chart int
+	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
+	 */
+	public IntmChartInt findBygetIntChartData_byStatus_First(
+			String status,
+			com.liferay.portal.kernel.util.OrderByComparator<IntmChartInt>
+				orderByComparator)
+		throws NoSuchIntmChartIntException;
+
+	/**
+	 * Returns the first intm chart int in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public IntmChartInt fetchBygetIntChartData_byStatus_First(
+		String status,
+		com.liferay.portal.kernel.util.OrderByComparator<IntmChartInt>
+			orderByComparator);
+
+	/**
+	 * Returns the last intm chart int in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching intm chart int
+	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
+	 */
+	public IntmChartInt findBygetIntChartData_byStatus_Last(
+			String status,
+			com.liferay.portal.kernel.util.OrderByComparator<IntmChartInt>
+				orderByComparator)
+		throws NoSuchIntmChartIntException;
+
+	/**
+	 * Returns the last intm chart int in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public IntmChartInt fetchBygetIntChartData_byStatus_Last(
+		String status,
+		com.liferay.portal.kernel.util.OrderByComparator<IntmChartInt>
+			orderByComparator);
+
+	/**
+	 * Returns the intm chart ints before and after the current intm chart int in the ordered set where status = &#63;.
+	 *
+	 * @param intmChartIntId the primary key of the current intm chart int
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next intm chart int
+	 * @throws NoSuchIntmChartIntException if a intm chart int with the primary key could not be found
+	 */
+	public IntmChartInt[] findBygetIntChartData_byStatus_PrevAndNext(
+			long intmChartIntId, String status,
+			com.liferay.portal.kernel.util.OrderByComparator<IntmChartInt>
+				orderByComparator)
+		throws NoSuchIntmChartIntException;
+
+	/**
+	 * Removes all the intm chart ints where status = &#63; from the database.
+	 *
+	 * @param status the status
+	 */
+	public void removeBygetIntChartData_byStatus(String status);
+
+	/**
+	 * Returns the number of intm chart ints where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the number of matching intm chart ints
+	 */
+	public int countBygetIntChartData_byStatus(String status);
+
+	/**
 	 * Caches the intm chart int in the entity cache if it is enabled.
 	 *
 	 * @param intmChartInt the intm chart int

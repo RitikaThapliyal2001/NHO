@@ -263,6 +263,12 @@ public class IntmMonthlyReportLocalServiceUtil {
 		return getService().getIntmMonthlyReportsCount();
 	}
 
+	public static List<IntmMonthlyReport> getIntMonthlyReportData_byStatus(
+		String status) {
+
+		return getService().getIntMonthlyReportData_byStatus(status);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

@@ -245,6 +245,13 @@ public class OcEncLocalServiceWrapper
 		return _ocEncLocalService.getOcEnc(ocEncId);
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.OcEnc> getOcEncData_byStatus(
+		String status) {
+
+		return _ocEncLocalService.getOcEncData_byStatus(status);
+	}
+
 	/**
 	 * Returns a range of all the oc encs.
 	 *

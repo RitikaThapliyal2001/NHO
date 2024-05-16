@@ -6,18 +6,19 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
-
+import com.nho.service.model.IntmChartInt;
 import com.nho.service.service.base.IntmChartIntLocalServiceBaseImpl;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
 /**
  * @author Brian Wing Shun Chan
  */
-@Component(
-	property = "model.class.name=com.nho.service.model.IntmChartInt",
-	service = AopService.class
-)
-public class IntmChartIntLocalServiceImpl
-	extends IntmChartIntLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.nho.service.model.IntmChartInt", service = AopService.class)
+public class IntmChartIntLocalServiceImpl extends IntmChartIntLocalServiceBaseImpl {
+	public List<IntmChartInt> getIntChartData_byStatus(String status) {
+		return intmChartIntPersistence.findBygetIntChartData_byStatus(status);
+	}
 }

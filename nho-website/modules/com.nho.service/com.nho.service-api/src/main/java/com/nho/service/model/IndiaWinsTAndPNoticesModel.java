@@ -416,6 +416,21 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setMessage(String message);
 
 	/**
+	 * Returns the status of t and p notice of this india wins t and p notices.
+	 *
+	 * @return the status of t and p notice of this india wins t and p notices
+	 */
+	@AutoEscape
+	public String getStatusOfTAndPNotice();
+
+	/**
+	 * Sets the status of t and p notice of this india wins t and p notices.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice of this india wins t and p notices
+	 */
+	public void setStatusOfTAndPNotice(String statusOfTAndPNotice);
+
+	/**
 	 * Returns the status of this india wins t and p notices.
 	 *
 	 * @return the status of this india wins t and p notices

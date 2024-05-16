@@ -112,6 +112,175 @@ public class OcChartUtil {
 	}
 
 	/**
+	 * Returns all the oc charts where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the matching oc charts
+	 */
+	public static List<OcChart> findBygetOcChartData_byStatus(String status) {
+		return getPersistence().findBygetOcChartData_byStatus(status);
+	}
+
+	/**
+	 * Returns a range of all the oc charts where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcChartModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of oc charts
+	 * @param end the upper bound of the range of oc charts (not inclusive)
+	 * @return the range of matching oc charts
+	 */
+	public static List<OcChart> findBygetOcChartData_byStatus(
+		String status, int start, int end) {
+
+		return getPersistence().findBygetOcChartData_byStatus(
+			status, start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the oc charts where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcChartModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of oc charts
+	 * @param end the upper bound of the range of oc charts (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching oc charts
+	 */
+	public static List<OcChart> findBygetOcChartData_byStatus(
+		String status, int start, int end,
+		OrderByComparator<OcChart> orderByComparator) {
+
+		return getPersistence().findBygetOcChartData_byStatus(
+			status, start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the oc charts where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcChartModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of oc charts
+	 * @param end the upper bound of the range of oc charts (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching oc charts
+	 */
+	public static List<OcChart> findBygetOcChartData_byStatus(
+		String status, int start, int end,
+		OrderByComparator<OcChart> orderByComparator, boolean useFinderCache) {
+
+		return getPersistence().findBygetOcChartData_byStatus(
+			status, start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Returns the first oc chart in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching oc chart
+	 * @throws NoSuchOcChartException if a matching oc chart could not be found
+	 */
+	public static OcChart findBygetOcChartData_byStatus_First(
+			String status, OrderByComparator<OcChart> orderByComparator)
+		throws com.nho.service.exception.NoSuchOcChartException {
+
+		return getPersistence().findBygetOcChartData_byStatus_First(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the first oc chart in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching oc chart, or <code>null</code> if a matching oc chart could not be found
+	 */
+	public static OcChart fetchBygetOcChartData_byStatus_First(
+		String status, OrderByComparator<OcChart> orderByComparator) {
+
+		return getPersistence().fetchBygetOcChartData_byStatus_First(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the last oc chart in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching oc chart
+	 * @throws NoSuchOcChartException if a matching oc chart could not be found
+	 */
+	public static OcChart findBygetOcChartData_byStatus_Last(
+			String status, OrderByComparator<OcChart> orderByComparator)
+		throws com.nho.service.exception.NoSuchOcChartException {
+
+		return getPersistence().findBygetOcChartData_byStatus_Last(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the last oc chart in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching oc chart, or <code>null</code> if a matching oc chart could not be found
+	 */
+	public static OcChart fetchBygetOcChartData_byStatus_Last(
+		String status, OrderByComparator<OcChart> orderByComparator) {
+
+		return getPersistence().fetchBygetOcChartData_byStatus_Last(
+			status, orderByComparator);
+	}
+
+	/**
+	 * Returns the oc charts before and after the current oc chart in the ordered set where status = &#63;.
+	 *
+	 * @param ocChartId the primary key of the current oc chart
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next oc chart
+	 * @throws NoSuchOcChartException if a oc chart with the primary key could not be found
+	 */
+	public static OcChart[] findBygetOcChartData_byStatus_PrevAndNext(
+			long ocChartId, String status,
+			OrderByComparator<OcChart> orderByComparator)
+		throws com.nho.service.exception.NoSuchOcChartException {
+
+		return getPersistence().findBygetOcChartData_byStatus_PrevAndNext(
+			ocChartId, status, orderByComparator);
+	}
+
+	/**
+	 * Removes all the oc charts where status = &#63; from the database.
+	 *
+	 * @param status the status
+	 */
+	public static void removeBygetOcChartData_byStatus(String status) {
+		getPersistence().removeBygetOcChartData_byStatus(status);
+	}
+
+	/**
+	 * Returns the number of oc charts where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the number of matching oc charts
+	 */
+	public static int countBygetOcChartData_byStatus(String status) {
+		return getPersistence().countBygetOcChartData_byStatus(status);
+	}
+
+	/**
 	 * Caches the oc chart in the entity cache if it is enabled.
 	 *
 	 * @param ocChart the oc chart

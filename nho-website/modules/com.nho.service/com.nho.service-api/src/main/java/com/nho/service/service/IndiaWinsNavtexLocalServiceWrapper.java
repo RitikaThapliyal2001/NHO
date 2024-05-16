@@ -247,6 +247,14 @@ public class IndiaWinsNavtexLocalServiceWrapper
 			getIndexableActionableDynamicQuery();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IndiaWinsNavtex>
+		getIndiaWinNavtexData_byStatus(String status) {
+
+		return _indiaWinsNavtexLocalService.getIndiaWinNavtexData_byStatus(
+			status);
+	}
+
 	/**
 	 * Returns the india wins navtex with the primary key.
 	 *

@@ -75,7 +75,8 @@ public class IndiaWinsTAndPNoticesModelImpl
 		{"longitude", Types.VARCHAR}, {"longitudeMinute", Types.VARCHAR},
 		{"place", Types.VARCHAR}, {"charts", Types.VARCHAR},
 		{"saveAsNavtex", Types.VARCHAR}, {"message", Types.VARCHAR},
-		{"status", Types.VARCHAR}, {"coordinates", Types.VARCHAR}
+		{"statusOfTAndPNotice", Types.VARCHAR}, {"status", Types.VARCHAR},
+		{"coordinates", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -105,12 +106,13 @@ public class IndiaWinsTAndPNoticesModelImpl
 		TABLE_COLUMNS_MAP.put("charts", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("saveAsNavtex", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("message", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("statusOfTAndPNotice", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("coordinates", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_india_wins_t_and_p_notice (indiaWinsTAndPNoticesId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,typeOfTAndPNotice VARCHAR(75) null,dateOfCreation DATE null,radius VARCHAR(75) null,source VARCHAR(75) null,dtg VARCHAR(75) null,identifier VARCHAR(75) null,generalArea VARCHAR(500) null,latitude VARCHAR(75) null,latitudeMinute VARCHAR(75) null,longitude VARCHAR(75) null,longitudeMinute VARCHAR(75) null,place VARCHAR(500) null,charts VARCHAR(500) null,saveAsNavtex VARCHAR(75) null,message TEXT null,status VARCHAR(75) null,coordinates TEXT null)";
+		"create table nho_india_wins_t_and_p_notice (indiaWinsTAndPNoticesId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,feature VARCHAR(75) null,typeOfTAndPNotice VARCHAR(75) null,dateOfCreation DATE null,radius VARCHAR(75) null,source VARCHAR(75) null,dtg VARCHAR(75) null,identifier VARCHAR(75) null,generalArea VARCHAR(500) null,latitude VARCHAR(75) null,latitudeMinute VARCHAR(75) null,longitude VARCHAR(75) null,longitudeMinute VARCHAR(75) null,place VARCHAR(500) null,charts VARCHAR(500) null,saveAsNavtex VARCHAR(75) null,message TEXT null,statusOfTAndPNotice VARCHAR(75) null,status VARCHAR(75) null,coordinates TEXT null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_india_wins_t_and_p_notice";
@@ -128,11 +130,17 @@ public class IndiaWinsTAndPNoticesModelImpl
 	public static final String TX_MANAGER = "liferayTransactionManager";
 
 	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long STATUS_COLUMN_BITMASK = 1L;
+
+	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long INDIAWINSTANDPNOTICESID_COLUMN_BITMASK = 1L;
+	public static final long INDIAWINSTANDPNOTICESID_COLUMN_BITMASK = 2L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -294,6 +302,9 @@ public class IndiaWinsTAndPNoticesModelImpl
 			attributeGetterFunctions.put(
 				"message", IndiaWinsTAndPNotices::getMessage);
 			attributeGetterFunctions.put(
+				"statusOfTAndPNotice",
+				IndiaWinsTAndPNotices::getStatusOfTAndPNotice);
+			attributeGetterFunctions.put(
 				"status", IndiaWinsTAndPNotices::getStatus);
 			attributeGetterFunctions.put(
 				"coordinates", IndiaWinsTAndPNotices::getCoordinates);
@@ -408,6 +419,10 @@ public class IndiaWinsTAndPNoticesModelImpl
 				"message",
 				(BiConsumer<IndiaWinsTAndPNotices, String>)
 					IndiaWinsTAndPNotices::setMessage);
+			attributeSetterBiConsumers.put(
+				"statusOfTAndPNotice",
+				(BiConsumer<IndiaWinsTAndPNotices, String>)
+					IndiaWinsTAndPNotices::setStatusOfTAndPNotice);
 			attributeSetterBiConsumers.put(
 				"status",
 				(BiConsumer<IndiaWinsTAndPNotices, String>)
@@ -872,6 +887,26 @@ public class IndiaWinsTAndPNoticesModelImpl
 
 	@JSON
 	@Override
+	public String getStatusOfTAndPNotice() {
+		if (_statusOfTAndPNotice == null) {
+			return "";
+		}
+		else {
+			return _statusOfTAndPNotice;
+		}
+	}
+
+	@Override
+	public void setStatusOfTAndPNotice(String statusOfTAndPNotice) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_statusOfTAndPNotice = statusOfTAndPNotice;
+	}
+
+	@JSON
+	@Override
 	public String getStatus() {
 		if (_status == null) {
 			return "";
@@ -888,6 +923,15 @@ public class IndiaWinsTAndPNoticesModelImpl
 		}
 
 		_status = status;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public String getOriginalStatus() {
+		return getColumnOriginalValue("status");
 	}
 
 	@JSON
@@ -992,6 +1036,8 @@ public class IndiaWinsTAndPNoticesModelImpl
 		indiaWinsTAndPNoticesImpl.setCharts(getCharts());
 		indiaWinsTAndPNoticesImpl.setSaveAsNavtex(getSaveAsNavtex());
 		indiaWinsTAndPNoticesImpl.setMessage(getMessage());
+		indiaWinsTAndPNoticesImpl.setStatusOfTAndPNotice(
+			getStatusOfTAndPNotice());
 		indiaWinsTAndPNoticesImpl.setStatus(getStatus());
 		indiaWinsTAndPNoticesImpl.setCoordinates(getCoordinates());
 
@@ -1051,6 +1097,8 @@ public class IndiaWinsTAndPNoticesModelImpl
 			this.<String>getColumnOriginalValue("saveAsNavtex"));
 		indiaWinsTAndPNoticesImpl.setMessage(
 			this.<String>getColumnOriginalValue("message"));
+		indiaWinsTAndPNoticesImpl.setStatusOfTAndPNotice(
+			this.<String>getColumnOriginalValue("statusOfTAndPNotice"));
 		indiaWinsTAndPNoticesImpl.setStatus(
 			this.<String>getColumnOriginalValue("status"));
 		indiaWinsTAndPNoticesImpl.setCoordinates(
@@ -1303,6 +1351,18 @@ public class IndiaWinsTAndPNoticesModelImpl
 			indiaWinsTAndPNoticesCacheModel.message = null;
 		}
 
+		indiaWinsTAndPNoticesCacheModel.statusOfTAndPNotice =
+			getStatusOfTAndPNotice();
+
+		String statusOfTAndPNotice =
+			indiaWinsTAndPNoticesCacheModel.statusOfTAndPNotice;
+
+		if ((statusOfTAndPNotice != null) &&
+			(statusOfTAndPNotice.length() == 0)) {
+
+			indiaWinsTAndPNoticesCacheModel.statusOfTAndPNotice = null;
+		}
+
 		indiaWinsTAndPNoticesCacheModel.status = getStatus();
 
 		String status = indiaWinsTAndPNoticesCacheModel.status;
@@ -1405,6 +1465,7 @@ public class IndiaWinsTAndPNoticesModelImpl
 	private String _charts;
 	private String _saveAsNavtex;
 	private String _message;
+	private String _statusOfTAndPNotice;
 	private String _status;
 	private String _coordinates;
 
@@ -1460,6 +1521,7 @@ public class IndiaWinsTAndPNoticesModelImpl
 		_columnOriginalValues.put("charts", _charts);
 		_columnOriginalValues.put("saveAsNavtex", _saveAsNavtex);
 		_columnOriginalValues.put("message", _message);
+		_columnOriginalValues.put("statusOfTAndPNotice", _statusOfTAndPNotice);
 		_columnOriginalValues.put("status", _status);
 		_columnOriginalValues.put("coordinates", _coordinates);
 	}
@@ -1521,9 +1583,11 @@ public class IndiaWinsTAndPNoticesModelImpl
 
 		columnBitmasks.put("message", 4194304L);
 
-		columnBitmasks.put("status", 8388608L);
+		columnBitmasks.put("statusOfTAndPNotice", 8388608L);
 
-		columnBitmasks.put("coordinates", 16777216L);
+		columnBitmasks.put("status", 16777216L);
+
+		columnBitmasks.put("coordinates", 33554432L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

@@ -240,6 +240,13 @@ public class IntmChartIntLocalServiceWrapper
 		return _intmChartIntLocalService.getIndexableActionableDynamicQuery();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IntmChartInt>
+		getIntChartData_byStatus(String status) {
+
+		return _intmChartIntLocalService.getIntChartData_byStatus(status);
+	}
+
 	/**
 	 * Returns the intm chart int with the primary key.
 	 *

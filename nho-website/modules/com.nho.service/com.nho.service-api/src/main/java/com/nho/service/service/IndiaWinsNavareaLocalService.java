@@ -200,6 +200,10 @@ public interface IndiaWinsNavareaLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiaWinsNavarea> getIndiaWinNavareaData_byStatus(
+		String status);
+
 	/**
 	 * Returns the india wins navarea with the primary key.
 	 *

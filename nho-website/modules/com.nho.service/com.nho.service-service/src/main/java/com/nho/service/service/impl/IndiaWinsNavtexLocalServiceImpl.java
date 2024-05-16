@@ -6,18 +6,19 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
-
+import com.nho.service.model.IndiaWinsNavtex;
 import com.nho.service.service.base.IndiaWinsNavtexLocalServiceBaseImpl;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
 /**
  * @author Brian Wing Shun Chan
  */
-@Component(
-	property = "model.class.name=com.nho.service.model.IndiaWinsNavtex",
-	service = AopService.class
-)
-public class IndiaWinsNavtexLocalServiceImpl
-	extends IndiaWinsNavtexLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.nho.service.model.IndiaWinsNavtex", service = AopService.class)
+public class IndiaWinsNavtexLocalServiceImpl extends IndiaWinsNavtexLocalServiceBaseImpl {
+	public List<IndiaWinsNavtex> getIndiaWinNavtexData_byStatus(String status) {
+		return indiaWinsNavtexPersistence.findBygetIndiaWinNavtexData_byStatus(status);
+	}
 }

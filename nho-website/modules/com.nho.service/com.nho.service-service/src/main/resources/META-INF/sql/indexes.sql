@@ -1,0 +1,17 @@
+create index IX_431090E6 on nho_India_wins_navarea (status[$COLUMN_LENGTH:75$]);
+
+create index IX_2C3EB686 on nho_India_wins_navtex (status[$COLUMN_LENGTH:75$]);
+
+create index IX_31AB7BCA on nho_Intm_chart_iInt (status[$COLUMN_LENGTH:75$]);
+
+create index IX_833AF0A9 on nho_Intm_monthly_report (status[$COLUMN_LENGTH:75$]);
+
+create index IX_B9C4C3E4 on nho_Intm_single_notice (status[$COLUMN_LENGTH:75$]);
+
+create index IX_529E21DC on nho_india_wins_t_and_p_notice (status[$COLUMN_LENGTH:75$]);
+
+create index IX_A729D27A on nho_nautical_publication (status[$COLUMN_LENGTH:75$]);
+
+create index IX_97E29929 on nho_oc_chart (status[$COLUMN_LENGTH:75$]);
+
+create index IX_9D643AE5 on nho_oc_enc (status[$COLUMN_LENGTH:75$]);

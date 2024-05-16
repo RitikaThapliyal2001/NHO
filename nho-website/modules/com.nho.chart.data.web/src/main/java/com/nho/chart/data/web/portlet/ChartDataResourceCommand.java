@@ -7,6 +7,7 @@ import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.nho.chart.data.web.constants.ChartDataPortletKeys;
+import com.nho.chart.data.web.constants.ChartDataWorkflowConstants;
 import com.nho.service.model.OcChart;
 import com.nho.service.service.OcChartLocalServiceUtil;
 
@@ -61,6 +62,7 @@ public class ChartDataResourceCommand implements MVCResourceCommand {
 		ocChart.setLongFrom(longFrom);
 		ocChart.setLatTo(latTo);
 		ocChart.setLongTo(longTo);
+		ocChart.setStatus(ChartDataWorkflowConstants.SUBMITTED_Label);
 		OcChartLocalServiceUtil.updateOcChart(ocChart);
 		_log.info("Chart Data Resource Command ended with the updated values");
 		return false;

@@ -55,6 +55,7 @@ public class IndiaWinsNavareaWrapper
 		attributes.put("charts", getCharts());
 		attributes.put("saveAsNavtex", getSaveAsNavtex());
 		attributes.put("message", getMessage());
+		attributes.put("statusOfNavarea", getStatusOfNavarea());
 		attributes.put("status", getStatus());
 		attributes.put("coordinates", getCoordinates());
 
@@ -193,6 +194,12 @@ public class IndiaWinsNavareaWrapper
 
 		if (message != null) {
 			setMessage(message);
+		}
+
+		String statusOfNavarea = (String)attributes.get("statusOfNavarea");
+
+		if (statusOfNavarea != null) {
+			setStatusOfNavarea(statusOfNavarea);
 		}
 
 		String status = (String)attributes.get("status");
@@ -441,6 +448,16 @@ public class IndiaWinsNavareaWrapper
 	@Override
 	public String getStatus() {
 		return model.getStatus();
+	}
+
+	/**
+	 * Returns the status of navarea of this india wins navarea.
+	 *
+	 * @return the status of navarea of this india wins navarea
+	 */
+	@Override
+	public String getStatusOfNavarea() {
+		return model.getStatusOfNavarea();
 	}
 
 	/**
@@ -706,6 +723,16 @@ public class IndiaWinsNavareaWrapper
 	@Override
 	public void setStatus(String status) {
 		model.setStatus(status);
+	}
+
+	/**
+	 * Sets the status of navarea of this india wins navarea.
+	 *
+	 * @param statusOfNavarea the status of navarea of this india wins navarea
+	 */
+	@Override
+	public void setStatusOfNavarea(String statusOfNavarea) {
+		model.setStatusOfNavarea(statusOfNavarea);
 	}
 
 	/**

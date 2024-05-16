@@ -223,6 +223,10 @@ public class OcEncLocalServiceUtil {
 		return getService().getOcEnc(ocEncId);
 	}
 
+	public static List<OcEnc> getOcEncData_byStatus(String status) {
+		return getService().getOcEncData_byStatus(status);
+	}
+
 	/**
 	 * Returns a range of all the oc encs.
 	 *

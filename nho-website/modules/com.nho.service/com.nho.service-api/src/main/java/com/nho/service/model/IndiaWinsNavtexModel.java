@@ -401,6 +401,21 @@ public interface IndiaWinsNavtexModel
 	public void setMessage(String message);
 
 	/**
+	 * Returns the statusof navtex of this india wins navtex.
+	 *
+	 * @return the statusof navtex of this india wins navtex
+	 */
+	@AutoEscape
+	public String getStatusofNavtex();
+
+	/**
+	 * Sets the statusof navtex of this india wins navtex.
+	 *
+	 * @param statusofNavtex the statusof navtex of this india wins navtex
+	 */
+	public void setStatusofNavtex(String statusofNavtex);
+
+	/**
 	 * Returns the status of this india wins navtex.
 	 *
 	 * @return the status of this india wins navtex

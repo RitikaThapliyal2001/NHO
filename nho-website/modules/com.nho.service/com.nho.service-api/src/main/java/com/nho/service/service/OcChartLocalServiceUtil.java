@@ -223,6 +223,10 @@ public class OcChartLocalServiceUtil {
 		return getService().getOcChart(ocChartId);
 	}
 
+	public static List<OcChart> getOcChartData_byStatus(String status) {
+		return getService().getOcChartData_byStatus(status);
+	}
+
 	/**
 	 * Returns a range of all the oc charts.
 	 *

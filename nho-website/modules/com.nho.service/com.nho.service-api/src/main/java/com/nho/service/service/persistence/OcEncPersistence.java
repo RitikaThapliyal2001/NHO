@@ -33,6 +33,149 @@ public interface OcEncPersistence extends BasePersistence<OcEnc> {
 	 */
 
 	/**
+	 * Returns all the oc encs where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the matching oc encs
+	 */
+	public java.util.List<OcEnc> findBygetOcEncData_byStatus(String status);
+
+	/**
+	 * Returns a range of all the oc encs where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcEncModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of oc encs
+	 * @param end the upper bound of the range of oc encs (not inclusive)
+	 * @return the range of matching oc encs
+	 */
+	public java.util.List<OcEnc> findBygetOcEncData_byStatus(
+		String status, int start, int end);
+
+	/**
+	 * Returns an ordered range of all the oc encs where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcEncModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of oc encs
+	 * @param end the upper bound of the range of oc encs (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching oc encs
+	 */
+	public java.util.List<OcEnc> findBygetOcEncData_byStatus(
+		String status, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<OcEnc>
+			orderByComparator);
+
+	/**
+	 * Returns an ordered range of all the oc encs where status = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcEncModelImpl</code>.
+	 * </p>
+	 *
+	 * @param status the status
+	 * @param start the lower bound of the range of oc encs
+	 * @param end the upper bound of the range of oc encs (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching oc encs
+	 */
+	public java.util.List<OcEnc> findBygetOcEncData_byStatus(
+		String status, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<OcEnc>
+			orderByComparator,
+		boolean useFinderCache);
+
+	/**
+	 * Returns the first oc enc in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching oc enc
+	 * @throws NoSuchOcEncException if a matching oc enc could not be found
+	 */
+	public OcEnc findBygetOcEncData_byStatus_First(
+			String status,
+			com.liferay.portal.kernel.util.OrderByComparator<OcEnc>
+				orderByComparator)
+		throws NoSuchOcEncException;
+
+	/**
+	 * Returns the first oc enc in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public OcEnc fetchBygetOcEncData_byStatus_First(
+		String status,
+		com.liferay.portal.kernel.util.OrderByComparator<OcEnc>
+			orderByComparator);
+
+	/**
+	 * Returns the last oc enc in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching oc enc
+	 * @throws NoSuchOcEncException if a matching oc enc could not be found
+	 */
+	public OcEnc findBygetOcEncData_byStatus_Last(
+			String status,
+			com.liferay.portal.kernel.util.OrderByComparator<OcEnc>
+				orderByComparator)
+		throws NoSuchOcEncException;
+
+	/**
+	 * Returns the last oc enc in the ordered set where status = &#63;.
+	 *
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public OcEnc fetchBygetOcEncData_byStatus_Last(
+		String status,
+		com.liferay.portal.kernel.util.OrderByComparator<OcEnc>
+			orderByComparator);
+
+	/**
+	 * Returns the oc encs before and after the current oc enc in the ordered set where status = &#63;.
+	 *
+	 * @param ocEncId the primary key of the current oc enc
+	 * @param status the status
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next oc enc
+	 * @throws NoSuchOcEncException if a oc enc with the primary key could not be found
+	 */
+	public OcEnc[] findBygetOcEncData_byStatus_PrevAndNext(
+			long ocEncId, String status,
+			com.liferay.portal.kernel.util.OrderByComparator<OcEnc>
+				orderByComparator)
+		throws NoSuchOcEncException;
+
+	/**
+	 * Removes all the oc encs where status = &#63; from the database.
+	 *
+	 * @param status the status
+	 */
+	public void removeBygetOcEncData_byStatus(String status);
+
+	/**
+	 * Returns the number of oc encs where status = &#63;.
+	 *
+	 * @param status the status
+	 * @return the number of matching oc encs
+	 */
+	public int countBygetOcEncData_byStatus(String status);
+
+	/**
 	 * Caches the oc enc in the entity cache if it is enabled.
 	 *
 	 * @param ocEnc the oc enc

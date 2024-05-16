@@ -249,6 +249,14 @@ public class NauticalPublicationLocalServiceWrapper
 			getIndexableActionableDynamicQuery();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.NauticalPublication>
+		getNaticalPublicationData_byStatus(String status) {
+
+		return _nauticalPublicationLocalService.
+			getNaticalPublicationData_byStatus(status);
+	}
+
 	/**
 	 * Returns the nautical publication with the primary key.
 	 *

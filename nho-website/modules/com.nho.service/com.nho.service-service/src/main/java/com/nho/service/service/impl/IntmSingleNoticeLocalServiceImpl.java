@@ -6,18 +6,19 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
-
+import com.nho.service.model.IntmSingleNotice;
 import com.nho.service.service.base.IntmSingleNoticeLocalServiceBaseImpl;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
 /**
  * @author Brian Wing Shun Chan
  */
-@Component(
-	property = "model.class.name=com.nho.service.model.IntmSingleNotice",
-	service = AopService.class
-)
-public class IntmSingleNoticeLocalServiceImpl
-	extends IntmSingleNoticeLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.nho.service.model.IntmSingleNotice", service = AopService.class)
+public class IntmSingleNoticeLocalServiceImpl extends IntmSingleNoticeLocalServiceBaseImpl {
+	public List<IntmSingleNotice> getIntSingleNoticeData_byStatus(String status) {
+		return intmSingleNoticePersistence.findBygetIntSingleNoticeData_byStatus(status);
+	}
 }

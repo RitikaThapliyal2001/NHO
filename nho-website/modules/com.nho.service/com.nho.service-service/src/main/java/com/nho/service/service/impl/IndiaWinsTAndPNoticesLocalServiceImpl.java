@@ -6,18 +6,19 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
-
+import com.nho.service.model.IndiaWinsTAndPNotices;
 import com.nho.service.service.base.IndiaWinsTAndPNoticesLocalServiceBaseImpl;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
 /**
  * @author Brian Wing Shun Chan
  */
-@Component(
-	property = "model.class.name=com.nho.service.model.IndiaWinsTAndPNotices",
-	service = AopService.class
-)
-public class IndiaWinsTAndPNoticesLocalServiceImpl
-	extends IndiaWinsTAndPNoticesLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.nho.service.model.IndiaWinsTAndPNotices", service = AopService.class)
+public class IndiaWinsTAndPNoticesLocalServiceImpl extends IndiaWinsTAndPNoticesLocalServiceBaseImpl {
+	public List<IndiaWinsTAndPNotices> getTandPNoticeData_byStatus(String status) {
+		return indiaWinsTAndPNoticesPersistence.findBygetTandPNoticeData_byStatus(status);
+	}
 }

@@ -214,6 +214,10 @@ public class IntmChartIntLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static List<IntmChartInt> getIntChartData_byStatus(String status) {
+		return getService().getIntChartData_byStatus(status);
+	}
+
 	/**
 	 * Returns the intm chart int with the primary key.
 	 *

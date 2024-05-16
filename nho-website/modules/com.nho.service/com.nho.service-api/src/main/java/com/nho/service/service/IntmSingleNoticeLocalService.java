@@ -233,6 +233,10 @@ public interface IntmSingleNoticeLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getIntmSingleNoticesCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IntmSingleNotice> getIntSingleNoticeData_byStatus(
+		String status);
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

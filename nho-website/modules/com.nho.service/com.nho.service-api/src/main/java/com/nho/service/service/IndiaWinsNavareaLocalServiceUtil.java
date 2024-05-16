@@ -223,6 +223,12 @@ public class IndiaWinsNavareaLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static List<IndiaWinsNavarea> getIndiaWinNavareaData_byStatus(
+		String status) {
+
+		return getService().getIndiaWinNavareaData_byStatus(status);
+	}
+
 	/**
 	 * Returns the india wins navarea with the primary key.
 	 *

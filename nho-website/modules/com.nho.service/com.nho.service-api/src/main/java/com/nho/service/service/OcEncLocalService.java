@@ -207,6 +207,9 @@ public interface OcEncLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public OcEnc getOcEnc(long ocEncId) throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<OcEnc> getOcEncData_byStatus(String status);
+
 	/**
 	 * Returns a range of all the oc encs.
 	 *
