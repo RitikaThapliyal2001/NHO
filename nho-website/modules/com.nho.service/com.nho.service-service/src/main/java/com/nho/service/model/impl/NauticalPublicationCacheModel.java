@@ -56,7 +56,7 @@ public class NauticalPublicationCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(27);
+		StringBundler sb = new StringBundler(29);
 
 		sb.append("{nauticalPublicationId=");
 		sb.append(nauticalPublicationId);
@@ -82,6 +82,8 @@ public class NauticalPublicationCacheModel
 		sb.append(pubNum);
 		sb.append(", edition=");
 		sb.append(edition);
+		sb.append(", statusInNauticalPublication=");
+		sb.append(statusInNauticalPublication);
 		sb.append(", status=");
 		sb.append(status);
 		sb.append("}");
@@ -155,6 +157,14 @@ public class NauticalPublicationCacheModel
 			nauticalPublicationImpl.setEdition(edition);
 		}
 
+		if (statusInNauticalPublication == null) {
+			nauticalPublicationImpl.setStatusInNauticalPublication("");
+		}
+		else {
+			nauticalPublicationImpl.setStatusInNauticalPublication(
+				statusInNauticalPublication);
+		}
+
 		if (status == null) {
 			nauticalPublicationImpl.setStatus("");
 		}
@@ -184,6 +194,7 @@ public class NauticalPublicationCacheModel
 		details = objectInput.readUTF();
 		pubNum = objectInput.readUTF();
 		edition = objectInput.readUTF();
+		statusInNauticalPublication = objectInput.readUTF();
 		status = objectInput.readUTF();
 	}
 
@@ -242,6 +253,13 @@ public class NauticalPublicationCacheModel
 			objectOutput.writeUTF(edition);
 		}
 
+		if (statusInNauticalPublication == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(statusInNauticalPublication);
+		}
+
 		if (status == null) {
 			objectOutput.writeUTF("");
 		}
@@ -262,6 +280,7 @@ public class NauticalPublicationCacheModel
 	public String details;
 	public String pubNum;
 	public String edition;
+	public String statusInNauticalPublication;
 	public String status;
 
 }

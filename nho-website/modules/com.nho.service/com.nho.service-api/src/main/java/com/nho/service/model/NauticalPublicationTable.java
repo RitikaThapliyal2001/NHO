@@ -58,6 +58,10 @@ public class NauticalPublicationTable
 	public final Column<NauticalPublicationTable, String> edition =
 		createColumn(
 			"edition", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<NauticalPublicationTable, String>
+		statusInNauticalPublication = createColumn(
+			"statusInNauticalPublication", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<NauticalPublicationTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 

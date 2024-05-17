@@ -226,15 +226,29 @@ public interface IntmChartIntModel
 	 *
 	 * @return the published on of this intm chart int
 	 */
-	@AutoEscape
-	public String getPublishedOn();
+	public Date getPublishedOn();
 
 	/**
 	 * Sets the published on of this intm chart int.
 	 *
 	 * @param publishedOn the published on of this intm chart int
 	 */
-	public void setPublishedOn(String publishedOn);
+	public void setPublishedOn(Date publishedOn);
+
+	/**
+	 * Returns the status in chart int of this intm chart int.
+	 *
+	 * @return the status in chart int of this intm chart int
+	 */
+	@AutoEscape
+	public String getStatusInChartInt();
+
+	/**
+	 * Sets the status in chart int of this intm chart int.
+	 *
+	 * @param statusInChartInt the status in chart int of this intm chart int
+	 */
+	public void setStatusInChartInt(String statusInChartInt);
 
 	/**
 	 * Returns the status of this intm chart int.

@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.nho.indiawins.navarea.web.constants.IndiaWinsNavAreaPortletKeys;
+import com.nho.indiawins.navarea.web.constants.IndiawinsNavareaWorkflowConstants;
 import com.nho.service.model.IndiaWinsNavarea;
 import com.nho.service.service.IndiaWinsNavareaLocalServiceUtil;
 
@@ -111,9 +112,10 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 		navAreaData.setCharts(charts);
 		navAreaData.setSaveAsNavtex(saveAsNavtex);
 		navAreaData.setMessage(message);
-		navAreaData.setStatus(status);
+		navAreaData.setStatusOfNavarea(status);
 		navAreaData.setRadius(radius);
 		navAreaData.setCoordinates(jsoArray.toString());
+		navAreaData.setStatus(IndiawinsNavareaWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsNavareaLocalServiceUtil.updateIndiaWinsNavarea(navAreaData);
 		_log.info("IndiaWins NavArea Resource Command ended with the updated values");
 		return false;

@@ -45,6 +45,8 @@ public class NauticalPublicationWrapper
 		attributes.put("details", getDetails());
 		attributes.put("pubNum", getPubNum());
 		attributes.put("edition", getEdition());
+		attributes.put(
+			"statusInNauticalPublication", getStatusInNauticalPublication());
 		attributes.put("status", getStatus());
 
 		return attributes;
@@ -123,6 +125,13 @@ public class NauticalPublicationWrapper
 
 		if (edition != null) {
 			setEdition(edition);
+		}
+
+		String statusInNauticalPublication = (String)attributes.get(
+			"statusInNauticalPublication");
+
+		if (statusInNauticalPublication != null) {
+			setStatusInNauticalPublication(statusInNauticalPublication);
 		}
 
 		String status = (String)attributes.get("status");
@@ -255,6 +264,16 @@ public class NauticalPublicationWrapper
 	@Override
 	public String getStatus() {
 		return model.getStatus();
+	}
+
+	/**
+	 * Returns the status in nautical publication of this nautical publication.
+	 *
+	 * @return the status in nautical publication of this nautical publication
+	 */
+	@Override
+	public String getStatusInNauticalPublication() {
+		return model.getStatusInNauticalPublication();
 	}
 
 	/**
@@ -410,6 +429,18 @@ public class NauticalPublicationWrapper
 	@Override
 	public void setStatus(String status) {
 		model.setStatus(status);
+	}
+
+	/**
+	 * Sets the status in nautical publication of this nautical publication.
+	 *
+	 * @param statusInNauticalPublication the status in nautical publication of this nautical publication
+	 */
+	@Override
+	public void setStatusInNauticalPublication(
+		String statusInNauticalPublication) {
+
+		model.setStatusInNauticalPublication(statusInNauticalPublication);
 	}
 
 	/**

@@ -6,6 +6,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.nho.enc.data.web.constants.EncDataWorkflowConstants;
 import com.nho.enc.data.web.constants.EncsDataPortletKeys;
 import com.nho.service.model.OcEnc;
 import com.nho.service.service.OcEncLocalServiceUtil;
@@ -57,6 +58,7 @@ public class EncDataResourceCommad implements MVCResourceCommand {
 		encData.setLongFrom(longFrom);
 		encData.setLatTo(latTo);
 		encData.setLongTo(longTo);
+		encData.setStatus(EncDataWorkflowConstants.SUBMITTED_Label);
 		OcEncLocalServiceUtil.updateOcEnc(encData);
 		_log.info("Enc Resource Command ended with the updated values");
 		return false;

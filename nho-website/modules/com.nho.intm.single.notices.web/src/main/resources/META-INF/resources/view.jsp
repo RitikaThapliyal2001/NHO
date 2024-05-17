@@ -1,5 +1,5 @@
 <%@ include file="/init.jsp" %>
-
+<portlet:resourceURL var="intmSigleNoticeDataUrl" id="/intm/single/notice"></portlet:resourceURL>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -132,10 +132,31 @@
                         </tr>
                     </tbody>
                 </table>
-                <input type="submit" value="Save" id="submit" class="button-primary" name="submit">
+                <input type="submit" value="Save" id="submit" class="button-primary" onClick="intmSingleNoticeData()" name="submit">
             </form>
         </div>
     </div>
 </body>
 </html>
+<%@ include file="/table.jsp" %>
+<script>
+/*for fetch the value from jQuery for backend ritika thapliyal*/
+function intmSingleNoticeData(){
+	year= $("#bi_year").val();
+	edition= $("#bimonth_id").val();
+	noticeNum= $("#notice_no").val();
+	chartNum= $("#chart_no").val();
+	 $.ajax({
+	   type: "POST",
+	   url: "${intmSigleNoticeDataUrl}",
+	   data: {
+		   "<portlet:namespace/>year": year,
+		   "<portlet:namespace/>edition": edition,
+		   "<portlet:namespace/>noticeNum": noticeNum,
+		   "<portlet:namespace/>chartNum": chartNum,
+	   },
+	   success: function (data) {
+	    },});
+}
+</script>
 

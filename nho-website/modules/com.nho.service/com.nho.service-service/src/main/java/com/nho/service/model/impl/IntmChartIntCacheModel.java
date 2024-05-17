@@ -54,7 +54,7 @@ public class IntmChartIntCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(25);
+		StringBundler sb = new StringBundler(27);
 
 		sb.append("{intmChartIntId=");
 		sb.append(intmChartIntId);
@@ -78,6 +78,8 @@ public class IntmChartIntCacheModel
 		sb.append(editionTitle);
 		sb.append(", publishedOn=");
 		sb.append(publishedOn);
+		sb.append(", statusInChartInt=");
+		sb.append(statusInChartInt);
 		sb.append(", status=");
 		sb.append(status);
 		sb.append("}");
@@ -136,11 +138,18 @@ public class IntmChartIntCacheModel
 			intmChartIntImpl.setEditionTitle(editionTitle);
 		}
 
-		if (publishedOn == null) {
-			intmChartIntImpl.setPublishedOn("");
+		if (publishedOn == Long.MIN_VALUE) {
+			intmChartIntImpl.setPublishedOn(null);
 		}
 		else {
-			intmChartIntImpl.setPublishedOn(publishedOn);
+			intmChartIntImpl.setPublishedOn(new Date(publishedOn));
+		}
+
+		if (statusInChartInt == null) {
+			intmChartIntImpl.setStatusInChartInt("");
+		}
+		else {
+			intmChartIntImpl.setStatusInChartInt(statusInChartInt);
 		}
 
 		if (status == null) {
@@ -170,7 +179,8 @@ public class IntmChartIntCacheModel
 		chartNum = objectInput.readUTF();
 		intNum = objectInput.readUTF();
 		editionTitle = objectInput.readUTF();
-		publishedOn = objectInput.readUTF();
+		publishedOn = objectInput.readLong();
+		statusInChartInt = objectInput.readUTF();
 		status = objectInput.readUTF();
 	}
 
@@ -215,11 +225,13 @@ public class IntmChartIntCacheModel
 			objectOutput.writeUTF(editionTitle);
 		}
 
-		if (publishedOn == null) {
+		objectOutput.writeLong(publishedOn);
+
+		if (statusInChartInt == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(publishedOn);
+			objectOutput.writeUTF(statusInChartInt);
 		}
 
 		if (status == null) {
@@ -240,7 +252,8 @@ public class IntmChartIntCacheModel
 	public String chartNum;
 	public String intNum;
 	public String editionTitle;
-	public String publishedOn;
+	public long publishedOn;
+	public String statusInChartInt;
 	public String status;
 
 }

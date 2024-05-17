@@ -43,8 +43,12 @@ public class IntmChartIntTable extends BaseTable<IntmChartIntTable> {
 		"intNum", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IntmChartIntTable, String> editionTitle = createColumn(
 		"editionTitle", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<IntmChartIntTable, String> publishedOn = createColumn(
-		"publishedOn", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IntmChartIntTable, Date> publishedOn = createColumn(
+		"publishedOn", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<IntmChartIntTable, String> statusInChartInt =
+		createColumn(
+			"statusInChartInt", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<IntmChartIntTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 

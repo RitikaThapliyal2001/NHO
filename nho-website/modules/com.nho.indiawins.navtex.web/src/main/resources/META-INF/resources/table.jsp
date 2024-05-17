@@ -1,29 +1,40 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.nho.service.service.IndiaWinsNavtexLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IndiaWinsNavtex"%>
+<%@page import="com.nho.service.service.IndiaWinsNavareaLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IndiaWinsNavarea"%>
+<%@page import="com.nho.service.service.OcEncLocalServiceUtil"%>
+<%@page import="com.nho.service.model.OcEnc"%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="com.nho.service.service.IntmChartIntLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IntmChartInt"%>
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
+<%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
+<%@page import="com.nho.service.service.OcChartLocalService"%>
+<%@page import="com.nho.service.model.OcChart"%>
+<%@page import="java.util.List"%>
+<%List<IndiaWinsNavtex> indiaWinsNavtexs= IndiaWinsNavtexLocalServiceUtil.getIndiaWinNavtexData_byStatus("submitted");
+%>
+
 <table class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
 	<thead>
 		<tr>
-			<th><span class="inline-item">ID</span></th>
-			<th class="table-cell-expand table-head-title">
-				<a class="inline-item text-truncate-inline" href="#1">
-					<span class="text-truncate">Title</span>
-				</a>
-			</th>
-			<th><span class="inline-item">Status</span></th>
-
-			<th><span class="inline-item">Display Date</span></th>
+			<th><span class="inline-item">Date</span></th>
 			<th><span class="inline-item">Type</span></th>
-			<th><span class="inline-item">Action</span></th>
-
+			<th><span class="inline-item">B_Chart</span></th>
+			<th><span class="inline-item">Identifier</span></th>
 		</tr>
 	</thead>
 	<tbody>
 		<tr>
-			<td>21146</td>
-			<td class="table-cell-expand">
-				<div>Some regular text</div>
-			</td>
-			<td>2 Hours Ago</td>
-			<td>Stanley Nelson</td>
-			<td>Folder</td>
+	        <%  
+            int counter =1;
+        	for(IndiaWinsNavtex data:indiaWinsNavtexs){
+        		%><tr id="row<%=counter%>">
+		        	<td><%=data!=null&&data.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getDateOfCreation()):StringPool.BLANK %></td>
+		            <td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getTypeOfNavTex())?data.getTypeOfNavTex():""%></td>
+		            <td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getCharts())?data.getCharts():""%></td>
+		            <td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIdentifier())?data.getIdentifier():""%></td>
 			<td>
 				<div class="d-flex">
 					<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
@@ -51,5 +62,9 @@
 
 			</td>
 		</tr>
+			<%
+			counter++;
+		}
+	%>
 	</tbody>
 </table>

@@ -67,7 +67,8 @@ public class IntmChartIntModelImpl
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
 		{"modifiedDate", Types.TIMESTAMP}, {"chartNum", Types.VARCHAR},
 		{"intNum", Types.VARCHAR}, {"editionTitle", Types.VARCHAR},
-		{"publishedOn", Types.VARCHAR}, {"status", Types.VARCHAR}
+		{"publishedOn", Types.TIMESTAMP}, {"statusInChartInt", Types.VARCHAR},
+		{"status", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -84,12 +85,13 @@ public class IntmChartIntModelImpl
 		TABLE_COLUMNS_MAP.put("chartNum", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("intNum", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("editionTitle", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("publishedOn", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("publishedOn", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("statusInChartInt", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_Intm_chart_iInt (intmChartIntId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,chartNum VARCHAR(75) null,intNum VARCHAR(75) null,editionTitle VARCHAR(75) null,publishedOn VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_Intm_chart_iInt (intmChartIntId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,chartNum VARCHAR(75) null,intNum VARCHAR(75) null,editionTitle VARCHAR(75) null,publishedOn DATE null,statusInChartInt VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_Intm_chart_iInt";
@@ -245,6 +247,8 @@ public class IntmChartIntModelImpl
 				"editionTitle", IntmChartInt::getEditionTitle);
 			attributeGetterFunctions.put(
 				"publishedOn", IntmChartInt::getPublishedOn);
+			attributeGetterFunctions.put(
+				"statusInChartInt", IntmChartInt::getStatusInChartInt);
 			attributeGetterFunctions.put("status", IntmChartInt::getStatus);
 
 			_attributeGetterFunctions = Collections.unmodifiableMap(
@@ -297,7 +301,11 @@ public class IntmChartIntModelImpl
 					IntmChartInt::setEditionTitle);
 			attributeSetterBiConsumers.put(
 				"publishedOn",
-				(BiConsumer<IntmChartInt, String>)IntmChartInt::setPublishedOn);
+				(BiConsumer<IntmChartInt, Date>)IntmChartInt::setPublishedOn);
+			attributeSetterBiConsumers.put(
+				"statusInChartInt",
+				(BiConsumer<IntmChartInt, String>)
+					IntmChartInt::setStatusInChartInt);
 			attributeSetterBiConsumers.put(
 				"status",
 				(BiConsumer<IntmChartInt, String>)IntmChartInt::setStatus);
@@ -502,22 +510,37 @@ public class IntmChartIntModelImpl
 
 	@JSON
 	@Override
-	public String getPublishedOn() {
-		if (_publishedOn == null) {
-			return "";
-		}
-		else {
-			return _publishedOn;
-		}
+	public Date getPublishedOn() {
+		return _publishedOn;
 	}
 
 	@Override
-	public void setPublishedOn(String publishedOn) {
+	public void setPublishedOn(Date publishedOn) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
 		_publishedOn = publishedOn;
+	}
+
+	@JSON
+	@Override
+	public String getStatusInChartInt() {
+		if (_statusInChartInt == null) {
+			return "";
+		}
+		else {
+			return _statusInChartInt;
+		}
+	}
+
+	@Override
+	public void setStatusInChartInt(String statusInChartInt) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_statusInChartInt = statusInChartInt;
 	}
 
 	@JSON
@@ -616,6 +639,7 @@ public class IntmChartIntModelImpl
 		intmChartIntImpl.setIntNum(getIntNum());
 		intmChartIntImpl.setEditionTitle(getEditionTitle());
 		intmChartIntImpl.setPublishedOn(getPublishedOn());
+		intmChartIntImpl.setStatusInChartInt(getStatusInChartInt());
 		intmChartIntImpl.setStatus(getStatus());
 
 		intmChartIntImpl.resetOriginalValues();
@@ -647,7 +671,9 @@ public class IntmChartIntModelImpl
 		intmChartIntImpl.setEditionTitle(
 			this.<String>getColumnOriginalValue("editionTitle"));
 		intmChartIntImpl.setPublishedOn(
-			this.<String>getColumnOriginalValue("publishedOn"));
+			this.<Date>getColumnOriginalValue("publishedOn"));
+		intmChartIntImpl.setStatusInChartInt(
+			this.<String>getColumnOriginalValue("statusInChartInt"));
 		intmChartIntImpl.setStatus(
 			this.<String>getColumnOriginalValue("status"));
 
@@ -786,12 +812,21 @@ public class IntmChartIntModelImpl
 			intmChartIntCacheModel.editionTitle = null;
 		}
 
-		intmChartIntCacheModel.publishedOn = getPublishedOn();
+		Date publishedOn = getPublishedOn();
 
-		String publishedOn = intmChartIntCacheModel.publishedOn;
+		if (publishedOn != null) {
+			intmChartIntCacheModel.publishedOn = publishedOn.getTime();
+		}
+		else {
+			intmChartIntCacheModel.publishedOn = Long.MIN_VALUE;
+		}
 
-		if ((publishedOn != null) && (publishedOn.length() == 0)) {
-			intmChartIntCacheModel.publishedOn = null;
+		intmChartIntCacheModel.statusInChartInt = getStatusInChartInt();
+
+		String statusInChartInt = intmChartIntCacheModel.statusInChartInt;
+
+		if ((statusInChartInt != null) && (statusInChartInt.length() == 0)) {
+			intmChartIntCacheModel.statusInChartInt = null;
 		}
 
 		intmChartIntCacheModel.status = getStatus();
@@ -874,7 +909,8 @@ public class IntmChartIntModelImpl
 	private String _chartNum;
 	private String _intNum;
 	private String _editionTitle;
-	private String _publishedOn;
+	private Date _publishedOn;
+	private String _statusInChartInt;
 	private String _status;
 
 	public <T> T getColumnValue(String columnName) {
@@ -916,6 +952,7 @@ public class IntmChartIntModelImpl
 		_columnOriginalValues.put("intNum", _intNum);
 		_columnOriginalValues.put("editionTitle", _editionTitle);
 		_columnOriginalValues.put("publishedOn", _publishedOn);
+		_columnOriginalValues.put("statusInChartInt", _statusInChartInt);
 		_columnOriginalValues.put("status", _status);
 	}
 
@@ -952,7 +989,9 @@ public class IntmChartIntModelImpl
 
 		columnBitmasks.put("publishedOn", 1024L);
 
-		columnBitmasks.put("status", 2048L);
+		columnBitmasks.put("statusInChartInt", 2048L);
+
+		columnBitmasks.put("status", 4096L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

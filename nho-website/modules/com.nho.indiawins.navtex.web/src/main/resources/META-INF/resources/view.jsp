@@ -203,7 +203,6 @@ width:100% !important;
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
     
-    
     $(document).ready(function () {
     	var selector = $('#charts');
 		selector.selectize({
@@ -216,7 +215,7 @@ width:100% !important;
             branding: false
         });
         
-        /*for save the data in backend by ritika thapliyal*/
+    /*for fetch the value from jQuery for backend ritika thapliyal*/
 	function indiaWinsNavTexData() {
         	debugger;
 		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();

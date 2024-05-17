@@ -69,6 +69,7 @@ public class NauticalPublicationModelImpl
 		{"modifiedDate", Types.TIMESTAMP}, {"name", Types.VARCHAR},
 		{"description", Types.VARCHAR}, {"details", Types.VARCHAR},
 		{"pubNum", Types.VARCHAR}, {"edition", Types.VARCHAR},
+		{"statusInNauticalPublication", Types.VARCHAR},
 		{"status", Types.VARCHAR}
 	};
 
@@ -88,11 +89,12 @@ public class NauticalPublicationModelImpl
 		TABLE_COLUMNS_MAP.put("details", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("pubNum", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("edition", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("statusInNauticalPublication", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_nautical_publication (nauticalPublicationId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,name VARCHAR(75) null,description VARCHAR(500) null,details VARCHAR(75) null,pubNum VARCHAR(75) null,edition VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_nautical_publication (nauticalPublicationId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,name VARCHAR(75) null,description VARCHAR(500) null,details VARCHAR(75) null,pubNum VARCHAR(75) null,edition VARCHAR(75) null,statusInNauticalPublication VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_nautical_publication";
@@ -257,6 +259,9 @@ public class NauticalPublicationModelImpl
 			attributeGetterFunctions.put(
 				"edition", NauticalPublication::getEdition);
 			attributeGetterFunctions.put(
+				"statusInNauticalPublication",
+				NauticalPublication::getStatusInNauticalPublication);
+			attributeGetterFunctions.put(
 				"status", NauticalPublication::getStatus);
 
 			_attributeGetterFunctions = Collections.unmodifiableMap(
@@ -325,6 +330,10 @@ public class NauticalPublicationModelImpl
 				"edition",
 				(BiConsumer<NauticalPublication, String>)
 					NauticalPublication::setEdition);
+			attributeSetterBiConsumers.put(
+				"statusInNauticalPublication",
+				(BiConsumer<NauticalPublication, String>)
+					NauticalPublication::setStatusInNauticalPublication);
 			attributeSetterBiConsumers.put(
 				"status",
 				(BiConsumer<NauticalPublication, String>)
@@ -570,6 +579,28 @@ public class NauticalPublicationModelImpl
 
 	@JSON
 	@Override
+	public String getStatusInNauticalPublication() {
+		if (_statusInNauticalPublication == null) {
+			return "";
+		}
+		else {
+			return _statusInNauticalPublication;
+		}
+	}
+
+	@Override
+	public void setStatusInNauticalPublication(
+		String statusInNauticalPublication) {
+
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_statusInNauticalPublication = statusInNauticalPublication;
+	}
+
+	@JSON
+	@Override
 	public String getStatus() {
 		if (_status == null) {
 			return "";
@@ -668,6 +699,8 @@ public class NauticalPublicationModelImpl
 		nauticalPublicationImpl.setDetails(getDetails());
 		nauticalPublicationImpl.setPubNum(getPubNum());
 		nauticalPublicationImpl.setEdition(getEdition());
+		nauticalPublicationImpl.setStatusInNauticalPublication(
+			getStatusInNauticalPublication());
 		nauticalPublicationImpl.setStatus(getStatus());
 
 		nauticalPublicationImpl.resetOriginalValues();
@@ -704,6 +737,8 @@ public class NauticalPublicationModelImpl
 			this.<String>getColumnOriginalValue("pubNum"));
 		nauticalPublicationImpl.setEdition(
 			this.<String>getColumnOriginalValue("edition"));
+		nauticalPublicationImpl.setStatusInNauticalPublication(
+			this.<String>getColumnOriginalValue("statusInNauticalPublication"));
 		nauticalPublicationImpl.setStatus(
 			this.<String>getColumnOriginalValue("status"));
 
@@ -859,6 +894,18 @@ public class NauticalPublicationModelImpl
 			nauticalPublicationCacheModel.edition = null;
 		}
 
+		nauticalPublicationCacheModel.statusInNauticalPublication =
+			getStatusInNauticalPublication();
+
+		String statusInNauticalPublication =
+			nauticalPublicationCacheModel.statusInNauticalPublication;
+
+		if ((statusInNauticalPublication != null) &&
+			(statusInNauticalPublication.length() == 0)) {
+
+			nauticalPublicationCacheModel.statusInNauticalPublication = null;
+		}
+
 		nauticalPublicationCacheModel.status = getStatus();
 
 		String status = nauticalPublicationCacheModel.status;
@@ -942,6 +989,7 @@ public class NauticalPublicationModelImpl
 	private String _details;
 	private String _pubNum;
 	private String _edition;
+	private String _statusInNauticalPublication;
 	private String _status;
 
 	public <T> T getColumnValue(String columnName) {
@@ -985,6 +1033,8 @@ public class NauticalPublicationModelImpl
 		_columnOriginalValues.put("details", _details);
 		_columnOriginalValues.put("pubNum", _pubNum);
 		_columnOriginalValues.put("edition", _edition);
+		_columnOriginalValues.put(
+			"statusInNauticalPublication", _statusInNauticalPublication);
 		_columnOriginalValues.put("status", _status);
 	}
 
@@ -1023,7 +1073,9 @@ public class NauticalPublicationModelImpl
 
 		columnBitmasks.put("edition", 2048L);
 
-		columnBitmasks.put("status", 4096L);
+		columnBitmasks.put("statusInNauticalPublication", 4096L);
+
+		columnBitmasks.put("status", 8192L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}
