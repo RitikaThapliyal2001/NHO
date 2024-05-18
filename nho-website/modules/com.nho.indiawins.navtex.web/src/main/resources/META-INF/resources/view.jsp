@@ -23,7 +23,7 @@ width:100% !important;
 
 </style>
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
-
+<form>
     <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -153,8 +153,8 @@ width:100% !important;
                     </div>
                     <div class="col-sm-6">
                         <label for="general_area">Charts</label>
-                        <div class="form-group form-float">
-                            <select name="charts" id="charts" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
+                        <div class="form-group form-float charts-list">
+                            <select name="charts" id="charts" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" multiple>
                                 <option value="" hidden="">Select Charts</option>
                                 <option value="Indian East Coast">Indian East Coast</option>
                                 <option value="Indian West Coast">Indian West Coast</option>
@@ -195,7 +195,8 @@ width:100% !important;
         </div>
     </div>
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
-   
+   </div>
+   </form>
    
    <%@ include file="/table.jsp" %>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
