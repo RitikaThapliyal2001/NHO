@@ -1,4 +1,5 @@
 <%@ include file="/init.jsp" %>
+<portlet:resourceURL var="nauticalPublicationDataUrl" id="/nautical/publication"></portlet:resourceURL>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -203,9 +204,34 @@
                 </table>
             </div>
         </div>
-        <input type="submit" value="Save" id="submit" class="button-primary" name="submit" fdprocessedid="9osca">
+        <input type="submit" value="Save" id="submit" class="button-primary" onClick="nauticalPublicationData();" name="submit" fdprocessedid="9osca">
     </form>
 </div>
 
 </body>
 </html>
+<%@ include file="/table.jsp" %>
+<script>
+/*for fetch the value from jQuery for backend ritika thapliyal*/
+function nauticalPublicationData(){
+	name= $("#name").val();
+	description= $("#desc").val();
+	details= $("#Details").val();
+	pubNo= $("#pubno").val();
+	edition= $("#edition").val();
+	status= $("#status").val();
+	 $.ajax({
+	   type: "POST",
+	   url: "${nauticalPublicationDataUrl}",
+	   data: {
+		   "<portlet:namespace/>name": name,
+		   "<portlet:namespace/>description": description,
+		   "<portlet:namespace/>details": details,
+		   "<portlet:namespace/>pubNo": pubNo,
+		   "<portlet:namespace/>edition": edition,
+		   "<portlet:namespace/>status": status,
+	   },
+	   success: function (data) {
+	    },});
+}
+</script>

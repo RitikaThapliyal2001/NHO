@@ -252,6 +252,22 @@ public interface NauticalPublicationModel
 	public void setEdition(String edition);
 
 	/**
+	 * Returns the status in nautical publication of this nautical publication.
+	 *
+	 * @return the status in nautical publication of this nautical publication
+	 */
+	@AutoEscape
+	public String getStatusInNauticalPublication();
+
+	/**
+	 * Sets the status in nautical publication of this nautical publication.
+	 *
+	 * @param statusInNauticalPublication the status in nautical publication of this nautical publication
+	 */
+	public void setStatusInNauticalPublication(
+		String statusInNauticalPublication);
+
+	/**
 	 * Returns the status of this nautical publication.
 	 *
 	 * @return the status of this nautical publication

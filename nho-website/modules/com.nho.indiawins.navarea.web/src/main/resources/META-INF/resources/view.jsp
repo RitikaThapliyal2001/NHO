@@ -204,12 +204,11 @@ width:100% !important;
         </div>
         <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData();" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
     </div>
+    <%@ include file="/table.jsp" %>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
-    
-    
     
     $(document).ready(function () {
     	var selector = $('#charts');
@@ -223,7 +222,7 @@ width:100% !important;
             branding: false
         });
         
-        /*for save the data in backend by ritika thapliyal*/
+        /*for fetch the value from jQuery for backend ritika thapliyal*/
         function indiaWinsNavAreaData(){
      	   counterInIndiaWinsNavAreaForAdd=$("#numberOfNavAreaForAdd").val();
      	   coditionForLoop=counterInIndiaWinsNavAreaForAdd*4;

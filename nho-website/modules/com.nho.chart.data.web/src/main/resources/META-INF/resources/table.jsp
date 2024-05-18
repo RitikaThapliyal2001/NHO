@@ -24,9 +24,6 @@
 			<th><span class="inline-item">LongFrom </span></th>
 			<th><span class="inline-item">LatTo </span></th>
 			<th><span class="inline-item">LongTo  </span></th>
-			
-			
-
 		</tr>
 	</thead>
 	<tbody>

@@ -249,7 +249,9 @@
 
 </body>
 </html>
+<%@ include file="/table.jsp" %>
 <script>
+/*for fetch the value from jQuery for backend ritika thapliyal*/
 function encData(){
 	encNum= $("#ENCNo").val();
 	chartNum= $("#ChartNo").val();
@@ -282,4 +284,3 @@ function encData(){
 	    },});
 }
 </script>
-

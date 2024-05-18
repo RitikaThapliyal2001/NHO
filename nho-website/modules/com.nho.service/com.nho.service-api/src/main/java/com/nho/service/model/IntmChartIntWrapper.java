@@ -44,6 +44,7 @@ public class IntmChartIntWrapper
 		attributes.put("intNum", getIntNum());
 		attributes.put("editionTitle", getEditionTitle());
 		attributes.put("publishedOn", getPublishedOn());
+		attributes.put("statusInChartInt", getStatusInChartInt());
 		attributes.put("status", getStatus());
 
 		return attributes;
@@ -111,10 +112,16 @@ public class IntmChartIntWrapper
 			setEditionTitle(editionTitle);
 		}
 
-		String publishedOn = (String)attributes.get("publishedOn");
+		Date publishedOn = (Date)attributes.get("publishedOn");
 
 		if (publishedOn != null) {
 			setPublishedOn(publishedOn);
+		}
+
+		String statusInChartInt = (String)attributes.get("statusInChartInt");
+
+		if (statusInChartInt != null) {
+			setStatusInChartInt(statusInChartInt);
 		}
 
 		String status = (String)attributes.get("status");
@@ -225,7 +232,7 @@ public class IntmChartIntWrapper
 	 * @return the published on of this intm chart int
 	 */
 	@Override
-	public String getPublishedOn() {
+	public Date getPublishedOn() {
 		return model.getPublishedOn();
 	}
 
@@ -237,6 +244,16 @@ public class IntmChartIntWrapper
 	@Override
 	public String getStatus() {
 		return model.getStatus();
+	}
+
+	/**
+	 * Returns the status in chart int of this intm chart int.
+	 *
+	 * @return the status in chart int of this intm chart int
+	 */
+	@Override
+	public String getStatusInChartInt() {
+		return model.getStatusInChartInt();
 	}
 
 	/**
@@ -370,7 +387,7 @@ public class IntmChartIntWrapper
 	 * @param publishedOn the published on of this intm chart int
 	 */
 	@Override
-	public void setPublishedOn(String publishedOn) {
+	public void setPublishedOn(Date publishedOn) {
 		model.setPublishedOn(publishedOn);
 	}
 
@@ -382,6 +399,16 @@ public class IntmChartIntWrapper
 	@Override
 	public void setStatus(String status) {
 		model.setStatus(status);
+	}
+
+	/**
+	 * Sets the status in chart int of this intm chart int.
+	 *
+	 * @param statusInChartInt the status in chart int of this intm chart int
+	 */
+	@Override
+	public void setStatusInChartInt(String statusInChartInt) {
+		model.setStatusInChartInt(statusInChartInt);
 	}
 
 	/**

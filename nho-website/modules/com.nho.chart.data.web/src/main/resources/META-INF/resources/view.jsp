@@ -77,6 +77,7 @@
 </div>
 <%@ include file="/table.jsp" %>
 <script>
+/*for fetch the value from jQuery for backend ritika thapliyal*/
 function chartData(){
 	chartNum= $("#ChartNo").val();
 	INT= $("#INT").val();

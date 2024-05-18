@@ -58,7 +58,8 @@
 		<column name="chartNum" type="String"></column>
 		<column name="intNum" type="String"></column>
 		<column name="editionTitle" type="String"></column>
-		<column name="publishedOn" type="String"></column>
+		<column name="publishedOn" type="Date"></column>
+		<column name="statusInChartInt" type="String"></column>
 		<column name="status" type="String"></column>
 		
 			<!--fider For fetch values -->
@@ -156,6 +157,7 @@
 		<column name="details" type="String"></column>
 		<column name="pubNum" type="String"></column>
 		<column name="edition" type="String"></column>
+		<column name="statusInNauticalPublication" type="String"></column>
 		<column name="status" type="String"></column>
 		
 				<!--fider For fetch values -->

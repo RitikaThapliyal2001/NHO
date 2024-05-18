@@ -1,6 +1,6 @@
-package com.nho.chart.data.web.constants;
+package com.nho.intm.chart.data.web.constants;
 
-public class ChartIntDataWorkflowConstants {
+public class IntmChartDataWorkflowConstants {
 	public static final int SUBMITTED =0;
 	public static final String SUBMITTED_Label = "submitted";
 }

@@ -139,7 +139,8 @@
 		<field name="chartNum" type="String" />
 		<field name="intNum" type="String" />
 		<field name="editionTitle" type="String" />
-		<field name="publishedOn" type="String" />
+		<field name="publishedOn" type="Date" />
+		<field name="statusInChartInt" type="String" />
 		<field name="status" type="String" />
 	</model>
 	<model name="com.nho.service.model.IntmMonthlyReport">
@@ -185,6 +186,7 @@
 		<field name="details" type="String" />
 		<field name="pubNum" type="String" />
 		<field name="edition" type="String" />
+		<field name="statusInNauticalPublication" type="String" />
 		<field name="status" type="String" />
 	</model>
 	<model name="com.nho.service.model.OcChart">

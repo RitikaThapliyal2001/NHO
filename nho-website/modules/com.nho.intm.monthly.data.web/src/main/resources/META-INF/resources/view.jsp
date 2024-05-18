@@ -1,5 +1,5 @@
 <%@ include file="/init.jsp" %>
-
+<portlet:resourceURL var="intmMothlyDataUrl" id="/intm/monthly/data"></portlet:resourceURL>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,7 +115,7 @@
                                     <label for="edition">Edition</label>
                                 </th>
                                 <td>
-                                    <select name="edition">
+                                    <select name="edition" id="edition">
                                         <option value="1">1</option>
                                         <option value="2">2</option>
                                         <option value="3">3</option>
@@ -138,7 +138,24 @@
                 </div>
             </form>
 
-        <input type="submit" value="Save" id="submit" class="button-primary" name="submit">
+        <input type="submit" value="Save" id="submit" class="button-primary" onClick="intmMonthlyData();" name="submit">
             </div>
 </body>
 </html>
+<%@ include file="/table.jsp" %>
+<script>
+/*for fetch the value from jQuery for backend ritika thapliyal*/
+function intmMonthlyData(){
+	year= $("#bi_year").val();
+	edition= $("#edition").val();
+	 $.ajax({
+	   type: "POST",
+	   url: "${intmMothlyDataUrl}",
+	   data: {
+		   "<portlet:namespace/>year": year,
+		   "<portlet:namespace/>edition": edition,
+	   },
+	   success: function (data) {
+	    },});
+}
+</script>

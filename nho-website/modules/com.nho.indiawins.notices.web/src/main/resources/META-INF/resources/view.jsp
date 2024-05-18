@@ -204,6 +204,7 @@ width:100% !important;
             </div>
         </div>
     </div>
+    <%@ include file="/table.jsp" %>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
@@ -225,8 +226,6 @@ width:100% !important;
 
         
         //multiselect
-        
-       
 			var selector = $('#charts');
 			selector.selectize({
 			  plugins: ['remove_button']
@@ -240,8 +239,8 @@ width:100% !important;
         });
     });
         
+        /*for fetch the value from jQuery for backend ritika thapliyal*/
        function indiaWinsTAndPNoticesData() {
-    	   debugger;
     	counterInPandTForAdd=$("#numberOfPandTForAdd").val();
        	coditionForLoop=counterInPandTForAdd*4;
    		feature = $("input[name='feature']:checked").val();
@@ -268,10 +267,8 @@ width:100% !important;
 		for (var j = 1; j <=coditionForLoop; j++) {
 		    var vaiuesOfAddedField=$("#inputField_"+j).val();
 			addedFieldValues.push(vaiuesOfAddedField);
-			console.log("addedFieldValues------"+addedFieldValues);
 		  }
    	    var valueOfData=addedFieldValues.toString();
-   		console.log("addedFieldValues------"+addedFieldValues);
    		$
    				.ajax({
    					type : "POST",
@@ -302,8 +299,6 @@ width:100% !important;
        
        let counterInNavtex = 1; // To keep track of the number of added input fields
        function addInputFields() {
-    	   debugger;
-    	  counterInPandTForAdd=$("#numberOfPandTForAdd").val();
     	  counterInPandTForAdd++;
           $("#numberOfPandTForAdd").val(counterInPandTForAdd);
            const row = document.createElement("div");
@@ -367,5 +362,4 @@ width:100% !important;
    	        });
    	    });
    	});
-   	
         </script>

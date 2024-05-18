@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.nho.indiawins.tp.notices.constants.IndiaWinsTPNoticesPortletKeys;
+import com.nho.indiawins.tp.notices.constants.IndiaWinsTPNoticesWorkflowConstants;
 import com.nho.service.model.IndiaWinsTAndPNotices;
 import com.nho.service.service.IndiaWinsTAndPNoticesLocalServiceUtil;
 
@@ -115,9 +116,10 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		noticeData.setCharts(charts);
 		noticeData.setSaveAsNavtex(saveAsNavtex);
 		noticeData.setMessage(message);
-		noticeData.setStatus(status);
+		noticeData.setStatusOfTAndPNotice(status);
 		noticeData.setRadius(radius);
 		noticeData.setCoordinates(jsoArray.toString());
+		noticeData.setStatus(IndiaWinsTPNoticesWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsTAndPNoticesLocalServiceUtil.updateIndiaWinsTAndPNotices(noticeData);
 		_log.info("IndiaWinsPAndTNotices Resource Command ended with the updated values");
 		return false;
