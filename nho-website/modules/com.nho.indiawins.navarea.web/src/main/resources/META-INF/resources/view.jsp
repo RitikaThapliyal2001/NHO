@@ -33,7 +33,7 @@ width:100% !important;
 
 </style>
 
-
+<form>
     <div class="INTM-Monthly-Data postbox indiaWinsNavareaDataform">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -106,7 +106,7 @@ width:100% !important;
                     <div class="col-sm-6">
                         <label for="general_area">General Area</label>
                         <div class="form-group form-float">
-                            <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
+                            <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" multiple>
                                 <option value="" hidden="">Select general area</option>
                                 <option value="Indian East Coast">Indian East Coast</option>
                                 <option value="Indian West Coast">Indian West Coast</option>
@@ -161,8 +161,8 @@ width:100% !important;
                     </div>
                     <div class="col-sm-6">
                         <label for="general_area">Charts</label>
-                        <div class="form-group form-float">
-                            <select name="charts" id="charts" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
+                        <div class="form-group form-float charts-list">
+                            <select name="charts" id="charts" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" multiple>
                                 <option value="" hidden="">Select Charts</option>
                                 <option value="Indian East Coast">Indian East Coast</option>
                                 <option value="Indian West Coast">Indian West Coast</option>
@@ -204,7 +204,7 @@ width:100% !important;
         </div>
         <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData();" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
     </div>
-    <%@ include file="/table.jsp" %>
+    </form>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
