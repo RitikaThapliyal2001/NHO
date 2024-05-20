@@ -182,6 +182,53 @@ public interface IntmMonthlyReportPersistence
 	public int countBygetIntMonthlyReportData_byStatus(String status);
 
 	/**
+	 * Returns the intm monthly report where userId = &#63; or throws a <code>NoSuchIntmMonthlyReportException</code> if it could not be found.
+	 *
+	 * @param userId the user ID
+	 * @return the matching intm monthly report
+	 * @throws NoSuchIntmMonthlyReportException if a matching intm monthly report could not be found
+	 */
+	public IntmMonthlyReport findBygetIntMonthlyReportData_byUserId(long userId)
+		throws NoSuchIntmMonthlyReportException;
+
+	/**
+	 * Returns the intm monthly report where userId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param userId the user ID
+	 * @return the matching intm monthly report, or <code>null</code> if a matching intm monthly report could not be found
+	 */
+	public IntmMonthlyReport fetchBygetIntMonthlyReportData_byUserId(
+		long userId);
+
+	/**
+	 * Returns the intm monthly report where userId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param userId the user ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching intm monthly report, or <code>null</code> if a matching intm monthly report could not be found
+	 */
+	public IntmMonthlyReport fetchBygetIntMonthlyReportData_byUserId(
+		long userId, boolean useFinderCache);
+
+	/**
+	 * Removes the intm monthly report where userId = &#63; from the database.
+	 *
+	 * @param userId the user ID
+	 * @return the intm monthly report that was removed
+	 */
+	public IntmMonthlyReport removeBygetIntMonthlyReportData_byUserId(
+			long userId)
+		throws NoSuchIntmMonthlyReportException;
+
+	/**
+	 * Returns the number of intm monthly reports where userId = &#63;.
+	 *
+	 * @param userId the user ID
+	 * @return the number of matching intm monthly reports
+	 */
+	public int countBygetIntMonthlyReportData_byUserId(long userId);
+
+	/**
 	 * Caches the intm monthly report in the entity cache if it is enabled.
 	 *
 	 * @param intmMonthlyReport the intm monthly report

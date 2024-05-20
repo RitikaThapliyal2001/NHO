@@ -1,7 +1,10 @@
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="chartDataUrl" id="/chart/data"></portlet:resourceURL>
-   
-<div class="chart-data">
+<div class="add-new-button">
+<h2>OC Chart <button type="button" id="add-new">Add new</button></h2>
+</div>
+   <%@ include file="/table.jsp" %>
+<div class="chart-data hide">
     <h2 class="chart-data-top-heading">Chart Data</h2>
         <div id="hb_enc_form_meta_box" class="postbox">
             <div class="inside">
@@ -75,7 +78,6 @@
 				save
 			</button>
 </div>
-<%@ include file="/table.jsp" %>
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
 function chartData(){
@@ -115,6 +117,16 @@ function chartData(){
 		   "<portlet:namespace/>longTo": longTo,
 	   },
 	   success: function (data) {
+		   $(".add-new-button").removeClass("hide");
+		   $(".chart-data").addClass("hide");
+		   $(".table-nowrap").removeClass("hide");
 	    },});
 }
+
+/*for show form in the click of add button and code by ritika thapliyal*/
+$("#add-new").click(function () {
+	$(".table-nowrap").addClass("hide");
+	$(".chart-data").removeClass("hide");
+	$(".add-new-button").addClass("hide");
+});
 </script>

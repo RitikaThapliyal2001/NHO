@@ -1,5 +1,10 @@
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var="intmMothlyDataUrl" id="/intm/monthly/data"></portlet:resourceURL>
+<portlet:resourceURL var="uplaodDocumentInIntmMonthUrl" id="/upload/document/in/intm/month"></portlet:resourceURL>
+<div class="add-new-button">
+<h2>INTM Monthly Data <button type="button" id="add-new">Add new</button></h2>
+</div>
+<%@ include file="/table.jsp" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,7 +95,7 @@
 </head>
 <body>
 
-            <div class="INTM-Monthly-Data postbox">
+            <div class="INTM-Monthly-Data postbox hide">
                 <h2 class="hndle"><span>INTM Monthly Data</span></h2>
                 <div class="inside">
                     <form class="intmData">
@@ -130,7 +135,7 @@
                                     <label for="bimonth_file">File Upload</label>
                                 </th>
                                 <td>
-                                    <input id="bimonth_file" name="bimonth_file[]" type="file" value="" class="code" placeholder="File Upload" multiple="">
+                                    <input id="file_upload_bimonth" name="<portlet:namespace/>file_upload_bimonth" type="file" value="" class="code" placeholder="File Upload" multiple="">
                                 </td>
                             </tr>
                         </tbody>
@@ -138,24 +143,64 @@
                 </div>
             </form>
 
-        <input type="submit" value="Save" id="submit" class="button-primary" onClick="intmMonthlyData();" name="submit">
+        <input type="submit" value="Save" id="submit" class="button-primary" onClick="intmMonthlyData();uplaodDocumentInIntmMonth('file_upload_bimonth','Intm Monthly Supported Documents');" name="submit">
             </div>
 </body>
 </html>
-<%@ include file="/table.jsp" %>
 <script>
-/*for fetch the value from jQuery for backend ritika thapliyal*/
+/*for fetch the value from jQuery for backend code by ritika thapliyal*/
 function intmMonthlyData(){
+	secureuri: false,
+	fileID='file_upload_bimonth';
 	year= $("#bi_year").val();
 	edition= $("#edition").val();
-	 $.ajax({
+	fileElementId: fileID,
+	$.ajaxFileUpload({
 	   type: "POST",
 	   url: "${intmMothlyDataUrl}",
+	   /* dataType: 'text', */
 	   data: {
 		   "<portlet:namespace/>year": year,
 		   "<portlet:namespace/>edition": edition,
+		   /* "<portlet:namespace/>command": fileUpload, */
+		   "<portlet:namespace/>fileID": fileID,
 	   },
 	   success: function (data) {
+	       $(".add-new-button").removeClass("hide");
+		   $(".INTM-Monthly-Data").addClass("hide");
+		   $(".table-nowrap").removeClass("hide");
 	    },});
 }
+
+/*save file in document and media folder code by ritika thapliyal*/
+function uplaodDocumentInIntmMonth(fileID,folderName){
+	year= $("#bi_year").val();
+	edition= $("#edition").val();
+    $.ajaxFileUpload({
+        secureuri: false,
+        method: "POST",
+        fileElementId: fileID,
+        url: "${uplaodDocumentInIntmMonthUrl}",
+        dataType: 'text',
+        data: {
+        	"<portlet:namespace/>year": year,
+  		    "<portlet:namespace/>edition": edition,
+            "<portlet:namespace/>fileID": fileID,
+            "<portlet:namespace/>command": "fileUpload",
+            "<portlet:namespace/>folderName": folderName,
+       },
+       	async: false,
+        success: function (data, status) {
+        },
+        error: function (data, status, e) {
+        }
+    });
+}
+
+/*for show form in the click of add button and code by ritika thapliyal*/
+$("#add-new").click(function () {
+	$(".table-nowrap").addClass("hide");
+	$(".INTM-Monthly-Data").removeClass("hide");
+	$(".add-new-button").addClass("hide");
+});
 </script>

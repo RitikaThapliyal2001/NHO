@@ -1,6 +1,9 @@
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var="nauticalPublicationDataUrl" id="/nautical/publication"></portlet:resourceURL>
-
+<div class="add-new-button">
+<h2>Nautical Publication<button type="button" id="add-new">Add new</button></h2>
+</div>
+<%@ include file="/table.jsp" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,7 +147,7 @@
 </head>
 <body>
 
-<div class="publication-data">
+<div class="publication-data hide">
     <h2 class="publication-data-top-heading">Publications Data</h2>
     <form id="publicData">
         <div id="hb_enc_form_meta_box" class="postbox">
@@ -210,7 +213,6 @@
 
 </body>
 </html>
-<%@ include file="/table.jsp" %>
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
 function nauticalPublicationData(){
@@ -232,6 +234,16 @@ function nauticalPublicationData(){
 		   "<portlet:namespace/>status": status,
 	   },
 	   success: function (data) {
+		   $(".add-new-button").removeClass("hide");
+		   $(".publication-data").addClass("hide");
+		   $(".table-nowrap").removeClass("hide");
 	    },});
 }
+
+/*for show form in the click of add button and code by ritika thapliyal*/
+$("#add-new").click(function () {
+	$(".table-nowrap").addClass("hide");
+	$(".publication-data").removeClass("hide");
+	$(".add-new-button").addClass("hide");
+});
 </script>

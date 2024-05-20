@@ -1,5 +1,9 @@
 <%@ include file="/init.jsp" %>
-<portlet:resourceURL var="intmSigleNoticeDataUrl" id="/intm/single/notice"></portlet:resourceURL>
+<portlet:resourceURL var="uplaodDocumentInIntmSingleNoticeUrl" id="/upload/doc/in/intm/single/notice"></portlet:resourceURL>
+<div class="add-new-button">
+<h2>INTM Single Notice <button type="button" id="add-new">Add new</button></h2>
+</div>
+<%@ include file="/table.jsp" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,7 +66,7 @@
 </style>
 </head>
 <body>
-    <div id="intm_notice_form_meta_box" class="postbox-intm-single-notices-form">
+    <div id="intm_notice_form_meta_box" class="postbox-intm-single-notices-form hide">
         <h2 class="hndle"><span>Chart Data</span></h2>
         <div class="inside">
             <form id="intmSingleNoticesForm" class="intm-single-notices-form">
@@ -126,22 +130,21 @@
                             </td>
                             <th><label for="notice_file">Upload Notice:</label></th>
                             <td>
-                                <input name="notice_file" type="file" id="notice_file" accept="application/pdf">
+                                <input name="<portlet:namespace/>notice_file" type="file" id="notice_file" accept="application/pdf"  multiple="">
 
                             </td>
                         </tr>
                     </tbody>
                 </table>
-                <input type="submit" value="Save" id="submit" class="button-primary" onClick="intmSingleNoticeData()" name="submit">
+                <input type="submit" value="Save" id="submit" class="button-primary" onClick="uplaodDocumentInIntmMonth('notice_file','Intm Sigle Notice Supported Documents')" name="submit">
             </form>
         </div>
     </div>
 </body>
 </html>
-<%@ include file="/table.jsp" %>
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
-function intmSingleNoticeData(){
+/* function intmSingleNoticeData(){
 	year= $("#bi_year").val();
 	edition= $("#bimonth_id").val();
 	noticeNum= $("#notice_no").val();
@@ -156,7 +159,51 @@ function intmSingleNoticeData(){
 		   "<portlet:namespace/>chartNum": chartNum,
 	   },
 	   success: function (data) {
+		   $(".add-new-button").removeClass("hide");
+		   $(".postbox-intm-single-notices-form").addClass("hide");
+		   $(".table-nowrap").removeClass("hide");
 	    },});
-}
-</script>
+} */
 
+
+
+/*save file in document and media folder and fetch the value from jQuery of the forms field for backend code by ritika thapliyal*/
+function uplaodDocumentInIntmMonth(fileID,folderName){
+	debugger;
+	year= $("#bi_year").val();
+	edition= $("#bimonth_id").val();
+	noticeNum= $("#notice_no").val();
+	chartNum= $("#chart_no").val();
+    $.ajaxFileUpload({
+        secureuri: false,
+        method: "POST",
+        fileElementId: fileID,
+        url: "${uplaodDocumentInIntmSingleNoticeUrl}",
+        dataType: 'text',
+        data: {
+           "<portlet:namespace/>year": year,
+ 		   "<portlet:namespace/>edition": edition,
+ 		   "<portlet:namespace/>noticeNum": noticeNum,
+ 		   "<portlet:namespace/>chartNum": chartNum,
+           "<portlet:namespace/>fileID": fileID,
+           "<portlet:namespace/>command": "fileUpload",
+           "<portlet:namespace/>folderName": folderName,
+       },
+       	async: false,
+        success: function (data, status) {
+           $(".add-new-button").removeClass("hide");
+   		   $(".postbox-intm-single-notices-form").addClass("hide");
+   		   $(".table-nowrap").removeClass("hide");
+        },
+        error: function (data, status, e) {
+        }
+    });
+}
+
+/*for show form in the click of add button and code by ritika thapliyal*/
+$("#add-new").click(function () {
+	$(".table-nowrap").addClass("hide");
+	$(".postbox-intm-single-notices-form").removeClass("hide");
+	$(".add-new-button").addClass("hide");
+});
+</script>

@@ -281,6 +281,21 @@ public interface IntmSingleNoticeModel
 	 */
 	public void setStatus(String status);
 
+	/**
+	 * Returns the file entry ID of this intm single notice.
+	 *
+	 * @return the file entry ID of this intm single notice
+	 */
+	@AutoEscape
+	public String getFileEntryId();
+
+	/**
+	 * Sets the file entry ID of this intm single notice.
+	 *
+	 * @param fileEntryId the file entry ID of this intm single notice
+	 */
+	public void setFileEntryId(String fileEntryId);
+
 	@Override
 	public IntmSingleNotice cloneWithOriginalValues();
 

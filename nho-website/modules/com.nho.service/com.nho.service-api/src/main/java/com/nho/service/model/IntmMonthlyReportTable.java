@@ -47,6 +47,9 @@ public class IntmMonthlyReportTable extends BaseTable<IntmMonthlyReportTable> {
 		"year", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IntmMonthlyReportTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IntmMonthlyReportTable, String> fileEntryId =
+		createColumn(
+			"fileEntryId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private IntmMonthlyReportTable() {
 		super("nho_Intm_monthly_report", IntmMonthlyReportTable::new);

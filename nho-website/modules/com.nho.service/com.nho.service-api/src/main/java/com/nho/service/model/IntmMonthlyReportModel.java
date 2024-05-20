@@ -221,6 +221,21 @@ public interface IntmMonthlyReportModel
 	 */
 	public void setStatus(String status);
 
+	/**
+	 * Returns the file entry ID of this intm monthly report.
+	 *
+	 * @return the file entry ID of this intm monthly report
+	 */
+	@AutoEscape
+	public String getFileEntryId();
+
+	/**
+	 * Sets the file entry ID of this intm monthly report.
+	 *
+	 * @param fileEntryId the file entry ID of this intm monthly report
+	 */
+	public void setFileEntryId(String fileEntryId);
+
 	@Override
 	public IntmMonthlyReport cloneWithOriginalValues();
 

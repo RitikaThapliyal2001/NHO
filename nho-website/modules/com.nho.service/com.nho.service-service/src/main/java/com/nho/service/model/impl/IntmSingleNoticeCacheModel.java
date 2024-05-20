@@ -56,7 +56,7 @@ public class IntmSingleNoticeCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(29);
+		StringBundler sb = new StringBundler(31);
 
 		sb.append("{intmSingleNoticeId=");
 		sb.append(intmSingleNoticeId);
@@ -86,6 +86,8 @@ public class IntmSingleNoticeCacheModel
 		sb.append(oldNoticeNum);
 		sb.append(", status=");
 		sb.append(status);
+		sb.append(", fileEntryId=");
+		sb.append(fileEntryId);
 		sb.append("}");
 
 		return sb.toString();
@@ -170,6 +172,13 @@ public class IntmSingleNoticeCacheModel
 			intmSingleNoticeImpl.setStatus(status);
 		}
 
+		if (fileEntryId == null) {
+			intmSingleNoticeImpl.setFileEntryId("");
+		}
+		else {
+			intmSingleNoticeImpl.setFileEntryId(fileEntryId);
+		}
+
 		intmSingleNoticeImpl.resetOriginalValues();
 
 		return intmSingleNoticeImpl;
@@ -194,6 +203,7 @@ public class IntmSingleNoticeCacheModel
 		PAndT = objectInput.readUTF();
 		oldNoticeNum = objectInput.readUTF();
 		status = objectInput.readUTF();
+		fileEntryId = objectInput.readUTF();
 	}
 
 	@Override
@@ -264,6 +274,13 @@ public class IntmSingleNoticeCacheModel
 		else {
 			objectOutput.writeUTF(status);
 		}
+
+		if (fileEntryId == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(fileEntryId);
+		}
 	}
 
 	public long intmSingleNoticeId;
@@ -280,5 +297,6 @@ public class IntmSingleNoticeCacheModel
 	public String PAndT;
 	public String oldNoticeNum;
 	public String status;
+	public String fileEntryId;
 
 }

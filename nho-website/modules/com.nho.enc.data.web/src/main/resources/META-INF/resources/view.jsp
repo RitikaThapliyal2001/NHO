@@ -1,6 +1,9 @@
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="encDataUrl" id="/enc/data/url"></portlet:resourceURL>
-
+<div class="add-new-button">
+<h2>OC ENCs <button type="button" id="add-new">Add new</button></h2>
+</div>
+<%@ include file="/table.jsp" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,7 +147,7 @@
 </head>
 <body>
 
-<div class="oc-encs">
+<div class="oc-encs hide">
     <h2 class="oc-encs-top-heading">ENCs Data</h2>
     <form id="encForm">
         <div id="hb_enc_form_meta_box" class="postbox">
@@ -249,7 +252,6 @@
 
 </body>
 </html>
-<%@ include file="/table.jsp" %>
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
 function encData(){
@@ -281,6 +283,16 @@ function encData(){
 		   "<portlet:namespace/>longTo": longTo,
 	   },
 	   success: function (data) {
+		   $(".oc-encs").addClass("hide");
+		   $(".table-nowrap").removeClass("hide");
+		   $(".add-new-button").removeClass("hide");
 	    },});
 }
+
+/*for show form in the click of add button and code by ritika thapliyal*/
+$("#add-new").click(function () {
+	$(".oc-encs").removeClass("hide");
+	$(".table-nowrap").addClass("hide");
+	$(".add-new-button").addClass("hide");
+});
 </script>

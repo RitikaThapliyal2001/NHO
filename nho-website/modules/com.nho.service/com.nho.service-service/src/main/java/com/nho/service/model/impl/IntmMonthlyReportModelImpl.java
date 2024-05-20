@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
@@ -66,7 +67,8 @@ public class IntmMonthlyReportModelImpl
 		{"companyId", Types.BIGINT}, {"userId", Types.BIGINT},
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
 		{"modifiedDate", Types.TIMESTAMP}, {"edition", Types.VARCHAR},
-		{"year", Types.VARCHAR}, {"status", Types.VARCHAR}
+		{"year", Types.VARCHAR}, {"status", Types.VARCHAR},
+		{"fileEntryId", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -83,10 +85,11 @@ public class IntmMonthlyReportModelImpl
 		TABLE_COLUMNS_MAP.put("edition", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("year", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("fileEntryId", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_Intm_monthly_report (intmMonthlyReportId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,edition VARCHAR(75) null,year VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_Intm_monthly_report (intmMonthlyReportId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,edition VARCHAR(75) null,year VARCHAR(75) null,status VARCHAR(75) null,fileEntryId VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_Intm_monthly_report";
@@ -110,11 +113,17 @@ public class IntmMonthlyReportModelImpl
 	public static final long STATUS_COLUMN_BITMASK = 1L;
 
 	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long USERID_COLUMN_BITMASK = 2L;
+
+	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long INTMMONTHLYREPORTID_COLUMN_BITMASK = 2L;
+	public static final long INTMMONTHLYREPORTID_COLUMN_BITMASK = 4L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -246,6 +255,8 @@ public class IntmMonthlyReportModelImpl
 			attributeGetterFunctions.put("year", IntmMonthlyReport::getYear);
 			attributeGetterFunctions.put(
 				"status", IntmMonthlyReport::getStatus);
+			attributeGetterFunctions.put(
+				"fileEntryId", IntmMonthlyReport::getFileEntryId);
 
 			_attributeGetterFunctions = Collections.unmodifiableMap(
 				attributeGetterFunctions);
@@ -304,6 +315,10 @@ public class IntmMonthlyReportModelImpl
 				"status",
 				(BiConsumer<IntmMonthlyReport, String>)
 					IntmMonthlyReport::setStatus);
+			attributeSetterBiConsumers.put(
+				"fileEntryId",
+				(BiConsumer<IntmMonthlyReport, String>)
+					IntmMonthlyReport::setFileEntryId);
 
 			_attributeSetterBiConsumers = Collections.unmodifiableMap(
 				(Map)attributeSetterBiConsumers);
@@ -385,6 +400,15 @@ public class IntmMonthlyReportModelImpl
 
 	@Override
 	public void setUserUuid(String userUuid) {
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public long getOriginalUserId() {
+		return GetterUtil.getLong(this.<Long>getColumnOriginalValue("userId"));
 	}
 
 	@JSON
@@ -512,6 +536,26 @@ public class IntmMonthlyReportModelImpl
 		return getColumnOriginalValue("status");
 	}
 
+	@JSON
+	@Override
+	public String getFileEntryId() {
+		if (_fileEntryId == null) {
+			return "";
+		}
+		else {
+			return _fileEntryId;
+		}
+	}
+
+	@Override
+	public void setFileEntryId(String fileEntryId) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_fileEntryId = fileEntryId;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -579,6 +623,7 @@ public class IntmMonthlyReportModelImpl
 		intmMonthlyReportImpl.setEdition(getEdition());
 		intmMonthlyReportImpl.setYear(getYear());
 		intmMonthlyReportImpl.setStatus(getStatus());
+		intmMonthlyReportImpl.setFileEntryId(getFileEntryId());
 
 		intmMonthlyReportImpl.resetOriginalValues();
 
@@ -610,6 +655,8 @@ public class IntmMonthlyReportModelImpl
 			this.<String>getColumnOriginalValue("year"));
 		intmMonthlyReportImpl.setStatus(
 			this.<String>getColumnOriginalValue("status"));
+		intmMonthlyReportImpl.setFileEntryId(
+			this.<String>getColumnOriginalValue("fileEntryId"));
 
 		return intmMonthlyReportImpl;
 	}
@@ -747,6 +794,14 @@ public class IntmMonthlyReportModelImpl
 			intmMonthlyReportCacheModel.status = null;
 		}
 
+		intmMonthlyReportCacheModel.fileEntryId = getFileEntryId();
+
+		String fileEntryId = intmMonthlyReportCacheModel.fileEntryId;
+
+		if ((fileEntryId != null) && (fileEntryId.length() == 0)) {
+			intmMonthlyReportCacheModel.fileEntryId = null;
+		}
+
 		return intmMonthlyReportCacheModel;
 	}
 
@@ -820,6 +875,7 @@ public class IntmMonthlyReportModelImpl
 	private String _edition;
 	private String _year;
 	private String _status;
+	private String _fileEntryId;
 
 	public <T> T getColumnValue(String columnName) {
 		Function<IntmMonthlyReport, Object> function =
@@ -859,6 +915,7 @@ public class IntmMonthlyReportModelImpl
 		_columnOriginalValues.put("edition", _edition);
 		_columnOriginalValues.put("year", _year);
 		_columnOriginalValues.put("status", _status);
+		_columnOriginalValues.put("fileEntryId", _fileEntryId);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -891,6 +948,8 @@ public class IntmMonthlyReportModelImpl
 		columnBitmasks.put("year", 256L);
 
 		columnBitmasks.put("status", 512L);
+
+		columnBitmasks.put("fileEntryId", 1024L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}
