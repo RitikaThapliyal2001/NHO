@@ -9,7 +9,7 @@
 <%@page import="com.nho.service.service.OcChartLocalService"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
-<%List<IndiaWinsTAndPNotices> tAndPNotices= IndiaWinsTAndPNoticesLocalServiceUtil.getTandPNoticeData_byStatus("submitted");
+<%List<IndiaWinsTAndPNotices> tAndPNotices= IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticeses(-1, -1);
 %>
 
 <table

@@ -62,7 +62,7 @@ public class ChartDataResourceCommand implements MVCResourceCommand {
 		ocChart.setLongFrom(longFrom);
 		ocChart.setLatTo(latTo);
 		ocChart.setLongTo(longTo);
-		ocChart.setStatus(ChartDataWorkflowConstants.SUBMITTED_Label);
+//		ocChart.setStatus(ChartDataWorkflowConstants.SUBMITTED_Label);
 		OcChartLocalServiceUtil.updateOcChart(ocChart);
 		_log.info("Chart Data Resource Command ended with the updated values");
 		return false;

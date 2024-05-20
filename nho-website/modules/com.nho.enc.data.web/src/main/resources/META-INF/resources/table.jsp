@@ -8,7 +8,7 @@
 <%@page import="com.nho.service.service.OcChartLocalService"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
-<%List<OcEnc> encDatas= OcEncLocalServiceUtil.getOcEncData_byStatus("submitted");
+<%List<OcEnc> encDatas= OcEncLocalServiceUtil.getOcEncs(-1, -1);
 %>
 
 <table class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">

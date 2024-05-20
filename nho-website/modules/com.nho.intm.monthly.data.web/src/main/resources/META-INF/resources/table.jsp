@@ -9,7 +9,7 @@
 <%@page import="com.nho.service.service.OcChartLocalService"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
-<%List<IntmMonthlyReport> intmMonthlyReports= IntmMonthlyReportLocalServiceUtil.getIntMonthlyReportData_byStatus("submitted");
+<%List<IntmMonthlyReport> intmMonthlyReports= IntmMonthlyReportLocalServiceUtil.getIntmMonthlyReports(-1, -1);
 %>
 
 <table

@@ -117,7 +117,7 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		navTexData.setStatusofNavtex(status);
 		navTexData.setRadius(radius);
 		navTexData.setCoordinates(jsoArray.toString());
-		navTexData.setStatus(IndiaWinsNavtexWorkflowConstants.SUBMITTED_Label);
+//		navTexData.setStatus(IndiaWinsNavtexWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsNavtexLocalServiceUtil.updateIndiaWinsNavtex(navTexData);
 		_log.info("IndiaWins NavTex Resource Command ended with the updated values");
 		return false;
