@@ -168,24 +168,29 @@ width:100% !important;
                         <input type="text" name="place" id="place" style="width: 100%" value="" size="50" class="code" fdprocessedid="cfs1nb">
                         </div>
                     </div>
-                    <div class="col-sm-6">
-                        <label for="general_area">Charts</label>
-                        <div class="form-group form-float charts-list">
-                            <select name="charts" id="charts" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" multiple>
-                                  <%
+                     <div class="row">
+						<div class="col-md-12">
+							<div class="form-group">
+								<p class="tab-form-main-heading">Charts</p>
+								<div class="select-wrapper position-relative">
+								 <select id="charts-data-in-np_notice" name="charts-data-in-np_notice" class="form-control selectpicker">
+								<option value="please selecy">Please Select</option>
+                       <%
                     List<OcChart> ocChartDatas =null;
                     try{
-                    	ocChartDatas=OcChartLocalServiceUtil.getOcChartData_byStatus("submitted");
+                    	ocChartDatas=OcChartLocalServiceUtil.getOcCharts(-1, -1);
                     }catch(Exception e){
                     }
-                    int counterforChartInPAndTNotice =1;
+                    int counterforPAndTNotice =1;
                     for(OcChart data:ocChartDatas){%>
                                 <option value="" hidden="">Select Charts</option>
                                 <option value="<%=data.getName()%>"><%=data.getName() %></option>
-                                <% counterforChartInPAndTNotice++;}%>
-                            </select>
-                        </div>
-                    </div>
+                                <% counterforPAndTNotice++;}%>
+                                </select>
+								</div>
+							</div>
+						</div>
+					</div>
                 </div>
                 <div class="row clearfix">
                         <div class="col-sm-12">
@@ -264,7 +269,7 @@ width:100% !important;
    		longitude = $("#longitude").val();
    		longitudeMinute = $("#longitude-minute").val();
    		place = $("#place").val();
-   		chartsValue = $("#charts").val();
+   		chartsValue = $("#charts-data-in-np_notice").val();
    		var charts=chartsValue.toString();
    		saveAsNavtex = $("#navarea_as_navtex").val();
    		message = $("#message").val();
