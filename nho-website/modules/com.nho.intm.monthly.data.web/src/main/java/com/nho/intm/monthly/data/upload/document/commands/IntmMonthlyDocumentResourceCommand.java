@@ -59,7 +59,7 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 		}
 		intmdata.setYear(year);
 		intmdata.setEdition(edition);
-		intmdata.setStatus(IntmMontlyDataWorkflowConstants.SUBMITTED_Label);
+//		intmdata.setStatus(IntmMontlyDataWorkflowConstants.SUBMITTED_Label);
 		_log.info("Intm Monthly Resource Command end");
 		IntmMonthlyReportLocalServiceUtil.updateIntmMonthlyReport(intmdata);
 		

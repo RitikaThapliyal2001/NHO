@@ -9,7 +9,7 @@
 <%@page import="com.nho.service.service.OcChartLocalService"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
-<%List<IntmSingleNotice> intmSingleNotices= IntmSingleNoticeLocalServiceUtil.getIntSingleNoticeData_byStatus("submitted");
+<%List<IntmSingleNotice> intmSingleNotices= IntmSingleNoticeLocalServiceUtil.getIntmSingleNotices(-1, -1);
 %>
 
 <table

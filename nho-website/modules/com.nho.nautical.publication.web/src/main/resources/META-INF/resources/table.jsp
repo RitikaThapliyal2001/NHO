@@ -9,7 +9,7 @@
 <%@page import="com.nho.service.service.OcChartLocalService"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
-<%List<NauticalPublication> nauticalPublications= NauticalPublicationLocalServiceUtil.getNaticalPublicationData_byStatus("submitted");
+<%List<NauticalPublication> nauticalPublications= NauticalPublicationLocalServiceUtil.getNauticalPublications(-1, -1);
 %>
 
 <table

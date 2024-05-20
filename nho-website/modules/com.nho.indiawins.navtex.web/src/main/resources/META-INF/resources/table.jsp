@@ -13,7 +13,7 @@
 <%@page import="com.nho.service.service.OcChartLocalService"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
-<%List<IndiaWinsNavtex> indiaWinsNavtexs= IndiaWinsNavtexLocalServiceUtil.getIndiaWinNavtexData_byStatus("submitted");
+<%List<IndiaWinsNavtex> indiaWinsNavtexs= IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexes(-1, -1);
 %>
 
 <table class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">

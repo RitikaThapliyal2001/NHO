@@ -62,7 +62,7 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 		intmsigleNotice.setEdition(edition);
 		intmsigleNotice.setNoticeNum(noticeNum);
 		intmsigleNotice.setChartNum(chartNum);
-		intmsigleNotice.setStatus(IntmSingleNoticesWorkflowConstants.SUBMITTED_Label);
+//		intmsigleNotice.setStatus(IntmSingleNoticesWorkflowConstants.SUBMITTED_Label);
 		IntmSingleNoticeLocalServiceUtil.updateIntmSingleNotice(intmsigleNotice);
 
 		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);

@@ -115,7 +115,7 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 		navAreaData.setStatusOfNavarea(status);
 		navAreaData.setRadius(radius);
 		navAreaData.setCoordinates(jsoArray.toString());
-		navAreaData.setStatus(IndiawinsNavareaWorkflowConstants.SUBMITTED_Label);
+//		navAreaData.setStatus(IndiawinsNavareaWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsNavareaLocalServiceUtil.updateIndiaWinsNavarea(navAreaData);
 		_log.info("IndiaWins NavArea Resource Command ended with the updated values");
 		return false;

@@ -58,7 +58,7 @@ public class EncDataResourceCommad implements MVCResourceCommand {
 		encData.setLongFrom(longFrom);
 		encData.setLatTo(latTo);
 		encData.setLongTo(longTo);
-		encData.setStatus(EncDataWorkflowConstants.SUBMITTED_Label);
+//		encData.setStatus(EncDataWorkflowConstants.SUBMITTED_Label);
 		OcEncLocalServiceUtil.updateOcEnc(encData);
 		_log.info("Enc Resource Command ended with the updated values");
 		return false;

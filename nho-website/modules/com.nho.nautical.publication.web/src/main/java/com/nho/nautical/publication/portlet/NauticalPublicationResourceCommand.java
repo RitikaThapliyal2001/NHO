@@ -46,7 +46,7 @@ public class NauticalPublicationResourceCommand implements MVCResourceCommand {
 		nauticalPubData.setPubNum(pubNo);
 		nauticalPubData.setEdition(edition);
 		nauticalPubData.setStatusInNauticalPublication(status);
-		nauticalPubData.setStatus(NauticalPublicationWorkflowConstants.SUBMITTED_Label);
+//		nauticalPubData.setStatus(NauticalPublicationWorkflowConstants.SUBMITTED_Label);
 		NauticalPublicationLocalServiceUtil.updateNauticalPublication(nauticalPubData);
 		return false;
 	}

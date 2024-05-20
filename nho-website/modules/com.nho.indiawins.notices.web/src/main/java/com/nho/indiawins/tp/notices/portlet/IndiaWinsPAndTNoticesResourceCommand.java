@@ -119,7 +119,7 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		noticeData.setStatusOfTAndPNotice(status);
 		noticeData.setRadius(radius);
 		noticeData.setCoordinates(jsoArray.toString());
-		noticeData.setStatus(IndiaWinsTPNoticesWorkflowConstants.SUBMITTED_Label);
+//		noticeData.setStatus(IndiaWinsTPNoticesWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsTAndPNoticesLocalServiceUtil.updateIndiaWinsTAndPNotices(noticeData);
 		_log.info("IndiaWinsPAndTNotices Resource Command ended with the updated values");
 		return false;
