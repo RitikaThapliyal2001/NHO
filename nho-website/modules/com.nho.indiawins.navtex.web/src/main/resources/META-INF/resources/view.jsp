@@ -4,6 +4,7 @@
 <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <%@ include file="/init.jsp" %>
+<portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
 <div class="add-new-button">
 <h2>India Wins Navtex<button type="button" id="add-new">Add new</button></h2>
 </div>
@@ -28,8 +29,7 @@ width:100% !important;
 }
 
 </style>
-<portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
-
+<form>
     <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform hide">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -204,7 +204,8 @@ width:100% !important;
         </div>
     </div>
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
-   
+   </div>
+   </form>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>

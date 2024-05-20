@@ -39,6 +39,7 @@ width:100% !important;
 }
 
 </style>
+<form>
     <div class="INTM-Monthly-Data postbox indiaWinsNotice hide">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -213,6 +214,7 @@ width:100% !important;
             </div>
         </div>
     </div>
+    </form>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
