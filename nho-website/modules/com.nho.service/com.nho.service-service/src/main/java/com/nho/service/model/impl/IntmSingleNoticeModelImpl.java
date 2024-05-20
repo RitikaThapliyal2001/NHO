@@ -68,7 +68,8 @@ public class IntmSingleNoticeModelImpl
 		{"modifiedDate", Types.TIMESTAMP}, {"edition", Types.VARCHAR},
 		{"year", Types.VARCHAR}, {"noticeNum", Types.VARCHAR},
 		{"chartNum", Types.VARCHAR}, {"PAndT", Types.VARCHAR},
-		{"oldNoticeNum", Types.VARCHAR}, {"status", Types.VARCHAR}
+		{"oldNoticeNum", Types.VARCHAR}, {"status", Types.VARCHAR},
+		{"fileEntryId", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -89,10 +90,11 @@ public class IntmSingleNoticeModelImpl
 		TABLE_COLUMNS_MAP.put("PAndT", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("oldNoticeNum", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("fileEntryId", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_Intm_single_notice (intmSingleNoticeId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,edition VARCHAR(75) null,year VARCHAR(75) null,noticeNum VARCHAR(75) null,chartNum VARCHAR(75) null,PAndT VARCHAR(75) null,oldNoticeNum VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_Intm_single_notice (intmSingleNoticeId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,edition VARCHAR(75) null,year VARCHAR(75) null,noticeNum VARCHAR(75) null,chartNum VARCHAR(75) null,PAndT VARCHAR(75) null,oldNoticeNum VARCHAR(75) null,status VARCHAR(75) null,fileEntryId VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_Intm_single_notice";
@@ -256,6 +258,8 @@ public class IntmSingleNoticeModelImpl
 			attributeGetterFunctions.put(
 				"oldNoticeNum", IntmSingleNotice::getOldNoticeNum);
 			attributeGetterFunctions.put("status", IntmSingleNotice::getStatus);
+			attributeGetterFunctions.put(
+				"fileEntryId", IntmSingleNotice::getFileEntryId);
 
 			_attributeGetterFunctions = Collections.unmodifiableMap(
 				attributeGetterFunctions);
@@ -330,6 +334,10 @@ public class IntmSingleNoticeModelImpl
 				"status",
 				(BiConsumer<IntmSingleNotice, String>)
 					IntmSingleNotice::setStatus);
+			attributeSetterBiConsumers.put(
+				"fileEntryId",
+				(BiConsumer<IntmSingleNotice, String>)
+					IntmSingleNotice::setFileEntryId);
 
 			_attributeSetterBiConsumers = Collections.unmodifiableMap(
 				(Map)attributeSetterBiConsumers);
@@ -618,6 +626,26 @@ public class IntmSingleNoticeModelImpl
 		return getColumnOriginalValue("status");
 	}
 
+	@JSON
+	@Override
+	public String getFileEntryId() {
+		if (_fileEntryId == null) {
+			return "";
+		}
+		else {
+			return _fileEntryId;
+		}
+	}
+
+	@Override
+	public void setFileEntryId(String fileEntryId) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_fileEntryId = fileEntryId;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -688,6 +716,7 @@ public class IntmSingleNoticeModelImpl
 		intmSingleNoticeImpl.setPAndT(getPAndT());
 		intmSingleNoticeImpl.setOldNoticeNum(getOldNoticeNum());
 		intmSingleNoticeImpl.setStatus(getStatus());
+		intmSingleNoticeImpl.setFileEntryId(getFileEntryId());
 
 		intmSingleNoticeImpl.resetOriginalValues();
 
@@ -726,6 +755,8 @@ public class IntmSingleNoticeModelImpl
 			this.<String>getColumnOriginalValue("oldNoticeNum"));
 		intmSingleNoticeImpl.setStatus(
 			this.<String>getColumnOriginalValue("status"));
+		intmSingleNoticeImpl.setFileEntryId(
+			this.<String>getColumnOriginalValue("fileEntryId"));
 
 		return intmSingleNoticeImpl;
 	}
@@ -894,6 +925,14 @@ public class IntmSingleNoticeModelImpl
 			intmSingleNoticeCacheModel.status = null;
 		}
 
+		intmSingleNoticeCacheModel.fileEntryId = getFileEntryId();
+
+		String fileEntryId = intmSingleNoticeCacheModel.fileEntryId;
+
+		if ((fileEntryId != null) && (fileEntryId.length() == 0)) {
+			intmSingleNoticeCacheModel.fileEntryId = null;
+		}
+
 		return intmSingleNoticeCacheModel;
 	}
 
@@ -971,6 +1010,7 @@ public class IntmSingleNoticeModelImpl
 	private String _PAndT;
 	private String _oldNoticeNum;
 	private String _status;
+	private String _fileEntryId;
 
 	public <T> T getColumnValue(String columnName) {
 		Function<IntmSingleNotice, Object> function =
@@ -1014,6 +1054,7 @@ public class IntmSingleNoticeModelImpl
 		_columnOriginalValues.put("PAndT", _PAndT);
 		_columnOriginalValues.put("oldNoticeNum", _oldNoticeNum);
 		_columnOriginalValues.put("status", _status);
+		_columnOriginalValues.put("fileEntryId", _fileEntryId);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -1054,6 +1095,8 @@ public class IntmSingleNoticeModelImpl
 		columnBitmasks.put("oldNoticeNum", 4096L);
 
 		columnBitmasks.put("status", 8192L);
+
+		columnBitmasks.put("fileEntryId", 16384L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

@@ -56,7 +56,7 @@ public class IntmMonthlyReportCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(21);
+		StringBundler sb = new StringBundler(23);
 
 		sb.append("{intmMonthlyReportId=");
 		sb.append(intmMonthlyReportId);
@@ -78,6 +78,8 @@ public class IntmMonthlyReportCacheModel
 		sb.append(year);
 		sb.append(", status=");
 		sb.append(status);
+		sb.append(", fileEntryId=");
+		sb.append(fileEntryId);
 		sb.append("}");
 
 		return sb.toString();
@@ -135,6 +137,13 @@ public class IntmMonthlyReportCacheModel
 			intmMonthlyReportImpl.setStatus(status);
 		}
 
+		if (fileEntryId == null) {
+			intmMonthlyReportImpl.setFileEntryId("");
+		}
+		else {
+			intmMonthlyReportImpl.setFileEntryId(fileEntryId);
+		}
+
 		intmMonthlyReportImpl.resetOriginalValues();
 
 		return intmMonthlyReportImpl;
@@ -155,6 +164,7 @@ public class IntmMonthlyReportCacheModel
 		edition = objectInput.readUTF();
 		year = objectInput.readUTF();
 		status = objectInput.readUTF();
+		fileEntryId = objectInput.readUTF();
 	}
 
 	@Override
@@ -197,6 +207,13 @@ public class IntmMonthlyReportCacheModel
 		else {
 			objectOutput.writeUTF(status);
 		}
+
+		if (fileEntryId == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(fileEntryId);
+		}
 	}
 
 	public long intmMonthlyReportId;
@@ -209,5 +226,6 @@ public class IntmMonthlyReportCacheModel
 	public String edition;
 	public String year;
 	public String status;
+	public String fileEntryId;
 
 }

@@ -154,6 +154,7 @@
 		<field name="edition" type="String" />
 		<field name="year" type="String" />
 		<field name="status" type="String" />
+		<field name="fileEntryId" type="String" />
 	</model>
 	<model name="com.nho.service.model.IntmSingleNotice">
 		<field name="intmSingleNoticeId" type="long" />
@@ -170,6 +171,7 @@
 		<field name="PAndT" type="String" />
 		<field name="oldNoticeNum" type="String" />
 		<field name="status" type="String" />
+		<field name="fileEntryId" type="String" />
 	</model>
 	<model name="com.nho.service.model.NauticalPublication">
 		<field name="nauticalPublicationId" type="long" />

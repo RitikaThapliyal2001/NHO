@@ -1,7 +1,14 @@
- <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
+ <%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
+<%@page import="com.nho.service.model.OcChart"%>
+<%@page import="java.util.List"%>
+<script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <%@ include file="/init.jsp" %>
-
+<portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
+<div class="add-new-button">
+<h2>India Wins Navtex<button type="button" id="add-new">Add new</button></h2>
+</div>
+<%@ include file="/table.jsp" %>
 
 <style>
 .indiaWinsNavTexDataform .form-group .input-group.latlonginput input{
@@ -22,9 +29,8 @@ width:100% !important;
 }
 
 </style>
-<portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
 <form>
-    <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
+    <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform hide">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
             <div id="navarea-from-table">
@@ -151,18 +157,21 @@ width:100% !important;
                         <input type="text" name="place" id="place" style="width: 100%" value="" size="50" class="code" fdprocessedid="cfs1nb">
                         </div>
                     </div>
-                    <div class="col-sm-6">
+                 <div class="col-sm-6">
                         <label for="general_area">Charts</label>
                         <div class="form-group form-float charts-list">
                             <select name="charts" id="charts" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" multiple>
+                                  <%
+                    List<OcChart> ocChartDatas =null;
+                    try{
+                    	ocChartDatas=OcChartLocalServiceUtil.getOcChartData_byStatus("submitted");
+                    }catch(Exception e){
+                    }
+                    int counterforNavtex =1;
+                    for(OcChart data:ocChartDatas){%>
                                 <option value="" hidden="">Select Charts</option>
-                                <option value="Indian East Coast">Indian East Coast</option>
-                                <option value="Indian West Coast">Indian West Coast</option>
-                                <option value="Bay of Bengal">Bay of Bengal</option>
-                                <option value="Andaman Sea">Andaman Sea</option>
-                                <option value="Arabian Sea">Arabian Sea</option>
-                                <option value="Indian Ocean">Indian Ocean</option>
-                                <option value="Lakshadweep Sea">Lakshadweep Sea</option>
+                                <option value="<%=data.getName()%>"><%=data.getName() %></option>
+                                <% counterforNavtex++;}%>
                             </select>
                         </div>
                     </div>
@@ -197,8 +206,6 @@ width:100% !important;
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
    </div>
    </form>
-   
-   <%@ include file="/table.jsp" %>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
@@ -216,9 +223,8 @@ width:100% !important;
             branding: false
         });
         
-    /*for fetch the value from jQuery for backend ritika thapliyal*/
+    /*for fetch the value from jQuery for backend code by ritika thapliyal*/
 	function indiaWinsNavTexData() {
-        	debugger;
 		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
     	coditionForLoop=counterInIndiaWinsNavTexForAdd*4;
 		feature = $("input[name='feature']:checked").val();
@@ -232,7 +238,8 @@ width:100% !important;
 		longitude = $("#longitude").val();
 		longitudeMinute = $("#longitude-minute").val();
 		place = $("#place").val();
-		charts = $("#charts").val();
+		chartsValue = $("#charts").val();
+   		var charts=chartsValue.toString();
 		saveAsNavtex = $("#navarea_as_navtex").val();
 		message = $("#message").val();
 		status = $("#status").val();
@@ -273,6 +280,9 @@ width:100% !important;
 						"<portlet:namespace/>valueOfData": valueOfData,
 					},
 					success : function(data) {
+						   $(".add-new-button").removeClass("hide");
+						   $(".INTM-Monthly-Data").addClass("hide");
+						   $(".table-nowrap").removeClass("hide");
 					},
 				});
 	}
@@ -348,6 +358,12 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 });
-
+	
+/*for show form in the click of add button and code by ritika thapliyal*/
+$("#add-new").click(function () {
+	$(".table-nowrap").addClass("hide");
+	$(".INTM-Monthly-Data").removeClass("hide");
+	$(".add-new-button").addClass("hide");
+});
 		
 </script>

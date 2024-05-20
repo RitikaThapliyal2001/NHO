@@ -1,5 +1,9 @@
 <%@ include file="/init.jsp"%>
 <portlet:resourceURL var="chartIntDataUrl" id="/chart/int/data"></portlet:resourceURL>
+<div class="add-new-button">
+<h2>INTM Chart data <button type="button" id="add-new">Add new</button></h2>
+</div>
+<%@ include file="/table.jsp" %>
 <title>ENCs Data Form</title>
 <style>
 .chart-int-top-heading {
@@ -18,7 +22,7 @@
 }
 </style>
 
-<div class="chart-int">
+<div class="chart-int hide">
 	<h2 class="chart-int-top-heading">CHART INT Data</h2>
 	<form id="publicData">
 		<div id="hb_enc_form_meta_box" class="postbox">
@@ -80,7 +84,6 @@
 
 	</form>
 </div>
-<%@ include file="/table.jsp" %>
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
 function chartIntData(){
@@ -100,6 +103,16 @@ function chartIntData(){
 		   "<portlet:namespace/>status": status,
 	   },
 	   success: function (data) {
+       $(".add-new-button").removeClass("hide");
+	   $(".chart-int").addClass("hide");
+	   $(".table-nowrap").removeClass("hide");
 	    },});
 }
+
+/*for show form in the click of add button and code by ritika thapliyal*/
+	$("#add-new").click(function () {
+		$(".table-nowrap").addClass("hide");
+		$(".chart-int").removeClass("hide");
+		$(".add-new-button").addClass("hide");
+	});
 </script>

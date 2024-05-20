@@ -56,6 +56,9 @@ public class IntmSingleNoticeTable extends BaseTable<IntmSingleNoticeTable> {
 			"oldNoticeNum", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IntmSingleNoticeTable, String> status = createColumn(
 		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<IntmSingleNoticeTable, String> fileEntryId =
+		createColumn(
+			"fileEntryId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private IntmSingleNoticeTable() {
 		super("nho_Intm_single_notice", IntmSingleNoticeTable::new);

@@ -80,7 +80,8 @@ create table nho_Intm_monthly_report (
 	modifiedDate DATE null,
 	edition VARCHAR(75) null,
 	year VARCHAR(75) null,
-	status VARCHAR(75) null
+	status VARCHAR(75) null,
+	fileEntryId VARCHAR(75) null
 );
 
 create table nho_Intm_single_notice (
@@ -97,7 +98,8 @@ create table nho_Intm_single_notice (
 	chartNum VARCHAR(75) null,
 	PAndT VARCHAR(75) null,
 	oldNoticeNum VARCHAR(75) null,
-	status VARCHAR(75) null
+	status VARCHAR(75) null,
+	fileEntryId VARCHAR(75) null
 );
 
 create table nho_india_wins_navtex_Add (

@@ -47,6 +47,7 @@ public class IntmSingleNoticeWrapper
 		attributes.put("PAndT", getPAndT());
 		attributes.put("oldNoticeNum", getOldNoticeNum());
 		attributes.put("status", getStatus());
+		attributes.put("fileEntryId", getFileEntryId());
 
 		return attributes;
 	}
@@ -136,6 +137,12 @@ public class IntmSingleNoticeWrapper
 		if (status != null) {
 			setStatus(status);
 		}
+
+		String fileEntryId = (String)attributes.get("fileEntryId");
+
+		if (fileEntryId != null) {
+			setFileEntryId(fileEntryId);
+		}
 	}
 
 	@Override
@@ -181,6 +188,16 @@ public class IntmSingleNoticeWrapper
 	@Override
 	public String getEdition() {
 		return model.getEdition();
+	}
+
+	/**
+	 * Returns the file entry ID of this intm single notice.
+	 *
+	 * @return the file entry ID of this intm single notice
+	 */
+	@Override
+	public String getFileEntryId() {
+		return model.getFileEntryId();
 	}
 
 	/**
@@ -346,6 +363,16 @@ public class IntmSingleNoticeWrapper
 	@Override
 	public void setEdition(String edition) {
 		model.setEdition(edition);
+	}
+
+	/**
+	 * Sets the file entry ID of this intm single notice.
+	 *
+	 * @param fileEntryId the file entry ID of this intm single notice
+	 */
+	@Override
+	public void setFileEntryId(String fileEntryId) {
+		model.setFileEntryId(fileEntryId);
 	}
 
 	/**

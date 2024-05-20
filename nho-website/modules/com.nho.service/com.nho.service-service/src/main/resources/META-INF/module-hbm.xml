@@ -149,6 +149,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="edition" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="year" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="status" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="fileEntryId" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.nho.service.model.impl.IntmSingleNoticeImpl" table="nho_Intm_single_notice">
 		<id access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="intmSingleNoticeId" type="long">
@@ -167,6 +168,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="PAndT" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="oldNoticeNum" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="status" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="fileEntryId" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.nho.service.model.impl.NauticalPublicationImpl" table="nho_nautical_publication">
 		<id access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="nauticalPublicationId" type="long">

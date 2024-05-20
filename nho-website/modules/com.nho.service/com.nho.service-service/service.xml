@@ -94,6 +94,7 @@
 		<column name="PAndT" type="String"></column>
 		<column name="oldNoticeNum" type="String"></column>
 		<column name="status" type="String"></column>
+		<column name="fileEntryId" type="String"></column>
 		
 			<!--fider For fetch values -->
 		<finder name="getIntSingleNoticeData_byStatus" return-type="Collection">
@@ -123,10 +124,14 @@
 		<column name="edition" type="String"></column>
 		<column name="year" type="String"></column>
 		<column name="status" type="String"></column>
+		<column name="fileEntryId" type="String"></column>
 		
 				<!--fider For fetch values -->
 		<finder name="getIntMonthlyReportData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
+		</finder>
+		<finder name="getIntMonthlyReportData_byUserId" return-type="IntmMonthlyReport">
+			<finder-column name="userId"></finder-column>
 		</finder>
 		
 	</entity>

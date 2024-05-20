@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import com.nho.service.exception.NoSuchIntmMonthlyReportException;
 import com.nho.service.model.IntmMonthlyReport;
@@ -40,6 +41,7 @@ import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -644,6 +646,228 @@ public class IntmMonthlyReportPersistenceImpl
 		_FINDER_COLUMN_GETINTMONTHLYREPORTDATA_BYSTATUS_STATUS_3 =
 			"(intmMonthlyReport.status IS NULL OR intmMonthlyReport.status = '')";
 
+	private FinderPath _finderPathFetchBygetIntMonthlyReportData_byUserId;
+	private FinderPath _finderPathCountBygetIntMonthlyReportData_byUserId;
+
+	/**
+	 * Returns the intm monthly report where userId = &#63; or throws a <code>NoSuchIntmMonthlyReportException</code> if it could not be found.
+	 *
+	 * @param userId the user ID
+	 * @return the matching intm monthly report
+	 * @throws NoSuchIntmMonthlyReportException if a matching intm monthly report could not be found
+	 */
+	@Override
+	public IntmMonthlyReport findBygetIntMonthlyReportData_byUserId(long userId)
+		throws NoSuchIntmMonthlyReportException {
+
+		IntmMonthlyReport intmMonthlyReport =
+			fetchBygetIntMonthlyReportData_byUserId(userId);
+
+		if (intmMonthlyReport == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("userId=");
+			sb.append(userId);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchIntmMonthlyReportException(sb.toString());
+		}
+
+		return intmMonthlyReport;
+	}
+
+	/**
+	 * Returns the intm monthly report where userId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param userId the user ID
+	 * @return the matching intm monthly report, or <code>null</code> if a matching intm monthly report could not be found
+	 */
+	@Override
+	public IntmMonthlyReport fetchBygetIntMonthlyReportData_byUserId(
+		long userId) {
+
+		return fetchBygetIntMonthlyReportData_byUserId(userId, true);
+	}
+
+	/**
+	 * Returns the intm monthly report where userId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param userId the user ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching intm monthly report, or <code>null</code> if a matching intm monthly report could not be found
+	 */
+	@Override
+	public IntmMonthlyReport fetchBygetIntMonthlyReportData_byUserId(
+		long userId, boolean useFinderCache) {
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {userId};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBygetIntMonthlyReportData_byUserId, finderArgs,
+				this);
+		}
+
+		if (result instanceof IntmMonthlyReport) {
+			IntmMonthlyReport intmMonthlyReport = (IntmMonthlyReport)result;
+
+			if (userId != intmMonthlyReport.getUserId()) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_INTMMONTHLYREPORT_WHERE);
+
+			sb.append(_FINDER_COLUMN_GETINTMONTHLYREPORTDATA_BYUSERID_USERID_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				queryPos.add(userId);
+
+				List<IntmMonthlyReport> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBygetIntMonthlyReportData_byUserId,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {userId};
+							}
+
+							_log.warn(
+								"IntmMonthlyReportPersistenceImpl.fetchBygetIntMonthlyReportData_byUserId(long, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					IntmMonthlyReport intmMonthlyReport = list.get(0);
+
+					result = intmMonthlyReport;
+
+					cacheResult(intmMonthlyReport);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (IntmMonthlyReport)result;
+		}
+	}
+
+	/**
+	 * Removes the intm monthly report where userId = &#63; from the database.
+	 *
+	 * @param userId the user ID
+	 * @return the intm monthly report that was removed
+	 */
+	@Override
+	public IntmMonthlyReport removeBygetIntMonthlyReportData_byUserId(
+			long userId)
+		throws NoSuchIntmMonthlyReportException {
+
+		IntmMonthlyReport intmMonthlyReport =
+			findBygetIntMonthlyReportData_byUserId(userId);
+
+		return remove(intmMonthlyReport);
+	}
+
+	/**
+	 * Returns the number of intm monthly reports where userId = &#63;.
+	 *
+	 * @param userId the user ID
+	 * @return the number of matching intm monthly reports
+	 */
+	@Override
+	public int countBygetIntMonthlyReportData_byUserId(long userId) {
+		FinderPath finderPath =
+			_finderPathCountBygetIntMonthlyReportData_byUserId;
+
+		Object[] finderArgs = new Object[] {userId};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_INTMMONTHLYREPORT_WHERE);
+
+			sb.append(_FINDER_COLUMN_GETINTMONTHLYREPORTDATA_BYUSERID_USERID_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				queryPos.add(userId);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETINTMONTHLYREPORTDATA_BYUSERID_USERID_2 =
+			"intmMonthlyReport.userId = ?";
+
 	public IntmMonthlyReportPersistenceImpl() {
 		setModelClass(IntmMonthlyReport.class);
 
@@ -663,6 +887,10 @@ public class IntmMonthlyReportPersistenceImpl
 		entityCache.putResult(
 			IntmMonthlyReportImpl.class, intmMonthlyReport.getPrimaryKey(),
 			intmMonthlyReport);
+
+		finderCache.putResult(
+			_finderPathFetchBygetIntMonthlyReportData_byUserId,
+			new Object[] {intmMonthlyReport.getUserId()}, intmMonthlyReport);
 	}
 
 	private int _valueObjectFinderCacheListThreshold;
@@ -734,6 +962,19 @@ public class IntmMonthlyReportPersistenceImpl
 		for (Serializable primaryKey : primaryKeys) {
 			entityCache.removeResult(IntmMonthlyReportImpl.class, primaryKey);
 		}
+	}
+
+	protected void cacheUniqueFindersCache(
+		IntmMonthlyReportModelImpl intmMonthlyReportModelImpl) {
+
+		Object[] args = new Object[] {intmMonthlyReportModelImpl.getUserId()};
+
+		finderCache.putResult(
+			_finderPathCountBygetIntMonthlyReportData_byUserId, args,
+			Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBygetIntMonthlyReportData_byUserId, args,
+			intmMonthlyReportModelImpl);
 	}
 
 	/**
@@ -915,6 +1156,8 @@ public class IntmMonthlyReportPersistenceImpl
 		entityCache.putResult(
 			IntmMonthlyReportImpl.class, intmMonthlyReportModelImpl, false,
 			true);
+
+		cacheUniqueFindersCache(intmMonthlyReportModelImpl);
 
 		if (isNew) {
 			intmMonthlyReport.setNew(false);
@@ -1217,6 +1460,16 @@ public class IntmMonthlyReportPersistenceImpl
 			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
 			"countBygetIntMonthlyReportData_byStatus",
 			new String[] {String.class.getName()}, new String[] {"status"},
+			false);
+
+		_finderPathFetchBygetIntMonthlyReportData_byUserId = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBygetIntMonthlyReportData_byUserId",
+			new String[] {Long.class.getName()}, new String[] {"userId"}, true);
+
+		_finderPathCountBygetIntMonthlyReportData_byUserId = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetIntMonthlyReportData_byUserId",
+			new String[] {Long.class.getName()}, new String[] {"userId"},
 			false);
 
 		IntmMonthlyReportUtil.setPersistence(this);

@@ -43,6 +43,7 @@ public class IntmMonthlyReportWrapper
 		attributes.put("edition", getEdition());
 		attributes.put("year", getYear());
 		attributes.put("status", getStatus());
+		attributes.put("fileEntryId", getFileEntryId());
 
 		return attributes;
 	}
@@ -108,6 +109,12 @@ public class IntmMonthlyReportWrapper
 		if (status != null) {
 			setStatus(status);
 		}
+
+		String fileEntryId = (String)attributes.get("fileEntryId");
+
+		if (fileEntryId != null) {
+			setFileEntryId(fileEntryId);
+		}
 	}
 
 	@Override
@@ -143,6 +150,16 @@ public class IntmMonthlyReportWrapper
 	@Override
 	public String getEdition() {
 		return model.getEdition();
+	}
+
+	/**
+	 * Returns the file entry ID of this intm monthly report.
+	 *
+	 * @return the file entry ID of this intm monthly report
+	 */
+	@Override
+	public String getFileEntryId() {
+		return model.getFileEntryId();
 	}
 
 	/**
@@ -268,6 +285,16 @@ public class IntmMonthlyReportWrapper
 	@Override
 	public void setEdition(String edition) {
 		model.setEdition(edition);
+	}
+
+	/**
+	 * Sets the file entry ID of this intm monthly report.
+	 *
+	 * @param fileEntryId the file entry ID of this intm monthly report
+	 */
+	@Override
+	public void setFileEntryId(String fileEntryId) {
+		model.setFileEntryId(fileEntryId);
 	}
 
 	/**
