@@ -294,7 +294,7 @@ width:100% !important;
      	    },});
      }
    
-        let counter = 1; // To keep track of the number of added input fields
+        let counterInNavArea = 1; // To keep track of the number of added input fields
         function addInputFields() {
            counterInIndiaWinsNavAreaForAdd=$("#numberOfNavAreaForAdd").val();
            counterInIndiaWinsNavAreaForAdd++;
@@ -305,7 +305,7 @@ width:100% !important;
             // Create four input fields with unique IDs
             for (let i = 0; i < 4; i++) {
                 const input = document.createElement("input");
-                const inputId = "inputField_" + (counter + i);
+                const inputId = "inputField_" + (counterInNavArea + i);
                 input.setAttribute("type", "text");
                 input.setAttribute("id", inputId);
                 input.setAttribute("class", "input-field");
@@ -322,7 +322,7 @@ width:100% !important;
             };
             row.appendChild(removeButton);
             document.getElementById('inputrow').appendChild(row);
-            counter = counter + 4; // Increment the counter for next set of input fields
+            counterInNavArea = counterInNavArea + 4; // Increment the counter for next set of input fields
         }
    
    //editor
