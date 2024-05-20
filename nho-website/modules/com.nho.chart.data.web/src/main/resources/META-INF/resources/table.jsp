@@ -9,21 +9,9 @@
 <table class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
 	<thead>
 		<tr>
+		    <th><span class="inline-item">Name</span></th> 
 			<th><span class="inline-item">Chart number</span></th>
-			<th><span class="inline-item">Int Value</span></th>
-			<th><span class="inline-item">Folio</span></th>
-			<th><span class="inline-item">Name</span></th>
-			<th><span class="inline-item">Category</span></th>
 			<th><span class="inline-item">General Area</span></th>
-			<th><span class="inline-item">D pub </span></th>
-			<th><span class="inline-item">Reprint</span></th>
-			<th><span class="inline-item">Edition </span></th>
-			<th><span class="inline-item">Scale</span></th>
-			<th><span class="inline-item">ENC</span></th>
-			<th><span class="inline-item">LatFrom</span></th>
-			<th><span class="inline-item">LongFrom </span></th>
-			<th><span class="inline-item">LatTo </span></th>
-			<th><span class="inline-item">LongTo  </span></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -32,21 +20,9 @@
             int counter =1;
         	for(OcChart ocChartData:ocChartdatas){
         		%><tr id="row<%=counter%>">
+        		    <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getName())?ocChartData.getName():""%></td>
 		        	<td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getChartNo())?ocChartData.getChartNo():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getIntValue())?ocChartData.getIntValue():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getFolio())?ocChartData.getFolio():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getName())?ocChartData.getName():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getCategory())?ocChartData.getCategory():""%></td>
 		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getGeneralArea())?ocChartData.getGeneralArea():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getDpub())?ocChartData.getDpub():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getReprint())?ocChartData.getReprint():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getEdition())?ocChartData.getEdition():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getScale())?ocChartData.getScale():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getEnc())?ocChartData.getEnc():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getLatFrom())?ocChartData.getLatFrom():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getLongFrom())?ocChartData.getLongFrom():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getLatTo())?ocChartData.getLatTo():""%></td>
-		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getLongTo())?ocChartData.getLongTo():""%></td>
 		            
 			<td>
 				<div class="d-flex">
