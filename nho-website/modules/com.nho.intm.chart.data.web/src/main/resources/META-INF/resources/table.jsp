@@ -27,7 +27,7 @@
 		        	<td><%=Validator.isNotNull(intChartData)&&Validator.isNotNull(intChartData.getChartNum())?intChartData.getChartNum():""%></td>
 		            <td><%=Validator.isNotNull(intChartData)&&Validator.isNotNull(intChartData.getIntNum())?intChartData.getIntNum():""%></td>
 		            <td><%=Validator.isNotNull(intChartData)&&Validator.isNotNull(intChartData.getEditionTitle())?intChartData.getEditionTitle():""%></td>
-		            <td><%=new SimpleDateFormat("yyyy-MM-dd").format(intChartData.getPublishedOn())%></td>
+		            <td><%=Validator.isNotNull(intChartData)&&Validator.isNotNull(intChartData.getPublishedOn())?new SimpleDateFormat("yyyy-MM-dd").format(intChartData.getPublishedOn()):""%></td>
 			<td>
 				<div class="d-flex">
 					<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
