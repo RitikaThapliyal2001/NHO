@@ -255,6 +255,7 @@
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
 function encData(){
+	debugger;
 	encNum= $("#ENCNo").val();
 	chartNum= $("#ChartNo").val();
 	name= $("#name").val();
