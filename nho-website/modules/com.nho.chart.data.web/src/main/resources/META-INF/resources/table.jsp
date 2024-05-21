@@ -3,11 +3,9 @@
 <%@page import="com.nho.service.service.OcChartLocalService"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
 
-<script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.js"></script>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-<script type="text/javascript" src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
 
 <%List<OcChart> ocChartdatas= OcChartLocalServiceUtil.getOcCharts(-1, -1);
 %>
@@ -63,7 +61,6 @@
 	%>
 	</tbody>
 </table>
-
 <script type="text/javascript">
     $(document).ready(function() {
         $('#ocCharts').DataTable();
