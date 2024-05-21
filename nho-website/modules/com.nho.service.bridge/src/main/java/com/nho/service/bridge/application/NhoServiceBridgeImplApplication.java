@@ -341,7 +341,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 					.field("client_secret", "secret-cbec6aa7-d95c-a9f7-748d-3a0e6289e8b")
 					.field("grant_type", "client_credentials").asString();
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject(response.getBody());
-			_logger.info("Access token"+jsonObject.getString("access_token"));
+			_logger.debug("Access token"+jsonObject.getString("access_token"));
 			return jsonObject.getString("access_token");
 		} catch (UnirestException | JSONException e) {
 			// TODO Auto-generated catch block
