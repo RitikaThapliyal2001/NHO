@@ -3,27 +3,33 @@
 <%@page import="com.nho.service.service.OcChartLocalService"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css">
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<script type="text/javascript" src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+
 <%List<OcChart> ocChartdatas= OcChartLocalServiceUtil.getOcCharts(-1, -1);
 %>
 
-<table class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
+<table id="ocCharts"  class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
 	<thead>
 		<tr>
-		    <th><span class="inline-item">Name</span></th> 
+		    <th><span class="inline-item">Name</span></th>
 			<th><span class="inline-item">Chart number</span></th>
 			<th><span class="inline-item">General Area</span></th>
 		</tr>
 	</thead>
 	<tbody>
 		<tr>
-	        <%  
+	        <%
             int counter =1;
         	for(OcChart ocChartData:ocChartdatas){
         		%><tr id="row<%=counter%>">
         		    <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getName())?ocChartData.getName():""%></td>
 		        	<td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getChartNo())?ocChartData.getChartNo():""%></td>
 		            <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getGeneralArea())?ocChartData.getGeneralArea():""%></td>
-		            
+
 			<td>
 				<div class="d-flex">
 					<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
@@ -57,3 +63,9 @@
 	%>
 	</tbody>
 </table>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#ocCharts').DataTable();
+    });
+</script>
