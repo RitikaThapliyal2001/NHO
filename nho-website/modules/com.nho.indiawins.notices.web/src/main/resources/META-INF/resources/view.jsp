@@ -135,7 +135,7 @@ width:100% !important;
 							<div class="form-group">
 								<p class="tab-form-main-heading">Charts</p>
 								<div class="select-wrapper position-relative">
-								 <select id="charts-data-in-np_notice" name="charts-data-in-np_notice" class="form-control selectpicker">
+								 <select id="charts-data-in-np_notice" name="charts-data-in-np_notice" class="form-control selectpicker" multiple>
 								<option value="please selecy">Please Select</option>
                        <%
                     List<OcChart> ocChartDatas =null;
