@@ -35,7 +35,7 @@
             	</div>
             	<div class="col-md-6">
             	 <label for="Dpub">Dpub</label>
-            	  <input id="Dpub" name="Dpub" type="date"  value="" size="50" class="code" placeholder="Dpub">
+            	  <input id="Dpub" name="Dpub" type="text"  value="" size="50" class="code" placeholder="Dpub">
             	</div>
             	<div class="col-md-6">
             	<label for="Scale">Reprint</label>
@@ -63,11 +63,11 @@
             	</div>
             	<div class="col-md-6">
             	<label for="LatTo">LatTo</label>
-            	<input id="LatTo" name="LatTo" type="number"  value="" size="50" class="code" placeholder="LatTo" fdprocessedid="jt7omk">
+            	<input id="lat_to" name="LatTo" type="number"  value="" size="50" class="code" placeholder="LatTo" fdprocessedid="jt7omk">
             	</div>
             	<div class="col-md-6">
             	 <label for="LongTo">LongTo</label>
-            	 <input id="LongTo" name="LongTo" type="number"  value="" size="50" class="code" placeholder="LongTo" fdprocessedid="mg5cmr">
+            	 <input id="long_to" name="LongTo" type="number"  value="" size="50" class="code" placeholder="LongTo" fdprocessedid="mg5cmr">
             	</div>
             	
             	</div>
@@ -88,14 +88,14 @@ function chartData(){
 	category= $("#Cat").val();
 	generalArea= $("#general").val();
 	Dpub= $("#Dpub").val();
-	reprint= $("#Reprint").val();
+	reprint= $("#Reprint").val();	
 	edition= $("#Edition").val();
 	scale= $("#Scale").val();
 	enc= $("#ENC").val();
-	latFrom= $("#LongFrom").val();
+	latFrom= $("#LatFrom").val();
 	longFrom= $("#LongFrom").val();
-	latTo= $("#LatTo").val();
-	longTo= $("#LongTo").val();
+	latTo= $("#lat_to").val();
+	longTo= $("#long_to").val();
 	 $.ajax({
 	   type: "POST",
 	   url: "${chartDataUrl}",

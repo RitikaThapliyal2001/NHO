@@ -6,6 +6,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.Validator;
 import com.nho.enc.data.web.constants.EncDataWorkflowConstants;
 import com.nho.enc.data.web.constants.EncsDataPortletKeys;
 import com.nho.service.model.OcEnc;
@@ -49,8 +50,11 @@ public class EncDataResourceCommad implements MVCResourceCommand {
 		encData.setName(name);
 		encData.setScale(scale);
 		try {
-			encData.setDpub(new SimpleDateFormat().parse(dpub));
+			if(Validator.isNotNull(dpub)) {
+			encData.setDpub(new SimpleDateFormat("yyyy-MM-dd").parse(dpub));
+			}
 		} catch (ParseException e) {
+			e.printStackTrace();
 		}
 		encData.setCategory(category);
 		encData.setEnc(enc);
