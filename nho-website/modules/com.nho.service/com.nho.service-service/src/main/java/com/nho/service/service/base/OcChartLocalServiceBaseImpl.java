@@ -119,7 +119,7 @@ public abstract class OcChartLocalServiceBaseImpl
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-//	public OcChart deleteOcChart(long ocChartId) throws PortalException {
+	public OcChart deleteOcChart(long ocChartId) throws PortalException {
 		return ocChartPersistence.remove(ocChartId);
 	}
 
