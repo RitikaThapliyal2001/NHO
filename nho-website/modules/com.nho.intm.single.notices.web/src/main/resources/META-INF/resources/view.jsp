@@ -169,7 +169,6 @@
 
 /*save file in document and media folder and fetch the value from jQuery of the forms field for backend code by ritika thapliyal*/
 function uplaodDocumentInIntmMonth(fileID,folderName){
-	debugger;
 	year= $("#bi_year").val();
 	edition= $("#bimonth_id").val();
 	noticeNum= $("#notice_no").val();
@@ -194,6 +193,7 @@ function uplaodDocumentInIntmMonth(fileID,folderName){
            $(".add-new-button").removeClass("hide");
    		   $(".postbox-intm-single-notices-form").addClass("hide");
    		   $(".table-nowrap").removeClass("hide");
+   		   window.location.reload();
         },
         error: function (data, status, e) {
         }

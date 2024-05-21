@@ -192,21 +192,6 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setFeature(String feature);
 
 	/**
-	 * Returns the type of t and p notice of this india wins t and p notices.
-	 *
-	 * @return the type of t and p notice of this india wins t and p notices
-	 */
-	@AutoEscape
-	public String getTypeOfTAndPNotice();
-
-	/**
-	 * Sets the type of t and p notice of this india wins t and p notices.
-	 *
-	 * @param typeOfTAndPNotice the type of t and p notice of this india wins t and p notices
-	 */
-	public void setTypeOfTAndPNotice(String typeOfTAndPNotice);
-
-	/**
 	 * Returns the date of creation of this india wins t and p notices.
 	 *
 	 * @return the date of creation of this india wins t and p notices
@@ -251,21 +236,6 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setSource(String source);
 
 	/**
-	 * Returns the dtg of this india wins t and p notices.
-	 *
-	 * @return the dtg of this india wins t and p notices
-	 */
-	@AutoEscape
-	public String getDtg();
-
-	/**
-	 * Sets the dtg of this india wins t and p notices.
-	 *
-	 * @param dtg the dtg of this india wins t and p notices
-	 */
-	public void setDtg(String dtg);
-
-	/**
 	 * Returns the identifier of this india wins t and p notices.
 	 *
 	 * @return the identifier of this india wins t and p notices
@@ -279,21 +249,6 @@ public interface IndiaWinsTAndPNoticesModel
 	 * @param identifier the identifier of this india wins t and p notices
 	 */
 	public void setIdentifier(String identifier);
-
-	/**
-	 * Returns the general area of this india wins t and p notices.
-	 *
-	 * @return the general area of this india wins t and p notices
-	 */
-	@AutoEscape
-	public String getGeneralArea();
-
-	/**
-	 * Sets the general area of this india wins t and p notices.
-	 *
-	 * @param generalArea the general area of this india wins t and p notices
-	 */
-	public void setGeneralArea(String generalArea);
 
 	/**
 	 * Returns the latitude of this india wins t and p notices.
@@ -386,19 +341,19 @@ public interface IndiaWinsTAndPNoticesModel
 	public void setCharts(String charts);
 
 	/**
-	 * Returns the save as navtex of this india wins t and p notices.
+	 * Returns the notice of this india wins t and p notices.
 	 *
-	 * @return the save as navtex of this india wins t and p notices
+	 * @return the notice of this india wins t and p notices
 	 */
 	@AutoEscape
-	public String getSaveAsNavtex();
+	public String getNotice();
 
 	/**
-	 * Sets the save as navtex of this india wins t and p notices.
+	 * Sets the notice of this india wins t and p notices.
 	 *
-	 * @param saveAsNavtex the save as navtex of this india wins t and p notices
+	 * @param notice the notice of this india wins t and p notices
 	 */
-	public void setSaveAsNavtex(String saveAsNavtex);
+	public void setNotice(String notice);
 
 	/**
 	 * Returns the message of this india wins t and p notices.

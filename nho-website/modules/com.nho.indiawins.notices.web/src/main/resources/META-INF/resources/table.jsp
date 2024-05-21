@@ -17,7 +17,7 @@
 	<thead>
 		<tr>
 			<th><span class="inline-item">Date</span></th>
-			<th><span class="inline-item">type</span></th>
+			<th><span class="inline-item">Source</span></th>
 			<th><span class="inline-item">Feature</span></th>
 			<th><span class="inline-item">Identifier</span></th>
 		</tr>
@@ -31,7 +31,7 @@
 		
 		<tr id="row<%=counter%>">
 			<td><%=data!=null&&data.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getDateOfCreation()):StringPool.BLANK %></td>
-			<td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getTypeOfTAndPNotice())?data.getTypeOfTAndPNotice():""%></td>
+			<td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getSource())?data.getSource():""%></td>
 			<td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getFeature())?data.getFeature():""%></td>
 			<td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIdentifier())?data.getIdentifier():""%></td>
 			<td>

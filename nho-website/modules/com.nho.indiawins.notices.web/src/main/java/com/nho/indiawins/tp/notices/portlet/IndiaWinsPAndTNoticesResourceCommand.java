@@ -37,22 +37,21 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 			throws PortletException {
 		_log.info("inside IndiaWinsPAndTNotices  Resource Command Startred");
 		String feature = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "feature"));
-		String noticeType = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "noticeType"));
+		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
 		String dateOfCreation = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "dateOfCreation"));
-		String dtg = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "dtg"));
+		String source = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "source"));
 		String identifier = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "identifier"));
-		String generalArea = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "generalArea"));
 		String latitute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latitute"));
 		String latitudeMinute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latitudeMinute"));
 		String longitude = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longitude"));
 		String longitudeMinute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longitudeMinute"));
 		String place = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "place"));
 		String charts = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "charts"));
-		String saveAsNavtex = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "saveAsNavtex"));
-		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
+		String notice = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "notice"));
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
-		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
+		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
+		
 		String[] dataOfAddedFields = valueOfData.split(",");
 		double[] doubles = new double[dataOfAddedFields.length];
 		JSONArray jsoArray = new JSONFactoryUtil().createJSONArray();
@@ -97,7 +96,7 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		} catch (Exception e) {
 		}
 		noticeData.setFeature(feature);
-		noticeData.setTypeOfTAndPNotice(noticeType);
+		noticeData.setRadius(radius);
 		try {
 			if (Validator.isNotNull(dateOfCreation)) {
 				noticeData.setDateOfCreation(new SimpleDateFormat("yyyy-MM-dd").parse(dateOfCreation));
@@ -105,19 +104,17 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}
-		noticeData.setDtg(dtg);
+		noticeData.setSource(source);
 		noticeData.setIdentifier(identifier);
-		noticeData.setGeneralArea(generalArea);
 		noticeData.setLatitude(latitute);
 		noticeData.setLatitudeMinute(latitudeMinute);
 		noticeData.setLongitude(longitude);
 		noticeData.setLongitudeMinute(longitudeMinute);
 		noticeData.setPlace(place);
 		noticeData.setCharts(charts);
-		noticeData.setSaveAsNavtex(saveAsNavtex);
-		noticeData.setMessage(message);
+		noticeData.setNotice(notice);
 		noticeData.setStatusOfTAndPNotice(status);
-		noticeData.setRadius(radius);
+		noticeData.setMessage(message);
 		noticeData.setCoordinates(jsoArray.toString());
 //		noticeData.setStatus(IndiaWinsTPNoticesWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsTAndPNoticesLocalServiceUtil.updateIndiaWinsTAndPNotices(noticeData);

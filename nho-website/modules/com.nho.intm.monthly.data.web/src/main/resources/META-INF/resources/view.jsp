@@ -169,6 +169,7 @@ function intmMonthlyData(){
 	       $(".add-new-button").removeClass("hide");
 		   $(".INTM-Monthly-Data").addClass("hide");
 		   $(".table-nowrap").removeClass("hide");
+		   window.location.reload();
 	    },});
 }
 

@@ -54,7 +54,7 @@ public class IndiaWinsNavtexCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(51);
+		StringBundler sb = new StringBundler(49);
 
 		sb.append("{indiaWinsNavtexId=");
 		sb.append(indiaWinsNavtexId);
@@ -78,12 +78,12 @@ public class IndiaWinsNavtexCacheModel
 		sb.append(dateOfCreation);
 		sb.append(", radius=");
 		sb.append(radius);
-		sb.append(", dtg=");
-		sb.append(dtg);
+		sb.append(", bChar=");
+		sb.append(bChar);
 		sb.append(", identifier=");
 		sb.append(identifier);
-		sb.append(", generalArea=");
-		sb.append(generalArea);
+		sb.append(", station=");
+		sb.append(station);
 		sb.append(", latitude=");
 		sb.append(latitude);
 		sb.append(", latitudeMinute=");
@@ -96,8 +96,6 @@ public class IndiaWinsNavtexCacheModel
 		sb.append(place);
 		sb.append(", charts=");
 		sb.append(charts);
-		sb.append(", saveAsNavtex=");
-		sb.append(saveAsNavtex);
 		sb.append(", message=");
 		sb.append(message);
 		sb.append(", statusofNavtex=");
@@ -169,11 +167,11 @@ public class IndiaWinsNavtexCacheModel
 			indiaWinsNavtexImpl.setRadius(radius);
 		}
 
-		if (dtg == null) {
-			indiaWinsNavtexImpl.setDtg("");
+		if (bChar == null) {
+			indiaWinsNavtexImpl.setBChar("");
 		}
 		else {
-			indiaWinsNavtexImpl.setDtg(dtg);
+			indiaWinsNavtexImpl.setBChar(bChar);
 		}
 
 		if (identifier == null) {
@@ -183,11 +181,11 @@ public class IndiaWinsNavtexCacheModel
 			indiaWinsNavtexImpl.setIdentifier(identifier);
 		}
 
-		if (generalArea == null) {
-			indiaWinsNavtexImpl.setGeneralArea("");
+		if (station == null) {
+			indiaWinsNavtexImpl.setStation("");
 		}
 		else {
-			indiaWinsNavtexImpl.setGeneralArea(generalArea);
+			indiaWinsNavtexImpl.setStation(station);
 		}
 
 		if (latitude == null) {
@@ -230,13 +228,6 @@ public class IndiaWinsNavtexCacheModel
 		}
 		else {
 			indiaWinsNavtexImpl.setCharts(charts);
-		}
-
-		if (saveAsNavtex == null) {
-			indiaWinsNavtexImpl.setSaveAsNavtex("");
-		}
-		else {
-			indiaWinsNavtexImpl.setSaveAsNavtex(saveAsNavtex);
 		}
 
 		if (message == null) {
@@ -288,16 +279,15 @@ public class IndiaWinsNavtexCacheModel
 		typeOfNavTex = objectInput.readUTF();
 		dateOfCreation = objectInput.readLong();
 		radius = objectInput.readUTF();
-		dtg = objectInput.readUTF();
+		bChar = objectInput.readUTF();
 		identifier = objectInput.readUTF();
-		generalArea = objectInput.readUTF();
+		station = objectInput.readUTF();
 		latitude = objectInput.readUTF();
 		latitudeMinute = objectInput.readUTF();
 		longitude = objectInput.readUTF();
 		longitudeMinute = objectInput.readUTF();
 		place = objectInput.readUTF();
 		charts = objectInput.readUTF();
-		saveAsNavtex = objectInput.readUTF();
 		message = objectInput.readUTF();
 		statusofNavtex = objectInput.readUTF();
 		status = objectInput.readUTF();
@@ -347,11 +337,11 @@ public class IndiaWinsNavtexCacheModel
 			objectOutput.writeUTF(radius);
 		}
 
-		if (dtg == null) {
+		if (bChar == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(dtg);
+			objectOutput.writeUTF(bChar);
 		}
 
 		if (identifier == null) {
@@ -361,11 +351,11 @@ public class IndiaWinsNavtexCacheModel
 			objectOutput.writeUTF(identifier);
 		}
 
-		if (generalArea == null) {
+		if (station == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(generalArea);
+			objectOutput.writeUTF(station);
 		}
 
 		if (latitude == null) {
@@ -410,13 +400,6 @@ public class IndiaWinsNavtexCacheModel
 			objectOutput.writeUTF(charts);
 		}
 
-		if (saveAsNavtex == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(saveAsNavtex);
-		}
-
 		if (message == null) {
 			objectOutput.writeUTF("");
 		}
@@ -457,16 +440,15 @@ public class IndiaWinsNavtexCacheModel
 	public String typeOfNavTex;
 	public long dateOfCreation;
 	public String radius;
-	public String dtg;
+	public String bChar;
 	public String identifier;
-	public String generalArea;
+	public String station;
 	public String latitude;
 	public String latitudeMinute;
 	public String longitude;
 	public String longitudeMinute;
 	public String place;
 	public String charts;
-	public String saveAsNavtex;
 	public String message;
 	public String statusofNavtex;
 	public String status;

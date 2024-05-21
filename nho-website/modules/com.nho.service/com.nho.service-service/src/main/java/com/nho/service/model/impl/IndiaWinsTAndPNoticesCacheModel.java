@@ -56,7 +56,7 @@ public class IndiaWinsTAndPNoticesCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(53);
+		StringBundler sb = new StringBundler(47);
 
 		sb.append("{indiaWinsTAndPNoticesId=");
 		sb.append(indiaWinsTAndPNoticesId);
@@ -74,20 +74,14 @@ public class IndiaWinsTAndPNoticesCacheModel
 		sb.append(modifiedDate);
 		sb.append(", feature=");
 		sb.append(feature);
-		sb.append(", typeOfTAndPNotice=");
-		sb.append(typeOfTAndPNotice);
 		sb.append(", dateOfCreation=");
 		sb.append(dateOfCreation);
 		sb.append(", radius=");
 		sb.append(radius);
 		sb.append(", source=");
 		sb.append(source);
-		sb.append(", dtg=");
-		sb.append(dtg);
 		sb.append(", identifier=");
 		sb.append(identifier);
-		sb.append(", generalArea=");
-		sb.append(generalArea);
 		sb.append(", latitude=");
 		sb.append(latitude);
 		sb.append(", latitudeMinute=");
@@ -100,8 +94,8 @@ public class IndiaWinsTAndPNoticesCacheModel
 		sb.append(place);
 		sb.append(", charts=");
 		sb.append(charts);
-		sb.append(", saveAsNavtex=");
-		sb.append(saveAsNavtex);
+		sb.append(", notice=");
+		sb.append(notice);
 		sb.append(", message=");
 		sb.append(message);
 		sb.append(", statusOfTAndPNotice=");
@@ -154,13 +148,6 @@ public class IndiaWinsTAndPNoticesCacheModel
 			indiaWinsTAndPNoticesImpl.setFeature(feature);
 		}
 
-		if (typeOfTAndPNotice == null) {
-			indiaWinsTAndPNoticesImpl.setTypeOfTAndPNotice("");
-		}
-		else {
-			indiaWinsTAndPNoticesImpl.setTypeOfTAndPNotice(typeOfTAndPNotice);
-		}
-
 		if (dateOfCreation == Long.MIN_VALUE) {
 			indiaWinsTAndPNoticesImpl.setDateOfCreation(null);
 		}
@@ -183,25 +170,11 @@ public class IndiaWinsTAndPNoticesCacheModel
 			indiaWinsTAndPNoticesImpl.setSource(source);
 		}
 
-		if (dtg == null) {
-			indiaWinsTAndPNoticesImpl.setDtg("");
-		}
-		else {
-			indiaWinsTAndPNoticesImpl.setDtg(dtg);
-		}
-
 		if (identifier == null) {
 			indiaWinsTAndPNoticesImpl.setIdentifier("");
 		}
 		else {
 			indiaWinsTAndPNoticesImpl.setIdentifier(identifier);
-		}
-
-		if (generalArea == null) {
-			indiaWinsTAndPNoticesImpl.setGeneralArea("");
-		}
-		else {
-			indiaWinsTAndPNoticesImpl.setGeneralArea(generalArea);
 		}
 
 		if (latitude == null) {
@@ -246,11 +219,11 @@ public class IndiaWinsTAndPNoticesCacheModel
 			indiaWinsTAndPNoticesImpl.setCharts(charts);
 		}
 
-		if (saveAsNavtex == null) {
-			indiaWinsTAndPNoticesImpl.setSaveAsNavtex("");
+		if (notice == null) {
+			indiaWinsTAndPNoticesImpl.setNotice("");
 		}
 		else {
-			indiaWinsTAndPNoticesImpl.setSaveAsNavtex(saveAsNavtex);
+			indiaWinsTAndPNoticesImpl.setNotice(notice);
 		}
 
 		if (message == null) {
@@ -300,20 +273,17 @@ public class IndiaWinsTAndPNoticesCacheModel
 		createDate = objectInput.readLong();
 		modifiedDate = objectInput.readLong();
 		feature = objectInput.readUTF();
-		typeOfTAndPNotice = objectInput.readUTF();
 		dateOfCreation = objectInput.readLong();
 		radius = objectInput.readUTF();
 		source = objectInput.readUTF();
-		dtg = objectInput.readUTF();
 		identifier = objectInput.readUTF();
-		generalArea = objectInput.readUTF();
 		latitude = objectInput.readUTF();
 		latitudeMinute = objectInput.readUTF();
 		longitude = objectInput.readUTF();
 		longitudeMinute = objectInput.readUTF();
 		place = objectInput.readUTF();
 		charts = objectInput.readUTF();
-		saveAsNavtex = objectInput.readUTF();
+		notice = objectInput.readUTF();
 		message = objectInput.readUTF();
 		statusOfTAndPNotice = objectInput.readUTF();
 		status = objectInput.readUTF();
@@ -347,13 +317,6 @@ public class IndiaWinsTAndPNoticesCacheModel
 			objectOutput.writeUTF(feature);
 		}
 
-		if (typeOfTAndPNotice == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(typeOfTAndPNotice);
-		}
-
 		objectOutput.writeLong(dateOfCreation);
 
 		if (radius == null) {
@@ -370,25 +333,11 @@ public class IndiaWinsTAndPNoticesCacheModel
 			objectOutput.writeUTF(source);
 		}
 
-		if (dtg == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(dtg);
-		}
-
 		if (identifier == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
 			objectOutput.writeUTF(identifier);
-		}
-
-		if (generalArea == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(generalArea);
 		}
 
 		if (latitude == null) {
@@ -433,11 +382,11 @@ public class IndiaWinsTAndPNoticesCacheModel
 			objectOutput.writeUTF(charts);
 		}
 
-		if (saveAsNavtex == null) {
+		if (notice == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(saveAsNavtex);
+			objectOutput.writeUTF(notice);
 		}
 
 		if (message == null) {
@@ -477,20 +426,17 @@ public class IndiaWinsTAndPNoticesCacheModel
 	public long createDate;
 	public long modifiedDate;
 	public String feature;
-	public String typeOfTAndPNotice;
 	public long dateOfCreation;
 	public String radius;
 	public String source;
-	public String dtg;
 	public String identifier;
-	public String generalArea;
 	public String latitude;
 	public String latitudeMinute;
 	public String longitude;
 	public String longitudeMinute;
 	public String place;
 	public String charts;
-	public String saveAsNavtex;
+	public String notice;
 	public String message;
 	public String statusOfTAndPNotice;
 	public String status;

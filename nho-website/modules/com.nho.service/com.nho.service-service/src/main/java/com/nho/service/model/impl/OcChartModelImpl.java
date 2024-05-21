@@ -68,7 +68,7 @@ public class OcChartModelImpl
 		{"modifiedDate", Types.TIMESTAMP}, {"chartNo", Types.VARCHAR},
 		{"intValue", Types.VARCHAR}, {"folio", Types.VARCHAR},
 		{"name", Types.VARCHAR}, {"category", Types.VARCHAR},
-		{"generalArea", Types.VARCHAR}, {"dpub", Types.VARCHAR},
+		{"generalArea", Types.VARCHAR}, {"dpub", Types.TIMESTAMP},
 		{"reprint", Types.VARCHAR}, {"edition", Types.VARCHAR},
 		{"scale", Types.VARCHAR}, {"enc", Types.VARCHAR},
 		{"latFrom", Types.VARCHAR}, {"longFrom", Types.VARCHAR},
@@ -93,7 +93,7 @@ public class OcChartModelImpl
 		TABLE_COLUMNS_MAP.put("name", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("category", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("generalArea", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("dpub", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("dpub", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("reprint", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("edition", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("scale", Types.VARCHAR);
@@ -106,7 +106,7 @@ public class OcChartModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_oc_chart (ocChartId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,chartNo VARCHAR(75) null,intValue VARCHAR(75) null,folio VARCHAR(75) null,name VARCHAR(75) null,category VARCHAR(75) null,generalArea VARCHAR(75) null,dpub VARCHAR(75) null,reprint VARCHAR(75) null,edition VARCHAR(75) null,scale VARCHAR(75) null,enc VARCHAR(75) null,latFrom VARCHAR(75) null,longFrom VARCHAR(75) null,latTo VARCHAR(75) null,longTo VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_oc_chart (ocChartId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,chartNo VARCHAR(75) null,intValue VARCHAR(75) null,folio VARCHAR(75) null,name VARCHAR(75) null,category VARCHAR(75) null,generalArea VARCHAR(75) null,dpub DATE null,reprint VARCHAR(75) null,edition VARCHAR(75) null,scale VARCHAR(75) null,enc VARCHAR(75) null,latFrom VARCHAR(75) null,longFrom VARCHAR(75) null,latTo VARCHAR(75) null,longTo VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table nho_oc_chart";
 
@@ -313,7 +313,7 @@ public class OcChartModelImpl
 				"generalArea",
 				(BiConsumer<OcChart, String>)OcChart::setGeneralArea);
 			attributeSetterBiConsumers.put(
-				"dpub", (BiConsumer<OcChart, String>)OcChart::setDpub);
+				"dpub", (BiConsumer<OcChart, Date>)OcChart::setDpub);
 			attributeSetterBiConsumers.put(
 				"reprint", (BiConsumer<OcChart, String>)OcChart::setReprint);
 			attributeSetterBiConsumers.put(
@@ -593,17 +593,12 @@ public class OcChartModelImpl
 
 	@JSON
 	@Override
-	public String getDpub() {
-		if (_dpub == null) {
-			return "";
-		}
-		else {
-			return _dpub;
-		}
+	public Date getDpub() {
+		return _dpub;
 	}
 
 	@Override
-	public void setDpub(String dpub) {
+	public void setDpub(Date dpub) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
@@ -910,7 +905,7 @@ public class OcChartModelImpl
 			this.<String>getColumnOriginalValue("category"));
 		ocChartImpl.setGeneralArea(
 			this.<String>getColumnOriginalValue("generalArea"));
-		ocChartImpl.setDpub(this.<String>getColumnOriginalValue("dpub"));
+		ocChartImpl.setDpub(this.<Date>getColumnOriginalValue("dpub"));
 		ocChartImpl.setReprint(this.<String>getColumnOriginalValue("reprint"));
 		ocChartImpl.setEdition(this.<String>getColumnOriginalValue("edition"));
 		ocChartImpl.setScale(this.<String>getColumnOriginalValue("scale"));
@@ -1080,12 +1075,13 @@ public class OcChartModelImpl
 			ocChartCacheModel.generalArea = null;
 		}
 
-		ocChartCacheModel.dpub = getDpub();
+		Date dpub = getDpub();
 
-		String dpub = ocChartCacheModel.dpub;
-
-		if ((dpub != null) && (dpub.length() == 0)) {
-			ocChartCacheModel.dpub = null;
+		if (dpub != null) {
+			ocChartCacheModel.dpub = dpub.getTime();
+		}
+		else {
+			ocChartCacheModel.dpub = Long.MIN_VALUE;
 		}
 
 		ocChartCacheModel.reprint = getReprint();
@@ -1235,7 +1231,7 @@ public class OcChartModelImpl
 	private String _name;
 	private String _category;
 	private String _generalArea;
-	private String _dpub;
+	private Date _dpub;
 	private String _reprint;
 	private String _edition;
 	private String _scale;

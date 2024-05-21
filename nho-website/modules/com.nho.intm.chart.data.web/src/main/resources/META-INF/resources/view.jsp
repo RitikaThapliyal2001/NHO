@@ -106,6 +106,7 @@ function chartIntData(){
        $(".add-new-button").removeClass("hide");
 	   $(".chart-int").addClass("hide");
 	   $(".table-nowrap").removeClass("hide");
+	   window.location.reload();
 	    },});
 }
 

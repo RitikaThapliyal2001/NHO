@@ -49,8 +49,8 @@ public class OcChartTable extends BaseTable<OcChartTable> {
 		"category", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcChartTable, String> generalArea = createColumn(
 		"generalArea", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<OcChartTable, String> dpub = createColumn(
-		"dpub", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<OcChartTable, Date> dpub = createColumn(
+		"dpub", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<OcChartTable, String> reprint = createColumn(
 		"reprint", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<OcChartTable, String> edition = createColumn(

@@ -44,16 +44,15 @@ public class IndiaWinsNavtexWrapper
 		attributes.put("typeOfNavTex", getTypeOfNavTex());
 		attributes.put("dateOfCreation", getDateOfCreation());
 		attributes.put("radius", getRadius());
-		attributes.put("dtg", getDtg());
+		attributes.put("bChar", getBChar());
 		attributes.put("identifier", getIdentifier());
-		attributes.put("generalArea", getGeneralArea());
+		attributes.put("station", getStation());
 		attributes.put("latitude", getLatitude());
 		attributes.put("latitudeMinute", getLatitudeMinute());
 		attributes.put("longitude", getLongitude());
 		attributes.put("longitudeMinute", getLongitudeMinute());
 		attributes.put("place", getPlace());
 		attributes.put("charts", getCharts());
-		attributes.put("saveAsNavtex", getSaveAsNavtex());
 		attributes.put("message", getMessage());
 		attributes.put("statusofNavtex", getStatusofNavtex());
 		attributes.put("status", getStatus());
@@ -130,10 +129,10 @@ public class IndiaWinsNavtexWrapper
 			setRadius(radius);
 		}
 
-		String dtg = (String)attributes.get("dtg");
+		String bChar = (String)attributes.get("bChar");
 
-		if (dtg != null) {
-			setDtg(dtg);
+		if (bChar != null) {
+			setBChar(bChar);
 		}
 
 		String identifier = (String)attributes.get("identifier");
@@ -142,10 +141,10 @@ public class IndiaWinsNavtexWrapper
 			setIdentifier(identifier);
 		}
 
-		String generalArea = (String)attributes.get("generalArea");
+		String station = (String)attributes.get("station");
 
-		if (generalArea != null) {
-			setGeneralArea(generalArea);
+		if (station != null) {
+			setStation(station);
 		}
 
 		String latitude = (String)attributes.get("latitude");
@@ -184,12 +183,6 @@ public class IndiaWinsNavtexWrapper
 			setCharts(charts);
 		}
 
-		String saveAsNavtex = (String)attributes.get("saveAsNavtex");
-
-		if (saveAsNavtex != null) {
-			setSaveAsNavtex(saveAsNavtex);
-		}
-
 		String message = (String)attributes.get("message");
 
 		if (message != null) {
@@ -218,6 +211,16 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public IndiaWinsNavtex cloneWithOriginalValues() {
 		return wrap(model.cloneWithOriginalValues());
+	}
+
+	/**
+	 * Returns the b char of this india wins navtex.
+	 *
+	 * @return the b char of this india wins navtex
+	 */
+	@Override
+	public String getBChar() {
+		return model.getBChar();
 	}
 
 	/**
@@ -271,16 +274,6 @@ public class IndiaWinsNavtexWrapper
 	}
 
 	/**
-	 * Returns the dtg of this india wins navtex.
-	 *
-	 * @return the dtg of this india wins navtex
-	 */
-	@Override
-	public String getDtg() {
-		return model.getDtg();
-	}
-
-	/**
 	 * Returns the feature of this india wins navtex.
 	 *
 	 * @return the feature of this india wins navtex
@@ -288,16 +281,6 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public String getFeature() {
 		return model.getFeature();
-	}
-
-	/**
-	 * Returns the general area of this india wins navtex.
-	 *
-	 * @return the general area of this india wins navtex
-	 */
-	@Override
-	public String getGeneralArea() {
-		return model.getGeneralArea();
 	}
 
 	/**
@@ -421,13 +404,13 @@ public class IndiaWinsNavtexWrapper
 	}
 
 	/**
-	 * Returns the save as navtex of this india wins navtex.
+	 * Returns the station of this india wins navtex.
 	 *
-	 * @return the save as navtex of this india wins navtex
+	 * @return the station of this india wins navtex
 	 */
 	@Override
-	public String getSaveAsNavtex() {
-		return model.getSaveAsNavtex();
+	public String getStation() {
+		return model.getStation();
 	}
 
 	/**
@@ -496,6 +479,16 @@ public class IndiaWinsNavtexWrapper
 	}
 
 	/**
+	 * Sets the b char of this india wins navtex.
+	 *
+	 * @param bChar the b char of this india wins navtex
+	 */
+	@Override
+	public void setBChar(String bChar) {
+		model.setBChar(bChar);
+	}
+
+	/**
 	 * Sets the charts of this india wins navtex.
 	 *
 	 * @param charts the charts of this india wins navtex
@@ -546,16 +539,6 @@ public class IndiaWinsNavtexWrapper
 	}
 
 	/**
-	 * Sets the dtg of this india wins navtex.
-	 *
-	 * @param dtg the dtg of this india wins navtex
-	 */
-	@Override
-	public void setDtg(String dtg) {
-		model.setDtg(dtg);
-	}
-
-	/**
 	 * Sets the feature of this india wins navtex.
 	 *
 	 * @param feature the feature of this india wins navtex
@@ -563,16 +546,6 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public void setFeature(String feature) {
 		model.setFeature(feature);
-	}
-
-	/**
-	 * Sets the general area of this india wins navtex.
-	 *
-	 * @param generalArea the general area of this india wins navtex
-	 */
-	@Override
-	public void setGeneralArea(String generalArea) {
-		model.setGeneralArea(generalArea);
 	}
 
 	/**
@@ -696,13 +669,13 @@ public class IndiaWinsNavtexWrapper
 	}
 
 	/**
-	 * Sets the save as navtex of this india wins navtex.
+	 * Sets the station of this india wins navtex.
 	 *
-	 * @param saveAsNavtex the save as navtex of this india wins navtex
+	 * @param station the station of this india wins navtex
 	 */
 	@Override
-	public void setSaveAsNavtex(String saveAsNavtex) {
-		model.setSaveAsNavtex(saveAsNavtex);
+	public void setStation(String station) {
+		model.setStation(station);
 	}
 
 	/**

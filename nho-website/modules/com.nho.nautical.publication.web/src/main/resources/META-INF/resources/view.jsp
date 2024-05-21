@@ -237,6 +237,7 @@ function nauticalPublicationData(){
 		   $(".add-new-button").removeClass("hide");
 		   $(".publication-data").addClass("hide");
 		   $(".table-nowrap").removeClass("hide");
+		   window.location.reload();
 	    },});
 }
 

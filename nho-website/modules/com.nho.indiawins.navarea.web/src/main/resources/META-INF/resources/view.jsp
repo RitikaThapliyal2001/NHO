@@ -295,6 +295,7 @@ width:100% !important;
 	     	   $(".add-new-button").removeClass("hide");
 	   		   $(".INTM-Monthly-Data").addClass("hide");
 	   		   $(".table-nowrap").removeClass("hide");
+	   		   window.location.reload();
      	    },});
      }
    

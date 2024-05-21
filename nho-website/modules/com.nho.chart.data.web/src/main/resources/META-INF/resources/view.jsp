@@ -34,8 +34,8 @@
             	<input id="general" name="general" type="text"  value="" size="50" class="code" placeholder="General Area" fdprocessedid="x6vc2">
             	</div>
             	<div class="col-md-6">
-            	 <label for="Dpub">Dpub</label>
-            	  <input id="Dpub" name="Dpub" type="text"  value="" size="50" class="code" placeholder="Dpub">
+            	 <label for="Dpub">date of publication</label>
+            	  <input id="Dpub" name="Dpub" type="date"  value="" size="50" class="code" placeholder="Dpub">
             	</div>
             	<div class="col-md-6">
             	<label for="Scale">Reprint</label>
@@ -120,6 +120,7 @@ function chartData(){
 		   $(".add-new-button").removeClass("hide");
 		   $(".chart-data").addClass("hide");
 		   $(".table-nowrap").removeClass("hide");
+		   window.location.reload();
 	    },});
 }
 
