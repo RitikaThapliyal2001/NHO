@@ -112,7 +112,7 @@ width:100% !important;
                     <div class="col-sm-6">
                         <label for="general_area">General Area</label>
                         <div class="form-group form-float">
-                            <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" multiple>
+                            <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" >
                                 <option value="" hidden="">Select general area</option>
                                 <option value="Indian East Coast">Indian East Coast</option>
                                 <option value="Indian West Coast">Indian West Coast</option>
@@ -170,7 +170,7 @@ width:100% !important;
 							<div class="form-group">
 								<p class="tab-form-main-heading">Charts</p>
 								<div class="select-wrapper position-relative">
-								 <select id="charts-data-in-navarea" name="charts-data-in-navarea" class="form-control selectpicker">
+								 <select id="charts-data-in-navarea" name="charts-data-in-navarea" class="form-control selectpicker" multiple>
 								<option value="please selecy">Please Select</option>
                      <%
                     List<OcChart> ocChartDatas =null;
