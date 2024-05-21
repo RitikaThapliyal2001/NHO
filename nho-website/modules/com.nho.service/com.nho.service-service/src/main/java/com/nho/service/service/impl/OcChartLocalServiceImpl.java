@@ -6,6 +6,7 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.nho.service.model.OcChart;
 import com.nho.service.service.base.OcChartLocalServiceBaseImpl;
 
@@ -21,5 +22,10 @@ public class OcChartLocalServiceImpl extends OcChartLocalServiceBaseImpl {
 	public List<OcChart> getOcChartData_byStatus(String status) {
 		return ocChartPersistence.findBygetOcChartData_byStatus(status);
 
+	}
+
+	@Override
+	public OcChart deleteOcChart(long ocChartId) throws PortalException {
+		return ocChartPersistence.remove(ocChartId);
 	}
 }
