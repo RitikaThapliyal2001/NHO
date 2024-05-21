@@ -148,6 +148,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("identifier",indiaWinsTAndPNotice.getIdentifier());
 			jsonObject.put("coordinates",indiaWinsTAndPNotice.getCoordinates());
 			jsonObject.put("place",indiaWinsTAndPNotice.getPlace());
+			jsonObject.put("notice",indiaWinsTAndPNotice.getNotice());
 			jsonObject.put("charts",indiaWinsTAndPNotice.getCharts());
 			jsonObject.put("message",indiaWinsTAndPNotice.getMessage());
 			jsonObject.put("status",indiaWinsTAndPNotice.getStatus());
@@ -161,6 +162,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 		JSONArray ocCharsJsonArray = JSONFactoryUtil.createJSONArray();
 		for(OcChart  ocChart: ocCharts){
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+			jsonObject.put("id",ocChart.getOcChartId());
 			jsonObject.put("chartNo",ocChart.getChartNo());
 			jsonObject.put("intValue" ,ocChart.getIntValue());
 			jsonObject.put("folio",ocChart.getFolio());
@@ -178,6 +180,8 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("enc" ,ocChart.getEnc());
 			jsonObject.put("latTo" ,ocChart.getLatTo());
 			jsonObject.put("longTo" ,ocChart.getLongTo());
+			jsonObject.put("latFrom" ,ocChart.getLatFrom());
+			jsonObject.put("longFrom" ,ocChart.getLongFrom());
 			jsonObject.put("status" ,ocChart.getStatus());
 			ocCharsJsonArray.put(jsonObject);
 		}
@@ -189,6 +193,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 		JSONArray ocEncChartsJsonArray = JSONFactoryUtil.createJSONArray();
 		for(OcEnc  ocEnc: ocENcCharts){
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+			jsonObject.put("id",ocEnc.getOcEncId());
 			jsonObject.put("category",ocEnc.getCategory());
 			jsonObject.put("EncNum" ,ocEnc.getEncNum());
 			jsonObject.put("chartNum" ,ocEnc.getChartNum());

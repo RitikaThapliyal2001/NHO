@@ -171,17 +171,17 @@ width:100% !important;
 								<p class="tab-form-main-heading">Charts</p>
 								<div class="select-wrapper position-relative">
 								 <select id="charts-data-in-navarea" name="charts-data-in-navarea" class="form-control selectpicker" multiple>
-								<option value="please selecy">Please Select</option>
+								<option value="">Please Select</option>
                      <%
                     List<OcChart> ocChartDatas =null;
                     try{
                     	ocChartDatas=OcChartLocalServiceUtil.getOcCharts(-1, -1);
+                        for(OcChart data:ocChartDatas){%>
+                                <option value="<%=data.getOcChartId()%>"><%=data.getOcChartId()%> -- <%=data.getName() %></option>
+                     <%
+                     }
                     }catch(Exception e){
-                    }
-                    int counterforNavarea =1;
-                    for(OcChart data:ocChartDatas){%>
-                                <option value="<%=data.getName()%>"><%=data.getName() %></option>
-                                <% counterforNavarea++;}%>
+                    }%>
                                 </select>
 								</div>
 							</div>
@@ -250,8 +250,10 @@ width:100% !important;
      	   longitude=$("#longitude-num").val();
      	   longitudeMinute=$("#longitude-minute").val();
      	   place=$("#place").val();
-     	   chartsValue = $("#charts-data-in-navarea").val();
-     	   var charts=chartsValue.toString();
+     	   var chartsValues = [];
+     	    $("#charts-data-in-navarea").val().each(function() {
+               chartsValues.push($(this).text());
+             });
      	   saveAsNavtex=$("#navarea_as_navtex").val();
      	   message=$("#message").val();
      	   status=$("#status").val();
@@ -283,7 +285,7 @@ width:100% !important;
         		   "<portlet:namespace/>longitude": longitude,
         		   "<portlet:namespace/>longitudeMinute": longitudeMinute,
         		   "<portlet:namespace/>place": place,
-     	   	       "<portlet:namespace/>charts": charts,
+     	   	       "<portlet:namespace/>charts": chartsValues,
 	     	   	   "<portlet:namespace/>saveAsNavtex": saveAsNavtex,
 	     	   	   "<portlet:namespace/>message": message,
 	     	   	   "<portlet:namespace/>status": status,

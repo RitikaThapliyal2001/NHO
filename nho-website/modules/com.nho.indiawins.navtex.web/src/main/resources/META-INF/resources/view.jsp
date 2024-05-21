@@ -162,18 +162,16 @@ width:100% !important;
 								<p class="tab-form-main-heading">Charts</p>
 								<div class="select-wrapper position-relative">
 								 <select id="charts-data-in-navtex" name="charts-data-in-navtex" class="form-control selectpicker" multiple>
-								<option value="please selecy">Please Select</option>
+								<option value="">Please Select</option>
                                                        <%
                     List<OcChart> ocChartDatas =null;
                     try{
                     	ocChartDatas=OcChartLocalServiceUtil.getOcCharts(-1, -1);
+                    	     for(OcChart data:ocChartDatas){%>
+                                                        <option value="<%=data.getOcChartId()%>"><%=data.getOcChartId()%> -- <%=data.getName()%></option>
+                                                        <% }
                     }catch(Exception e){
-                    }
-                    int counterforNavtex =1;
-                    for(OcChart data:ocChartDatas){%>
-                                <option value="" hidden="">Select Charts</option>
-                                <option value="<%=data.getOcChartId()%> -- <%=data.getName()%>"><%=data.getOcChartId()%> -- <%=data.getName()%></option>
-                                <% counterforNavtex++;}%>
+                    }%>
                                 </select>
 								</div>
 							</div>
@@ -237,8 +235,11 @@ width:100% !important;
 		longitude = $("#longitude").val();
 		longitudeMinute = $("#longitude-minute").val();
 		place = $("#place").val();
-		chartsValue = $("#charts-data-in-navtex").val();
-   		var charts=chartsValue.toString();
+   		var chartsValues = [];
+        $("#charts-data-in-navtex").val().each(function() {
+           chartsValues.push($(this).text());
+         });
+
    		var message = $('#message').text();
 		status = $("#status").val();
 		var addedFieldValues = []; // Initialize an empty array to store values
@@ -270,7 +271,7 @@ width:100% !important;
 						"<portlet:namespace/>longitude" : longitude,
 						"<portlet:namespace/>longitudeMinute" : longitudeMinute,
 						"<portlet:namespace/>place" : place,
-						"<portlet:namespace/>charts" : charts,
+						"<portlet:namespace/>charts" : chartsValues,
 						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>status" : status,
 						"<portlet:namespace/>valueOfData": valueOfData,
