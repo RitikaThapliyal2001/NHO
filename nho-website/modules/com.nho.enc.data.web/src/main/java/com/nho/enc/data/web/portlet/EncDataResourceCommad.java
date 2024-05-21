@@ -54,7 +54,6 @@ public class EncDataResourceCommad implements MVCResourceCommand {
 			encData.setDpub(new SimpleDateFormat("yyyy-MM-dd").parse(dpub));
 			}
 		} catch (ParseException e) {
-			e.printStackTrace();
 		}
 		encData.setCategory(category);
 		encData.setEnc(enc);

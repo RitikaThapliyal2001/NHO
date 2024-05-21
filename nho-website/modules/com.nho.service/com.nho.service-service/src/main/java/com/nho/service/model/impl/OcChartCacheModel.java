@@ -177,11 +177,11 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 			ocChartImpl.setGeneralArea(generalArea);
 		}
 
-		if (dpub == null) {
-			ocChartImpl.setDpub("");
+		if (dpub == Long.MIN_VALUE) {
+			ocChartImpl.setDpub(null);
 		}
 		else {
-			ocChartImpl.setDpub(dpub);
+			ocChartImpl.setDpub(new Date(dpub));
 		}
 
 		if (reprint == null) {
@@ -270,7 +270,7 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 		name = objectInput.readUTF();
 		category = objectInput.readUTF();
 		generalArea = objectInput.readUTF();
-		dpub = objectInput.readUTF();
+		dpub = objectInput.readLong();
 		reprint = objectInput.readUTF();
 		edition = objectInput.readUTF();
 		scale = objectInput.readUTF();
@@ -344,12 +344,7 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 			objectOutput.writeUTF(generalArea);
 		}
 
-		if (dpub == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(dpub);
-		}
+		objectOutput.writeLong(dpub);
 
 		if (reprint == null) {
 			objectOutput.writeUTF("");
@@ -428,7 +423,7 @@ public class OcChartCacheModel implements CacheModel<OcChart>, Externalizable {
 	public String name;
 	public String category;
 	public String generalArea;
-	public String dpub;
+	public long dpub;
 	public String reprint;
 	public String edition;
 	public String scale;

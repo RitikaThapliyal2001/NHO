@@ -6,10 +6,13 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.Validator;
 import com.nho.chart.data.web.constants.ChartDataPortletKeys;
-import com.nho.chart.data.web.constants.ChartDataWorkflowConstants;
 import com.nho.service.model.OcChart;
 import com.nho.service.service.OcChartLocalServiceUtil;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -22,6 +25,7 @@ import org.osgi.service.component.annotations.Component;
 		"mvc.command.name=/chart/data" }, service = MVCResourceCommand.class)
 public class ChartDataResourceCommand implements MVCResourceCommand {
 	private static Log _log = LogFactoryUtil.getLog(ChartDataResourceCommand.class.getName());
+
 	@Override
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
@@ -43,8 +47,8 @@ public class ChartDataResourceCommand implements MVCResourceCommand {
 		String longTo = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longTo"));
 		OcChart ocChart = null;
 		try {
-		ocChart = OcChartLocalServiceUtil.createOcChart(CounterLocalServiceUtil.increment());
-		}catch(Exception e) {
+			ocChart = OcChartLocalServiceUtil.createOcChart(CounterLocalServiceUtil.increment());
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		ocChart.setChartNo(chartNum);
@@ -53,7 +57,12 @@ public class ChartDataResourceCommand implements MVCResourceCommand {
 		ocChart.setName(name);
 		ocChart.setCategory(category);
 		ocChart.setGeneralArea(generalArea);
-		ocChart.setDpub(Dpub);
+		try {
+			if (Validator.isNotNull(Dpub)) {
+				ocChart.setDpub(new SimpleDateFormat("yyyy-MM-dd").parse(Dpub));
+			}
+		} catch (ParseException e) {
+		}
 		ocChart.setReprint(reprint);
 		ocChart.setEdition(edition);
 		ocChart.setScale(scale);

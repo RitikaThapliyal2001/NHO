@@ -140,7 +140,7 @@ public class OcChartWrapper
 			setGeneralArea(generalArea);
 		}
 
-		String dpub = (String)attributes.get("dpub");
+		Date dpub = (Date)attributes.get("dpub");
 
 		if (dpub != null) {
 			setDpub(dpub);
@@ -252,7 +252,7 @@ public class OcChartWrapper
 	 * @return the dpub of this oc chart
 	 */
 	@Override
-	public String getDpub() {
+	public Date getDpub() {
 		return model.getDpub();
 	}
 
@@ -507,7 +507,7 @@ public class OcChartWrapper
 	 * @param dpub the dpub of this oc chart
 	 */
 	@Override
-	public void setDpub(String dpub) {
+	public void setDpub(Date dpub) {
 		model.setDpub(dpub);
 	}
 

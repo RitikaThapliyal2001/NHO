@@ -1,5 +1,6 @@
 package com.nho.service.bridge.application;
 
+import java.text.SimpleDateFormat;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.Validator;
 import com.mashape.unirest.http.HttpResponse;
 import com.mashape.unirest.http.Unirest;
 import com.mashape.unirest.http.exceptions.UnirestException;
@@ -97,9 +99,11 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("radius",indiaWinsNavtex.getRadius());
 			jsonObject.put("types",indiaWinsNavtex.getTypeOfNavTex());
 			jsonObject.put("date",indiaWinsNavtex.getDateOfCreation());
-			jsonObject.put("dtg",indiaWinsNavtex.getDtg());
+//			jsonObject.put("dtg",indiaWinsNavtex.getDtg());
+			jsonObject.put("b_char",indiaWinsNavtex.getBChar());
 			jsonObject.put("identifier",indiaWinsNavtex.getIdentifier());
-			jsonObject.put("general_area",indiaWinsNavtex.getGeneralArea());
+//			jsonObject.put("general_area",indiaWinsNavtex.getGeneralArea());
+			jsonObject.put("station",indiaWinsNavtex.getStation());
 			jsonObject.put("coordinates",indiaWinsNavtex.getCoordinates());
 			jsonObject.put("place",indiaWinsNavtex.getPlace());
 			jsonObject.put("charts",indiaWinsNavtex.getCharts());
@@ -141,9 +145,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("radius",indiaWinsTAndPNotice.getRadius());
 			jsonObject.put("source",indiaWinsTAndPNotice.getSource());
 			jsonObject.put("date",indiaWinsTAndPNotice.getDateOfCreation());
-			jsonObject.put("dtg",indiaWinsTAndPNotice.getDtg());
 			jsonObject.put("identifier",indiaWinsTAndPNotice.getIdentifier());
-			jsonObject.put("general_area",indiaWinsTAndPNotice.getGeneralArea());
 			jsonObject.put("coordinates",indiaWinsTAndPNotice.getCoordinates());
 			jsonObject.put("place",indiaWinsTAndPNotice.getPlace());
 			jsonObject.put("charts",indiaWinsTAndPNotice.getCharts());
@@ -165,7 +167,11 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("name" ,ocChart.getName());
 			jsonObject.put("category" ,ocChart.getCategory());
 			jsonObject.put("generalArea" ,ocChart.getGeneralArea());
-			jsonObject.put("dpub",ocChart.getDpub());
+			if(Validator.isNotNull(ocChart.getDpub())){
+				jsonObject.put("Dpub", new SimpleDateFormat("yyyy-MM-dd").format(ocChart.getDpub()));
+			}else{
+				jsonObject.put("Dpub", "");
+			}
 			jsonObject.put("reprint" ,ocChart.getReprint());
 			jsonObject.put("edition",ocChart.getEdition());
 			jsonObject.put("scale" ,ocChart.getScale());
@@ -188,7 +194,11 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("chartNum" ,ocEnc.getChartNum());
 			jsonObject.put("name" ,ocEnc.getName());
 			jsonObject.put("scale" ,ocEnc.getScale());
-			jsonObject.put("Dpub",ocEnc.getDpub());
+			if(Validator.isNotNull(ocEnc.getDpub())){
+				jsonObject.put("Dpub", new SimpleDateFormat("yyyy-MM-dd").format(ocEnc.getDpub()));
+			}else{
+				jsonObject.put("Dpub", "");
+			}
 			jsonObject.put("ENC" ,ocEnc.getEnc());
 			jsonObject.put("LongFrom" ,ocEnc.getLongFrom());
 			jsonObject.put("LatFrom" ,ocEnc.getLatFrom());

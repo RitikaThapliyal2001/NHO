@@ -29,7 +29,6 @@ width:100% !important;
 }
 
 </style>
-<form>
     <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform hide">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -86,9 +85,9 @@ width:100% !important;
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <label for="dtg">DTG</label>
+                        <label for="dtg">B-Char</label>
                         <div class="form-group form-float">
-                            <input id="dtg" name="dtg" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                            <input id="b_char" name="b_char" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
                         </div>
                     </div>
                 </div>
@@ -100,10 +99,10 @@ width:100% !important;
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <label for="general_area">General Area</label>
+                        <label for="general_area">Station</label>
                         <div class="form-group form-float">
-                            <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
-                                <option value="" hidden="">Select general area</option>
+                            <select name="general_area" id="station" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
+                                <option value="" hidden="">Select Station</option>
                                 <option value="Indian East Coast">Indian East Coast</option>
                                 <option value="Indian West Coast">Indian West Coast</option>
                                 <option value="Bay of Bengal">Bay of Bengal</option>
@@ -173,7 +172,7 @@ width:100% !important;
                     int counterforNavtex =1;
                     for(OcChart data:ocChartDatas){%>
                                 <option value="" hidden="">Select Charts</option>
-                                <option value="<%=data.getName()%>"><%=data.getName() %></option>
+                                <option value="<%=data.getOcChartId()%> -- <%=data.getName()%>"><%=data.getOcChartId()%> -- <%=data.getName()%></option>
                                 <% counterforNavtex++;}%>
                                 </select>
 								</div>
@@ -182,12 +181,6 @@ width:100% !important;
 					</div>
                 </div>
                 <div class="row clearfix">
-                        <div class="col-sm-12">
-                        <div class="form-group form-float">
-                            <input type="checkbox" id="navarea_as_navtex" name="navarea_as_navtex">
-                            <label for="navarea_as_navtex">Save as navtex</label>
-                        </div>
-                    </div>
                     <div class="col-md-12">
 							<div class="form-group">
 								<label for="message">Message</label>
@@ -210,7 +203,6 @@ width:100% !important;
     </div>
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
    </div>
-   </form>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
@@ -230,14 +222,16 @@ width:100% !important;
         
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
 	function indiaWinsNavTexData() {
+    	debugger;
 		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
     	coditionForLoop=counterInIndiaWinsNavTexForAdd*4;
 		feature = $("input[name='feature']:checked").val();
+		radius = $("#radius").val();
 		navtexType = $("#navtex-type").val();
 		dateOfCreation = $("#datedatepicker").val();
-		dtg = $("#dtg").val();
+		bchar = $("#b_char").val();
 		identifier = $("#identifier").val();
-		generalArea = $("#general_area").val();
+		station = $("#station").val();
 		latitute = $("#latitute").val();
 		latitudeMinute = $("#latitude-minute").val();
 		longitude = $("#longitude").val();
@@ -245,10 +239,8 @@ width:100% !important;
 		place = $("#place").val();
 		chartsValue = $("#charts-data-in-navtex").val();
    		var charts=chartsValue.toString();
-		saveAsNavtex = $("#navarea_as_navtex").val();
-		message = $("#message").val();
+   		var message = $('#message').text();
 		status = $("#status").val();
-		radius = $("#radius").val();
 		var addedFieldValues = []; // Initialize an empty array to store values
 	 	addedFieldValues.push(latitute);
 		addedFieldValues.push(latitudeMinute);
@@ -267,27 +259,27 @@ width:100% !important;
 					url : "${indiaWinsNavTexDataUrl}",
 					data : {
 						"<portlet:namespace/>feature" : feature,
+						"<portlet:namespace/>radius" : radius,
 						"<portlet:namespace/>navtexType" : navtexType,
 						"<portlet:namespace/>dateOfCreation" : dateOfCreation,
-						"<portlet:namespace/>dtg" : dtg,
+						"<portlet:namespace/>bchar" : bchar,
 						"<portlet:namespace/>identifier" : identifier,
-						"<portlet:namespace/>generalArea" : generalArea,
+						"<portlet:namespace/>station" : station,
 						"<portlet:namespace/>latitute" : latitute,
 						"<portlet:namespace/>latitudeMinute" : latitudeMinute,
 						"<portlet:namespace/>longitude" : longitude,
 						"<portlet:namespace/>longitudeMinute" : longitudeMinute,
 						"<portlet:namespace/>place" : place,
 						"<portlet:namespace/>charts" : charts,
-						"<portlet:namespace/>saveAsNavtex" : saveAsNavtex,
 						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>status" : status,
-						"<portlet:namespace/>radius" : radius,
 						"<portlet:namespace/>valueOfData": valueOfData,
 					},
 					success : function(data) {
 						   $(".add-new-button").removeClass("hide");
 						   $(".INTM-Monthly-Data").addClass("hide");
 						   $(".table-nowrap").removeClass("hide");
+						   window.location.reload();
 					},
 				});
 	}

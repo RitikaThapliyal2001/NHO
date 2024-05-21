@@ -43,20 +43,17 @@ public class IndiaWinsTAndPNoticesWrapper
 		attributes.put("createDate", getCreateDate());
 		attributes.put("modifiedDate", getModifiedDate());
 		attributes.put("feature", getFeature());
-		attributes.put("typeOfTAndPNotice", getTypeOfTAndPNotice());
 		attributes.put("dateOfCreation", getDateOfCreation());
 		attributes.put("radius", getRadius());
 		attributes.put("source", getSource());
-		attributes.put("dtg", getDtg());
 		attributes.put("identifier", getIdentifier());
-		attributes.put("generalArea", getGeneralArea());
 		attributes.put("latitude", getLatitude());
 		attributes.put("latitudeMinute", getLatitudeMinute());
 		attributes.put("longitude", getLongitude());
 		attributes.put("longitudeMinute", getLongitudeMinute());
 		attributes.put("place", getPlace());
 		attributes.put("charts", getCharts());
-		attributes.put("saveAsNavtex", getSaveAsNavtex());
+		attributes.put("notice", getNotice());
 		attributes.put("message", getMessage());
 		attributes.put("statusOfTAndPNotice", getStatusOfTAndPNotice());
 		attributes.put("status", getStatus());
@@ -116,12 +113,6 @@ public class IndiaWinsTAndPNoticesWrapper
 			setFeature(feature);
 		}
 
-		String typeOfTAndPNotice = (String)attributes.get("typeOfTAndPNotice");
-
-		if (typeOfTAndPNotice != null) {
-			setTypeOfTAndPNotice(typeOfTAndPNotice);
-		}
-
 		Date dateOfCreation = (Date)attributes.get("dateOfCreation");
 
 		if (dateOfCreation != null) {
@@ -140,22 +131,10 @@ public class IndiaWinsTAndPNoticesWrapper
 			setSource(source);
 		}
 
-		String dtg = (String)attributes.get("dtg");
-
-		if (dtg != null) {
-			setDtg(dtg);
-		}
-
 		String identifier = (String)attributes.get("identifier");
 
 		if (identifier != null) {
 			setIdentifier(identifier);
-		}
-
-		String generalArea = (String)attributes.get("generalArea");
-
-		if (generalArea != null) {
-			setGeneralArea(generalArea);
 		}
 
 		String latitude = (String)attributes.get("latitude");
@@ -194,10 +173,10 @@ public class IndiaWinsTAndPNoticesWrapper
 			setCharts(charts);
 		}
 
-		String saveAsNavtex = (String)attributes.get("saveAsNavtex");
+		String notice = (String)attributes.get("notice");
 
-		if (saveAsNavtex != null) {
-			setSaveAsNavtex(saveAsNavtex);
+		if (notice != null) {
+			setNotice(notice);
 		}
 
 		String message = (String)attributes.get("message");
@@ -282,16 +261,6 @@ public class IndiaWinsTAndPNoticesWrapper
 	}
 
 	/**
-	 * Returns the dtg of this india wins t and p notices.
-	 *
-	 * @return the dtg of this india wins t and p notices
-	 */
-	@Override
-	public String getDtg() {
-		return model.getDtg();
-	}
-
-	/**
 	 * Returns the feature of this india wins t and p notices.
 	 *
 	 * @return the feature of this india wins t and p notices
@@ -299,16 +268,6 @@ public class IndiaWinsTAndPNoticesWrapper
 	@Override
 	public String getFeature() {
 		return model.getFeature();
-	}
-
-	/**
-	 * Returns the general area of this india wins t and p notices.
-	 *
-	 * @return the general area of this india wins t and p notices
-	 */
-	@Override
-	public String getGeneralArea() {
-		return model.getGeneralArea();
 	}
 
 	/**
@@ -402,6 +361,16 @@ public class IndiaWinsTAndPNoticesWrapper
 	}
 
 	/**
+	 * Returns the notice of this india wins t and p notices.
+	 *
+	 * @return the notice of this india wins t and p notices
+	 */
+	@Override
+	public String getNotice() {
+		return model.getNotice();
+	}
+
+	/**
 	 * Returns the place of this india wins t and p notices.
 	 *
 	 * @return the place of this india wins t and p notices
@@ -432,16 +401,6 @@ public class IndiaWinsTAndPNoticesWrapper
 	}
 
 	/**
-	 * Returns the save as navtex of this india wins t and p notices.
-	 *
-	 * @return the save as navtex of this india wins t and p notices
-	 */
-	@Override
-	public String getSaveAsNavtex() {
-		return model.getSaveAsNavtex();
-	}
-
-	/**
 	 * Returns the source of this india wins t and p notices.
 	 *
 	 * @return the source of this india wins t and p notices
@@ -469,16 +428,6 @@ public class IndiaWinsTAndPNoticesWrapper
 	@Override
 	public String getStatusOfTAndPNotice() {
 		return model.getStatusOfTAndPNotice();
-	}
-
-	/**
-	 * Returns the type of t and p notice of this india wins t and p notices.
-	 *
-	 * @return the type of t and p notice of this india wins t and p notices
-	 */
-	@Override
-	public String getTypeOfTAndPNotice() {
-		return model.getTypeOfTAndPNotice();
 	}
 
 	/**
@@ -567,16 +516,6 @@ public class IndiaWinsTAndPNoticesWrapper
 	}
 
 	/**
-	 * Sets the dtg of this india wins t and p notices.
-	 *
-	 * @param dtg the dtg of this india wins t and p notices
-	 */
-	@Override
-	public void setDtg(String dtg) {
-		model.setDtg(dtg);
-	}
-
-	/**
 	 * Sets the feature of this india wins t and p notices.
 	 *
 	 * @param feature the feature of this india wins t and p notices
@@ -584,16 +523,6 @@ public class IndiaWinsTAndPNoticesWrapper
 	@Override
 	public void setFeature(String feature) {
 		model.setFeature(feature);
-	}
-
-	/**
-	 * Sets the general area of this india wins t and p notices.
-	 *
-	 * @param generalArea the general area of this india wins t and p notices
-	 */
-	@Override
-	public void setGeneralArea(String generalArea) {
-		model.setGeneralArea(generalArea);
 	}
 
 	/**
@@ -687,6 +616,16 @@ public class IndiaWinsTAndPNoticesWrapper
 	}
 
 	/**
+	 * Sets the notice of this india wins t and p notices.
+	 *
+	 * @param notice the notice of this india wins t and p notices
+	 */
+	@Override
+	public void setNotice(String notice) {
+		model.setNotice(notice);
+	}
+
+	/**
 	 * Sets the place of this india wins t and p notices.
 	 *
 	 * @param place the place of this india wins t and p notices
@@ -717,16 +656,6 @@ public class IndiaWinsTAndPNoticesWrapper
 	}
 
 	/**
-	 * Sets the save as navtex of this india wins t and p notices.
-	 *
-	 * @param saveAsNavtex the save as navtex of this india wins t and p notices
-	 */
-	@Override
-	public void setSaveAsNavtex(String saveAsNavtex) {
-		model.setSaveAsNavtex(saveAsNavtex);
-	}
-
-	/**
 	 * Sets the source of this india wins t and p notices.
 	 *
 	 * @param source the source of this india wins t and p notices
@@ -754,16 +683,6 @@ public class IndiaWinsTAndPNoticesWrapper
 	@Override
 	public void setStatusOfTAndPNotice(String statusOfTAndPNotice) {
 		model.setStatusOfTAndPNotice(statusOfTAndPNotice);
-	}
-
-	/**
-	 * Sets the type of t and p notice of this india wins t and p notices.
-	 *
-	 * @param typeOfTAndPNotice the type of t and p notice of this india wins t and p notices
-	 */
-	@Override
-	public void setTypeOfTAndPNotice(String typeOfTAndPNotice) {
-		model.setTypeOfTAndPNotice(typeOfTAndPNotice);
 	}
 
 	/**

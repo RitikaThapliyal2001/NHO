@@ -271,15 +271,14 @@ public interface OcChartModel
 	 *
 	 * @return the dpub of this oc chart
 	 */
-	@AutoEscape
-	public String getDpub();
+	public Date getDpub();
 
 	/**
 	 * Sets the dpub of this oc chart.
 	 *
 	 * @param dpub the dpub of this oc chart
 	 */
-	public void setDpub(String dpub);
+	public void setDpub(Date dpub);
 
 	/**
 	 * Returns the reprint of this oc chart.

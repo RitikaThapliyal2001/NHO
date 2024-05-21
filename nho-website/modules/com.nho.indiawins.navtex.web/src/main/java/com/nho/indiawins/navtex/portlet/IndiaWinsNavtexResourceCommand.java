@@ -37,22 +37,23 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 			throws PortletException {
 		_log.info("IndiaWins NavTex Resource Command Startred");
 		String feature = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "feature"));
+		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
 		String navtexType = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "navtexType"));
 		String dateOfCreation = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "dateOfCreation"));
-		String dtg = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "dtg"));
+		String bchar = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "bchar"));
 		String identifier = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "identifier"));
-		String generalArea = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "generalArea"));
+		String station = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "station"));
 		String latitute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latitute"));
 		String latitudeMinute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latitudeMinute"));
 		String longitude = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longitude"));
 		String longitudeMinute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longitudeMinute"));
 		String place = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "place"));
 		String charts = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "charts"));
-		String saveAsNavtex = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "saveAsNavtex"));
 		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
-		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
+		
+		
 		String[] dataOfAddedFields = valueOfData.split(",");
 		double[] doubles = new double[dataOfAddedFields.length];
 		JSONArray jsoArray = new JSONFactoryUtil().createJSONArray();
@@ -95,6 +96,7 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 			e.printStackTrace();
 		}
 		navTexData.setFeature(feature);
+		navTexData.setRadius(radius);
 		navTexData.setTypeOfNavTex(navtexType);
 		try {
 			if (Validator.isNotNull(dateOfCreation)) {
@@ -103,21 +105,18 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}
-		navTexData.setDtg(dtg);
+		navTexData.setBChar(bchar);
 		navTexData.setIdentifier(identifier);
-		navTexData.setGeneralArea(generalArea);
+		navTexData.setStation(station);
 		navTexData.setLatitude(latitute);
 		navTexData.setLatitudeMinute(latitudeMinute);
 		navTexData.setLongitude(longitude);
 		navTexData.setLongitudeMinute(longitudeMinute);
 		navTexData.setPlace(place);
 		navTexData.setCharts(charts);
-		navTexData.setSaveAsNavtex(saveAsNavtex);
 		navTexData.setMessage(message);
 		navTexData.setStatusofNavtex(status);
-		navTexData.setRadius(radius);
 		navTexData.setCoordinates(jsoArray.toString());
-//		navTexData.setStatus(IndiaWinsNavtexWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsNavtexLocalServiceUtil.updateIndiaWinsNavtex(navTexData);
 		_log.info("IndiaWins NavTex Resource Command ended with the updated values");
 		return false;

@@ -188,7 +188,7 @@
                         </tr>
                         <tr class="form-field">
                             <th valign="top" scope="row">
-                                <label for="Dpub">Dpub</label>
+                                <label for="Dpub">date of publication</label>
                             </th>
                             <td>
                                 <input id="Dpub" name="Dpub" type="date" style="width: 95%" value="" size="50" class="code" placeholder="Dpub">
@@ -287,6 +287,7 @@ function encData(){
 		   $(".oc-encs").addClass("hide");
 		   $(".table-nowrap").removeClass("hide");
 		   $(".add-new-button").removeClass("hide");
+		   window.location.reload();
 	    },});
 }
 

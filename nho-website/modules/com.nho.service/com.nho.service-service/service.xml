@@ -195,7 +195,7 @@
 		<column name="name" type="String"></column>
 		<column name="category" type="String"></column>
 		<column name="generalArea" type="String"></column>
-		<column name="dpub" type="String"></column>
+		<column name="dpub" type="Date"></column>
 		<column name="reprint" type="String"></column>
 		<column name="edition" type="String"></column>
 		<column name="scale" type="String"></column>
@@ -235,16 +235,15 @@
 		<column name="typeOfNavTex" type="String"></column>
 		<column name="dateOfCreation" type="Date"></column>
 		<column name="radius" type="String"></column>
-		<column name="dtg" type="String"></column>
+		<column name="bChar" type="String"></column>
 		<column name="identifier" type="String"></column>
-		<column name="generalArea" type="String"></column>
+		<column name="station" type="String"></column>
 		<column name="latitude" type="String"></column>
 		<column name="latitudeMinute" type="String"></column>
 		<column name="longitude" type="String"></column>
 		<column name="longitudeMinute" type="String"></column>
 		<column name="place" type="String"></column>
 		<column name="charts" type="String"></column>
-		<column name="saveAsNavtex" type="String"></column>
 		<column name="message" type="String"></column>
 		<column name="statusofNavtex" type="String"></column>
 		<column name="status" type="String"></column>
@@ -360,20 +359,17 @@
 		
 			<!-- other fields -->
 		<column name="feature" type="String"></column>
-		<column name="typeOfTAndPNotice" type="String"></column>
 		<column name="dateOfCreation" type="Date"></column>
 		<column name="radius" type="String"></column>
 		<column name="source" type="String"></column>
-		<column name="dtg" type="String"></column>
 		<column name="identifier" type="String"></column>
-		<column name="generalArea" type="String"></column>
 		<column name="latitude" type="String"></column>
 		<column name="latitudeMinute" type="String"></column>
 		<column name="longitude" type="String"></column>
 		<column name="longitudeMinute" type="String"></column>
 		<column name="place" type="String"></column>
 		<column name="charts" type="String"></column>
-		<column name="saveAsNavtex" type="String"></column>
+		<column name="notice" type="String"></column>
 		<column name="message" type="String"></column>
 		<column name="statusOfTAndPNotice" type="String"></column>
 		<column name="status" type="String"></column>

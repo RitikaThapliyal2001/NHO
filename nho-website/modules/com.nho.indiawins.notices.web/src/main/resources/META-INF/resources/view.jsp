@@ -39,7 +39,6 @@ width:100% !important;
 }
 
 </style>
-<form>
     <div class="INTM-Monthly-Data postbox indiaWinsNotice hide">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -58,7 +57,6 @@ width:100% !important;
                             <input type="radio" class="radio-field" id="polygon" name="feature" value="polygon" checked=""><label for="polygon">Polygon</label>
 
                             <input type="radio" class="radio-field" id="arc" name="feature" value="arc"><label for="arc">ARC</label>
-
                         </div>
                     </div>
 					<div class="col-md-6 hide radius">
@@ -68,26 +66,6 @@ width:100% !important;
 								placeholder="" />
 						</div>
 					</div>
-					<div class="col-sm-6">
-                        <label for="types">Type</label>
-                        <div class="form-group form-float">
-                            <select name="types" style="width:100%;" fdprocessedid="tkoymn" id="notice-type">
-                                <option value="" hidden="">Select Type</option>
-                                <option value="Survey Operation">Survey Operation</option>
-                                <option value="Firing">Firing</option>
-                                <option value="Rocket Launch">Rocket Launch</option>
-                                <option value="Piracy">Piracy</option>
-                                <option value="MISC">MISC</option>
-                                <option value="Navaids">Navaids</option>
-                                <option value="Nav Danger">Nav Danger</option>
-                                <option value="Man Overboard">Man Overboard</option>
-                                <option value="Distress">Distress</option>
-                                <option value="Rig">Rig</option>
-                                <option value="Buoy">Buoy</option>
-                                <option value="Light">Light</option>
-                            </select>
-                        </div>
-                    </div>
                 </div>
                 <div class="row clearfix">
                     <div class="col-sm-6">
@@ -97,32 +75,17 @@ width:100% !important;
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <label for="dtg">DTG</label>
+                        <label for="dtg">Source</label>
                         <div class="form-group form-float">
-                            <input id="dtg" name="dtg" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                            <input id="source" name="source" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
                         </div>
                     </div>
                 </div>
                 <div class="row clearfix">
-                    <div class="col-sm-6">
+                    <div class="col-sm-12">
                         <label for="identifier">Identifier</label>
                         <div class="form-group form-float">
                         <input id="identifier" name="identifier" type="text" style="width: 100%" value="" size="50" class="code" fdprocessedid="ql58m">
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <label for="general_area">General Area</label>
-                        <div class="form-group form-float">
-                            <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
-                                <option value="" hidden="">Select general area</option>
-                                <option value="Indian East Coast">Indian East Coast</option>
-                                <option value="Indian West Coast">Indian West Coast</option>
-                                <option value="Bay of Bengal">Bay of Bengal</option>
-                                <option value="Andaman Sea">Andaman Sea</option>
-                                <option value="Arabian Sea">Arabian Sea</option>
-                                <option value="Indian Ocean">Indian Ocean</option>
-                                <option value="Lakshadweep Sea">Lakshadweep Sea</option>
-                            </select>
                         </div>
                     </div>
                 </div>
@@ -157,15 +120,14 @@ width:100% !important;
                     </div>
                     </div>
                     <div class="col-md-12 input_fields_wrap" id="inputrow">
-                    
                     </div>
                 </div>
 
                     <div class="row clearfix">
-                    <div class="col-sm-6">
-                        <label for="place">Place</label>
+                     <div class="col-sm-6">
+                        <label for="dtg">Place</label>
                         <div class="form-group form-float">
-                        <input type="text" name="place" id="place" style="width: 100%" value="" size="50" class="code" fdprocessedid="cfs1nb">
+                            <input id="place" name="place" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
                         </div>
                     </div>
                      <div class="row">
@@ -184,7 +146,7 @@ width:100% !important;
                     int counterforPAndTNotice =1;
                     for(OcChart data:ocChartDatas){%>
                                 <option value="" hidden="">Select Charts</option>
-                                <option value="<%=data.getName()%>"><%=data.getName() %></option>
+                                <option value="<%=data.getOcChartId()%> -- <%=data.getName()%>"><%=data.getOcChartId()%>'--'<%=data.getName()%></option>
                                 <% counterforPAndTNotice++;}%>
                                 </select>
 								</div>
@@ -194,76 +156,63 @@ width:100% !important;
                 </div>
                 <div class="row clearfix">
                         <div class="col-sm-12">
+                 <div class="col-sm-12">
+                        <label for="place">Notice</label>
                         <div class="form-group form-float">
-                            <input type="checkbox" id="navarea_as_navtex" name="navarea_as_navtex">
-                            <label for="navarea_as_navtex">Save as navtex</label>
+                        <input type="text" name="notice" id="notice" style="width: 100%" value="" size="50" class="code" fdprocessedid="cfs1nb">
                         </div>
-                    <div class="col-md-12">
-							<div class="form-group">
-								<label for="message">Message</label>
-								<div id="message"> </div>
-							</div>
-					</div>
-                    <div class="col-sm-12">
+                 </div>
+                   <div class="col-sm-12">
                         <label for="status">Status</label>
                         <div class="form-group form-float">
                             <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
                                 <option value="Active">Active</option>
                                 <option value="Inactive">Inactive</option>
                             </select>
-                        </div>
                     </div>
+                    </div>   
+                    <div class="col-md-12">
+							<div class="form-group">
+								<label for="message">Message</label>
+								<div id="message"> </div>
+							</div>
+					</div>
                     <input id="numberOfPandTForAdd" type="hidden" name="numberOfPandTForAdd" value="">
                 <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData();" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
             </div>
             </div>
         </div>
     </div>
-    </form>
     <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
+	        $(document).ready(function () {
+	        //multiselect
+				var selector = $('#charts');
+				selector.selectize({
+				  plugins: ['remove_button']
+				});
+	
+	        // Remove latitude field when cross icon is clicked
+	        $('.form-float').on('click', '.remove-field', function () {
+	            $(this).parent('.input-group').remove();
+	        });
+	    });
         tinymce.init({
             selector: '#myTextarea',
             branding: false
         });
-        $(document).ready(function () {
-        // Add new latitude field when plus icon is clicked
-        $('.form-float').on('click', '.add_content_file', function () {
-            var newInputGroup = $('<div class="input-group">' +
-                '<input name="lat_degree[]" type="number" required="" placeholder="Degree" fdprocessedid="1b0g1">' +
-                '<input name="lat_minute[]" type="text" required="" placeholder="Minute" fdprocessedid="kv5e1">' +
-                '<span class="remove-field"><i class="fas fa-times"></i></span>' +
-                '</div>');
-            $(this).closest('.form-group').append(newInputGroup);
-        });
-
-        
-        //multiselect
-			var selector = $('#charts');
-			selector.selectize({
-			  plugins: ['remove_button']
-			});
-
-        //end muiltiselect
-        
-        // Remove latitude field when cross icon is clicked
-        $('.form-float').on('click', '.remove-field', function () {
-            $(this).parent('.input-group').remove();
-        });
-    });
-        
         /*for fetch the value from jQuery for backend ritika thapliyal*/
        function indiaWinsTAndPNoticesData() {
-    	counterInPandTForAdd=$("#numberOfPandTForAdd").val();
-       	coditionForLoop=counterInPandTForAdd*4;
+        	debugger;
+      	counterInPandTForAdd=$("#numberOfPandTForAdd").val();
+      	coditionForLoop=counterInPandTForAdd*4;
    		feature = $("input[name='feature']:checked").val();
-   		noticeType = $("#notice-type").val();
+   		radius = $("#radius").val();
    		dateOfCreation = $("#datedatepicker").val();
-   		dtg = $("#dtg").val();
+   		source = $("#source").val();
    		identifier = $("#identifier").val();
-   		generalArea = $("#general_area").val();
    		latitute = $("#latitute").val();
    		latitudeMinute = $("#latitude-minute").val();
    		longitude = $("#longitude").val();
@@ -271,10 +220,9 @@ width:100% !important;
    		place = $("#place").val();
    		chartsValue = $("#charts-data-in-np_notice").val();
    		var charts=chartsValue.toString();
-   		saveAsNavtex = $("#navarea_as_navtex").val();
-   		message = $("#message").val();
+   		notice = $("#notice").val();
    		status = $("#status").val();
-   		radius = $("#radius").val();
+   		message = $("#message").val();
 		var addedFieldValues = []; // Initialize an empty array to store values
 	 	addedFieldValues.push(latitute);
 		addedFieldValues.push(latitudeMinute);
@@ -291,42 +239,42 @@ width:100% !important;
    					url : "${indiaWinsTAndPNoticesDataUrl}",
    					data : {
    						"<portlet:namespace/>feature" : feature,
-   						"<portlet:namespace/>navtexType" : noticeType,
+   						"<portlet:namespace/>radius" : radius,
    						"<portlet:namespace/>dateOfCreation" : dateOfCreation,
-   						"<portlet:namespace/>dtg" : dtg,
+   						"<portlet:namespace/>source" : source,
    						"<portlet:namespace/>identifier" : identifier,
-   						"<portlet:namespace/>generalArea" : generalArea,
    						"<portlet:namespace/>latitute" : latitute,
    						"<portlet:namespace/>latitudeMinute" : latitudeMinute,
    						"<portlet:namespace/>longitude" : longitude,
    						"<portlet:namespace/>longitudeMinute" : longitudeMinute,
    						"<portlet:namespace/>place" : place,
    						"<portlet:namespace/>charts" : charts,
-   						"<portlet:namespace/>saveAsNavtex" : saveAsNavtex,
-   						"<portlet:namespace/>message" : message,
+   						"<portlet:namespace/>notice" : notice,
    						"<portlet:namespace/>status" : status,
-						"<portlet:namespace/>radius" : radius,
+   						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>valueOfData": valueOfData,
    					},
    					success : function(data) {
    					   $(".add-new-button").removeClass("hide");
    					   $(".INTM-Monthly-Data").addClass("hide");
    					   $(".table-nowrap").removeClass("hide");
+   					   window.location.reload();
    					},
    				});
    	}
-       
-       let counterInNavtex = 1; // To keep track of the number of added input fields
+       let counterInPandTNotice = 1; // To keep track of the number of added input fields
        function addInputFields() {
-    	  counterInPandTForAdd++;
+          counterInPandTForAdd=$("#numberOfPandTForAdd").val();
+          counterInPandTForAdd++;
           $("#numberOfPandTForAdd").val(counterInPandTForAdd);
+          
            const row = document.createElement("div");
            row.setAttribute("class", "input-row");
 
            // Create four input fields with unique IDs
            for (let i = 0; i < 4; i++) {
                const input = document.createElement("input");
-               const inputId = "inputField_" + (counterInNavtex + i);
+               const inputId = "inputField_" + (counterInPandTNotice + i);
                input.setAttribute("type", "text");
                input.setAttribute("id", inputId);
                input.setAttribute("class", "input-field");
@@ -343,15 +291,10 @@ width:100% !important;
            };
            row.appendChild(removeButton);
            document.getElementById('inputrow').appendChild(row);
-           counterInNavtex = counterInNavtex + 4; // Increment the counter for next set of input fields
+           counterInPandTNotice = counterInPandTNotice + 4; // Increment the counter for next set of input fields
        }
-
-       ClassicEditor
-       .create( document.querySelector( '#message' ) )
-       .catch( error => {
-           console.error( error );
-       } );
        
+
        /*for showing radius field in click of circle and arc by ritika thapliyal*/
    	$("input[name='feature']").change(function() {
    		   if($(this).val() == "circle" || $(this).val() == "arc" ){
@@ -361,6 +304,15 @@ width:100% !important;
    		   }
    		});
        
+       
+	//editor script
+   	ClassicEditor
+               .create( document.querySelector( '#message' ) )
+               .catch( error => {
+                   console.error( error );
+               } );
+	
+  //hide button on radio checked
    	document.addEventListener("DOMContentLoaded", function() {
    	    // Get all radio buttons with class radio-field
    	    var radioButtons = document.querySelectorAll('.radio-field');

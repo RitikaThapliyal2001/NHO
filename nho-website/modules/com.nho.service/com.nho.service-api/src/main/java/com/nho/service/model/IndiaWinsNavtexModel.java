@@ -236,19 +236,19 @@ public interface IndiaWinsNavtexModel
 	public void setRadius(String radius);
 
 	/**
-	 * Returns the dtg of this india wins navtex.
+	 * Returns the b char of this india wins navtex.
 	 *
-	 * @return the dtg of this india wins navtex
+	 * @return the b char of this india wins navtex
 	 */
 	@AutoEscape
-	public String getDtg();
+	public String getBChar();
 
 	/**
-	 * Sets the dtg of this india wins navtex.
+	 * Sets the b char of this india wins navtex.
 	 *
-	 * @param dtg the dtg of this india wins navtex
+	 * @param bChar the b char of this india wins navtex
 	 */
-	public void setDtg(String dtg);
+	public void setBChar(String bChar);
 
 	/**
 	 * Returns the identifier of this india wins navtex.
@@ -266,19 +266,19 @@ public interface IndiaWinsNavtexModel
 	public void setIdentifier(String identifier);
 
 	/**
-	 * Returns the general area of this india wins navtex.
+	 * Returns the station of this india wins navtex.
 	 *
-	 * @return the general area of this india wins navtex
+	 * @return the station of this india wins navtex
 	 */
 	@AutoEscape
-	public String getGeneralArea();
+	public String getStation();
 
 	/**
-	 * Sets the general area of this india wins navtex.
+	 * Sets the station of this india wins navtex.
 	 *
-	 * @param generalArea the general area of this india wins navtex
+	 * @param station the station of this india wins navtex
 	 */
-	public void setGeneralArea(String generalArea);
+	public void setStation(String station);
 
 	/**
 	 * Returns the latitude of this india wins navtex.
@@ -369,21 +369,6 @@ public interface IndiaWinsNavtexModel
 	 * @param charts the charts of this india wins navtex
 	 */
 	public void setCharts(String charts);
-
-	/**
-	 * Returns the save as navtex of this india wins navtex.
-	 *
-	 * @return the save as navtex of this india wins navtex
-	 */
-	@AutoEscape
-	public String getSaveAsNavtex();
-
-	/**
-	 * Sets the save as navtex of this india wins navtex.
-	 *
-	 * @param saveAsNavtex the save as navtex of this india wins navtex
-	 */
-	public void setSaveAsNavtex(String saveAsNavtex);
 
 	/**
 	 * Returns the message of this india wins navtex.
