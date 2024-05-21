@@ -47,7 +47,7 @@
 						</svg>
 					</span>
 					<span>
-					<%-- <div onClick="deleteRowInOcChart('<%=counter%>','<%=ocChartData.getOcChartId()%>')"> --%>
+					<div onClick="deleteRowInOcChart('<%=counter%>','<%=ocChartData.getOcChartId()%>')">
 					<svg width="16" height="16" viewBox="0 0 16 16" fill="none"
 							xmlns="http://www.w3.org/2000/svg">
 							<path
@@ -72,9 +72,7 @@
     });
     
     /*for delete row code by ritika thapliyal*/
-  	/* function deleteRowInOcChart(counter,ocChartId){
-        debugger;
-  		ocChartId = $("#ocChartId").val();
+  	function deleteRowInOcChart(counter,ocChartId){
 		$
 		.ajax({
 			type : "POST",
@@ -87,5 +85,5 @@
 			error : function(data) {
 			},
 		}); 
-	} */
+	}
 </script>
