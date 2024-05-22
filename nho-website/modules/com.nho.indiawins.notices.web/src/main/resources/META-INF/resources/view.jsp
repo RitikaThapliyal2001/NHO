@@ -182,7 +182,6 @@ width:100% !important;
             </div>
         </div>
     </div>
-    <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
@@ -198,13 +197,8 @@ width:100% !important;
 	            $(this).parent('.input-group').remove();
 	        });
 	    });
-        tinymce.init({
-            selector: '#myTextarea',
-            branding: false
-        });
         /*for fetch the value from jQuery for backend ritika thapliyal*/
        function indiaWinsTAndPNoticesData() {
-        	debugger;
       	counterInPandTForAdd=$("#numberOfPandTForAdd").val();
       	coditionForLoop=counterInPandTForAdd*4;
    		feature = $("input[name='feature']:checked").val();
@@ -217,13 +211,24 @@ width:100% !important;
    		longitude = $("#longitude").val();
    		longitudeMinute = $("#longitude-minute").val();
    		place = $("#place").val();
-   		var chartsValues = [];
-        $("#charts-data-in-np_notice").val().each(function() {
-           chartsValues.push($(this).text());
-         });
+        var chartsValues = [];
+	    var selectedOptions = $("#charts-data-in-np_notice").val();
+	    if (selectedOptions) {
+	        selectedOptions.forEach(function(value) {
+	            chartsValues.push(value);
+	        });
+	    }
+	    if (chartsValues.length === 0) {
+	        console.log("No values selected");
+	    } else {
+	        console.log("Selected values:", chartsValues);
+	        var charts = JSON.stringify(chartsValues);
+	        console.log(charts);
+	    }
+        var message = $(".ck-editor__main").text();
    		notice = $("#notice").val();
    		status = $("#status").val();
-   		message = $("#message").val();
+   		var message = $(".ck-editor__main").text();
 		var addedFieldValues = []; // Initialize an empty array to store values
 	 	addedFieldValues.push(latitute);
 		addedFieldValues.push(latitudeMinute);
@@ -249,7 +254,7 @@ width:100% !important;
    						"<portlet:namespace/>longitude" : longitude,
    						"<portlet:namespace/>longitudeMinute" : longitudeMinute,
    						"<portlet:namespace/>place" : place,
-   						"<portlet:namespace/>charts" : chartsValues,
+   						"<portlet:namespace/>charts" : charts,
    						"<portlet:namespace/>notice" : notice,
    						"<portlet:namespace/>status" : status,
    						"<portlet:namespace/>message" : message,

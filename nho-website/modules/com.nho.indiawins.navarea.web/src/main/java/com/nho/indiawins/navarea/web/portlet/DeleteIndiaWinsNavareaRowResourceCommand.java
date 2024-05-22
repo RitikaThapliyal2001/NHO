@@ -16,7 +16,7 @@ import org.osgi.service.component.annotations.Component;
 
 @Component(immediate = true, property = { "javax.portlet.name=" + IndiaWinsNavAreaPortletKeys.INDIAWINSNAVAREA,
 
-		"mvc.command.name=/india/wins/nav/area/data" }, service = MVCResourceCommand.class)
+		"mvc.command.name=/delete/row/in/navarea" }, service = MVCResourceCommand.class)
 public class DeleteIndiaWinsNavareaRowResourceCommand implements MVCResourceCommand {
 
 	@Override

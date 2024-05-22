@@ -230,10 +230,21 @@ width:100% !important;
 		longitude = $("#longitude").val();
 		longitudeMinute = $("#longitude-minute").val();
 		place = $("#place").val();
-   		var chartsValues = [];
-        $("#charts-data-in-navtex").val().each(function() {
-          chartsValues.push($(this).text());
-        });
+	    var chartsValues = [];
+	    var selectedOptions = $("#charts-data-in-navtex").val();
+	    if (selectedOptions) {
+	        selectedOptions.forEach(function(value) {
+	            chartsValues.push(value);
+	        });
+	    }
+	    if (chartsValues.length === 0) {
+	        console.log("No values selected");
+	    } else {
+	        console.log("Selected values:", chartsValues);
+	        var charts = JSON.stringify(chartsValues);
+	        console.log(charts);
+	        
+	    }
         var message = $(".ck-editor__main").text();
 		status = $("#status").val();
 		var addedFieldValues = []; // Initialize an empty array to store values
@@ -265,7 +276,7 @@ width:100% !important;
 						"<portlet:namespace/>longitude" : longitude,
 						"<portlet:namespace/>longitudeMinute" : longitudeMinute,
 						"<portlet:namespace/>place" : place,
-						"<portlet:namespace/>charts" : chartsValues,
+						"<portlet:namespace/>charts" : charts,
 						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>status" : status,
 						"<portlet:namespace/>valueOfData": valueOfData,
@@ -356,6 +367,5 @@ $("#add-new").click(function () {
 	$(".table-nowrap").addClass("hide");
 	$(".INTM-Monthly-Data").removeClass("hide");
 	$(".add-new-button").addClass("hide");
-});
-		
+});		
 </script>
