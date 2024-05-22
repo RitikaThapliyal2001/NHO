@@ -5,10 +5,8 @@
 <button class="btn btn-primary" type="button" id="add-new">Add new</button>
 </div>
 <%@ include file="/table.jsp" %>
-
 <div class="oc-encs hide">
     <h2 class="oc-encs-top-heading">ENCs Data</h2>
-    <form id="encForm">
         <div id="hb_enc_form_meta_box" class="postbox">
             <div class="inside">
            <div class="row">
@@ -64,16 +62,16 @@
            </div>
             </div>
         </div>
-       
-    </form>
+
+
+            </div>
+        </div>
+        
 </div>
 
-</body>
-</html>
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
 function encData(){
-	debugger;
 	encNum= $("#ENCNo").val();
 	chartNum= $("#ChartNo").val();
 	name= $("#name").val();

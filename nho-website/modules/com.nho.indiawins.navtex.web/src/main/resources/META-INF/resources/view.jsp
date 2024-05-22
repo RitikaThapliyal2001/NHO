@@ -162,7 +162,7 @@ width:100% !important;
 								<p class="tab-form-main-heading">Charts</p>
 								<div class="select-wrapper position-relative">
 								 <select id="charts-data-in-navtex" name="charts-data-in-navtex" class="form-control selectpicker" multiple>
-								<option value="">Please Select</option>
+								<option value=" ">Please Select</option>
                                                        <%
                     List<OcChart> ocChartDatas =null;
                     try{
@@ -201,7 +201,6 @@ width:100% !important;
     </div>
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
    </div>
-    <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
@@ -213,10 +212,6 @@ width:100% !important;
 		});
 
     });
-        tinymce.init({
-            selector: '#myTextarea',
-            branding: false
-        });
         
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
 	function indiaWinsNavTexData() {
@@ -235,12 +230,22 @@ width:100% !important;
 		longitude = $("#longitude").val();
 		longitudeMinute = $("#longitude-minute").val();
 		place = $("#place").val();
-   		var chartsValues = [];
-        $("#charts-data-in-navtex").val().each(function() {
-           chartsValues.push($(this).text());
-         });
-
-   		var message = $('#message').text();
+	    var chartsValues = [];
+	    var selectedOptions = $("#charts-data-in-navtex").val();
+	    if (selectedOptions) {
+	        selectedOptions.forEach(function(value) {
+	            chartsValues.push(value);
+	        });
+	    }
+	    if (chartsValues.length === 0) {
+	        console.log("No values selected");
+	    } else {
+	        console.log("Selected values:", chartsValues);
+	        var charts = JSON.stringify(chartsValues);
+	        console.log(charts);
+	        
+	    }
+        var message = $(".ck-editor__main").text();
 		status = $("#status").val();
 		var addedFieldValues = []; // Initialize an empty array to store values
 	 	addedFieldValues.push(latitute);
@@ -271,7 +276,7 @@ width:100% !important;
 						"<portlet:namespace/>longitude" : longitude,
 						"<portlet:namespace/>longitudeMinute" : longitudeMinute,
 						"<portlet:namespace/>place" : place,
-						"<portlet:namespace/>charts" : chartsValues,
+						"<portlet:namespace/>charts" : charts,
 						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>status" : status,
 						"<portlet:namespace/>valueOfData": valueOfData,
@@ -362,6 +367,5 @@ $("#add-new").click(function () {
 	$(".table-nowrap").addClass("hide");
 	$(".INTM-Monthly-Data").removeClass("hide");
 	$(".add-new-button").addClass("hide");
-});
-		
+});		
 </script>
