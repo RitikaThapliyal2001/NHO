@@ -39,7 +39,6 @@ width:100% !important;
 }
 
 </style>
-<form>
     <div class="INTM-Monthly-Data postbox indiaWinsNavareaDataform hide">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -217,8 +216,6 @@ width:100% !important;
         </div>
         <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData();" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
     </div>
-    </form>
-    <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
@@ -230,10 +227,6 @@ width:100% !important;
 		});
 
     });
-        tinymce.init({
-            selector: '#myTextarea',
-            branding: false
-        });
         
         /*for fetch the value from jQuery for backend code by ritika thapliyal*/
         function indiaWinsNavAreaData(){
@@ -251,11 +244,21 @@ width:100% !important;
      	   longitudeMinute=$("#longitude-minute").val();
      	   place=$("#place").val();
      	   var chartsValues = [];
-     	   $("#charts-data-in-navarea").val().each(function() {
-               chartsValues.push($(this).text());
-           });
+  	       var selectedOptions = $("#charts-data-in-navarea").val();
+  	       if (selectedOptions) {
+  	        selectedOptions.forEach(function(value) {
+  	            chartsValues.push(value);
+  	        });
+  	       }
+  	       if (chartsValues.length === 0) {
+  	        console.log("No values selected");
+  	       }else {
+  	        console.log("Selected values:", chartsValues);
+  	        var charts = JSON.stringify(chartsValues);
+  	        console.log(charts);
+  	       }
      	   saveAsNavtex=$("#navarea_as_navtex").val();
-     	   message=$("#message").val();
+     	   var message = $(".ck-editor__main").text();
      	   status=$("#status").val();
      	   radius = $("#radius").val();
      	   var addedFieldValues = []; // Initialize an empty array to store values
@@ -285,7 +288,7 @@ width:100% !important;
         		   "<portlet:namespace/>longitude": longitude,
         		   "<portlet:namespace/>longitudeMinute": longitudeMinute,
         		   "<portlet:namespace/>place": place,
-     	   	       "<portlet:namespace/>charts": chartsValues,
+     	   	       "<portlet:namespace/>charts": charts,
 	     	   	   "<portlet:namespace/>saveAsNavtex": saveAsNavtex,
 	     	   	   "<portlet:namespace/>message": message,
 	     	   	   "<portlet:namespace/>status": status,
@@ -297,7 +300,7 @@ width:100% !important;
 	     	   $(".add-new-button").removeClass("hide");
 	   		   $(".INTM-Monthly-Data").addClass("hide");
 	   		   $(".table-nowrap").removeClass("hide");
-	   		   window.location.reload();
+	   		   window.location.reload()
      	    },});
      }
    
