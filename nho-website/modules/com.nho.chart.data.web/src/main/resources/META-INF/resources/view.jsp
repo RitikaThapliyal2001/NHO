@@ -1,7 +1,8 @@
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="chartDataUrl" id="/chart/data"></portlet:resourceURL>
-<div class="add-new-button">
-<h2>OC Chart <button type="button" id="add-new">Add new</button></h2>
+<div class="add-new-button  d-flex justify-content-between mb-2 ">
+<h2 class="heading-color">OC Chart</h2>
+<button class="btn btn-primary" type="button" id="add-new">Add new</button>
 </div>
    <%@ include file="/table.jsp" %>
 <div class="chart-data hide">
@@ -69,14 +70,18 @@
             	 <label for="LongTo">LongTo</label>
             	 <input id="long_to" name="LongTo" type="number"  value="" size="50" class="code" placeholder="LongTo" fdprocessedid="mg5cmr">
             	</div>
-            	
+				<div class="col-md-6">
+					<div class="d-flex align-items-center h-100">
+					<button type="button" class="btn btn-primary sub" onclick="chartData();">
+						save
+					</button>
+				</div>
+				   </div>
             	</div>
                 
             </div>
         </div>
-        <button type="button" class="btn btn-primary sub" onclick="chartData();">
-				save
-			</button>
+        
 </div>
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/

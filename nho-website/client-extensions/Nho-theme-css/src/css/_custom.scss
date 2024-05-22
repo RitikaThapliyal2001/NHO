@@ -31,7 +31,7 @@ body {
 
  input[type="text"],
  input[type="number"],
- input[type="date"], select {
+ input[type="date"], select, select.form-control[multiple] {
 	padding: 8px 9px 8px 9px;
     border-radius: 3px ;
     border: 1px solid #002E72;

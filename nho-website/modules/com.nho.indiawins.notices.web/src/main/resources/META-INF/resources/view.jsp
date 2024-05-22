@@ -5,19 +5,25 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsTAndPNoticesDataUrl" id="/india/wins/t/and/p/notices/data"></portlet:resourceURL>
-<div class="add-new-button">
-<h2>India Wins T&P Notices<button type="button" id="add-new">Add new</button></h2>
+<div class="add-new-button d-flex justify-content-between mb-2">
+<h2 class="heading-color">India Wins T&P Notices</h2>
+<button class="btn btn-primary" type="button" id="add-new">Add new</button>
 </div>
 <%@ include file="/table.jsp" %>
 <style>
 .indiaWinsNotice .form-group .input-group.latlonginput input{
- width:50%;
+    width:100%;
 }
 .indiaWinsNotice .input_fields_wrap input{
-width:22% ;
+    width:100% ;
+font-weight: 300;
+    font-size: 14px;
 }
 .indiaWinsNotice .input_fields_wrap .input-group{
 gap:15px
+}
+.form-group {
+    margin-bottom: 0rem;
 }
 .indiaWinsNotice .radioGroup{
     display: flex;
@@ -90,7 +96,7 @@ width:100% !important;
                     </div>
                 </div>
                 <div class="row clearfix" id="coordinates">
-                    <div class="col-sm-6">
+                    <div class="col-sm-5">
                         <div class="form-group form-float">
                             <label for="latitude" style="display: block;">Latitude</label>
                             <div class="input-group latlonginput">
@@ -100,7 +106,7 @@ width:100% !important;
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-5">
                         <div class="form-group form-float longitudeTab">
                             <label for="longitude" style="display: block;">Longitude</label>
                             <div class="input-group latlonginput">
@@ -110,13 +116,13 @@ width:100% !important;
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12">
+                    <div class="col-md-2">
                     <div class="d-flex justify-content-end align-items-center">
-                    <button class="btn btn-primary mb-3" onclick="addInputFields()" id="addMoreButton">Add more
+                    <a class="btn btn-primary mb-3" onclick="addInputFields()" id="addMoreButton">Add more
                     <span class="input-group-addon">
                                     <span class="add_content_file" ><i class="fas fa-plus"></i></span>
                                 </span>
-                                </button>
+                            </a>
                     </div>
                     </div>
                     <div class="col-md-12 input_fields_wrap" id="inputrow">

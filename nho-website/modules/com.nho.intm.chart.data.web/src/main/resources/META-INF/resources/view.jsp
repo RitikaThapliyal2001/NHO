@@ -1,10 +1,11 @@
 <%@ include file="/init.jsp"%>
 <portlet:resourceURL var="chartIntDataUrl" id="/chart/int/data"></portlet:resourceURL>
-<div class="add-new-button">
-<h2>INTM Chart data <button type="button" id="add-new">Add new</button></h2>
+<div class="add-new-button  d-flex justify-content-between mb-2">
+<h2 class="heading-color">INTM Chart data </h2>
+<button class="btn btn-primary" type="button" id="add-new">Add new</button>
 </div>
 <%@ include file="/table.jsp" %>
-<title>ENCs Data Form</title>
+
 <style>
 .chart-int-top-heading {
 	position: relative;

@@ -5,19 +5,25 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsNavAreaDataUrl" id="/india/wins/nav/area/data"></portlet:resourceURL>
-<div class="add-new-button">
-<h2>India Wins Navarea<button type="button" id="add-new">Add new</button></h2>
+<div class="add-new-button d-flex justify-content-between mb-2">
+<h2 class="heading-color">India Wins Navarea</h2>
+<button class="btn btn-primary" type="button" id="add-new">Add new</button>
 </div>
 <%@ include file="/table.jsp" %>
 <style>
 .indiaWinsNavareaDataform .form-group .input-group.latlonginput input{
- width:50%;
+ width:100%;
 }
 .indiaWinsNavareaDataform .input_fields_wrap input{
-width:22% ;
+width:100% ;
+font-weight: 300;
+    font-size: 14px;
 }
 .indiaWinsNavareaDataform .input_fields_wrap .input-group{
 gap:15px
+}
+.form-group {
+    margin-bottom: 0rem;
 }
 .indiaWinsNavareaDataform .radioGroup{
     display: flex;
@@ -36,6 +42,11 @@ display:none;
 }
 .indiaWinsNavareaDataform .charts-list input{
 width:100% !important;
+}
+#inputrow .col-2{
+align-items: center;
+    justify-content: end;
+    display: flex;
 }
 
 </style>
@@ -125,7 +136,7 @@ width:100% !important;
                     </div>
                 </div>
                 <div class="row clearfix" id="coordinates">
-                    <div class="col-sm-6">
+                    <div class="col-sm-5">
                         <div class="form-group form-float">
                             <label for="latitude" style="display: block;">Latitude</label>
                             <div class="input-group latlonginput">
@@ -134,7 +145,7 @@ width:100% !important;
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-5">
                         <div class="form-group form-float longitudeTab">
                             <label for="longitude" style="display: block;">Longitude</label>
                             <div class="input-group latlonginput">
@@ -143,18 +154,20 @@ width:100% !important;
                             </div>
                         </div>
                     </div>
-                   <div class="col-md-12">
-                    <div class="d-flex justify-content-end align-items-center">
-                    <button class="btn btn-primary mb-3" onclick="addInputFields()" id="addMoreButton">Add more
+                    <div class="col-md-2">
+                    <div class="d-flex justify-content-end align-items-center h-100">
+                    <a class="btn btn-primary mt-2" onclick="addInputFields()" id="addMoreButton">Add more
                     <span class="input-group-addon">
                                     <span class="add_content_file" ><i class="fas fa-plus"></i></span>
                                 </span>
-                                </button>
+                                </a>
                     </div>
                     </div>
-                    <div class="col-md-12 input_fields_wrap" id="inputrow">
+                     <div class="col-md-12 input_fields_wrap" id="inputrow">
                     
                     </div>
+                   
+                   
                 </div>
 
                     <div class="row clearfix">
@@ -164,8 +177,8 @@ width:100% !important;
                         <input type="text" name="place" id="place" style="width: 100%" value="" size="50" class="code" fdprocessedid="cfs1nb">
                         </div>
                     </div>
-                  <div class="row">
-						<div class="col-md-12">
+
+						<div class="col-sm-6">
 							<div class="form-group">
 								<p class="tab-form-main-heading">Charts</p>
 								<div class="select-wrapper position-relative">
@@ -185,7 +198,7 @@ width:100% !important;
 								</div>
 							</div>
 						</div>
-					</div>
+				
                 </div>
                 <div class="row clearfix">
                         <div class="col-sm-12">
@@ -303,36 +316,68 @@ width:100% !important;
 	   		   window.location.reload()
      	    },});
      }
-   
-        let counterInNavArea = 1; // To keep track of the number of added input fields
+        
+        let counterInNavArea = 1; 
         function addInputFields() {
-           counterInIndiaWinsNavAreaForAdd=$("#numberOfNavAreaForAdd").val();
-           counterInIndiaWinsNavAreaForAdd++;
-           $("#numberOfNavAreaForAdd").val(counterInIndiaWinsNavAreaForAdd);
-            const row = document.createElement("div");
-            row.setAttribute("class", "input-row");
+            // Update the counterInIndiaWinsNavAreaForAdd
+            let counterInIndiaWinsNavAreaForAdd = $("#numberOfNavAreaForAdd").val();
+            counterInIndiaWinsNavAreaForAdd++;
+            $("#numberOfNavAreaForAdd").val(counterInIndiaWinsNavAreaForAdd);
 
-            // Create four input fields with unique IDs
+            const row = document.createElement("div");
+            row.setAttribute("class", "input-row row mt-3"); // Ensure the row uses Bootstrap's row class and adds some margin-top
+
+            // Create two col-6 containers
+            const col1 = document.createElement("div");
+            col1.setAttribute("class", "col-5");
+
+            const col2 = document.createElement("div");
+            col2.setAttribute("class", "col-5");
+            
+            const col3 = document.createElement("div");
+            col3.setAttribute("class", "col-2");
+            const placeholders = ["Degree", "Minute", "Degree", "Minute"];
+            // Create four input fields and distribute them into the two columns
             for (let i = 0; i < 4; i++) {
                 const input = document.createElement("input");
                 const inputId = "inputField_" + (counterInNavArea + i);
                 input.setAttribute("type", "text");
                 input.setAttribute("id", inputId);
-                input.setAttribute("class", "input-field");
-                input.setAttribute("placeholder", "Input " + (i + 1));
-                row.appendChild(input);
+                input.setAttribute("class", "form-control mb-2"); // Add Bootstrap form-control class and some margin-bottom
+                input.setAttribute("placeholder", placeholders[i]);
+                if (i < 2) {
+                    col1.appendChild(input);
+                } else {
+                    col2.appendChild(input);
+                }
             }
+
+            // Create the remove button
             const removeButton = document.createElement("button");
-            removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
-     	    var removeIcon =document.createElement('i');
-     	    removeIcon.classList.add('fas','fa-times');
+            removeButton.classList.add('btn', 'btn-primary', 'ml-3', 'removebtn');
+            const removeIcon = document.createElement('i');
+            removeIcon.classList.add('fas', 'fa-times');
             removeButton.appendChild(removeIcon);
+
             removeButton.onclick = function() {
-            inputrow.removeChild(row); // Remove the row when the remove button is clicked
+                document.getElementById('inputrow').removeChild(row); // Remove the row when the remove button is clicked
+                counterInIndiaWinsNavAreaForAdd--;
+                $("#numberOfNavAreaForAdd").val(counterInIndiaWinsNavAreaForAdd); // Update the counter when a row is removed
             };
-            row.appendChild(removeButton);
+
+            col3.appendChild(removeButton);
+            // Append columns to the row
+            row.appendChild(col1);
+            row.appendChild(col2);
+
+            // Append the remove button to the row
+            row.appendChild(col3);
+
+            // Append the row to the container
             document.getElementById('inputrow').appendChild(row);
-            counterInNavArea = counterInNavArea + 4; // Increment the counter for next set of input fields
+
+            // Increment the counter for the next set of input fields
+            counterInNavArea = counterInNavArea + 4;
         }
    
    //editor
