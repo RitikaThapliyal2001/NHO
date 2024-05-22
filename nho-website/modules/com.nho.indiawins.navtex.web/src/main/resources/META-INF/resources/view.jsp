@@ -162,7 +162,7 @@ width:100% !important;
 								<p class="tab-form-main-heading">Charts</p>
 								<div class="select-wrapper position-relative">
 								 <select id="charts-data-in-navtex" name="charts-data-in-navtex" class="form-control selectpicker" multiple>
-								<option value="">Please Select</option>
+								<option value=" ">Please Select</option>
                                                        <%
                     List<OcChart> ocChartDatas =null;
                     try{
@@ -201,7 +201,6 @@ width:100% !important;
     </div>
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
    </div>
-    <script src="https://cdn.tiny.cloud/1/API-KEY/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
@@ -213,10 +212,6 @@ width:100% !important;
 		});
 
     });
-        tinymce.init({
-            selector: '#myTextarea',
-            branding: false
-        });
         
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
 	function indiaWinsNavTexData() {
@@ -237,10 +232,9 @@ width:100% !important;
 		place = $("#place").val();
    		var chartsValues = [];
         $("#charts-data-in-navtex").val().each(function() {
-           chartsValues.push($(this).text());
-         });
-
-   		var message = $('#message').text();
+          chartsValues.push($(this).text());
+        });
+        var message = $(".ck-editor__main").text();
 		status = $("#status").val();
 		var addedFieldValues = []; // Initialize an empty array to store values
 	 	addedFieldValues.push(latitute);

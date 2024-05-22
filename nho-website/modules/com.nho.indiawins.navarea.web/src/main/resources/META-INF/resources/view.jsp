@@ -251,9 +251,9 @@ width:100% !important;
      	   longitudeMinute=$("#longitude-minute").val();
      	   place=$("#place").val();
      	   var chartsValues = [];
-     	    $("#charts-data-in-navarea").val().each(function() {
+     	   $("#charts-data-in-navarea").val().each(function() {
                chartsValues.push($(this).text());
-             });
+           });
      	   saveAsNavtex=$("#navarea_as_navtex").val();
      	   message=$("#message").val();
      	   status=$("#status").val();

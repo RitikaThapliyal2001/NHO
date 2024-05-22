@@ -145,11 +145,8 @@
         }
     </style>
 </head>
-<body>
-
 <div class="oc-encs hide">
     <h2 class="oc-encs-top-heading">ENCs Data</h2>
-    <form id="encForm">
         <div id="hb_enc_form_meta_box" class="postbox">
             <div class="inside">
                 <table cellspacing="2" cellpadding="5" style="width: 100%;" class="form-table">
@@ -188,7 +185,7 @@
                         </tr>
                         <tr class="form-field">
                             <th valign="top" scope="row">
-                                <label for="Dpub">date of publication</label>
+                                <label for="Dpub">Date Of Publication</label>
                             </th>
                             <td>
                                 <input id="Dpub" name="Dpub" type="date" style="width: 95%" value="" size="50" class="code" placeholder="Dpub">
@@ -247,15 +244,11 @@
             </div>
         </div>
         <input type="submit" value="Save" id="submit" class="button-primary" onClick='encData();' name="submit" fdprocessedid="9osca">
-    </form>
 </div>
-
-</body>
 </html>
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
 function encData(){
-	debugger;
 	encNum= $("#ENCNo").val();
 	chartNum= $("#ChartNo").val();
 	name= $("#name").val();
