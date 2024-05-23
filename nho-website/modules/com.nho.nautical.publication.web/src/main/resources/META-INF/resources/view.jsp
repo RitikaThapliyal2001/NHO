@@ -1,250 +1,116 @@
+<%@page import="com.nho.service.service.NauticalPublicationLocalServiceUtil"%>
+<%@page import="com.nho.service.model.NauticalPublication"%>
+<%@page import="com.nho.service.service.IntmMonthlyReportLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IntmMonthlyReport"%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="com.nho.service.service.IntmChartIntLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IntmChartInt"%>
 <%@ include file="/init.jsp" %>
-<portlet:resourceURL var="nauticalPublicationDataUrl" id="/nautical/publication"></portlet:resourceURL>
-<div class="add-new-button">
-<h2>Nautical Publication<button type="button" id="add-new">Add new</button></h2>
+<%@page import="com.nho.service.service.OcEncLocalServiceUtil"%>
+<%@page import="com.nho.service.model.OcEnc"%>
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
+<%@page import="java.util.List"%>
+<div id="content-box">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
+     <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+   <div class="add-new-button">
+   <h2>Nautical Publication<button type="button" id="add-new">Add new</button></h2>
+    </div>
+     <portlet:resourceURL var="deleteRowInNauticalPublicationUrl" id="/delete/row/in/nautical/publication"></portlet:resourceURL>
+     <portlet:resourceURL var="addNauticalPublicationUrl" id="/add/nautical/publication"></portlet:resourceURL>
+    <%List<NauticalPublication> nauticalPublications= NauticalPublicationLocalServiceUtil.getNauticalPublications(-1, -1);
+%>
+<table id="nauticalPublication"
+	class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
+	<thead>
+		<tr>
+			<th><span class="inline-item">Name</span></th>
+			<th><span class="inline-item">Edition</span></th>
+			<th><span class="inline-item">Pub No</span></th>
+			<th><span class="inline-item">Action</span></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<%  
+            int counter =1;
+        	for(NauticalPublication nauticalPublication:nauticalPublications){
+        		%>
+		
+		<tr id="row<%=counter%>">
+			<td><%=Validator.isNotNull(nauticalPublication)&&Validator.isNotNull(nauticalPublication.getName())?nauticalPublication.getName():""%></td>
+			<td><%=Validator.isNotNull(nauticalPublication)&&Validator.isNotNull(nauticalPublication.getEdition())?nauticalPublication.getEdition():""%></td>
+			<td><%=Validator.isNotNull(nauticalPublication)&&Validator.isNotNull(nauticalPublication.getPubNum())?nauticalPublication.getPubNum():""%></td>
+			<td>
+				<div class="d-flex">
+					<span><svg width="16" height="16" viewBox="0 0 16 16"
+							fill="none" xmlns="http://www.w3.org/2000/svg">
+							<g clip-path="url(#clip0_5435_1776)">
+								<path
+								d="M2 11.64V13.6666C2 13.8533 2.14667 14 2.33333 14H4.36C4.44667 14 4.53333 13.9666 4.59333 13.9L11.8733 6.62662L9.37333 4.12662L2.1 11.4C2.03333 11.4666 2 11.5466 2 11.64ZM13.8067 4.69329C14.0667 4.43329 14.0667 4.01329 13.8067 3.75329L12.2467 2.19329C11.9867 1.93329 11.5667 1.93329 11.3067 2.19329L10.0867 3.41329L12.5867 5.91329L13.8067 4.69329Z"
+								fill="#002E72" />
+							</g>
+							<defs>
+								<clipPath id="clip0_5435_1776">
+									<rect width="16" height="16" fill="white" />
+								</clipPath>
+							</defs>
+						</svg> </span> <span>
+						<div onClick="deleteRowInNauticalPublication('<%=counter%>','<%=nauticalPublication.getNauticalPublicationId()%>')">
+						<svg width="16" height="16" viewBox="0 0 16 16"
+							fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path
+								d="M12.1 6.09652L11.9 12.15C11.883 12.6685 11.6646 13.1599 11.2912 13.5199C10.9178 13.88 10.4187 14.0804 9.90001 14.0785H6.10001C5.58162 14.0804 5.08289 13.8803 4.70954 13.5206C4.33618 13.161 4.11756 12.6701 4.10001 12.152L3.90001 6.09652C3.89564 5.96391 3.94412 5.83499 4.03479 5.73813C4.12547 5.64127 4.25091 5.58439 4.38351 5.58002C4.51612 5.57564 4.64504 5.62412 4.7419 5.71479C4.83876 5.80547 4.89564 5.93091 4.90001 6.06352L5.10001 12.1185C5.10997 12.377 5.21971 12.6216 5.40618 12.8009C5.59265 12.9802 5.84133 13.0802 6.10001 13.08H9.90001C10.159 13.0802 10.408 12.9799 10.5945 12.8001C10.781 12.6204 10.8906 12.3754 10.9 12.1165L11.1 6.06352C11.1044 5.93091 11.1613 5.80547 11.2581 5.71479C11.355 5.62412 11.4839 5.57564 11.6165 5.58002C11.7491 5.58439 11.8746 5.64127 11.9652 5.73813C12.0559 5.83499 12.1044 5.96391 12.1 6.09652ZM12.7615 4.08202C12.7615 4.21462 12.7088 4.3418 12.6151 4.43557C12.5213 4.52934 12.3941 4.58202 12.2615 4.58202H3.73901C3.60641 4.58202 3.47923 4.52934 3.38546 4.43557C3.29169 4.3418 3.23901 4.21462 3.23901 4.08202C3.23901 3.94941 3.29169 3.82223 3.38546 3.72846C3.47923 3.63469 3.60641 3.58202 3.73901 3.58202H5.28901C5.44744 3.58244 5.60035 3.52391 5.718 3.41781C5.83565 3.31172 5.90962 3.16564 5.92551 3.00802C5.96241 2.63826 6.13564 2.29548 6.41146 2.04647C6.68728 1.79746 7.04592 1.66005 7.41751 1.66102H8.58251C8.95411 1.66005 9.31275 1.79746 9.58857 2.04647C9.86438 2.29548 10.0376 2.63826 10.0745 3.00802C10.0904 3.16564 10.1644 3.31172 10.282 3.41781C10.3997 3.52391 10.5526 3.58244 10.711 3.58202H12.261C12.3936 3.58202 12.5208 3.63469 12.6146 3.72846C12.7083 3.82223 12.761 3.94941 12.761 4.08202H12.7615ZM6.79351 3.58202H9.20751C9.14181 3.43189 9.09884 3.27281 9.08001 3.11002C9.06763 2.98677 9.00993 2.87251 8.91811 2.78937C8.82629 2.70623 8.70688 2.66014 8.58301 2.66002H7.41801C7.29415 2.66014 7.17474 2.70623 7.08291 2.78937C6.99109 2.87251 6.9334 2.98677 6.92101 3.11002C6.90203 3.27283 6.85939 3.43191 6.79351 3.58202ZM7.29701 11.1575V6.90002C7.29701 6.76741 7.24434 6.64023 7.15057 6.54646C7.0568 6.45269 6.92962 6.40002 6.79701 6.40002C6.66441 6.40002 6.53723 6.45269 6.44346 6.54646C6.34969 6.64023 6.29701 6.76741 6.29701 6.90002V11.1595C6.29701 11.2921 6.34969 11.4193 6.44346 11.5131C6.53723 11.6068 6.66441 11.6595 6.79701 11.6595C6.92962 11.6595 7.0568 11.6068 7.15057 11.5131C7.24434 11.4193 7.29701 11.2921 7.29701 11.1595V11.1575ZM9.70401 11.1575V6.90002C9.70401 6.76741 9.65133 6.64023 9.55757 6.54646C9.4638 6.45269 9.33662 6.40002 9.20401 6.40002C9.07141 6.40002 8.94423 6.45269 8.85046 6.54646C8.75669 6.64023 8.70401 6.76741 8.70401 6.90002V11.1595C8.70401 11.2921 8.75669 11.4193 8.85046 11.5131C8.94423 11.6068 9.07141 11.6595 9.20401 11.6595C9.33662 11.6595 9.4638 11.6068 9.55757 11.5131C9.65133 11.4193 9.70401 11.2921 9.70401 11.1595V11.1575Z"
+								fill="#002E72" />
+						</svg>
+						</div> </span>
+				</div>
+
+			</td>
+		</tr>
+		<%
+			counter++;
+		}
+	%>
+	</tbody>
+</table>
+
+     <script type="text/javascript">
+     
+         $(document).ready(function() {
+             $('#nauticalPublication').DataTable();
+         });
+
+         /*for delete row code by ritika thapliyal*/
+ 		function deleteRowInNauticalPublication(counter, nauticalPublicationId) {
+ 			$.ajax({
+ 				type : "POST",
+ 				url : "${deleteRowInNauticalPublicationUrl}",
+ 				data : {
+ 					"<portlet:namespace/>nauticalPublicationId" : nauticalPublicationId,
+ 				},
+ 				success : function(data) {
+ 					window.location.reload();
+ 				},
+ 				error : function(data) {
+ 				},
+ 			});
+ 		}
+
+        $("#add-new").click(function () {
+             $
+                        .ajax({
+                            type : "POST",
+                            url : "${addNauticalPublicationUrl}",
+                            data : {
+
+                            },
+                            success : function(data) {
+                                $('#content-box').html(data)
+                            },
+                            error : function(data) {
+                            },
+                        });
+        });
+     </script>
 </div>
-<%@ include file="/table.jsp" %>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ENCs Data Form</title>
-    <style>
-        .publication-data-top-heading{
-            position: relative;
-            min-width: 255px;
-            box-shadow: 0 1px 1px rgba(0,0,0,.04);
-            background: #fff;
-            text-align: left;
-        }
-        .form-table {
-            border-collapse: collapse;
-            margin-top: .5em;
-            width: 100%;
-            clear: both
-        }
-
-        .form-table,.form-table td,.form-table td p,.form-table th {
-            font-size: 14px
-        }
-
-        .form-table td {
-            margin-bottom: 9px;
-            padding: 15px 10px;
-            line-height: 1.3;
-            vertical-align: middle
-        }
-
-        .form-table th,.form-wrap label {
-            color: #23282d;
-            font-weight: 400;
-            text-shadow: none;
-            vertical-align: baseline
-        }
-
-        .form-table th {
-            vertical-align: top;
-            text-align: left;
-            padding: 20px 10px 20px 0;
-            width: 200px;
-            line-height: 1.3;
-            font-weight: 600
-        }
-
-        .form-table .td-full,.form-table th.th-full {
-            width: auto;
-            padding: 20px 10px 20px 0;
-            font-weight: 400
-        }
-
-        .form-table td p {
-            margin-top: 4px;
-            margin-bottom: 0
-        }
-
-        .form-table .date-time-doc {
-            margin-top: 1em
-        }
-
-        .form-table p.timezone-info {
-            margin: 1em 0
-        }
-
-        .form-table td fieldset label {
-            margin: .25em 0 .5em!important;
-            display: inline-block
-        }
-
-        .form-table td fieldset label,.form-table td fieldset li,.form-table td fieldset p {
-            line-height: 1.4
-        }
-
-        .form-table input.tog,.form-table input[type=radio] {
-            margin-top: -4px;
-            margin-right: 4px;
-            float: none
-        }
-
-        .form-table .pre {
-            padding: 8px;
-            margin: 0
-        }
-
-        table.form-table td .updated {
-            font-size: 13px
-        }
-
-        table.form-table td .updated p {
-            font-size: 13px;
-            margin: .3em 0
-        }
-
-        #profile-page .form-table textarea {
-            width: 500px;
-            margin-bottom: 6px
-        }
-
-        #profile-page .form-table #rich_editing {
-            margin-right: 5px
-        }
-
-        .publication-data {
-            margin: 0 auto;
-            padding: 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        .publication-data .form-field {
-            margin-bottom: 15px;
-        }
-
-        .publication-data label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-
-        .publication-data input[type="text"],
-        .publication-data input[type="number"],
-        .publication-data input[type="date"] {
-            width: calc(100% - 10px); /* Adjusting for padding */
-            padding: 8px;
-            font-size: 16px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        .publication-data input[type="text"]:focus,
-        .publication-data input[type="number"]:focus,
-        .publication-data input[type="date"]:focus {
-            border-color: #007cba;
-            box-shadow: 0 0 0 1px #007cba;
-            outline: 2px solid transparent;
-        }
-    </style>
-</head>
-<body>
-
-<div class="publication-data hide">
-    <h2 class="publication-data-top-heading">Publications Data</h2>
-    <form id="publicData">
-        <div id="hb_enc_form_meta_box" class="postbox">
-            <div class="inside">
-
-                <table cellspacing="2" cellpadding="5" style="width: 100%;" class="form-table">
-                    <tbody>
-                    <tr class="form-field">
-                        <th valign="top" scope="row">
-                            <label for="name">Name</label>
-                        </th>
-                        <td>
-                            <input id="name" name="name" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Name" fdprocessedid="2piwo">
-                        </td>
-                    </tr>
-                    <tr class="form-field">
-                        <th valign="top" scope="row">
-                            <label for="desc">Description</label>
-                        </th>
-                        <td>
-                            <input id="desc" name="desc" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Description" fdprocessedid="twg85g">
-                        </td>
-                    </tr>
-                    <tr class="form-field">
-                        <th valign="top" scope="row">
-                            <label for="desc">Details</label>
-                        </th>
-                        <td>
-                            <input id="Details" name="Details" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Details" fdprocessedid="twg85g">
-                        </td>
-                    </tr>
-                    <tr class="form-field">
-                        <th valign="top" scope="row">
-                            <label for="pubno">Pub No</label>
-                        </th>
-                        <td>
-                            <input id="pubno" name="pubno" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Pub No" fdprocessedid="vln5ay">
-                        </td>
-                    </tr>
-                    <tr class="form-field">
-                        <th valign="top" scope="row">
-                            <label for="edition">Edition</label>
-                        </th>
-                        <td>
-                            <input id="edition" name="edition" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Edition" fdprocessedid="bkcis9">
-                        </td>
-                    </tr>
-                    <tr class="form-field">
-                        <th valign="top" scope="row">
-                            <label for="status">Status</label>
-                        </th>
-                        <td>
-                            <input id="status" name="status" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Status" fdprocessedid="9lkgqe">
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <input type="submit" value="Save" id="submit" class="button-primary" onClick="nauticalPublicationData();" name="submit" fdprocessedid="9osca">
-    </form>
-</div>
-
-</body>
-</html>
-<script>
-/*for fetch the value from jQuery for backend ritika thapliyal*/
-function nauticalPublicationData(){
-	name= $("#name").val();
-	description= $("#desc").val();
-	details= $("#Details").val();
-	pubNo= $("#pubno").val();
-	edition= $("#edition").val();
-	status= $("#status").val();
-	 $.ajax({
-	   type: "POST",
-	   url: "${nauticalPublicationDataUrl}",
-	   data: {
-		   "<portlet:namespace/>name": name,
-		   "<portlet:namespace/>description": description,
-		   "<portlet:namespace/>details": details,
-		   "<portlet:namespace/>pubNo": pubNo,
-		   "<portlet:namespace/>edition": edition,
-		   "<portlet:namespace/>status": status,
-	   },
-	   success: function (data) {
-		   $(".add-new-button").removeClass("hide");
-		   $(".publication-data").addClass("hide");
-		   $(".table-nowrap").removeClass("hide");
-		   window.location.reload();
-	    },});
-}
-
-/*for show form in the click of add button and code by ritika thapliyal*/
-$("#add-new").click(function () {
-	$(".table-nowrap").addClass("hide");
-	$(".publication-data").removeClass("hide");
-	$(".add-new-button").addClass("hide");
-});
-</script>
