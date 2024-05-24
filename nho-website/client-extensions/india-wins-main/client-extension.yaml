@@ -1,0 +1,15 @@
+assemble:
+    - from: build/static
+      into: static
+india-wins-main:
+    cssURLs:
+        - css/main.*.css
+    friendlyURLMapping: india-wins-main
+    htmlElementName: india-wins-main
+    instanceable: false
+    name: NHO India Wins Main React Application
+    portletCategoryName: category.client-extensions
+    type: customElement
+    urls:
+        - js/main.*.js
+    useESM: true
