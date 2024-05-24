@@ -86,6 +86,7 @@
                     "<portlet:namespace/>ocChartId" : ocChartId,
                 },
                 success : function(data) {
+                	window.location.reload();
                 },
                 error : function(data) {
                 },

@@ -22,7 +22,7 @@
      <portlet:resourceURL var="addIndiawinsNoticeUrl" id="/add/indiawins/notice"></portlet:resourceURL>
      <%List<IndiaWinsTAndPNotices> tAndPNotices= IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticeses(-1, -1);%>
 
-<table
+<table id="indiawins_p_and_t_notice"
 	class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
 	<thead>
 		<tr>
@@ -84,7 +84,7 @@
      <script type="text/javascript">
      
          $(document).ready(function() {
-             $('#ocEnc').DataTable();
+             $('#indiawins_p_and_t_notice').DataTable();
          });
 
          /*for delete row code by ritika thapliyal*/

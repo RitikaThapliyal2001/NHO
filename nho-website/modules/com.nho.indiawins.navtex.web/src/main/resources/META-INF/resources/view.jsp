@@ -20,7 +20,7 @@
      <%List<IndiaWinsNavtex> indiaWinsNavtexs= IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexes(-1, -1);
 %>
 
-<table class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
+<table id="indiawins-navtex" class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
 	<thead>
 		<tr>
 			<th><span class="inline-item">Date</span></th>
@@ -79,7 +79,7 @@
      <script type="text/javascript">
      
          $(document).ready(function() {
-             $('#ocEnc').DataTable();
+             $('#indiawins-navtex').DataTable();
          });
 
          /*for delete row code by ritika thapliyal*/
