@@ -53,7 +53,6 @@ public class IntmChartDataResourceCommand implements MVCResourceCommand {
 			e.printStackTrace();
 		}
 		chartIntData.setStatusInChartInt(status);
-//		chartIntData.setStatus(IntmChartDataWorkflowConstants.SUBMITTED_Label);
 		IntmChartIntLocalServiceUtil.updateIntmChartInt(chartIntData);
 		_log.info("Chart intm Data Resource Command ended with the updated values");
 		return false;

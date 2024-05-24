@@ -1,0 +1,106 @@
+<%@ include file="/init.jsp" %>
+<portlet:resourceURL var="chartIntDataUrl" id="/chart/int/data"></portlet:resourceURL>
+
+<style>
+.chart-int-top-heading {
+	position: relative;
+	min-width: 255px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+	background: #fff;
+	text-align: left;
+}
+
+.chart-int {
+	margin: 0 auto;
+	padding: 20px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+}
+</style>
+
+<div class="chart-int">
+	<h2 class="chart-int-top-heading">CHART INT Data</h2>
+		<div id="hb_enc_form_meta_box" class="postbox">
+			<div class="inside">
+
+				<div class="row">
+					<div class="col-6">
+
+						<label for="chartr_no">Chart No</label> <input id="chart_no"
+							name="chart_no" type="text" style="width: 95%" value="" size="50"
+							class="code" placeholder="Chart No" fdprocessedid="4neohg"><input
+							name="act" id="act" type="hidden">
+
+					</div>
+					<div class="col-6">
+
+
+						<label for="int_no">INT No</label> <input id="int_no"
+							name="int_no" type="text" style="width: 95%" value="" size="50"
+							class="code" placeholder="INT No" fdprocessedid="e0eqxi">
+
+					</div>
+					<div class="col-6">
+
+						<label for="edition">Edition Title</label> <input id="edition"
+							name="edition" type="text" style="width: 95%" value="" size="50"
+							class="code" placeholder="Edition Title" fdprocessedid="u64nyo">
+
+					</div>
+					<div class="col-6">
+
+
+						<label for="edate">Published On</label> <input id="edate"
+							name="edate" type="date" style="width: 95%" value="1970-01-01"
+							size="50" class="code" placeholder="Published On"
+							fdprocessedid="ult11">
+
+					</div>
+					<div class="col-6">
+
+						<label for="status">Status</label> <select id="status"
+							name="status" style="width: 95%" fdprocessedid="sedw2e">
+							<option value="1">Activate</option>
+							<option value="1">Activate</option>
+							<option value="0">Deactivate</option>
+						</select>
+
+					</div>
+					<div class="col-6">
+						<button type="submit" value="Save" id="submit"
+							onClick="chartIntData();" class="btn btn-primary" name="submit"
+							fdprocessedid="9osca">Save</button>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+</div>
+
+<script>
+/*for fetch the value from jQuery for backend ritika thapliyal*/
+function chartIntData(){
+	chartNum= $("#chart_no").val();
+	intNum= $("#int_no").val();
+	editionTitle= $("#edition").val();
+	publishedOn= $("#edate").val();
+	status=$("#status").val();
+	 $.ajax({
+	   type: "POST",
+	   url: "${chartIntDataUrl}",
+	   data: {
+		   "<portlet:namespace/>chartNum": chartNum,
+		   "<portlet:namespace/>intNum": intNum,
+		   "<portlet:namespace/>editionTitle": editionTitle,
+		   "<portlet:namespace/>publishedOn": publishedOn,
+		   "<portlet:namespace/>status": status,
+	   },
+	   success: function (data) {
+       $(".add-new-button").removeClass("hide");
+	   $(".chart-int").addClass("hide");
+	   $(".table-nowrap").removeClass("hide");
+	   window.location.reload();
+	    },});
+}
+</script>
