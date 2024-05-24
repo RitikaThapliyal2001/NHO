@@ -26,7 +26,6 @@
 		</tr>
 	</thead>
 	<tbody>
-		<tr>
 	        <%  
             int counter =1;
         	for(OcEnc encData:encDatas){

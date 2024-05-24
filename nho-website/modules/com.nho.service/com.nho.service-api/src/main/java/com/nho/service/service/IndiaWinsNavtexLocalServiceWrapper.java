@@ -249,6 +249,13 @@ public class IndiaWinsNavtexLocalServiceWrapper
 
 	@Override
 	public java.util.List<com.nho.service.model.IndiaWinsNavtex>
+		getIndiaWinNavtex(String status) {
+
+		return _indiaWinsNavtexLocalService.getIndiaWinNavtex(status);
+	}
+
+	@Override
+	public java.util.List<com.nho.service.model.IndiaWinsNavtex>
 		getIndiaWinNavtexData_byStatus(String status) {
 
 		return _indiaWinsNavtexLocalService.getIndiaWinNavtexData_byStatus(

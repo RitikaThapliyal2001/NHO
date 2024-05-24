@@ -34,7 +34,6 @@
 		</tr>
 	</thead>
 	<tbody>
-		<tr>
 			<%  
             int counter =1;
         	for(IndiaWinsTAndPNotices data:tAndPNotices){

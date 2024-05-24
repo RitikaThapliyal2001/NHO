@@ -28,7 +28,6 @@
 		</tr>
 	</thead>
 	<tbody>
-		<tr>
 			<%  
             int counter =1;
         	for(IntmSingleNotice intmNotice:intmSingleNotices){

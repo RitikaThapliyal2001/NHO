@@ -21,4 +21,7 @@ public class IndiaWinsTAndPNoticesLocalServiceImpl extends IndiaWinsTAndPNotices
 	public List<IndiaWinsTAndPNotices> getTandPNoticeData_byStatus(String status) {
 		return indiaWinsTAndPNoticesPersistence.findBygetTandPNoticeData_byStatus(status);
 	}
+	public List<IndiaWinsTAndPNotices> getTandPNotices(String status) {
+		return indiaWinsTAndPNoticesPersistence.findBystatusOfTAndPNotice(status);
+	}
 }

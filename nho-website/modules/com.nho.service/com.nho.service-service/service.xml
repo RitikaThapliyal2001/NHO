@@ -254,7 +254,9 @@
 		<finder name="getIndiaWinNavtexData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
-		
+		<finder name="statusofNavtex" return-type="Collection">
+			<finder-column name="statusofNavtex"></finder-column>
+		</finder>
 	</entity>
 
 
@@ -335,6 +337,9 @@
 		<finder name="getIndiaWinNavareaData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
+		<finder name="statusOfNavarea" return-type="Collection">
+			<finder-column name="statusOfNavarea"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IndiaWinsTAndPNotices" local-service="true"
 		table="nho_india_wins_t_and_p_notice">
@@ -378,6 +383,9 @@
 		<!--fider For fetch values -->
 		<finder name="getTandPNoticeData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
+		</finder>
+		<finder name="statusOfTAndPNotice" return-type="Collection">
+			<finder-column name="statusOfTAndPNotice"></finder-column>
 		</finder>
 	</entity>
 </service-builder>

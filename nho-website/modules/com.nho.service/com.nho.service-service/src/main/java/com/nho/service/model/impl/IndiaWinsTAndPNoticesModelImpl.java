@@ -131,11 +131,17 @@ public class IndiaWinsTAndPNoticesModelImpl
 	public static final long STATUS_COLUMN_BITMASK = 1L;
 
 	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long STATUSOFTANDPNOTICE_COLUMN_BITMASK = 2L;
+
+	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long INDIAWINSTANDPNOTICESID_COLUMN_BITMASK = 2L;
+	public static final long INDIAWINSTANDPNOTICESID_COLUMN_BITMASK = 4L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -820,6 +826,15 @@ public class IndiaWinsTAndPNoticesModelImpl
 		}
 
 		_statusOfTAndPNotice = statusOfTAndPNotice;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public String getOriginalStatusOfTAndPNotice() {
+		return getColumnOriginalValue("statusOfTAndPNotice");
 	}
 
 	@JSON

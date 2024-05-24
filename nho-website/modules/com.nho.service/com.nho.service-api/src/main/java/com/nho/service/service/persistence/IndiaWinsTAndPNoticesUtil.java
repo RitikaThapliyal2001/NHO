@@ -293,6 +293,182 @@ public class IndiaWinsTAndPNoticesUtil {
 	}
 
 	/**
+	 * Returns all the india wins t and p noticeses where statusOfTAndPNotice = &#63;.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @return the matching india wins t and p noticeses
+	 */
+	public static List<IndiaWinsTAndPNotices> findBystatusOfTAndPNotice(
+		String statusOfTAndPNotice) {
+
+		return getPersistence().findBystatusOfTAndPNotice(statusOfTAndPNotice);
+	}
+
+	/**
+	 * Returns a range of all the india wins t and p noticeses where statusOfTAndPNotice = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @return the range of matching india wins t and p noticeses
+	 */
+	public static List<IndiaWinsTAndPNotices> findBystatusOfTAndPNotice(
+		String statusOfTAndPNotice, int start, int end) {
+
+		return getPersistence().findBystatusOfTAndPNotice(
+			statusOfTAndPNotice, start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins t and p noticeses where statusOfTAndPNotice = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching india wins t and p noticeses
+	 */
+	public static List<IndiaWinsTAndPNotices> findBystatusOfTAndPNotice(
+		String statusOfTAndPNotice, int start, int end,
+		OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		return getPersistence().findBystatusOfTAndPNotice(
+			statusOfTAndPNotice, start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins t and p noticeses where statusOfTAndPNotice = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching india wins t and p noticeses
+	 */
+	public static List<IndiaWinsTAndPNotices> findBystatusOfTAndPNotice(
+		String statusOfTAndPNotice, int start, int end,
+		OrderByComparator<IndiaWinsTAndPNotices> orderByComparator,
+		boolean useFinderCache) {
+
+		return getPersistence().findBystatusOfTAndPNotice(
+			statusOfTAndPNotice, start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Returns the first india wins t and p notices in the ordered set where statusOfTAndPNotice = &#63;.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	public static IndiaWinsTAndPNotices findBystatusOfTAndPNotice_First(
+			String statusOfTAndPNotice,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return getPersistence().findBystatusOfTAndPNotice_First(
+			statusOfTAndPNotice, orderByComparator);
+	}
+
+	/**
+	 * Returns the first india wins t and p notices in the ordered set where statusOfTAndPNotice = &#63;.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	public static IndiaWinsTAndPNotices fetchBystatusOfTAndPNotice_First(
+		String statusOfTAndPNotice,
+		OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		return getPersistence().fetchBystatusOfTAndPNotice_First(
+			statusOfTAndPNotice, orderByComparator);
+	}
+
+	/**
+	 * Returns the last india wins t and p notices in the ordered set where statusOfTAndPNotice = &#63;.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	public static IndiaWinsTAndPNotices findBystatusOfTAndPNotice_Last(
+			String statusOfTAndPNotice,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return getPersistence().findBystatusOfTAndPNotice_Last(
+			statusOfTAndPNotice, orderByComparator);
+	}
+
+	/**
+	 * Returns the last india wins t and p notices in the ordered set where statusOfTAndPNotice = &#63;.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	public static IndiaWinsTAndPNotices fetchBystatusOfTAndPNotice_Last(
+		String statusOfTAndPNotice,
+		OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		return getPersistence().fetchBystatusOfTAndPNotice_Last(
+			statusOfTAndPNotice, orderByComparator);
+	}
+
+	/**
+	 * Returns the india wins t and p noticeses before and after the current india wins t and p notices in the ordered set where statusOfTAndPNotice = &#63;.
+	 *
+	 * @param indiaWinsTAndPNoticesId the primary key of the current india wins t and p notices
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a india wins t and p notices with the primary key could not be found
+	 */
+	public static IndiaWinsTAndPNotices[] findBystatusOfTAndPNotice_PrevAndNext(
+			long indiaWinsTAndPNoticesId, String statusOfTAndPNotice,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return getPersistence().findBystatusOfTAndPNotice_PrevAndNext(
+			indiaWinsTAndPNoticesId, statusOfTAndPNotice, orderByComparator);
+	}
+
+	/**
+	 * Removes all the india wins t and p noticeses where statusOfTAndPNotice = &#63; from the database.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 */
+	public static void removeBystatusOfTAndPNotice(String statusOfTAndPNotice) {
+		getPersistence().removeBystatusOfTAndPNotice(statusOfTAndPNotice);
+	}
+
+	/**
+	 * Returns the number of india wins t and p noticeses where statusOfTAndPNotice = &#63;.
+	 *
+	 * @param statusOfTAndPNotice the status of t and p notice
+	 * @return the number of matching india wins t and p noticeses
+	 */
+	public static int countBystatusOfTAndPNotice(String statusOfTAndPNotice) {
+		return getPersistence().countBystatusOfTAndPNotice(statusOfTAndPNotice);
+	}
+
+	/**
 	 * Caches the india wins t and p notices in the entity cache if it is enabled.
 	 *
 	 * @param indiaWinsTAndPNotices the india wins t and p notices

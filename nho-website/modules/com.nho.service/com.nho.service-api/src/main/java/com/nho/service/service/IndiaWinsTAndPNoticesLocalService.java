@@ -257,6 +257,9 @@ public interface IndiaWinsTAndPNoticesLocalService
 	public List<IndiaWinsTAndPNotices> getTandPNoticeData_byStatus(
 		String status);
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiaWinsTAndPNotices> getTandPNotices(String status);
+
 	/**
 	 * Updates the india wins t and p notices in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

@@ -90,7 +90,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 	}
 
 	private JSONArray getNAVTexData() throws JsonProcessingException, JSONException {
-		List<IndiaWinsNavtex> indiaWinsNavtexes = IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexes(-1,-1);
+		List<IndiaWinsNavtex> indiaWinsNavtexes = IndiaWinsNavtexLocalServiceUtil.getIndiaWinNavtex("Active");
 		JSONArray navTexJsonArray = JSONFactoryUtil.createJSONArray();
 		for(IndiaWinsNavtex  indiaWinsNavtex: indiaWinsNavtexes){
 
@@ -108,14 +108,14 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("place",indiaWinsNavtex.getPlace());
 			jsonObject.put("charts",indiaWinsNavtex.getCharts());
 			jsonObject.put("message",indiaWinsNavtex.getMessage());
-			jsonObject.put("status",indiaWinsNavtex.getStatus());
+			jsonObject.put("status",indiaWinsNavtex.getStatusofNavtex());
 			navTexJsonArray.put(jsonObject);
 		}
 		return navTexJsonArray;
 	}
 
 	private JSONArray getNAVAreaData() throws JsonProcessingException, JSONException {
-		List<IndiaWinsNavarea>  indiaWinsNavareas = IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareas(-1,-1);
+		List<IndiaWinsNavarea>  indiaWinsNavareas = IndiaWinsNavareaLocalServiceUtil.getIndiaWinNavarea("Active");
 		JSONArray navAreaJsonArray = JSONFactoryUtil.createJSONArray();
 		for(IndiaWinsNavarea  indiaWinsNavarea: indiaWinsNavareas){
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
@@ -130,14 +130,14 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("place",indiaWinsNavarea.getPlace());
 			jsonObject.put("charts",indiaWinsNavarea.getCharts());
 			jsonObject.put("message",indiaWinsNavarea.getMessage());
-			jsonObject.put("status",indiaWinsNavarea.getStatus());
+			jsonObject.put("status",indiaWinsNavarea.getStatusOfNavarea());
 			navAreaJsonArray.put(jsonObject);
 		}
 		return navAreaJsonArray;
 	}
 
 	private JSONArray getTPNoticesData() throws JsonProcessingException, JSONException {
-		List<IndiaWinsTAndPNotices> indiaWinsTAndPNotices = IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticeses(-1,-1);
+		List<IndiaWinsTAndPNotices> indiaWinsTAndPNotices = IndiaWinsTAndPNoticesLocalServiceUtil.getTandPNotices("Active");
 		JSONArray tpJsonArray = JSONFactoryUtil.createJSONArray();
 		for(IndiaWinsTAndPNotices  indiaWinsTAndPNotice: indiaWinsTAndPNotices){
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
@@ -151,7 +151,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 			jsonObject.put("notice",indiaWinsTAndPNotice.getNotice());
 			jsonObject.put("charts",indiaWinsTAndPNotice.getCharts());
 			jsonObject.put("message",indiaWinsTAndPNotice.getMessage());
-			jsonObject.put("status",indiaWinsTAndPNotice.getStatus());
+			jsonObject.put("status",indiaWinsTAndPNotice.getStatusOfTAndPNotice());
 			tpJsonArray.put(jsonObject);
 		}
 		return tpJsonArray;

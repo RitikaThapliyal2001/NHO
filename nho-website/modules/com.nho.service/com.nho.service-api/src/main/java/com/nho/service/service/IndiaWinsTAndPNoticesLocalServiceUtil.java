@@ -289,6 +289,10 @@ public class IndiaWinsTAndPNoticesLocalServiceUtil {
 		return getService().getTandPNoticeData_byStatus(status);
 	}
 
+	public static List<IndiaWinsTAndPNotices> getTandPNotices(String status) {
+		return getService().getTandPNotices(status);
+	}
+
 	/**
 	 * Updates the india wins t and p notices in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

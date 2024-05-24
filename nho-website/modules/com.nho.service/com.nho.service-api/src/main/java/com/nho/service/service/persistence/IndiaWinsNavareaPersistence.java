@@ -181,6 +181,150 @@ public interface IndiaWinsNavareaPersistence
 	public int countBygetIndiaWinNavareaData_byStatus(String status);
 
 	/**
+	 * Returns all the india wins navareas where statusOfNavarea = &#63;.
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @return the matching india wins navareas
+	 */
+	public java.util.List<IndiaWinsNavarea> findBystatusOfNavarea(
+		String statusOfNavarea);
+
+	/**
+	 * Returns a range of all the india wins navareas where statusOfNavarea = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @return the range of matching india wins navareas
+	 */
+	public java.util.List<IndiaWinsNavarea> findBystatusOfNavarea(
+		String statusOfNavarea, int start, int end);
+
+	/**
+	 * Returns an ordered range of all the india wins navareas where statusOfNavarea = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching india wins navareas
+	 */
+	public java.util.List<IndiaWinsNavarea> findBystatusOfNavarea(
+		String statusOfNavarea, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+			orderByComparator);
+
+	/**
+	 * Returns an ordered range of all the india wins navareas where statusOfNavarea = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavareaModelImpl</code>.
+	 * </p>
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @param start the lower bound of the range of india wins navareas
+	 * @param end the upper bound of the range of india wins navareas (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching india wins navareas
+	 */
+	public java.util.List<IndiaWinsNavarea> findBystatusOfNavarea(
+		String statusOfNavarea, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+			orderByComparator,
+		boolean useFinderCache);
+
+	/**
+	 * Returns the first india wins navarea in the ordered set where statusOfNavarea = &#63;.
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins navarea
+	 * @throws NoSuchIndiaWinsNavareaException if a matching india wins navarea could not be found
+	 */
+	public IndiaWinsNavarea findBystatusOfNavarea_First(
+			String statusOfNavarea,
+			com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+				orderByComparator)
+		throws NoSuchIndiaWinsNavareaException;
+
+	/**
+	 * Returns the first india wins navarea in the ordered set where statusOfNavarea = &#63;.
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins navarea, or <code>null</code> if a matching india wins navarea could not be found
+	 */
+	public IndiaWinsNavarea fetchBystatusOfNavarea_First(
+		String statusOfNavarea,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+			orderByComparator);
+
+	/**
+	 * Returns the last india wins navarea in the ordered set where statusOfNavarea = &#63;.
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins navarea
+	 * @throws NoSuchIndiaWinsNavareaException if a matching india wins navarea could not be found
+	 */
+	public IndiaWinsNavarea findBystatusOfNavarea_Last(
+			String statusOfNavarea,
+			com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+				orderByComparator)
+		throws NoSuchIndiaWinsNavareaException;
+
+	/**
+	 * Returns the last india wins navarea in the ordered set where statusOfNavarea = &#63;.
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins navarea, or <code>null</code> if a matching india wins navarea could not be found
+	 */
+	public IndiaWinsNavarea fetchBystatusOfNavarea_Last(
+		String statusOfNavarea,
+		com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+			orderByComparator);
+
+	/**
+	 * Returns the india wins navareas before and after the current india wins navarea in the ordered set where statusOfNavarea = &#63;.
+	 *
+	 * @param indiaWinsNavareaId the primary key of the current india wins navarea
+	 * @param statusOfNavarea the status of navarea
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next india wins navarea
+	 * @throws NoSuchIndiaWinsNavareaException if a india wins navarea with the primary key could not be found
+	 */
+	public IndiaWinsNavarea[] findBystatusOfNavarea_PrevAndNext(
+			long indiaWinsNavareaId, String statusOfNavarea,
+			com.liferay.portal.kernel.util.OrderByComparator<IndiaWinsNavarea>
+				orderByComparator)
+		throws NoSuchIndiaWinsNavareaException;
+
+	/**
+	 * Removes all the india wins navareas where statusOfNavarea = &#63; from the database.
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 */
+	public void removeBystatusOfNavarea(String statusOfNavarea);
+
+	/**
+	 * Returns the number of india wins navareas where statusOfNavarea = &#63;.
+	 *
+	 * @param statusOfNavarea the status of navarea
+	 * @return the number of matching india wins navareas
+	 */
+	public int countBystatusOfNavarea(String statusOfNavarea);
+
+	/**
 	 * Caches the india wins navarea in the entity cache if it is enabled.
 	 *
 	 * @param indiaWinsNavarea the india wins navarea

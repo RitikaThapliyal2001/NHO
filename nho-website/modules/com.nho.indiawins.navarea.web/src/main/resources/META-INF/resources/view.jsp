@@ -33,7 +33,6 @@
 		</tr>
 	</thead>
 	<tbody>
-		<tr>
 	        <%  
             int counter =1;
         	for(IndiaWinsNavarea data:indiaWinsNavareas){

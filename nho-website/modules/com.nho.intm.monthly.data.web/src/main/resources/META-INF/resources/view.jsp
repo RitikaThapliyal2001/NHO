@@ -30,7 +30,6 @@
 		</tr>
 	</thead>
 	<tbody>
-		<tr>
 			<%  
             int counter =1;
         	for(IntmMonthlyReport intmMonthlyData:intmMonthlyReports){

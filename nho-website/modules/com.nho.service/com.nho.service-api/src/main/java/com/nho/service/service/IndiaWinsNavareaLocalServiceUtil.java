@@ -223,6 +223,10 @@ public class IndiaWinsNavareaLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static List<IndiaWinsNavarea> getIndiaWinNavarea(String status) {
+		return getService().getIndiaWinNavarea(status);
+	}
+
 	public static List<IndiaWinsNavarea> getIndiaWinNavareaData_byStatus(
 		String status) {
 

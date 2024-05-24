@@ -31,7 +31,6 @@
 		</tr>
 	</thead>
 	<tbody>
-		<tr>
 			<%  
             int counter =1;
         	for(NauticalPublication nauticalPublication:nauticalPublications){
