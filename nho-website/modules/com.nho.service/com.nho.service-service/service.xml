@@ -248,6 +248,8 @@
 		<column name="statusofNavtex" type="String"></column>
 		<column name="status" type="String"></column>
 		<column name="coordinates" type="String"></column>
+		<column name="dtg" type="String"></column>
+		<column name="generalArea" type="String"></column>
 		
 		
 			<!--fider For fetch values -->

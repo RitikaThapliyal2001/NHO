@@ -68,6 +68,8 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="statusofNavtex" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="status" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="coordinates" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="dtg" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="generalArea" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.nho.service.model.impl.IndiaWinsNavtexAddImpl" table="nho_india_wins_navtex_Add">
 		<id access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="indiaWinsNavtexAddId" type="long">

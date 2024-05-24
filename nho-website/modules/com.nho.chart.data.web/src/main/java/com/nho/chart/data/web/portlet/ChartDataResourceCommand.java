@@ -45,11 +45,14 @@ public class ChartDataResourceCommand implements MVCResourceCommand {
 		String longFrom = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longFrom"));
 		String latTo = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latTo"));
 		String longTo = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longTo"));
+		long ocChartId = ParamUtil.getLong(resourceRequest, "ocChartId");
 		OcChart ocChart = null;
 		try {
+		ocChart=OcChartLocalServiceUtil.getOcChart(ocChartId);
+		}catch (Exception e) {
+		}
+		if(ocChart==null) {
 			ocChart = OcChartLocalServiceUtil.createOcChart(CounterLocalServiceUtil.increment());
-		} catch (Exception e) {
-			e.printStackTrace();
 		}
 		ocChart.setChartNo(chartNum);
 		ocChart.setIntValue(chartInt);
@@ -71,7 +74,6 @@ public class ChartDataResourceCommand implements MVCResourceCommand {
 		ocChart.setLongFrom(longFrom);
 		ocChart.setLatTo(latTo);
 		ocChart.setLongTo(longTo);
-//		ocChart.setStatus(ChartDataWorkflowConstants.SUBMITTED_Label);
 		OcChartLocalServiceUtil.updateOcChart(ocChart);
 		_log.info("Chart Data Resource Command ended with the updated values");
 		return false;

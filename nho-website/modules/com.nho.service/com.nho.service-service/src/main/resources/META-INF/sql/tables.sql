@@ -50,7 +50,9 @@ create table nho_India_wins_navtex (
 	message TEXT null,
 	statusofNavtex VARCHAR(75) null,
 	status VARCHAR(75) null,
-	coordinates TEXT null
+	coordinates TEXT null,
+	dtg VARCHAR(75) null,
+	generalArea VARCHAR(75) null
 );
 
 create table nho_Intm_chart_iInt (
