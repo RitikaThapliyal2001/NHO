@@ -50,7 +50,7 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 		String place = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "place"));
 		String charts = ParamUtil.getString(resourceRequest, "charts");
 		String saveAsNavtex = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "saveAsNavtex"));
-		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
+		String message = ParamUtil.getString(resourceRequest, "message");
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
 		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));

@@ -49,7 +49,7 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		String longitudeMinute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longitudeMinute"));
 		String place = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "place"));
 		String charts = ParamUtil.getString(resourceRequest, "charts");
-		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
+		String message = ParamUtil.getString(resourceRequest, "message");
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
 		long indiaWinsNavtexId=ParamUtil.getLong(resourceRequest, "indiaWinsNavtexId");

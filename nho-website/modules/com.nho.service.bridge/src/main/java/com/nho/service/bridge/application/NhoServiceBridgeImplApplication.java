@@ -89,6 +89,33 @@ public class NhoServiceBridgeImplApplication extends Application {
 		return combinedJsonArray.toString();
 	}
 
+	@GET
+	@Path("/map/catalog")
+	@Produces("application/json")
+	public String generateMapForCharts() {
+		JSONArray combinedJsonArray = JSONFactoryUtil.createJSONArray();
+		JSONObject errorJsonObject = JSONFactoryUtil.createJSONObject();
+		try {
+			String authToken = getAuthenticationToken();
+			authToken = "Bearer " + authToken;
+			JSONObject navOCChartJson = JSONFactoryUtil.createJSONObject();
+			JSONObject navENCCartJson = JSONFactoryUtil.createJSONObject();
+			navOCChartJson.put("OCCharts",getOCChartData());
+			navENCCartJson.put("ENCCharts",getENCChartData());
+			combinedJsonArray.put(navOCChartJson);
+			combinedJsonArray.put(navENCCartJson);
+
+		}
+		catch(JSONException e){
+			errorJsonObject.put("statusCode",404);
+			errorJsonObject.put("message",e.getMessage());
+			combinedJsonArray.put(errorJsonObject);
+			e.printStackTrace();
+		} catch (JsonProcessingException e) {
+			throw new RuntimeException(e);
+		}
+		return combinedJsonArray.toString();
+	}
 	private JSONArray getNAVTexData() throws JsonProcessingException, JSONException {
 		List<IndiaWinsNavtex> indiaWinsNavtexes = IndiaWinsNavtexLocalServiceUtil.getIndiaWinNavtex("Active");
 		JSONArray navTexJsonArray = JSONFactoryUtil.createJSONArray();

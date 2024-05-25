@@ -49,7 +49,7 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		String charts = ParamUtil.getString(resourceRequest, "charts");
 		String notice = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "notice"));
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
-		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
+		String message = ParamUtil.getString(resourceRequest, "message");
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
 		long indiaWinsTAndPNoticesId=ParamUtil.getLong(resourceRequest, "indiaWinsTAndPNoticesId");
 		
