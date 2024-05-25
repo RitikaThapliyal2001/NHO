@@ -11,9 +11,10 @@ import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.nho.indiawins.navarea.web.constants.IndiaWinsNavAreaPortletKeys;
-import com.nho.indiawins.navarea.web.constants.IndiawinsNavareaWorkflowConstants;
 import com.nho.service.model.IndiaWinsNavarea;
+import com.nho.service.model.IndiaWinsNavtex;
 import com.nho.service.service.IndiaWinsNavareaLocalServiceUtil;
+import com.nho.service.service.IndiaWinsNavtexLocalServiceUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -101,6 +102,40 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}
+//		when user click on saveAsNavtex in Ui then the navarea form shouuld be save in qws
+		if(saveAsNavtex.equals("on")) {
+			_log.info("when saveAsNavtex is selected");
+			IndiaWinsNavtex navtexData=null;
+			try {
+				navtexData = IndiaWinsNavtexLocalServiceUtil.createIndiaWinsNavtex(CounterLocalServiceUtil.increment());
+				navtexData.setFeature(feature);
+				navtexData.setRadius(radius);
+				navtexData.setTypeOfNavTex(typeOfNavArea);
+				try {
+				if(Validator.isNotNull(dateOfCreation)) {
+				navtexData.setDateOfCreation(new SimpleDateFormat("yyyy-MM-dd").parse(dateOfCreation));
+				}
+				} catch (ParseException e) {
+					e.printStackTrace();
+				}
+				navtexData.setDtg(dtg);
+				navtexData.setIdentifier(identifier);
+				navtexData.setGeneralArea(generalArea);
+				navtexData.setLatitude(latitude);
+				navtexData.setLatitudeMinute(latitudeMinute);
+				navtexData.setLongitude(longitude);
+				navtexData.setLongitudeMinute(longitudeMinute);
+				navtexData.setPlace(place);
+				navtexData.setCharts(charts);
+				navtexData.setMessage(message);
+				navtexData.setStatusofNavtex("Inactive");
+				navtexData.setCoordinates(jsoArray.toString());
+				IndiaWinsNavtexLocalServiceUtil.updateIndiaWinsNavtex(navtexData);
+			} catch (Exception e) {
+			}	
+		}
+		
+		
 		navAreaData.setDtg(dtg);
 		navAreaData.setIdentifier(identifier);
 		navAreaData.setGeneralArea(generalArea);

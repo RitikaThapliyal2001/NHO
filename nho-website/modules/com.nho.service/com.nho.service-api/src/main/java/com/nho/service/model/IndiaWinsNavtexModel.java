@@ -430,6 +430,36 @@ public interface IndiaWinsNavtexModel
 	 */
 	public void setCoordinates(String coordinates);
 
+	/**
+	 * Returns the dtg of this india wins navtex.
+	 *
+	 * @return the dtg of this india wins navtex
+	 */
+	@AutoEscape
+	public String getDtg();
+
+	/**
+	 * Sets the dtg of this india wins navtex.
+	 *
+	 * @param dtg the dtg of this india wins navtex
+	 */
+	public void setDtg(String dtg);
+
+	/**
+	 * Returns the general area of this india wins navtex.
+	 *
+	 * @return the general area of this india wins navtex
+	 */
+	@AutoEscape
+	public String getGeneralArea();
+
+	/**
+	 * Sets the general area of this india wins navtex.
+	 *
+	 * @param generalArea the general area of this india wins navtex
+	 */
+	public void setGeneralArea(String generalArea);
+
 	@Override
 	public IndiaWinsNavtex cloneWithOriginalValues();
 

@@ -57,6 +57,8 @@ public class IndiaWinsNavtexWrapper
 		attributes.put("statusofNavtex", getStatusofNavtex());
 		attributes.put("status", getStatus());
 		attributes.put("coordinates", getCoordinates());
+		attributes.put("dtg", getDtg());
+		attributes.put("generalArea", getGeneralArea());
 
 		return attributes;
 	}
@@ -206,6 +208,18 @@ public class IndiaWinsNavtexWrapper
 		if (coordinates != null) {
 			setCoordinates(coordinates);
 		}
+
+		String dtg = (String)attributes.get("dtg");
+
+		if (dtg != null) {
+			setDtg(dtg);
+		}
+
+		String generalArea = (String)attributes.get("generalArea");
+
+		if (generalArea != null) {
+			setGeneralArea(generalArea);
+		}
 	}
 
 	@Override
@@ -274,6 +288,16 @@ public class IndiaWinsNavtexWrapper
 	}
 
 	/**
+	 * Returns the dtg of this india wins navtex.
+	 *
+	 * @return the dtg of this india wins navtex
+	 */
+	@Override
+	public String getDtg() {
+		return model.getDtg();
+	}
+
+	/**
 	 * Returns the feature of this india wins navtex.
 	 *
 	 * @return the feature of this india wins navtex
@@ -281,6 +305,16 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public String getFeature() {
 		return model.getFeature();
+	}
+
+	/**
+	 * Returns the general area of this india wins navtex.
+	 *
+	 * @return the general area of this india wins navtex
+	 */
+	@Override
+	public String getGeneralArea() {
+		return model.getGeneralArea();
 	}
 
 	/**
@@ -539,6 +573,16 @@ public class IndiaWinsNavtexWrapper
 	}
 
 	/**
+	 * Sets the dtg of this india wins navtex.
+	 *
+	 * @param dtg the dtg of this india wins navtex
+	 */
+	@Override
+	public void setDtg(String dtg) {
+		model.setDtg(dtg);
+	}
+
+	/**
 	 * Sets the feature of this india wins navtex.
 	 *
 	 * @param feature the feature of this india wins navtex
@@ -546,6 +590,16 @@ public class IndiaWinsNavtexWrapper
 	@Override
 	public void setFeature(String feature) {
 		model.setFeature(feature);
+	}
+
+	/**
+	 * Sets the general area of this india wins navtex.
+	 *
+	 * @param generalArea the general area of this india wins navtex
+	 */
+	@Override
+	public void setGeneralArea(String generalArea) {
+		model.setGeneralArea(generalArea);
 	}
 
 	/**

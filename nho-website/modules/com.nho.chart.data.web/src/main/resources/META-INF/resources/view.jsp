@@ -14,6 +14,7 @@
 
      <portlet:resourceURL var="deleteRowInOcChartUrl" id="/delete/row/in/oc/chart"></portlet:resourceURL>
      <portlet:resourceURL var="addOcChartUrl" id="/add/ocChart"></portlet:resourceURL>
+     <portlet:resourceURL var="editFormDataInOcChartUrl" id="/edit/form/data/in/ocChart"></portlet:resourceURL>
      <%
      List<OcChart> ocChartdatas= OcChartLocalServiceUtil.getOcCharts(-1, -1);
      %>
@@ -37,7 +38,9 @@
                         <td><%=Validator.isNotNull(ocChartData)&&Validator.isNotNull(ocChartData.getGeneralArea())?ocChartData.getGeneralArea():""%></td>
                         <td>
                             <div class="d-flex">
-                                <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                <span>
+                                    <div id="edit-oc-chart" onClick="editFormDataInOcChart('<%=counter%>','<%=ocChartData.getOcChartId()%>')">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <g clip-path="url(#clip0_5435_1776)">
                                             <path
@@ -50,6 +53,7 @@
                                             </clipPath>
                                         </defs>
                                     </svg>
+                                    </div>
                                 </span>
                                 <span>
                                 <div onClick="deleteRowInOcChart('<%=counter%>','<%=ocChartData.getOcChartId()%>')">
@@ -106,5 +110,24 @@
                             },
                         });
         });
+        
+        function editFormDataInOcChart(counter,ocChartId){
+        	debugger;
+            $
+            .ajax({
+                type : "POST",
+                url : "${editFormDataInOcChartUrl}",
+                data : {
+                    "<portlet:namespace/>ocChartId" : ocChartId,
+                },
+                success : function(data) {
+                	debugger;
+                	$('#content-box').html(data)
+                },
+                error : function(data) {
+                },
+            });
+        }
+        
      </script>
 </div>

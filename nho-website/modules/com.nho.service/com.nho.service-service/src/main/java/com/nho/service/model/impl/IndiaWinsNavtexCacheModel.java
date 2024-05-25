@@ -54,7 +54,7 @@ public class IndiaWinsNavtexCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(49);
+		StringBundler sb = new StringBundler(53);
 
 		sb.append("{indiaWinsNavtexId=");
 		sb.append(indiaWinsNavtexId);
@@ -104,6 +104,10 @@ public class IndiaWinsNavtexCacheModel
 		sb.append(status);
 		sb.append(", coordinates=");
 		sb.append(coordinates);
+		sb.append(", dtg=");
+		sb.append(dtg);
+		sb.append(", generalArea=");
+		sb.append(generalArea);
 		sb.append("}");
 
 		return sb.toString();
@@ -258,6 +262,20 @@ public class IndiaWinsNavtexCacheModel
 			indiaWinsNavtexImpl.setCoordinates(coordinates);
 		}
 
+		if (dtg == null) {
+			indiaWinsNavtexImpl.setDtg("");
+		}
+		else {
+			indiaWinsNavtexImpl.setDtg(dtg);
+		}
+
+		if (generalArea == null) {
+			indiaWinsNavtexImpl.setGeneralArea("");
+		}
+		else {
+			indiaWinsNavtexImpl.setGeneralArea(generalArea);
+		}
+
 		indiaWinsNavtexImpl.resetOriginalValues();
 
 		return indiaWinsNavtexImpl;
@@ -292,6 +310,8 @@ public class IndiaWinsNavtexCacheModel
 		statusofNavtex = objectInput.readUTF();
 		status = objectInput.readUTF();
 		coordinates = objectInput.readUTF();
+		dtg = objectInput.readUTF();
+		generalArea = objectInput.readUTF();
 	}
 
 	@Override
@@ -427,6 +447,20 @@ public class IndiaWinsNavtexCacheModel
 		else {
 			objectOutput.writeUTF(coordinates);
 		}
+
+		if (dtg == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(dtg);
+		}
+
+		if (generalArea == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(generalArea);
+		}
 	}
 
 	public long indiaWinsNavtexId;
@@ -453,5 +487,7 @@ public class IndiaWinsNavtexCacheModel
 	public String statusofNavtex;
 	public String status;
 	public String coordinates;
+	public String dtg;
+	public String generalArea;
 
 }

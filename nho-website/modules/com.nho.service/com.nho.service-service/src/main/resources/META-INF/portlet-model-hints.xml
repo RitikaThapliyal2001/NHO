@@ -69,6 +69,8 @@
 		<field name="coordinates" type="String">
 			<hint name="max-length">5000</hint>
 		</field>
+		<field name="dtg" type="String" />
+		<field name="generalArea" type="String" />
 	</model>
 	<model name="com.nho.service.model.IndiaWinsNavtexAdd">
 		<field name="indiaWinsNavtexAddId" type="long" />
