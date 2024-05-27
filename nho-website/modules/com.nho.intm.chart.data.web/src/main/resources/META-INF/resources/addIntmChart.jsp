@@ -35,34 +35,38 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 				<div class="row">
 					<div class="col-6">
 
-						<label for="chartr_no">Chart No</label> <input id="chart_no"
+						<label for="chartr_no">Chart No*</label> <input id="chart_no"
 							name="chart_no" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getChartNum())?data.getChartNum():""%>" size="50"
 							class="code" placeholder="Chart No" fdprocessedid="4neohg"><input
 							name="act" id="act" type="hidden">
+							 <p class="tab-form-sub-heading fieldAlert hide" id="chartNoValidation" style="color: red;">Please Enter ChartNo</p>
 
 					</div>
 					<div class="col-6">
 
 
-						<label for="int_no">INT No</label> <input id="int_no"
+						<label for="int_no">INT No*</label> <input id="int_no"
 							name="int_no" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntNum())?data.getIntNum():""%>" size="50"
 							class="code" placeholder="INT No" fdprocessedid="e0eqxi">
+							<p class="tab-form-sub-heading fieldAlert hide" id="intNumValidation" style="color: red;">Please Enter ChartNo</p>
 
 					</div>
 					<div class="col-6">
 
-						<label for="edition">Edition Title</label> <input id="edition"
+						<label for="edition">Edition Title*</label> <input id="edition"
 							name="edition" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getEditionTitle())?data.getEditionTitle():""%>" size="50"
 							class="code" placeholder="Edition Title" fdprocessedid="u64nyo">
+							<p class="tab-form-sub-heading fieldAlert hide" id="editionTitleValidation" style="color: red;">Please Enter Edition Title</p>
 
 					</div>
 					<div class="col-6">
 
 
-						<label for="edate">Published On</label> <input id="edate"
+						<label for="edate">Published On*</label> <input id="edate"
 							name="edate" type="date" style="width: 95%" value="<%=data!=null&&data.getPublishedOn()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getPublishedOn()):StringPool.BLANK %>"
 							size="50" class="code" placeholder="Published On"
 							fdprocessedid="ult11">
+							<p class="tab-form-sub-heading fieldAlert hide" id="publishedOnValidation" style="color: red;">Please Enter Published On Date</p>
 
 					</div>
 					<div class="col-6">
@@ -94,6 +98,36 @@ function chartIntData(intmChartIntId){
 	editionTitle= $("#edition").val();
 	publishedOn= $("#edate").val();
 	status=$("#status").val();
+	submitForm= true;
+	if(!chartNum){
+		$("#chartNoValidation").removeClass("hide");
+		$("#chart_no").focus();
+		submitForm= false;
+	}else{
+		$("#chartNoValidation").addClass("hide");
+	}
+	if(!intNum){
+		$("#intNumValidation").removeClass("hide");
+		$("#intNum").focus();
+		submitForm= false;
+	}else{
+		$("#intNumValidation").addClass("hide");
+	}
+	if(!editionTitle){
+		$("#editionTitleValidation").removeClass("hide");
+		$("#edition").focus();
+		submitForm= false;
+	}else{
+		$("#editionTitleValidation").addClass("hide");
+	}
+	if(!publishedOn){
+		$("#publishedOnValidation").removeClass("hide");
+		$("#edate").focus();
+		submitForm= false;
+	}else{
+		$("#publishedOnValidation").addClass("hide");
+	}
+	if(submitForm){
 	 $.ajax({
 	   type: "POST",
 	   url: "${chartIntDataUrl}",
@@ -111,5 +145,5 @@ function chartIntData(intmChartIntId){
 	   $(".table-nowrap").removeClass("hide");
 	   window.location.reload();
 	    },});
-}
+}}
 </script>

@@ -158,42 +158,47 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                     <tbody>
                     <tr class="form-field">
                         <th valign="top" scope="row">
-                            <label for="name">Name</label>
+                            <label for="name">Name*</label>
                         </th>
                         <td>
                             <input id="name" name="name" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getName())?data.getName():""%>" size="50" class="code" placeholder="Name" fdprocessedid="2piwo">
+                            <p class="tab-form-sub-heading fieldAlert hide" id="nameValidation" style="color: red;">Please Enter Name</p>
                         </td>
                     </tr>
                     <tr class="form-field">
                         <th valign="top" scope="row">
-                            <label for="desc">Description</label>
+                            <label for="desc">Description*</label>
                         </th>
                         <td>
                             <input id="desc" name="desc" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getDescription())?data.getDescription():""%>" size="50" class="code" placeholder="Description" fdprocessedid="twg85g">
+                         <p class="tab-form-sub-heading fieldAlert hide" id="descriptionValidation" style="color: red;">Please Enter Description</p>
                         </td>
                     </tr>
                     <tr class="form-field">
                         <th valign="top" scope="row">
-                            <label for="desc">Details</label>
+                            <label for="desc">Details*</label>
                         </th>
                         <td>
                             <input id="Details" name="Details" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getDetails())?data.getDetails():""%>" size="50" class="code" placeholder="Details" fdprocessedid="twg85g">
+                            <p class="tab-form-sub-heading fieldAlert hide" id="detailValidation" style="color: red;">Please Enter Detials</p>
                         </td>
                     </tr>
                     <tr class="form-field">
                         <th valign="top" scope="row">
-                            <label for="pubno">Pub No</label>
+                            <label for="pubno">Pub No*</label>
                         </th>
                         <td>
                             <input id="pubno" name="pubno" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getPubNum())?data.getPubNum():""%>" size="50" class="code" placeholder="Pub No" fdprocessedid="vln5ay">
+                        <p class="tab-form-sub-heading fieldAlert hide" id="pubNumValidation" style="color: red;">Please Enter PubNo</p>
                         </td>
                     </tr>
                     <tr class="form-field">
                         <th valign="top" scope="row">
-                            <label for="edition">Edition</label>
+                            <label for="edition">Edition*</label>
                         </th>
                         <td>
                             <input id="edition" name="edition" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getEdition())?data.getEdition():""%>" size="50" class="code" placeholder="Edition" fdprocessedid="bkcis9">
+                         <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Enter Edition</p>
                         </td>
                     </tr>
                     <tr class="form-field">
@@ -220,6 +225,42 @@ function nauticalPublicationData(nauticalPublicationId){
 	pubNo= $("#pubno").val();
 	edition= $("#edition").val();
 	status= $("#status").val();
+	submitForm= true;
+	if(!name){
+		$("#nameValidation").removeClass("hide");
+		$("#name").focus();
+		submitForm= false;
+	}else{
+		$("#nameValidation").addClass("hide");
+	}
+	if(!description){
+		$("#descriptionValidation").removeClass("hide");
+		$("#desc").focus();
+		submitForm= false;
+	}else{
+		$("#descriptionValidation").addClass("hide");
+	}
+	if(!details){
+		$("#detailValidation").removeClass("hide");
+		$("#Details").focus();
+		submitForm= false;
+	}else{
+		$("#detailValidation").addClass("hide");
+	}
+	if(!pubNo){
+		$("#pubNumValidation").removeClass("hide");
+		$("#pubno").focus();
+		submitForm= false;
+	}else{
+		$("#pubNumValidation").addClass("hide");
+	}if(!edition){
+		$("#editionValidation").removeClass("hide");
+		$("#edition").focus();
+		submitForm= false;
+	}else{
+		$("#editionValidation").addClass("hide");
+	}
+	if(submitForm){
 	 $.ajax({
 	   type: "POST",
 	   url: "${nauticalPublicationDataUrl}",
@@ -238,6 +279,5 @@ function nauticalPublicationData(nauticalPublicationId){
 		   $(".table-nowrap").removeClass("hide");
 		   window.location.reload();
 	    },});
-}
-
+}}
 </script>

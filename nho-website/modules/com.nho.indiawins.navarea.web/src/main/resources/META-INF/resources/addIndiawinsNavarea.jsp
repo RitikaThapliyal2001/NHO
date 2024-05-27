@@ -65,12 +65,12 @@ align-items: center;
 
                             <input value="point" type="radio"<%=data!=null &&data.getFeature().equals("point")? "checked":StringPool.BLANK%> class="radio-field" id="point" name="feature"/><label for="point">Point</label>
 
-                            <input  value="circle" type="circle"<%=data!=null &&data.getFeature().equals("circle")? "checked":StringPool.BLANK%> class="radio-field" id="circle" name="feature"/><label for="circle">Circle</label>
+                            <input  value="circle" type="radio"<%=data!=null &&data.getFeature().equals("circle")? "checked":StringPool.BLANK%> class="radio-field" id="circle" name="feature"/><label for="circle">Circle</label>
 
                             <input value="polygon" type="radio"<%=data!=null &&data.getFeature().equals("polygon")? "checked":StringPool.BLANK%> class="radio-field" id="polygon" name="feature"/><label for="polygon">Polygon</label>
 
                             <input value="arc" type="radio"<%=data!=null &&data.getFeature().equals("arc")? "checked":StringPool.BLANK%> class="radio-field" id="arc" name="feature"/><label for="arc">ARC</label>
-
+                             <p class="tab-form-sub-heading fieldAlert hide" id="featureValidation" style="color: red;">Please fill feature</p>
                         </div>
 	               <div class="col-md-6 hide radius">
 					<div class="form-group">
@@ -80,7 +80,7 @@ align-items: center;
 				 </div>
                     </div>
                     <div class="col-sm-6">
-                        <label for="types">Type</label>
+                        <label for="types">Type*</label>
                         <div class="form-group form-float">
                             <select name="types" style="width:100%;" fdprocessedid="tkoymn" id="type-of-nav-area"> 
                                 <option value="" hidden="">Select Type</option>
@@ -97,32 +97,36 @@ align-items: center;
                                 <option value="Buoy"<%=data!=null &&data.getNavAreaType().equals("Buoy")?"selected":""%>>Buoy</option>
                                 <option value="Light"<%=data!=null &&data.getNavAreaType().equals("Light")?"selected":""%>>Light</option>
                             </select>
+                             <p class="tab-form-sub-heading fieldAlert hide" id="typeValidation" style="color: red;">Please Select Type</p>
                         </div>
                     </div>
                 </div>
                 <div class="row clearfix">
                     <div class="col-sm-6">
-                        <label for="date">Date</label>
+                        <label for="date">Date*</label>
                         <div class="form-group form-float">
                             <input id="datedatepicker" name="date" type="date" style="width: 100%" value="<%=data!=null&&data.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getDateOfCreation()):StringPool.BLANK %>" class="code">
+                       <p class="tab-form-sub-heading fieldAlert hide" id="dateValidation" style="color: red;">Please Enter Date</p>
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <label for="dtg">DTG</label>
+                        <label for="dtg">DTG*</label>
                         <div class="form-group form-float">
                             <input id="dtg" name="dtg" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getDtg())?data.getDtg():""%>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                       <p class="tab-form-sub-heading fieldAlert hide" id="dtgValidation" style="color: red;">Please Enter DTG</p>
                         </div>
                     </div>
                 </div>
                 <div class="row clearfix">
                     <div class="col-sm-6">
-                        <label for="identifier">Identifier</label>
+                        <label for="identifier">Identifier*</label>
                         <div class="form-group form-float">
                         <input id="identifier" name="identifier" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIdentifier())?data.getIdentifier():""%>" size="50" class="code" fdprocessedid="ql58m">
+                        <p class="tab-form-sub-heading fieldAlert hide" id="identifierValidation" style="color: red;">Please Enter Identifier</p>
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <label for="general_area">General Area</label>
+                        <label for="general_area">General Area*</label>
                         <div class="form-group form-float">
                             <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" >
                                 <option value="" hidden="">Select general area</option>
@@ -134,6 +138,7 @@ align-items: center;
                                 <option value="Indian Ocean"<%=data!=null &&data.getGeneralArea().equals("Indian Ocean")?"selected":""%>>Indian Ocean</option>
                                 <option value="Lakshadweep Sea"<%=data!=null &&data.getGeneralArea().equals("Lakshadweep Sea")?"selected":""%>>Lakshadweep Sea</option>
                             </select>
+                            <p class="tab-form-sub-heading fieldAlert hide" id="generalAreaValidation" style="color: red;">Please Select General Area</p>
                         </div>
                     </div>
                 </div>
@@ -174,15 +179,16 @@ align-items: center;
 
                     <div class="row clearfix">
                     <div class="col-sm-6">
-                        <label for="place">Place</label>
+                        <label for="place">Place*</label>
                         <div class="form-group form-float">
                         <input type="text" name="place" id="place" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getPlace())?data.getPlace():""%>" size="50" class="code" fdprocessedid="cfs1nb">
+                        <p class="tab-form-sub-heading fieldAlert hide" id="placeValidation" style="color: red;">Please Enter Place</p>
                         </div>
                     </div>
 
 						<div class="col-sm-6">
 							<div class="form-group">
-								<p class="tab-form-main-heading">Charts</p>
+								<p class="tab-form-main-heading">Charts*</p>
 								<div class="select-wrapper position-relative">
 								 <select id="charts-data-in-navarea" name="charts-data-in-navarea" class="form-control selectpicker" multiple>
 								<option value="">Please Select</option>
@@ -197,6 +203,7 @@ align-items: center;
                     }catch(Exception e){
                     }%>
                                 </select>
+                                <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please Select Charts</p>
 								</div>
 							</div>
 						</div>
@@ -217,12 +224,13 @@ align-items: center;
 						</div>
 					</div>
 					<div class="col-sm-12">
-                        <label for="status">Status</label>
+                        <label for="status">Status*</label>
                         <div class="form-group form-float">
                             <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
                                 <option value="Active"<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusOfNavarea())?data.getStatusOfNavarea():""%>>Active</option>
                                 <option value="Inactive"<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusOfNavarea())?data.getStatusOfNavarea():""%>>Inactive</option>
                             </select>
+                            <p class="tab-form-sub-heading fieldAlert hide" id="statusValidation" style="color: red;">Please Select status</p>
                         </div>
                     </div>
                     <input id="numberOfNavAreaForAdd" type="hidden" name="numberOfNavAreaForAdd" value="">
@@ -288,6 +296,69 @@ align-items: center;
      			  }
      	    var valueOfData=addedFieldValues.toString();
      		console.log("addedFieldValues------"+addedFieldValues);
+     		
+     		/*apply fields in form*/
+     		submitForm= true;
+     		if(!typeOfNavArea){
+    			$("#dateValidation").removeClass("hide");
+    			$("#type-of-nav-area").focus();
+    			submitForm= false;
+    		}else{
+    			$("#dateValidation").addClass("hide");
+    		}
+     		
+     		if(!dateOfCreation){
+    			$("#typeValidation").removeClass("hide");
+    			$("#datedatepicker").focus();
+    			submitForm= false;
+    		}else{
+    			$("#typeValidation").addClass("hide");
+    		}
+     		if(!dtg){
+    			$("#dtgValidation").removeClass("hide");
+    			$("#dtg").focus();
+    			submitForm= false;
+    		}else{
+    			$("#dtgValidation").addClass("hide");
+    		}
+     		if(!identifier){
+    			$("#identifierValidation").removeClass("hide");
+    			$("#identifier").focus();
+    			submitForm= false;
+    		}else{
+    			$("#identifierValidation").addClass("hide");
+    		}
+     		if(!generalArea){
+    			$("#generalAreaValidation").removeClass("hide");
+    			$("#general_area").focus();
+    			submitForm= false;
+    		}else{
+    			$("#generalAreaValidation").addClass("hide");
+    		}
+     		if(!place){
+    			$("#placeValidation").removeClass("hide");
+    			$("#place").focus();
+    			submitForm= false;
+    		}else{
+    			$("#placeValidation").addClass("hide");
+    		}
+     		
+     		if(!charts){
+    			$("#chartsValidation").removeClass("hide");
+    			$("#charts-data-in-navarea").focus();
+    			submitForm= false;
+    		}else{
+    			$("#chartsValidation").addClass("hide");
+    		}
+     		
+     		if(!status){
+    			$("#statusValidation").removeClass("hide");
+    			$("#status").focus();
+    			submitForm= false;
+    		}else{
+    			$("#statusValidation").addClass("hide");
+    		}
+     		if(submitForm){
         	   $.ajax({
         	   type: "POST",
         	   url: "${indiaWinsNavAreaDataUrl}",
@@ -318,7 +389,7 @@ align-items: center;
 	   		   $(".table-nowrap").removeClass("hide");
 	   		   window.location.reload()
      	    },});
-     }
+     }}
         
         let counterInNavArea = 1; 
         function addInputFields() {

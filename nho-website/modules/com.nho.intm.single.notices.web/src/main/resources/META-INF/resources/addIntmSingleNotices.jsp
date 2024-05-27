@@ -14,7 +14,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
             <form id="intmSingleNoticesForm" class="intm-single-notices-form">
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="bi_year">Year</label>
+                        <label for="bi_year">Year*</label>
                         <select name="bi_year" id="bi_year" onchange="show_notice(this.value)" required>
                             <option>Choose Year</option>
                             <option value="2024"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>2024</option>
@@ -26,9 +26,10 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                             <option value="2018"<%=data!=null &&data.getYear().equals("2018")?"selected":""%>>2018</option>
                             <option value="2017"<%=data!=null &&data.getYear().equals("2017")?"selected":""%>>2017</option>
                         </select>
+                        <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Enter Notice NO.</p>
                     </div>
                     <div class="col-md-6">
-                        <label for="bimonth_id">Edition</label>
+                        <label for="bimonth_id">Edition*</label>
                         <select name="bimonth_id" id="bimonth_id">
                             <option value="549"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>1/2017</option>
                                 <option value="550"<%=data!=null &&data.getEdition().equals("550")?"selected":""%>>2/2017</option>
@@ -46,10 +47,12 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                                 <option value="563"<%=data!=null &&data.getEdition().equals("563")?"selected":""%>>14/2017</option>
                                 <option value="564"<%=data!=null &&data.getEdition().equals("564")?"selected":""%>>15/2017</option>
                         </select>
+                        <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Enter Notice NO.</p>
                     </div>
                     <div class="col-md-6">
                         <label for="notice_no">Notice No:</label>
                         <input name="notice_no" type="text" id="notice_no" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNoticeNum())?data.getNoticeNum():"" %>">
+                         <p class="tab-form-sub-heading fieldAlert hide" id="noticeNoValidation" style="color: red;">Please Enter Notice NO.</p>
                         <input type="checkbox" name="pnt" id="pnt" value="1">P & T
                     </div>
                     <div class="col-md-6">
@@ -62,6 +65,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                     <div class="col-md-6">
                         <label for="chart_no">Chart No.:</label>
                         <input type="text" id="chart_no" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getChartNum())?data.getChartNum():"" %>">
+                       <p class="tab-form-sub-heading fieldAlert hide" id="chartNoValidation" style="color: red;">Please Enter Chart No.</p>
                     </div>
                     <div class="col-md-6">
                         <label for="notice_file">Upload Notice:</label>
@@ -87,6 +91,36 @@ function intmSignleNoticeData(intmSingleNoticeId){
 	edition= $("#bimonth_id").val();
 	noticeNum= $("#notice_no").val();
 	chartNum= $("#chart_no").val();
+	submitForm= true;
+	if(!year){
+		$("#yearValidation").removeClass("hide");
+		$("#bi_year").focus();
+		submitForm= false;
+	}else{
+		$("#yearValidation").addClass("hide");
+	}
+	if(!edition){
+		$("#editionValidation").removeClass("hide");
+		$("#bimonth_id").focus();
+		submitForm= false;
+	}else{
+		$("#editionValidation").addClass("hide");
+	}
+	if(!noticeNum){
+		$("#noticeNoValidation").removeClass("hide");
+		$("#notice_no").focus();
+		submitForm= false;
+	}else{
+		$("#noticeNoValidation").addClass("hide");
+	}
+	if(!chartNum){
+		$("#chartNoValidation").removeClass("hide");
+		$("#chart_no").focus();
+		submitForm= false;
+	}else{
+		$("#chartNoValidation").addClass("hide");
+	}
+	if(submitForm){
 	$.ajax({
 	   type: "POST",
 	   url: "${intmSignleNoticeDataUrl}",
@@ -98,7 +132,6 @@ function intmSignleNoticeData(intmSingleNoticeId){
 		   "<portlet:namespace/>intmSingleNoticeId": intmSingleNoticeId,
 	   },
 	   success: function (data) {
-		   debugger;
 		   var result = data.APP_DATA;
 	    	var intmSingleNoticeId = result["intmSingleNoticeId"];
 	        $(".add-new-button").removeClass("hide");
@@ -106,8 +139,7 @@ function intmSignleNoticeData(intmSingleNoticeId){
 	   		$(".table-nowrap").removeClass("hide");
 	   		uplaodDocumentInIntmMonth('notice_file','Intm Sigle Notice Supported Documents',intmSingleNoticeId)
 	    },});
-}
-
+}}
 
 /*save file in document and media folder and fetch the value from jQuery of the forms field for backend code by ritika thapliyal*/
 function uplaodDocumentInIntmMonth(fileID,folderName,intmSingleNoticeId){
