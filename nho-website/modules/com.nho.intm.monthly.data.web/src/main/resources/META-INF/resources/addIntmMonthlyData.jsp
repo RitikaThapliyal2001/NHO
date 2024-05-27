@@ -1,6 +1,14 @@
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
+<%@page import="com.nho.service.model.IntmMonthlyReport"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var="intmMothlyDataUrl" id="/intm/monthly/data"></portlet:resourceURL>
 <portlet:resourceURL var="uplaodDocumentInIntmMonthUrl" id="/upload/document/in/intm/month"></portlet:resourceURL>
+
+<%
+IntmMonthlyReport data=null;
+if(Validator.isNotNull(request.getAttribute("data"))){
+	data=(IntmMonthlyReport)request.getAttribute("data");
+} %>
 
   <div class="INTM-Monthly-Data postbox">
                 <h2 class="hndle"><span>INTM Monthly Data</span></h2>
@@ -10,23 +18,23 @@
                                 <label for="bi_year">Year</label>
                                 <select name="bi_year" id="bi_year" required="">
                                     <option>Select Year</option>
-                                    <option value="2024">2024</option>
-                                    <option value="2023">2023</option>
-                                    <option value="2022">2022</option>
-                                    <option value="2021">2021</option>
-                                    <option value="2020">2020</option>
-                                    <option value="2019">2019</option>
+                                    <option value="2024"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>2024</option>
+                                    <option value="2023"<%=data!=null &&data.getYear().equals("2023")?"selected":""%>>2023</option>
+                                    <option value="2022"<%=data!=null &&data.getYear().equals("2022")?"selected":""%>>2022</option>
+                                    <option value="2021"<%=data!=null &&data.getYear().equals("2021")?"selected":""%>>2021</option>
+                                    <option value="2020"<%=data!=null &&data.getYear().equals("2020")?"selected":""%>>2020</option>
+                                    <option value="2019"<%=data!=null &&data.getYear().equals("2019")?"selected":""%>>2019</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
                                 <label for="edition">Edition</label>
                                 <select name="edition" id="edition">
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
+                                    <option value="1"<%=data!=null &&data.getEdition().equals("1")?"selected":""%>>1</option>
+                                    <option value="2"<%=data!=null &&data.getEdition().equals("2")?"selected":""%>>2</option>
+                                    <option value="3"<%=data!=null &&data.getEdition().equals("3")?"selected":""%>>3</option>
+                                    <option value="4"<%=data!=null &&data.getEdition().equals("4")?"selected":""%>>4</option>
+                                    <option value="5"<%=data!=null &&data.getEdition().equals("5")?"selected":""%>>5</option>
+                                    <option value="6"<%=data!=null &&data.getEdition().equals("6")?"selected":""%>>6</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
@@ -35,42 +43,37 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="d-flex align-items-center h-100">
-                                <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData();uplaodDocumentInIntmMonth('file_upload_bimonth','Intm Monthly Supported Documents');" name="submit">Save</button>
+                                <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Save</button>
                             </div>
                             </div>
                         </div>
                 </div>
   </div>
 <script>
-/*for fetch the value from jQuery for backend code by ritika thapliyal*/
-function intmMonthlyData(){
-	secureuri: false,
-	fileID='file_upload_bimonth';
+/* for fetch the value from jQuery for backend code by ritika thapliyal*/
+function intmMonthlyData(intmMonthlyReportId){
 	year= $("#bi_year").val();
 	edition= $("#edition").val();
-	fileElementId: fileID,
-	$.ajaxFileUpload({
+	$.ajax({
 	   type: "POST",
 	   url: "${intmMothlyDataUrl}",
-	   /* dataType: 'text', */
-	   data: {
+	   data : {
 		   "<portlet:namespace/>year": year,
 		   "<portlet:namespace/>edition": edition,
-		   /* "<portlet:namespace/>command": fileUpload, */
-		   "<portlet:namespace/>fileID": fileID,
+		   "<portlet:namespace/>intmMonthlyReportId": intmMonthlyReportId,
 	   },
 	   success: function (data) {
+		   var result = data.APP_DATA;
+	    	var intmMonthlyReportId = result["intmMonthlyReportId"];
 	       $(".add-new-button").removeClass("hide");
 		   $(".INTM-Monthly-Data").addClass("hide");
 		   $(".table-nowrap").removeClass("hide");
-		   window.location.reload();
+		   uplaodDocumentInIntmMonth('file_upload_bimonth','Intm Monthly Supported Documents',intmMonthlyReportId);
 	    },});
 }
 
 /*save file in document and media folder code by ritika thapliyal*/
-function uplaodDocumentInIntmMonth(fileID,folderName){
-	year= $("#bi_year").val();
-	edition= $("#edition").val();
+function uplaodDocumentInIntmMonth(fileID,folderName,intmMonthlyReportId){
     $.ajaxFileUpload({
         secureuri: false,
         method: "POST",
@@ -78,14 +81,14 @@ function uplaodDocumentInIntmMonth(fileID,folderName){
         url: "${uplaodDocumentInIntmMonthUrl}",
         dataType: 'text',
         data: {
-        	"<portlet:namespace/>year": year,
-  		    "<portlet:namespace/>edition": edition,
             "<portlet:namespace/>fileID": fileID,
             "<portlet:namespace/>command": "fileUpload",
             "<portlet:namespace/>folderName": folderName,
+            "<portlet:namespace/>intmMonthlyReportId": intmMonthlyReportId,
        },
        	async: false,
         success: function (data, status) {
+        	window.location.reload();
         },
         error: function (data, status, e) {
         }

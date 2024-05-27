@@ -7,7 +7,6 @@ import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.nho.nautical.publication.constants.NauticalPublicationPortletKeys;
-import com.nho.nautical.publication.constants.NauticalPublicationWorkflowConstants;
 import com.nho.service.model.NauticalPublication;
 import com.nho.service.service.NauticalPublicationLocalServiceUtil;
 
@@ -33,12 +32,16 @@ public class NauticalPublicationResourceCommand implements MVCResourceCommand {
 		String pubNo = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "pubNo"));
 		String edition = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "edition"));
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
+		long nauticalPublicationId = ParamUtil.getLong(resourceRequest, "nauticalPublicationId");
 
 		NauticalPublication nauticalPubData = null;
 		try {
+			nauticalPubData = NauticalPublicationLocalServiceUtil.getNauticalPublication(nauticalPublicationId);
+		} catch (Exception e) {
+		}
+		if (nauticalPubData == null) {
 			nauticalPubData = NauticalPublicationLocalServiceUtil
 					.createNauticalPublication(CounterLocalServiceUtil.increment());
-		} catch (Exception e) {
 		}
 		nauticalPubData.setName(name);
 		nauticalPubData.setDescription(description);

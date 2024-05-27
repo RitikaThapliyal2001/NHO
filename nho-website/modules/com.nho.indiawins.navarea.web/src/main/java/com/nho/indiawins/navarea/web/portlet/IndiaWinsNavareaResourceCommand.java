@@ -54,6 +54,7 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
 		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
+		long indiaWinsNavareaId=ParamUtil.getLong(resourceRequest, "indiaWinsNavareaId");
 		String[] dataOfAddedFields = valueOfData.split(",");
 		double[] doubles = new double[dataOfAddedFields.length];
 		JSONArray jsoArray = new JSONFactoryUtil().createJSONArray();
@@ -90,8 +91,11 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 		System.out.println("Json Array----" + jsoArray);
 		IndiaWinsNavarea navAreaData = null;
 		try {
-			navAreaData = IndiaWinsNavareaLocalServiceUtil.createIndiaWinsNavarea(CounterLocalServiceUtil.increment());
+			navAreaData = IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavarea(indiaWinsNavareaId);
 		} catch (Exception e) {
+		}
+		if(navAreaData==null) {
+			navAreaData = IndiaWinsNavareaLocalServiceUtil.createIndiaWinsNavarea(CounterLocalServiceUtil.increment());
 		}
 		navAreaData.setFeature(feature);
 		navAreaData.setNavAreaType(typeOfNavArea);

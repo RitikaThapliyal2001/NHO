@@ -1,9 +1,17 @@
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
+<%@page import="com.nho.service.model.IndiaWinsNavtex"%>
 <%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
-
+<%
+IndiaWinsNavtex dataOfIndiawinsNavtex=null;
+if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
+	dataOfIndiawinsNavtex=(IndiaWinsNavtex)request.getAttribute("dataOfIndiawinsNavtex");
+} %>
     <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -12,23 +20,23 @@
                     <div class="col-md-6">
                         <label for="feature">Feature</label>
                         <div class="form-group form-float d-flex">
-                            <input type="radio" id="misc" class="radio-field" name="feature" value="misc">
+                            <input value="misc" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("misc")?"checked":StringPool.BLANK%> id="misc" class="radio-field" name="feature">
                             <label for="misc">Misc</label>
 
-                            <input type="radio" class="radio-field" id="point" name="feature" value="point"><label for="point">Point</label>
+                            <input  value="point" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("point")?"checked":StringPool.BLANK%> class="radio-field" id="Point" name="feature"/><label for="point">Point</label>
 
-                            <input type="radio"  class="radio-field" id="circle" name="feature" value="circle"><label for="circle">Circle</label>
+                            <input  value="circle" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("circle")? "checked":StringPool.BLANK%>  class="radio-field" id="circle" name="feature"/><label for="circle">Circle</label>
 
-                            <input type="radio"  class="radio-field" id="polygon" name="feature" value="polygon" checked=""><label for="polygon">Polygon</label>
+                            <input  value="polygon" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("polygon")? "checked":StringPool.BLANK%>  class="radio-field" id="polygon" name="feature"/><label for="polygon">Polygon</label>
 
-                            <input type="radio"  class="radio-field" id="arc" name="feature" value="arc"><label for="arc">ARC</label>
+                            <input value="arc" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("arc")? "checked":StringPool.BLANK%>  class="radio-field" id="arc" name="feature"/><label for="arc">ARC</label>
 
                         </div>
                     </div>
               <div class="col-md-6 hide radius">
 				<div class="form-group">
 					<p class="tab-form-main-heading">radius</p>
-					<input type="text" class="form-control" id="radius" value="" placeholder=""/>	
+					<input type="text" class="form-control" id="radius" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getRadius())?dataOfIndiawinsNavtex.getRadius():""%>" placeholder=""/>	
 				</div>
 			 </div>
                     <div class="col-sm-6">
@@ -36,18 +44,18 @@
                         <div class="form-group form-float">
                             <select name="types" style="width:100%;" fdprocessedid="tkoymn" id="navtex-type">
                                 <option value="" hidden="">Select Type</option>
-                                <option value="Survey Operation">Survey Operation</option>
-                                <option value="Firing">Firing</option>
-                                <option value="Rocket Launch">Rocket Launch</option>
-                                <option value="Piracy">Piracy</option>
-                                <option value="MISC">MISC</option>
-                                <option value="Navaids">Navaids</option>
-                                <option value="Nav Danger">Nav Danger</option>
-                                <option value="Man Overboard">Man Overboard</option>
-                                <option value="Distress">Distress</option>
-                                <option value="Rig">Rig</option>
-                                <option value="Buoy">Buoy</option>
-                                <option value="Light">Light</option>
+                                <option value="Survey Operation"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Survey Operation")?"selected":""%>>Survey Operation</option>
+                                <option value="Firing"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Firing")?"selected":""%>>Firing</option>
+                                <option value="Rocket Launch"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Rocket Launch")?"selected":""%>>Rocket Launch</option>
+                                <option value="Piracy"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Piracy")?"selected":""%>>Piracy</option>
+                                <option value="MISC"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("MISC")?"selected":""%>>MISC</option>
+                                <option value="Navaids"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Navaids")?"selected":""%>>Navaids</option>
+                                <option value="Nav Danger"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Nav Danger")?"selected":""%>>Nav Danger</option>
+                                <option value="Man Overboard"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Man Overboard")?"selected":""%>>Man Overboard</option>
+                                <option value="Distress"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Distress")?"selected":""%>>Distress</option>
+                                <option value="Rig"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Rig")?"selected":""%>>Rig</option>
+                                <option value="Buoy"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Buoy")?"selected":""%>>Buoy</option>
+                                <option value="Light"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Light")?"selected":""%>>Light</option>
                             </select>
                         </div>
                     </div>
@@ -56,13 +64,13 @@
                     <div class="col-sm-6">
                         <label for="date">Date</label>
                         <div class="form-group form-float">
-                            <input id="datedatepicker" name="date" type="date" style="width: 100%" value="" class="code">
+                            <input id="datedatepicker" name="date" type="date" style="width: 100%" value="<%=dataOfIndiawinsNavtex!=null&&dataOfIndiawinsNavtex.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(dataOfIndiawinsNavtex.getDateOfCreation()):StringPool.BLANK %>" class="code">
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <label for="dtg">B-Char</label>
                         <div class="form-group form-float">
-                            <input id="b_char" name="b_char" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                            <input id="b_char" name="b_char" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getBChar())?dataOfIndiawinsNavtex.getBChar():""%>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
                         </div>
                     </div>
                 </div>
@@ -70,7 +78,7 @@
                     <div class="col-sm-6">
                         <label for="identifier">Identifier</label>
                         <div class="form-group form-float">
-                        <input id="identifier" name="identifier" type="text" style="width: 100%" value="" size="50" class="code" fdprocessedid="ql58m">
+                        <input id="identifier" name="identifier" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIdentifier())?dataOfIndiawinsNavtex.getIdentifier():""%>" size="50" class="code" fdprocessedid="ql58m">
                         </div>
                     </div>
                     <div class="col-sm-6">
@@ -78,13 +86,13 @@
                         <div class="form-group form-float">
                             <select name="general_area" id="station" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
                                 <option value="" hidden="">Select Station</option>
-                                <option value="Indian East Coast">Indian East Coast</option>
-                                <option value="Indian West Coast">Indian West Coast</option>
-                                <option value="Bay of Bengal">Bay of Bengal</option>
-                                <option value="Andaman Sea">Andaman Sea</option>
-                                <option value="Arabian Sea">Arabian Sea</option>
-                                <option value="Indian Ocean">Indian Ocean</option>
-                                <option value="Lakshadweep Sea">Lakshadweep Sea</option>
+                                <option value="Indian East Coast"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Indian East Coast")?"selected":""%>>Indian East Coast</option>
+                                <option value="Indian West Coast"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Indian West Coast")?"selected":""%>>Indian West Coast</option>
+                                <option value="Bay of Bengal"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Bay of Bengal")?"selected":""%>>Bay of Bengal</option>
+                                <option value="Andaman Sea"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Andaman Sea")?"selected":""%>>Andaman Sea</option>
+                                <option value="Arabian Sea"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Arabian Sea")?"selected":""%>>Arabian Sea</option>
+                                <option value="Indian Ocean"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Indian Ocean")?"selected":""%>>Indian Ocean</option>
+                                <option value="Lakshadweep Sea"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Lakshadweep Sea")?"selected":""%>>Lakshadweep Sea</option>
                             </select>
                         </div>
                     </div>
@@ -128,7 +136,7 @@
                     <div class="col-sm-6">
                         <label for="place">Place</label>
                         <div class="form-group form-float">
-                        <input type="text" name="place" id="place" style="width: 100%" value="" size="50" class="code" fdprocessedid="cfs1nb">
+                        <input type="text" name="place" id="place" style="width: 100%" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getPlace())?dataOfIndiawinsNavtex.getPlace():""%>" size="50" class="code" fdprocessedid="cfs1nb">
                         </div>
                     </div>
                      <div class="row">
@@ -164,8 +172,8 @@
                         <label for="status">Status</label>
                         <div class="form-group form-float">
                             <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
-                                <option value="Active">Active</option>
-                                <option value="Inactive">Inactive</option>
+                                <option value="Active"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStatus().equals("Active")?"selected":""%>>Active</option>
+                                <option value="Inactive"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStatus().equals("Inactive")?"selected":""%>>Inactive</option>
                             </select>
                         </div>
                     </div>
@@ -174,7 +182,7 @@
             </div>
         </div>
     </div>
-      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData();" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
+      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
    </div>
 
 <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -190,7 +198,7 @@
     }); */
         
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
-	function indiaWinsNavTexData() {
+	function indiaWinsNavTexData(indiaWinsNavtexId) {
     	debugger;
 		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
     	coditionForLoop=counterInIndiaWinsNavTexForAdd*4;
@@ -256,6 +264,7 @@
 						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>status" : status,
 						"<portlet:namespace/>valueOfData": valueOfData,
+						"<portlet:namespace/>indiaWinsNavtexId": indiaWinsNavtexId,
 					},
 					success : function(data) {
 						   $(".add-new-button").removeClass("hide");

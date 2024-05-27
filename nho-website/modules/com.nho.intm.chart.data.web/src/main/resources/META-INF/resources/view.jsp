@@ -16,6 +16,7 @@
 
      <portlet:resourceURL var="deleteRowInIntmChartsUrl" id="/delete/row/in/intm/charts"></portlet:resourceURL>
      <portlet:resourceURL var="addIntmChartsUrl" id="/add/intm/charts"></portlet:resourceURL>
+     <portlet:resourceURL var="editFormDataInIntmChartUrl" id="/edit/form/data/in/intm/chart"></portlet:resourceURL>
      <%
      List<IntmChartInt> intChartDatas= IntmChartIntLocalServiceUtil.getIntmChartInts(-1, -1);
 %>
@@ -41,7 +42,9 @@
 		            <td><%=Validator.isNotNull(intChartData)&&Validator.isNotNull(intChartData.getPublishedOn())?new SimpleDateFormat("yyyy-MM-dd").format(intChartData.getPublishedOn()):""%></td>
 			<td>
 				<div class="d-flex">
-					<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+					<span>
+					<div onClick="editFormDataInIntmChart('<%=counter%>','<%=intChartData.getIntmChartIntId()%>')">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none"
 							xmlns="http://www.w3.org/2000/svg">
 							<g clip-path="url(#clip0_5435_1776)">
 								<path
@@ -54,6 +57,7 @@
 								</clipPath>
 							</defs>
 						</svg>
+					</div>
 					</span>
 					<span>
 					<div onClick="deleteRowInIntmChart('<%=counter%>','<%=intChartData.getIntmChartIntId()%>')">
@@ -116,5 +120,22 @@
                             },
                         });
         });
+        
+        
+        /*for Edit form data code by ritika thapliyal*/
+        function editFormDataInIntmChart(counter, intmChartIntId) {
+ 			$.ajax({
+ 				type : "POST",
+ 				url : "${editFormDataInIntmChartUrl}",
+ 				data : {
+ 					"<portlet:namespace/>intmChartIntId" : intmChartIntId,
+ 				},
+ 				success : function(data) {
+ 					$('#content-box').html(data)
+ 				},
+ 				error : function(data) {
+ 				},
+ 			});
+ 		}
      </script>
 </div>

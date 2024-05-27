@@ -52,7 +52,7 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
-		
+		long indiaWinsNavtexId=ParamUtil.getLong(resourceRequest, "indiaWinsNavtexId");
 		
 		String[] dataOfAddedFields = valueOfData.split(",");
 		double[] doubles = new double[dataOfAddedFields.length];
@@ -91,9 +91,11 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 
 		IndiaWinsNavtex navTexData = null;
 		try {
+			navTexData=	IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtex(indiaWinsNavtexId);
+		}catch (Exception e) {
+		}
+		if(navTexData==null) {
 			navTexData = IndiaWinsNavtexLocalServiceUtil.createIndiaWinsNavtex(CounterLocalServiceUtil.increment());
-		} catch (Exception e) {
-			e.printStackTrace();
 		}
 		navTexData.setFeature(feature);
 		navTexData.setRadius(radius);

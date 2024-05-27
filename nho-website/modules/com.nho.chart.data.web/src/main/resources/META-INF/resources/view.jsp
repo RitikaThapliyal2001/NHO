@@ -79,6 +79,7 @@
              $('#ocCharts').DataTable();
          });
 
+         /*for delete row code by ritika thapliyal*/
         function deleteRowInOcChart(counter,ocChartId){
             $
             .ajax({
@@ -111,8 +112,8 @@
                         });
         });
         
+        /*for Edit form data code by ritika thapliyal*/
         function editFormDataInOcChart(counter,ocChartId){
-        	debugger;
             $
             .ajax({
                 type : "POST",
@@ -121,7 +122,6 @@
                     "<portlet:namespace/>ocChartId" : ocChartId,
                 },
                 success : function(data) {
-                	debugger;
                 	$('#content-box').html(data)
                 },
                 error : function(data) {

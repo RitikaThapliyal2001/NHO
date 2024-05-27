@@ -1,5 +1,14 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
+<%@page import="com.nho.service.model.IntmChartInt"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var="chartIntDataUrl" id="/chart/int/data"></portlet:resourceURL>
+<%
+IntmChartInt data=null;
+if(Validator.isNotNull(request.getAttribute("data"))){
+	data=(IntmChartInt)request.getAttribute("data");
+} %>
 
 <style>
 .chart-int-top-heading {
@@ -27,7 +36,7 @@
 					<div class="col-6">
 
 						<label for="chartr_no">Chart No</label> <input id="chart_no"
-							name="chart_no" type="text" style="width: 95%" value="" size="50"
+							name="chart_no" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getChartNum())?data.getChartNum():""%>" size="50"
 							class="code" placeholder="Chart No" fdprocessedid="4neohg"><input
 							name="act" id="act" type="hidden">
 
@@ -36,14 +45,14 @@
 
 
 						<label for="int_no">INT No</label> <input id="int_no"
-							name="int_no" type="text" style="width: 95%" value="" size="50"
+							name="int_no" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntNum())?data.getIntNum():""%>" size="50"
 							class="code" placeholder="INT No" fdprocessedid="e0eqxi">
 
 					</div>
 					<div class="col-6">
 
 						<label for="edition">Edition Title</label> <input id="edition"
-							name="edition" type="text" style="width: 95%" value="" size="50"
+							name="edition" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getEditionTitle())?data.getEditionTitle():""%>" size="50"
 							class="code" placeholder="Edition Title" fdprocessedid="u64nyo">
 
 					</div>
@@ -51,7 +60,7 @@
 
 
 						<label for="edate">Published On</label> <input id="edate"
-							name="edate" type="date" style="width: 95%" value="1970-01-01"
+							name="edate" type="date" style="width: 95%" value="<%=data!=null&&data.getPublishedOn()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getPublishedOn()):StringPool.BLANK %>"
 							size="50" class="code" placeholder="Published On"
 							fdprocessedid="ult11">
 
@@ -60,15 +69,14 @@
 
 						<label for="status">Status</label> <select id="status"
 							name="status" style="width: 95%" fdprocessedid="sedw2e">
-							<option value="1">Activate</option>
-							<option value="1">Activate</option>
-							<option value="0">Deactivate</option>
+							<option value="1"<%=data!=null &&data.getStatusInChartInt().equals("1")?"selected":""%>>Activate</option>
+							<option value="0"<%=data!=null &&data.getStatusInChartInt().equals("0")?"selected":""%>>Deactivate</option>
 						</select>
 
 					</div>
 					<div class="col-6">
 						<button type="submit" value="Save" id="submit"
-							onClick="chartIntData();" class="btn btn-primary" name="submit"
+							onClick="chartIntData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmChartIntId())?data.getIntmChartIntId():""%>');" class="btn btn-primary" name="submit"
 							fdprocessedid="9osca">Save</button>
 					</div>
 				</div>
@@ -80,7 +88,7 @@
 
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
-function chartIntData(){
+function chartIntData(intmChartIntId){
 	chartNum= $("#chart_no").val();
 	intNum= $("#int_no").val();
 	editionTitle= $("#edition").val();
@@ -95,6 +103,7 @@ function chartIntData(){
 		   "<portlet:namespace/>editionTitle": editionTitle,
 		   "<portlet:namespace/>publishedOn": publishedOn,
 		   "<portlet:namespace/>status": status,
+		   "<portlet:namespace/>intmChartIntId": intmChartIntId,
 	   },
 	   success: function (data) {
        $(".add-new-button").removeClass("hide");
