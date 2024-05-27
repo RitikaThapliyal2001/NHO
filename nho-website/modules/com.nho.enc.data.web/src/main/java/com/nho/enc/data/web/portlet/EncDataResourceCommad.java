@@ -42,9 +42,16 @@ public class EncDataResourceCommad implements MVCResourceCommand {
 		String longFrom = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longFrom"));
 		String latTo = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latTo"));
 		String longTo = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longTo"));
+		long ocEncId=ParamUtil.getLong(resourceRequest, "ocEncId");
 
 		OcEnc encData = null;
+		if(encData==null) {
 		encData = OcEncLocalServiceUtil.createOcEnc(CounterLocalServiceUtil.increment());
+		}
+		try {
+			encData=OcEncLocalServiceUtil.getOcEnc(ocEncId);
+		} catch (Exception e) {
+		}
 		encData.setEncNum(encNum);
 		encData.setChartNum(chartNum);
 		encData.setName(name);

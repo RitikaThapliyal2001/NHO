@@ -48,21 +48,9 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		_log.info("File upload started-----------------------");
-		String year = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "year"));
-		String edition = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "edition"));
+		long intmMonthlyReportId=ParamUtil.getLong(resourceRequest, "intmMonthlyReportId");
+		IntmMonthlyReport intmMonthlyReportData=null;
 		String fileId = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "fileID"));
-
-		IntmMonthlyReport intmdata = null;
-		try {
-			intmdata = IntmMonthlyReportLocalServiceUtil.createIntmMonthlyReport(CounterLocalServiceUtil.increment());
-		} catch (Exception e) {
-		}
-		intmdata.setYear(year);
-		intmdata.setEdition(edition);
-//		intmdata.setStatus(IntmMontlyDataWorkflowConstants.SUBMITTED_Label);
-		_log.info("Intm Monthly Resource Command end");
-		IntmMonthlyReportLocalServiceUtil.updateIntmMonthlyReport(intmdata);
-		
 		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 		String fileID = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "fileID"));
 		String folderName = ParamUtil.getString(resourceRequest, "folderName");
@@ -80,7 +68,7 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 		int counter = 0;
 		if (Validator.isNotNull(fileList) && fileList.length > 0) {
 			dlFolder = IntmMonthlyApplicationUtil.createSubFolder(themeDisplay.getUserId(),
-					themeDisplay.getScopeGroupId(), folderName, "Intm Monthly Supported Documents",intmdata.getIntmMonthlyReportId());
+					themeDisplay.getScopeGroupId(), folderName, "Intm Monthly Supported Documents",intmMonthlyReportId);
            List<Long> fileEntryList= new ArrayList<Long>();
 			for (File fileItem : fileList) {
 				try {
@@ -99,14 +87,18 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 				} catch (Exception e) {
 				} 
 				counter = counter + 1;
-			}try {
-			System.out.println(fileEntryList);
-			intmdata.setFileEntryId(String.valueOf(fileEntryList));
-			}catch (Exception e) {
-				e.printStackTrace();
 			}
-			IntmMonthlyReportLocalServiceUtil.updateIntmMonthlyReport(intmdata);
-			
+			System.out.println(fileEntryList);
+			try {
+				intmMonthlyReportData = IntmMonthlyReportLocalServiceUtil.getIntmMonthlyReport(intmMonthlyReportId);
+				intmMonthlyReportData.setFileEntryId(String.valueOf(fileEntryList));
+			} catch (Exception e) {
+			}
+			if(intmMonthlyReportData==null) {
+				intmMonthlyReportData = IntmMonthlyReportLocalServiceUtil.createIntmMonthlyReport(CounterLocalServiceUtil.increment());	
+				intmMonthlyReportData.setFileEntryId(String.valueOf(fileEntryList));
+				}
+			IntmMonthlyReportLocalServiceUtil.updateIntmMonthlyReport(intmMonthlyReportData);
 		}
 
 		_log.info("File upload end-----------------------");

@@ -36,11 +36,15 @@ public class IntmChartDataResourceCommand implements MVCResourceCommand {
 		String editionTitle = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "editionTitle"));
 		String publishedOn = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "publishedOn"));
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
+		long intmChartIntId=ParamUtil.getLong(resourceRequest, "intmChartIntId");
 
 		IntmChartInt chartIntData = null;
 		try {
-			chartIntData = IntmChartIntLocalServiceUtil.createIntmChartInt(CounterLocalServiceUtil.increment());
+			chartIntData=IntmChartIntLocalServiceUtil.getIntmChartInt(intmChartIntId);
 		} catch (Exception e) {
+		}
+		if(chartIntData==null) {
+			chartIntData = IntmChartIntLocalServiceUtil.createIntmChartInt(CounterLocalServiceUtil.increment());
 		}
 		chartIntData.setChartNum(chartNum);
 		chartIntData.setIntNum(intNum);

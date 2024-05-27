@@ -51,6 +51,7 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
 		String message = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "message"));
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
+		long indiaWinsTAndPNoticesId=ParamUtil.getLong(resourceRequest, "indiaWinsTAndPNoticesId");
 		
 		String[] dataOfAddedFields = valueOfData.split(",");
 		double[] doubles = new double[dataOfAddedFields.length];
@@ -92,8 +93,12 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		IndiaWinsTAndPNotices noticeData = null;
 		try {
 			noticeData = IndiaWinsTAndPNoticesLocalServiceUtil
-					.createIndiaWinsTAndPNotices(CounterLocalServiceUtil.increment());
+					.getIndiaWinsTAndPNotices(indiaWinsTAndPNoticesId);
 		} catch (Exception e) {
+		}
+		if(noticeData==null) {
+			noticeData = IndiaWinsTAndPNoticesLocalServiceUtil
+					.createIndiaWinsTAndPNotices(CounterLocalServiceUtil.increment());
 		}
 		noticeData.setFeature(feature);
 		noticeData.setRadius(radius);
@@ -116,7 +121,6 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		noticeData.setStatusOfTAndPNotice(status);
 		noticeData.setMessage(message);
 		noticeData.setCoordinates(jsoArray.toString());
-//		noticeData.setStatus(IndiaWinsTPNoticesWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsTAndPNoticesLocalServiceUtil.updateIndiaWinsTAndPNotices(noticeData);
 		_log.info("IndiaWinsPAndTNotices Resource Command ended with the updated values");
 		return false;

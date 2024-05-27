@@ -1,8 +1,17 @@
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
+<%@page import="com.nho.service.model.IndiaWinsNavarea"%>
 <%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsNavAreaDataUrl" id="/india/wins/nav/area/data"></portlet:resourceURL>
+<%
+IndiaWinsNavarea data=null;
+if(Validator.isNotNull(request.getAttribute("data"))){
+	data=(IndiaWinsNavarea)request.getAttribute("data");
+} %>
 <style>
 .indiaWinsNavareaDataform .form-group .input-group.latlonginput input{
  width:100%;
@@ -51,16 +60,16 @@ align-items: center;
                     <div class="col-sm-6">
                         <label for="feature">Feature</label>
                         <div class="form-group form-float radioGroup">
-                            <input type="radio" class="radio-field" id="misc" name="feature" value="misc">
+                            <input value="misc" type="radio"<%=data!=null &&data.getFeature().equals("misc")? "checked":StringPool.BLANK%> class="radio-field" id="misc" name="feature"/>
                             <label for="misc">Misc</label>
 
-                            <input type="radio" class="radio-field" id="point" name="feature" value="point"><label for="point">Point</label>
+                            <input value="point" type="radio"<%=data!=null &&data.getFeature().equals("point")? "checked":StringPool.BLANK%> class="radio-field" id="point" name="feature"/><label for="point">Point</label>
 
-                            <input type="radio" class="radio-field" id="circle" name="feature" value="circle"><label for="circle">Circle</label>
+                            <input  value="circle" type="circle"<%=data!=null &&data.getFeature().equals("circle")? "checked":StringPool.BLANK%> class="radio-field" id="circle" name="feature"/><label for="circle">Circle</label>
 
-                            <input type="radio"class="radio-field" id="polygon" name="feature" value="polygon" checked=""><label for="polygon">Polygon</label>
+                            <input value="polygon" type="radio"<%=data!=null &&data.getFeature().equals("polygon")? "checked":StringPool.BLANK%> class="radio-field" id="polygon" name="feature"/><label for="polygon">Polygon</label>
 
-                            <input type="radio"class="radio-field" id="arc" name="feature" value="arc"><label for="arc">ARC</label>
+                            <input value="arc" type="radio"<%=data!=null &&data.getFeature().equals("arc")? "checked":StringPool.BLANK%> class="radio-field" id="arc" name="feature"/><label for="arc">ARC</label>
 
                         </div>
 	               <div class="col-md-6 hide radius">
@@ -75,18 +84,18 @@ align-items: center;
                         <div class="form-group form-float">
                             <select name="types" style="width:100%;" fdprocessedid="tkoymn" id="type-of-nav-area"> 
                                 <option value="" hidden="">Select Type</option>
-                                <option value="Survey Operation">Survey Operation</option>
-                                <option value="Firing">Firing</option>
-                                <option value="Rocket Launch">Rocket Launch</option>
-                                <option value="Piracy">Piracy</option>
-                                <option value="MISC">MISC</option>
-                                <option value="Navaids">Navaids</option>
-                                <option value="Nav Danger">Nav Danger</option>
-                                <option value="Man Overboard">Man Overboard</option>
-                                <option value="Distress">Distress</option>
-                                <option value="Rig">Rig</option>
-                                <option value="Buoy">Buoy</option>
-                                <option value="Light">Light</option>
+                                <option value="Survey Operation"<%=data!=null &&data.getNavAreaType().equals("Survey Operation")?"selected":""%>>Survey Operation</option>
+                                <option value="Firing"<%=data!=null &&data.getNavAreaType().equals("Firing")?"selected":""%>>Firing</option>
+                                <option value="Rocket Launch"<%=data!=null &&data.getNavAreaType().equals("Rocket Launch")?"selected":""%>>Rocket Launch</option>
+                                <option value="Piracy"<%=data!=null &&data.getNavAreaType().equals("Piracy")?"selected":""%>>Piracy</option>
+                                <option value="MISC"<%=data!=null &&data.getNavAreaType().equals("MISC")?"selected":""%>>MISC</option>
+                                <option value="Navaids"<%=data!=null &&data.getNavAreaType().equals("Navaids")?"selected":""%>>Navaids</option>
+                                <option value="Nav Danger"<%=data!=null &&data.getNavAreaType().equals("Nav Danger")?"selected":""%>>Nav Danger</option>
+                                <option value="Man Overboard"<%=data!=null &&data.getNavAreaType().equals("Man Overboard")?"selected":""%>>Man Overboard</option>
+                                <option value="Distress"<%=data!=null &&data.getNavAreaType().equals("Distress")?"selected":""%>>Distress</option>
+                                <option value="Rig"<%=data!=null &&data.getNavAreaType().equals("Rig")?"selected":""%>>Rig</option>
+                                <option value="Buoy"<%=data!=null &&data.getNavAreaType().equals("Buoy")?"selected":""%>>Buoy</option>
+                                <option value="Light"<%=data!=null &&data.getNavAreaType().equals("Light")?"selected":""%>>Light</option>
                             </select>
                         </div>
                     </div>
@@ -95,13 +104,13 @@ align-items: center;
                     <div class="col-sm-6">
                         <label for="date">Date</label>
                         <div class="form-group form-float">
-                            <input id="datedatepicker" name="date" type="date" style="width: 100%" value="" class="code">
+                            <input id="datedatepicker" name="date" type="date" style="width: 100%" value="<%=data!=null&&data.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getDateOfCreation()):StringPool.BLANK %>" class="code">
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <label for="dtg">DTG</label>
                         <div class="form-group form-float">
-                            <input id="dtg" name="dtg" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                            <input id="dtg" name="dtg" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getDtg())?data.getDtg():""%>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
                         </div>
                     </div>
                 </div>
@@ -109,7 +118,7 @@ align-items: center;
                     <div class="col-sm-6">
                         <label for="identifier">Identifier</label>
                         <div class="form-group form-float">
-                        <input id="identifier" name="identifier" type="text" style="width: 100%" value="" size="50" class="code" fdprocessedid="ql58m">
+                        <input id="identifier" name="identifier" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIdentifier())?data.getIdentifier():""%>" size="50" class="code" fdprocessedid="ql58m">
                         </div>
                     </div>
                     <div class="col-sm-6">
@@ -117,13 +126,13 @@ align-items: center;
                         <div class="form-group form-float">
                             <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" >
                                 <option value="" hidden="">Select general area</option>
-                                <option value="Indian East Coast">Indian East Coast</option>
-                                <option value="Indian West Coast">Indian West Coast</option>
-                                <option value="Bay of Bengal">Bay of Bengal</option>
-                                <option value="Andaman Sea">Andaman Sea</option>
-                                <option value="Arabian Sea">Arabian Sea</option>
-                                <option value="Indian Ocean">Indian Ocean</option>
-                                <option value="Lakshadweep Sea">Lakshadweep Sea</option>
+                                <option value="Indian East Coast"<%=data!=null &&data.getGeneralArea().equals("Indian East Coast")?"selected":""%>>Indian East Coast</option>
+                                <option value="Indian West Coast"<%=data!=null &&data.getGeneralArea().equals("Indian West Coast")?"selected":""%>>Indian West Coast</option>
+                                <option value="Bay of Bengal"<%=data!=null &&data.getGeneralArea().equals("Bay of Bengal")?"selected":""%>>Bay of Bengal</option>
+                                <option value="Andaman Sea"<%=data!=null &&data.getGeneralArea().equals("Andaman Sea")?"selected":""%>>Andaman Sea</option>
+                                <option value="Arabian Sea"<%=data!=null &&data.getGeneralArea().equals("Arabian Sea")?"selected":""%>>Arabian Sea</option>
+                                <option value="Indian Ocean"<%=data!=null &&data.getGeneralArea().equals("Indian Ocean")?"selected":""%>>Indian Ocean</option>
+                                <option value="Lakshadweep Sea"<%=data!=null &&data.getGeneralArea().equals("Lakshadweep Sea")?"selected":""%>>Lakshadweep Sea</option>
                             </select>
                         </div>
                     </div>
@@ -167,7 +176,7 @@ align-items: center;
                     <div class="col-sm-6">
                         <label for="place">Place</label>
                         <div class="form-group form-float">
-                        <input type="text" name="place" id="place" style="width: 100%" value="" size="50" class="code" fdprocessedid="cfs1nb">
+                        <input type="text" name="place" id="place" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getPlace())?data.getPlace():""%>" size="50" class="code" fdprocessedid="cfs1nb">
                         </div>
                     </div>
 
@@ -181,8 +190,8 @@ align-items: center;
                     List<OcChart> ocChartDatas =null;
                     try{
                     	ocChartDatas=OcChartLocalServiceUtil.getOcCharts(-1, -1);
-                        for(OcChart data:ocChartDatas){%>
-                                <option value="<%=data.getOcChartId()%>"><%=data.getOcChartId()%> -- <%=data.getName() %></option>
+                        for(OcChart dataOfChart:ocChartDatas){%>
+                                <option value="<%=dataOfChart.getOcChartId()%>"><%=dataOfChart.getOcChartId()%> -- <%=dataOfChart.getName() %></option>
                      <%
                      }
                     }catch(Exception e){
@@ -211,8 +220,8 @@ align-items: center;
                         <label for="status">Status</label>
                         <div class="form-group form-float">
                             <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
-                                <option value="Active">Active</option>
-                                <option value="Inactive">Inactive</option>
+                                <option value="Active"<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusOfNavarea())?data.getStatusOfNavarea():""%>>Active</option>
+                                <option value="Inactive"<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusOfNavarea())?data.getStatusOfNavarea():""%>>Inactive</option>
                             </select>
                         </div>
                     </div>
@@ -220,7 +229,7 @@ align-items: center;
             </div>
             </div>
         </div>
-        <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData();" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
+        <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIndiaWinsNavareaId())?data.getIndiaWinsNavareaId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
     </div>
     </div>
      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -235,7 +244,7 @@ align-items: center;
 
     });
         /*for fetch the value from jQuery for backend code by ritika thapliyal*/
-        function indiaWinsNavAreaData(){
+        function indiaWinsNavAreaData(indiaWinsNavareaId){
      	   counterInIndiaWinsNavAreaForAdd=$("#numberOfNavAreaForAdd").val();
      	   coditionForLoop=counterInIndiaWinsNavAreaForAdd*4;
      	   feature=$("input[name='feature']:checked").val();
@@ -300,6 +309,7 @@ align-items: center;
 	     	   	   "<portlet:namespace/>status": status,
 	     	       "<portlet:namespace/>radius" : radius,
 	     	   	   "<portlet:namespace/>valueOfData": valueOfData,
+	     	   	"<portlet:namespace/>indiaWinsNavareaId": indiaWinsNavareaId,
      	   		
         	   },
      	   success: function (data) {

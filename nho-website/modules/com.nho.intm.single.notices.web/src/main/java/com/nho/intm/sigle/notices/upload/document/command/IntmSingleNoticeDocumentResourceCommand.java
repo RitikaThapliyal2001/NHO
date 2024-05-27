@@ -22,7 +22,6 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.nho.intm.single.notices.web.constants.IntmSingleNoticesPortletKeys;
-import com.nho.intm.single.notices.web.constants.IntmSingleNoticesWorkflowConstants;
 import com.nho.service.model.IntmSingleNotice;
 import com.nho.service.service.IntmSingleNoticeLocalServiceUtil;
 
@@ -47,24 +46,13 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		_log.info("File upload started-----------------------");
-		String year = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "year"));
-		String edition = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "edition"));
-		String noticeNum = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "noticeNum"));
-		String chartNum = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "chartNum"));
-
+		long intmSingleNoticeId = ParamUtil.getLong(resourceRequest, "intmSingleNoticeId");
 		IntmSingleNotice intmsigleNotice = null;
 		try {
 			intmsigleNotice = IntmSingleNoticeLocalServiceUtil
 					.createIntmSingleNotice(CounterLocalServiceUtil.increment());
 		} catch (Exception e) {
 		}
-		intmsigleNotice.setYear(year);
-		intmsigleNotice.setEdition(edition);
-		intmsigleNotice.setNoticeNum(noticeNum);
-		intmsigleNotice.setChartNum(chartNum);
-//		intmsigleNotice.setStatus(IntmSingleNoticesWorkflowConstants.SUBMITTED_Label);
-		IntmSingleNoticeLocalServiceUtil.updateIntmSingleNotice(intmsigleNotice);
-
 		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 		String fileID = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "fileID"));
 		String folderName = ParamUtil.getString(resourceRequest, "folderName");
@@ -83,7 +71,7 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 		if (Validator.isNotNull(fileList) && fileList.length > 0) {
 			dlFolder = IntmSingleNoticeApplicationUtil.createSubFolder(themeDisplay.getUserId(),
 					themeDisplay.getScopeGroupId(), folderName, "Intm Sigle Notice Supported Documents",
-					intmsigleNotice.getIntmSingleNoticeId());
+					intmSingleNoticeId);
 			List<Long> fileEntryList = new ArrayList<Long>();
 			for (File fileItem : fileList) {
 				try {
@@ -106,15 +94,17 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 				counter = counter + 1;
 			}
 			try {
-				System.out.println(fileEntryList);
+				intmsigleNotice = IntmSingleNoticeLocalServiceUtil.getIntmSingleNotice(intmSingleNoticeId);
 				intmsigleNotice.setFileEntryId(String.valueOf(fileEntryList));
 			} catch (Exception e) {
-				e.printStackTrace();
+			}
+			if (intmsigleNotice == null) {
+				intmsigleNotice = IntmSingleNoticeLocalServiceUtil
+						.createIntmSingleNotice(CounterLocalServiceUtil.increment());
+				intmsigleNotice.setFileEntryId(String.valueOf(fileEntryList));
 			}
 			IntmSingleNoticeLocalServiceUtil.updateIntmSingleNotice(intmsigleNotice);
-
 		}
-
 		_log.info("File upload end-----------------------");
 		// TODO Auto-generated method stub
 		return false;

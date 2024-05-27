@@ -1,8 +1,17 @@
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
+<%@page import="com.nho.service.model.IndiaWinsTAndPNotices"%>
 <%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsTAndPNoticesDataUrl" id="/india/wins/t/and/p/notices/data"></portlet:resourceURL>
+<%
+IndiaWinsTAndPNotices dataForEdit=null;
+if(Validator.isNotNull(request.getAttribute("dataForEdit"))){
+	dataForEdit=(IndiaWinsTAndPNotices)request.getAttribute("dataForEdit");
+} %>
 <style>
 .indiaWinsNotice .form-group .input-group.latlonginput input{
     width:100%;
@@ -46,22 +55,22 @@ width:100% !important;
                     <div class="col-sm-6">
                         <label for="feature">Feature</label>
                         <div class="form-group form-float radioGroup">
-                            <input type="radio" id="misc" name="feature" value="misc">
+                            <input value="misc" type="radio"<%=dataForEdit!=null &&dataForEdit.getFeature().equals("misc")?"checked":StringPool.BLANK%> id="misc" name="feature"/>
                             <label for="misc">Misc</label>
 
-                            <input type="radio" class="radio-field" id="point" name="feature" value="point"><label for="point">Point</label>
+                            <input value="point" type="radio"<%=dataForEdit!=null &&dataForEdit.getFeature().equals("point")?"checked":StringPool.BLANK%> class="radio-field" id="point" name="feature"/><label for="point">Point</label>
 
-                            <input type="radio" class="radio-field" id="circle" name="feature" value="circle"><label for="circle">Circle</label>
+                            <input value="circle"  type="radio"<%=dataForEdit!=null &&dataForEdit.getFeature().equals("circle")?"checked":StringPool.BLANK%> class="radio-field" id="circle" name="feature"/><label for="circle">Circle</label>
  
-                            <input type="radio" class="radio-field" id="polygon" name="feature" value="polygon" checked=""><label for="polygon">Polygon</label>
+                            <input value="polygon" type="radio"<%=dataForEdit!=null &&dataForEdit.getFeature().equals("polygon")?"checked":StringPool.BLANK%> class="radio-field" id="circle" name="feature"/><label for="polygon">Polygon</label>
 
-                            <input type="radio" class="radio-field" id="arc" name="feature" value="arc"><label for="arc">ARC</label>
+                            <input value="arc" type="radio"<%=dataForEdit!=null &&dataForEdit.getFeature().equals("arc")?"checked":StringPool.BLANK%> class="radio-field" id="arc" name="feature"/><label for="arc">ARC</label>
                         </div>
                     </div>
 					<div class="col-md-6 hide radius">
 						<div class="form-group">
 							<p class="tab-form-main-heading">radius</p>
-							<input type="text" class="form-control" id="radius" value=""
+							<input type="text" class="form-control" id="radius" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getRadius())?dataForEdit.getRadius():"" %>"
 								placeholder="" />
 						</div>
 					</div>
@@ -70,13 +79,13 @@ width:100% !important;
                     <div class="col-sm-6">
                         <label for="date">Date</label>
                         <div class="form-group form-float">
-                            <input id="datedatepicker" name="date" type="date" style="width: 100%" value="" class="code">
+                            <input id="datedatepicker" name="date" type="date" style="width: 100%" value="<%=dataForEdit!=null&&dataForEdit.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(dataForEdit.getDateOfCreation()):StringPool.BLANK %>" class="code">
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <label for="dtg">Source</label>
                         <div class="form-group form-float">
-                            <input id="source" name="source" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                            <input id="source" name="source" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getSource())?dataForEdit.getSource():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
                         </div>
                     </div>
                 </div>
@@ -84,7 +93,7 @@ width:100% !important;
                     <div class="col-sm-12">
                         <label for="identifier">Identifier</label>
                         <div class="form-group form-float">
-                        <input id="identifier" name="identifier" type="text" style="width: 100%" value="" size="50" class="code" fdprocessedid="ql58m">
+                        <input id="identifier" name="identifier" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIdentifier())?dataForEdit.getIdentifier():"" %>" size="50" class="code" fdprocessedid="ql58m">
                         </div>
                     </div>
                 </div>
@@ -126,7 +135,7 @@ width:100% !important;
                      <div class="col-sm-6">
                         <label for="dtg">Place</label>
                         <div class="form-group form-float">
-                            <input id="place" name="place" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                            <input id="place" name="place" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getPlace())?dataForEdit.getPlace():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
                         </div>
                     </div>
                      <div class="row">
@@ -157,7 +166,7 @@ width:100% !important;
                  <div class="col-sm-12">
                         <label for="place">Notice</label>
                         <div class="form-group form-float">
-                        <input type="text" name="notice" id="notice" style="width: 100%" value="" size="50" class="code" fdprocessedid="cfs1nb">
+                        <input type="text" name="notice" id="notice" style="width: 100%" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getNotice())?dataForEdit.getNotice():"" %>" size="50" class="code" fdprocessedid="cfs1nb">
                         </div>
                  </div>
                    <div class="col-sm-12">
@@ -176,7 +185,7 @@ width:100% !important;
 							</div>
 					</div>
                     <input id="numberOfPandTForAdd" type="hidden" name="numberOfPandTForAdd" value="">
-                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData();" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
+                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
             </div>
             </div>
         </div>
@@ -200,7 +209,7 @@ width:100% !important;
 	        });
 	    });
         /*for fetch the value from jQuery for backend ritika thapliyal*/
-       function indiaWinsTAndPNoticesData() {
+       function indiaWinsTAndPNoticesData(indiaWinsTAndPNoticesId) {
       	counterInPandTForAdd=$("#numberOfPandTForAdd").val();
       	coditionForLoop=counterInPandTForAdd*4;
    		feature = $("input[name='feature']:checked").val();
@@ -261,6 +270,7 @@ width:100% !important;
    						"<portlet:namespace/>status" : status,
    						"<portlet:namespace/>message" : message,
 						"<portlet:namespace/>valueOfData": valueOfData,
+						"<portlet:namespace/>indiaWinsTAndPNoticesId": indiaWinsTAndPNoticesId,
    					},
    					success : function(data) {
    					   $(".add-new-button").removeClass("hide");

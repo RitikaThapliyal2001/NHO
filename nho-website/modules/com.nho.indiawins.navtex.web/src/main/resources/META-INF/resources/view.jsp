@@ -17,6 +17,7 @@
 
      <portlet:resourceURL var="deleteRowInIndiawinsNavtexUrl" id="/delete/row/in/indiawins/navtex"></portlet:resourceURL>
      <portlet:resourceURL var="addIndiawinsNavtexUrl" id="/add/indiawins/navtex"></portlet:resourceURL>
+     <portlet:resourceURL var="editFormDataInIndiawinsNavtexUrl" id="/edit/form/data/in/indiawins/navtex"></portlet:resourceURL>
      <%List<IndiaWinsNavtex> indiaWinsNavtexs= IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexes(-1, -1);
 %>
 
@@ -41,7 +42,9 @@
 		            <td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIdentifier())?data.getIdentifier():""%></td>
 			<td>
 				<div class="d-flex">
-					<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+					<span>
+					<div onClick="editFormDataInIndiawinsNavtex('<%=counter%>','<%=data.getIndiaWinsNavtexId()%>')">
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none"
 							xmlns="http://www.w3.org/2000/svg">
 							<g clip-path="url(#clip0_5435_1776)">
 								<path
@@ -53,7 +56,8 @@
 									<rect width="16" height="16" fill="white" />
 								</clipPath>
 							</defs>
-						</svg>
+					</svg>
+					</div>
 					</span>
 					<span>
 					<div onClick="deleteRowInIndiawinsNavtex('<%=counter%>','<%=data.getIndiaWinsNavtexId()%>')">
@@ -112,6 +116,22 @@
                             },
                         });
         });
+        
+        /*for Edit form data code by ritika thapliyal*/
+        function editFormDataInIndiawinsNavtex(counter,indiaWinsNavtexId){
+            $
+            .ajax({
+                type : "POST",
+                url : "${editFormDataInIndiawinsNavtexUrl}",
+                data : {
+                    "<portlet:namespace/>indiaWinsNavtexId" : indiaWinsNavtexId,
+                },
+                success : function(data) {
+                	$('#content-box').html(data)
+                },
+                error : function(data) {
+                },
+            });
+        }
      </script>
 </div>
-

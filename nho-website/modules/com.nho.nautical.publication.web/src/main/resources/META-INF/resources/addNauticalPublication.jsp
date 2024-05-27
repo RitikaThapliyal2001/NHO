@@ -1,5 +1,12 @@
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
+<%@page import="com.nho.service.model.NauticalPublication"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var="nauticalPublicationDataUrl" id="/nautical/publication"></portlet:resourceURL>
+<%
+NauticalPublication data=null;
+if(Validator.isNotNull(request.getAttribute("data"))){
+	data=(NauticalPublication)request.getAttribute("data");
+} %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -154,7 +161,7 @@
                             <label for="name">Name</label>
                         </th>
                         <td>
-                            <input id="name" name="name" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Name" fdprocessedid="2piwo">
+                            <input id="name" name="name" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getName())?data.getName():""%>" size="50" class="code" placeholder="Name" fdprocessedid="2piwo">
                         </td>
                     </tr>
                     <tr class="form-field">
@@ -162,7 +169,7 @@
                             <label for="desc">Description</label>
                         </th>
                         <td>
-                            <input id="desc" name="desc" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Description" fdprocessedid="twg85g">
+                            <input id="desc" name="desc" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getDescription())?data.getDescription():""%>" size="50" class="code" placeholder="Description" fdprocessedid="twg85g">
                         </td>
                     </tr>
                     <tr class="form-field">
@@ -170,7 +177,7 @@
                             <label for="desc">Details</label>
                         </th>
                         <td>
-                            <input id="Details" name="Details" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Details" fdprocessedid="twg85g">
+                            <input id="Details" name="Details" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getDetails())?data.getDetails():""%>" size="50" class="code" placeholder="Details" fdprocessedid="twg85g">
                         </td>
                     </tr>
                     <tr class="form-field">
@@ -178,7 +185,7 @@
                             <label for="pubno">Pub No</label>
                         </th>
                         <td>
-                            <input id="pubno" name="pubno" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Pub No" fdprocessedid="vln5ay">
+                            <input id="pubno" name="pubno" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getPubNum())?data.getPubNum():""%>" size="50" class="code" placeholder="Pub No" fdprocessedid="vln5ay">
                         </td>
                     </tr>
                     <tr class="form-field">
@@ -186,7 +193,7 @@
                             <label for="edition">Edition</label>
                         </th>
                         <td>
-                            <input id="edition" name="edition" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Edition" fdprocessedid="bkcis9">
+                            <input id="edition" name="edition" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getEdition())?data.getEdition():""%>" size="50" class="code" placeholder="Edition" fdprocessedid="bkcis9">
                         </td>
                     </tr>
                     <tr class="form-field">
@@ -194,19 +201,19 @@
                             <label for="status">Status</label>
                         </th>
                         <td>
-                            <input id="status" name="status" type="text" style="width: 95%" value="" size="50" class="code" placeholder="Status" fdprocessedid="9lkgqe">
+                            <input id="status" name="status" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusInNauticalPublication())?data.getStatusInNauticalPublication():""%>" size="50" class="code" placeholder="Status" fdprocessedid="9lkgqe">
                         </td>
                     </tr>
                     </tbody>
                 </table>
             </div>
         </div>
-        <input type="submit" value="Save" id="submit" class="button-primary" onClick="nauticalPublicationData();" name="submit" fdprocessedid="9osca">
+        <input type="submit" value="Save" id="submit" class="button-primary" onClick="nauticalPublicationData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNauticalPublicationId())?data.getNauticalPublicationId():""%>');" name="submit" fdprocessedid="9osca">
 </div>
 <script>
 
 /*for fetch the value from jQuery for backend ritika thapliyal*/
-function nauticalPublicationData(){
+function nauticalPublicationData(nauticalPublicationId){
 	name= $("#name").val();
 	description= $("#desc").val();
 	details= $("#Details").val();
@@ -223,6 +230,7 @@ function nauticalPublicationData(){
 		   "<portlet:namespace/>pubNo": pubNo,
 		   "<portlet:namespace/>edition": edition,
 		   "<portlet:namespace/>status": status,
+		   "<portlet:namespace/>nauticalPublicationId": nauticalPublicationId,
 	   },
 	   success: function (data) {
 		   $(".add-new-button").removeClass("hide");
