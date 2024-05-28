@@ -16,7 +16,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                     <div class="col-md-6">
                         <label for="bi_year">Year*</label>
                         <select name="bi_year" id="bi_year" onchange="show_notice(this.value)" required>
-                            <option>Choose Year</option>
+                            <option value="" hidden="">Select Year</option>
                             <option value="2024"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>2024</option>
                             <option value="2023"<%=data!=null &&data.getYear().equals("2023")?"selected":""%>>2023</option>
                             <option value="2022"<%=data!=null &&data.getYear().equals("2022")?"selected":""%>>2022</option>
@@ -26,11 +26,12 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                             <option value="2018"<%=data!=null &&data.getYear().equals("2018")?"selected":""%>>2018</option>
                             <option value="2017"<%=data!=null &&data.getYear().equals("2017")?"selected":""%>>2017</option>
                         </select>
-                        <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Enter Notice NO.</p>
+                        <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Select Year</p>
                     </div>
                     <div class="col-md-6">
                         <label for="bimonth_id">Edition*</label>
                         <select name="bimonth_id" id="bimonth_id">
+                        <option value="" hidden="">Select Edition</option>
                             <option value="549"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>1/2017</option>
                                 <option value="550"<%=data!=null &&data.getEdition().equals("550")?"selected":""%>>2/2017</option>
                                 <option value="551"<%=data!=null &&data.getEdition().equals("551")?"selected":""%>>3/2017</option>
@@ -47,7 +48,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                                 <option value="563"<%=data!=null &&data.getEdition().equals("563")?"selected":""%>>14/2017</option>
                                 <option value="564"<%=data!=null &&data.getEdition().equals("564")?"selected":""%>>15/2017</option>
                         </select>
-                        <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Enter Notice NO.</p>
+                        <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Select Edition</p>
                     </div>
                     <div class="col-md-6">
                         <label for="notice_no">Notice No:</label>

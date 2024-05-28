@@ -224,13 +224,12 @@ align-items: center;
 						</div>
 					</div>
 					<div class="col-sm-12">
-                        <label for="status">Status*</label>
+                        <label for="status">Status</label>
                         <div class="form-group form-float">
                             <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
                                 <option value="Active"<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusOfNavarea())?data.getStatusOfNavarea():""%>>Active</option>
                                 <option value="Inactive"<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusOfNavarea())?data.getStatusOfNavarea():""%>>Inactive</option>
                             </select>
-                            <p class="tab-form-sub-heading fieldAlert hide" id="statusValidation" style="color: red;">Please Select status</p>
                         </div>
                     </div>
                     <input id="numberOfNavAreaForAdd" type="hidden" name="numberOfNavAreaForAdd" value="">
@@ -297,7 +296,7 @@ align-items: center;
      	    var valueOfData=addedFieldValues.toString();
      		console.log("addedFieldValues------"+addedFieldValues);
      		
-     		/*apply fields in form*/
+     		/*apply validation in fields*/
      		submitForm= true;
      		if(!typeOfNavArea){
     			$("#dateValidation").removeClass("hide");
@@ -351,13 +350,6 @@ align-items: center;
     			$("#chartsValidation").addClass("hide");
     		}
      		
-     		if(!status){
-    			$("#statusValidation").removeClass("hide");
-    			$("#status").focus();
-    			submitForm= false;
-    		}else{
-    			$("#statusValidation").addClass("hide");
-    		}
      		if(submitForm){
         	   $.ajax({
         	   type: "POST",

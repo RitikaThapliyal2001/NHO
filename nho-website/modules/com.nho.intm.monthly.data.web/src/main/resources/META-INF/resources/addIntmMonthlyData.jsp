@@ -15,9 +15,9 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                 <div class="inside">
                         <div class="row">
                             <div class="col-md-6">
-                                <label for="bi_year">Year</label>
+                                <label for="bi_year">Year*</label>
                                 <select name="bi_year" id="bi_year" required="">
-                                    <option>Select Year</option>
+                                <option value="" hidden="">Select Year</option>
                                     <option value="2024"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>2024</option>
                                     <option value="2023"<%=data!=null &&data.getYear().equals("2023")?"selected":""%>>2023</option>
                                     <option value="2022"<%=data!=null &&data.getYear().equals("2022")?"selected":""%>>2022</option>
@@ -25,10 +25,12 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                                     <option value="2020"<%=data!=null &&data.getYear().equals("2020")?"selected":""%>>2020</option>
                                     <option value="2019"<%=data!=null &&data.getYear().equals("2019")?"selected":""%>>2019</option>
                                 </select>
+                                <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Select Year</p>  
                             </div>
                             <div class="col-md-6">
-                                <label for="edition">Edition</label>
+                                <label for="edition">Edition*</label>
                                 <select name="edition" id="edition">
+                                <option value="" hidden="">Select Edition</option>
                                     <option value="1"<%=data!=null &&data.getEdition().equals("1")?"selected":""%>>1</option>
                                     <option value="2"<%=data!=null &&data.getEdition().equals("2")?"selected":""%>>2</option>
                                     <option value="3"<%=data!=null &&data.getEdition().equals("3")?"selected":""%>>3</option>
@@ -36,6 +38,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                                     <option value="5"<%=data!=null &&data.getEdition().equals("5")?"selected":""%>>5</option>
                                     <option value="6"<%=data!=null &&data.getEdition().equals("6")?"selected":""%>>6</option>
                                 </select>
+                                <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Select Edition</p>  
                             </div>
                             <div class="col-md-6">
                                 <label for="bimonth_file">File Upload</label>
@@ -54,6 +57,23 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 function intmMonthlyData(intmMonthlyReportId){
 	year= $("#bi_year").val();
 	edition= $("#edition").val();
+	/*apply validation in fields*/
+	submitForm= true;
+	if(!year){
+		$("#yearValidation").removeClass("hide");
+		$("#bi_year").focus();
+		submitForm= false;
+	}else{
+		$("#yearValidation").addClass("hide");
+	}
+	if(!edition){
+		$("#editionValidation").removeClass("hide");
+		$("#edition").focus();
+		submitForm= false;
+	}else{
+		$("#editionValidation").addClass("hide");
+	}
+	if(submitForm){
 	$.ajax({
 	   type: "POST",
 	   url: "${intmMothlyDataUrl}",
@@ -70,7 +90,7 @@ function intmMonthlyData(intmMonthlyReportId){
 		   $(".table-nowrap").removeClass("hide");
 		   uplaodDocumentInIntmMonth('file_upload_bimonth','Intm Monthly Supported Documents',intmMonthlyReportId);
 	    },});
-}
+}}
 
 /*save file in document and media folder code by ritika thapliyal*/
 function uplaodDocumentInIntmMonth(fileID,folderName,intmMonthlyReportId){

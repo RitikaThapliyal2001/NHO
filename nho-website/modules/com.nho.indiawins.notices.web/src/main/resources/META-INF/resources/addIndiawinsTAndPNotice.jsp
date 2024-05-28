@@ -77,24 +77,27 @@ width:100% !important;
                 </div>
                 <div class="row clearfix">
                     <div class="col-sm-6">
-                        <label for="date">Date</label>
+                        <label for="date">Date*</label>
                         <div class="form-group form-float">
                             <input id="datedatepicker" name="date" type="date" style="width: 100%" value="<%=dataForEdit!=null&&dataForEdit.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(dataForEdit.getDateOfCreation()):StringPool.BLANK %>" class="code">
+                        <p class="tab-form-sub-heading fieldAlert hide" id="dateValidation" style="color: red;">Please Enter Date</p>
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <label for="dtg">Source</label>
+                        <label for="dtg">Source*</label>
                         <div class="form-group form-float">
                             <input id="source" name="source" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getSource())?dataForEdit.getSource():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
                         </div>
+                    <p class="tab-form-sub-heading fieldAlert hide" id="sourceValidation" style="color: red;">Please Enter Source</p>
                     </div>
                 </div>
                 <div class="row clearfix">
                     <div class="col-sm-12">
-                        <label for="identifier">Identifier</label>
+                        <label for="identifier">Identifier*</label>
                         <div class="form-group form-float">
                         <input id="identifier" name="identifier" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIdentifier())?dataForEdit.getIdentifier():"" %>" size="50" class="code" fdprocessedid="ql58m">
                         </div>
+                    <p class="tab-form-sub-heading fieldAlert hide" id="identifierValidation" style="color: red;">Please Enter Identifier</p>
                     </div>
                 </div>
                 <div class="row clearfix" id="coordinates">
@@ -133,15 +136,16 @@ width:100% !important;
 
                     <div class="row clearfix">
                      <div class="col-sm-6">
-                        <label for="dtg">Place</label>
+                        <label for="dtg">Place*</label>
                         <div class="form-group form-float">
                             <input id="place" name="place" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getPlace())?dataForEdit.getPlace():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                       <p class="tab-form-sub-heading fieldAlert hide" id="placeValidation" style="color: red;">Please Enter Place</p>
                         </div>
                     </div>
                      <div class="row">
 						<div class="col-md-12">
 							<div class="form-group">
-								<p class="tab-form-main-heading">Charts</p>
+								<p class="tab-form-main-heading">Charts*</p>
 								<div class="select-wrapper position-relative">
 								 <select id="charts-data-in-np_notice" name="charts-data-in-np_notice" class="form-control selectpicker" multiple>
 								<option value="">Please Select</option>
@@ -156,6 +160,7 @@ width:100% !important;
                     }%>
 
                                 </select>
+                        <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please Select Charts</p>
 								</div>
 							</div>
 						</div>
@@ -177,7 +182,7 @@ width:100% !important;
                                 <option value="Inactive">Inactive</option>
                             </select>
                     </div>
-                    </div>   
+                    </div> 
                     <div class="col-md-12">
 							<div class="form-group">
 								<label for="message">Message</label>
@@ -250,6 +255,52 @@ width:100% !important;
 			addedFieldValues.push(vaiuesOfAddedField);
 		  }
    	    var valueOfData=addedFieldValues.toString();
+   	    
+   	 /*apply validation in fields*/
+ 		submitForm= true;
+ 		if(!dateOfCreation){
+			$("#dateValidation").removeClass("hide");
+			$("#datedatepicker").focus();
+			submitForm= false;
+		}else{
+			$("#dateValidation").addClass("hide");
+		}
+ 		if(!source){
+			$("#sourceValidation").removeClass("hide");
+			$("#source").focus();
+			submitForm= false;
+		}else{
+			$("#sourceValidation").addClass("hide");
+		}
+ 		if(!identifier){
+			$("#identifierValidation").removeClass("hide");
+			$("#identifier").focus();
+			submitForm= false;
+		}else{
+			$("#identifierValidation").addClass("hide");
+		}
+ 		if(!place){
+			$("#placeValidation").removeClass("hide");
+			$("#place").focus();
+			submitForm= false;
+		}else{
+			$("#placeValidation").addClass("hide");
+		}
+ 		if(!charts){
+			$("#chartsValidation").removeClass("hide");
+			$("#charts-data-in-np_notices").focus();
+			submitForm= false;
+		}else{
+			$("#chartsValidation").addClass("hide");
+		}
+ 		if(!charts){
+			$("#chartsValidation").removeClass("hide");
+			$("#charts-data-in-np_notices").focus();
+			submitForm= false;
+		}else{
+			$("#chartsValidation").addClass("hide");
+		}
+   	    if(submitForm){
    		$
    				.ajax({
    					type : "POST",
@@ -279,7 +330,7 @@ width:100% !important;
    					   window.location.reload();
    					},
    				});
-   	}
+   	}}
        let counterInPandTNotice = 1; // To keep track of the number of added input fields
        function addInputFields() {
           counterInPandTForAdd=$("#numberOfPandTForAdd").val();
