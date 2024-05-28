@@ -161,11 +161,19 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmSingleNoticeId){
                     "<portlet:namespace/>yearSel" : yearSel,
                 },
                 success : function() {
+<<<<<<< HEAD
                     var selYear = "<%=data.getYear()%>";
                 	var editions = this.get('responseData').edition;
                 	for(i=0;i<editions.length;i++){
                 	    var temp = editions[i].split(":");
                 	    if(selYear == temp[0]){
+=======
+                    var selEdition = "<%=data.getEdition()%>";
+                	var editions = this.get('responseData').edition;
+                	for(i=0;i<editions.length;i++){
+                	    var temp = editions[i].split(":");
+                	    if(selEdition == temp[0]){
+>>>>>>> e9d5213 (Search Data mapping changes)
                 	       $("#bimonth_id").append("<option value='"+ temp[0] +"' selected >"+ temp[1]+ "</option> ");
                 	    }else{
                 	        $("#bimonth_id").append("<option value='"+ temp[0] +"' >"+ temp[1]+ "</option> ");

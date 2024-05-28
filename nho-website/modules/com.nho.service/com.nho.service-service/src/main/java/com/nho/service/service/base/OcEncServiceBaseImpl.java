@@ -27,6 +27,7 @@ import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
 import com.nho.service.service.persistence.IndiaWinsTAndPNoticesPersistence;
 import com.nho.service.service.persistence.IntmChartIntPersistence;
 import com.nho.service.service.persistence.IntmMonthlyReportPersistence;
+import com.nho.service.service.persistence.IntmSingleNoticeFinder;
 import com.nho.service.service.persistence.IntmSingleNoticePersistence;
 import com.nho.service.service.persistence.NauticalPublicationPersistence;
 import com.nho.service.service.persistence.OcChartPersistence;
@@ -141,6 +142,9 @@ public abstract class OcEncServiceBaseImpl
 
 	@Reference
 	protected IntmSingleNoticePersistence intmSingleNoticePersistence;
+
+	@Reference
+	protected IntmSingleNoticeFinder intmSingleNoticeFinder;
 
 	@Reference
 	protected NauticalPublicationPersistence nauticalPublicationPersistence;

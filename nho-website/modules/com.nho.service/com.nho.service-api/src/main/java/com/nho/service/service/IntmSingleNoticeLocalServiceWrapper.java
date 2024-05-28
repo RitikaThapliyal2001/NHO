@@ -322,6 +322,14 @@ public class IntmSingleNoticeLocalServiceWrapper
 		return _intmSingleNoticeLocalService.getPersistedModel(primaryKeyObj);
 	}
 
+	@Override
+	public java.util.List<Object> getSearchResultsByCharNumber(
+		String chartNumber) {
+
+		return _intmSingleNoticeLocalService.getSearchResultsByCharNumber(
+			chartNumber);
+	}
+
 	/**
 	 * Updates the intm single notice in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

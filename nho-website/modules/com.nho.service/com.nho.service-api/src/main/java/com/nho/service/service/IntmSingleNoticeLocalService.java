@@ -252,6 +252,9 @@ public interface IntmSingleNoticeLocalService
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Object> getSearchResultsByCharNumber(String chartNumber);
+
 	/**
 	 * Updates the intm single notice in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

@@ -11,6 +11,8 @@ import com.nho.service.service.base.IntmSingleNoticeLocalServiceBaseImpl;
 
 import java.util.List;
 
+import com.nho.service.service.persistence.IntmSingleNoticeFinder;
+import com.nho.service.service.persistence.impl.IntmSingleNoticeFinderImpl;
 import org.osgi.service.component.annotations.Component;
 
 /**
@@ -21,4 +23,9 @@ public class IntmSingleNoticeLocalServiceImpl extends IntmSingleNoticeLocalServi
 	public List<IntmSingleNotice> getIntSingleNoticeData_byStatus(String status) {
 		return intmSingleNoticePersistence.findBygetIntSingleNoticeData_byStatus(status);
 	}
+
+	public List<Object> getSearchResultsByCharNumber(String chartNumber){
+		return intmSingleNoticeFinder.searchByChartNumber(chartNumber);
+	}
+
 }

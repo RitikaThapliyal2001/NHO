@@ -1,4 +1,4 @@
-package com.nho.intm.sigle.notices.upload.document.command;
+package com.nho.intm.single.notice.web.commands;
 
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.document.library.kernel.model.DLFileEntry;

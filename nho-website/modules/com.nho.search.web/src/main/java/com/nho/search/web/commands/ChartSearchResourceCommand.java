@@ -27,4 +27,5 @@ public class ChartSearchResourceCommand implements MVCResourceCommand{
         }
         return false;
     }
+
 }

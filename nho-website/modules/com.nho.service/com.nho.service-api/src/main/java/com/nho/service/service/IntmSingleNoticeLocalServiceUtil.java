@@ -286,6 +286,12 @@ public class IntmSingleNoticeLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
+	public static List<Object> getSearchResultsByCharNumber(
+		String chartNumber) {
+
+		return getService().getSearchResultsByCharNumber(chartNumber);
+	}
+
 	/**
 	 * Updates the intm single notice in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
