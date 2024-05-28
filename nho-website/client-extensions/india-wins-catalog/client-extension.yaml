@@ -1,13 +1,13 @@
 assemble:
     - from: build/static
       into: static
-nho-react-app-custom-elements:
+india-wins-catalog:
     cssURLs:
         - css/main.*.css
-    friendlyURLMapping: nho-react-app
-    htmlElementName: nho-react-app
+    friendlyURLMapping: india-wins-catalog
+    htmlElementName: india-wins-catalog
     instanceable: false
-    name: NHO India Wins React Application
+    name: NHO India Wins Catalog React Application
     portletCategoryName: category.client-extensions
     type: customElement
     urls:

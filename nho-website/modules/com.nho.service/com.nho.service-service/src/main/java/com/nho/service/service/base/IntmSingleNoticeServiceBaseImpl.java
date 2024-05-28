@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.nho.service.model.IntmSingleNotice;
 import com.nho.service.service.IntmSingleNoticeService;
 import com.nho.service.service.IntmSingleNoticeServiceUtil;
+import com.nho.service.service.persistence.INTMChartsPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
@@ -131,6 +132,9 @@ public abstract class IntmSingleNoticeServiceBaseImpl
 
 	@Reference
 	protected IntmChartIntPersistence intmChartIntPersistence;
+
+	@Reference
+	protected INTMChartsPersistence intmChartsPersistence;
 
 	@Reference
 	protected IntmMonthlyReportPersistence intmMonthlyReportPersistence;

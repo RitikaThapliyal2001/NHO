@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.nho.service.model.OcChart;
 import com.nho.service.service.OcChartService;
 import com.nho.service.service.OcChartServiceUtil;
+import com.nho.service.service.persistence.INTMChartsPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
@@ -131,6 +132,9 @@ public abstract class OcChartServiceBaseImpl
 
 	@Reference
 	protected IntmChartIntPersistence intmChartIntPersistence;
+
+	@Reference
+	protected INTMChartsPersistence intmChartsPersistence;
 
 	@Reference
 	protected IntmMonthlyReportPersistence intmMonthlyReportPersistence;

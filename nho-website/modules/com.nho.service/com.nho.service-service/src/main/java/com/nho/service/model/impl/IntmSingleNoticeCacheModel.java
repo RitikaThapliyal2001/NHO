@@ -56,7 +56,7 @@ public class IntmSingleNoticeCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(31);
+		StringBundler sb = new StringBundler(33);
 
 		sb.append("{intmSingleNoticeId=");
 		sb.append(intmSingleNoticeId);
@@ -72,6 +72,8 @@ public class IntmSingleNoticeCacheModel
 		sb.append(createDate);
 		sb.append(", modifiedDate=");
 		sb.append(modifiedDate);
+		sb.append(", intmMonthlyReportId=");
+		sb.append(intmMonthlyReportId);
 		sb.append(", edition=");
 		sb.append(edition);
 		sb.append(", year=");
@@ -122,6 +124,8 @@ public class IntmSingleNoticeCacheModel
 		else {
 			intmSingleNoticeImpl.setModifiedDate(new Date(modifiedDate));
 		}
+
+		intmSingleNoticeImpl.setIntmMonthlyReportId(intmMonthlyReportId);
 
 		if (edition == null) {
 			intmSingleNoticeImpl.setEdition("");
@@ -196,6 +200,8 @@ public class IntmSingleNoticeCacheModel
 		userName = objectInput.readUTF();
 		createDate = objectInput.readLong();
 		modifiedDate = objectInput.readLong();
+
+		intmMonthlyReportId = objectInput.readLong();
 		edition = objectInput.readUTF();
 		year = objectInput.readUTF();
 		noticeNum = objectInput.readUTF();
@@ -225,6 +231,8 @@ public class IntmSingleNoticeCacheModel
 
 		objectOutput.writeLong(createDate);
 		objectOutput.writeLong(modifiedDate);
+
+		objectOutput.writeLong(intmMonthlyReportId);
 
 		if (edition == null) {
 			objectOutput.writeUTF("");
@@ -290,6 +298,7 @@ public class IntmSingleNoticeCacheModel
 	public String userName;
 	public long createDate;
 	public long modifiedDate;
+	public long intmMonthlyReportId;
 	public String edition;
 	public String year;
 	public String noticeNum;

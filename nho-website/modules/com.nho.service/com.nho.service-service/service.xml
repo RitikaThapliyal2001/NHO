@@ -18,7 +18,7 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
+
 		<!-- other fields -->
 		<column name="category" type="String"></column>
 		<column name="encNum" type="String"></column>
@@ -32,7 +32,7 @@
 		<column name="latTo" type="String"></column>
 		<column name="longTo" type="String"></column>
 		<column name="status" type="String"></column>
-		
+
 		<!--fider For fetch values -->
 		<finder name="getOcEncData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
@@ -42,7 +42,7 @@
 		</finder>
 	</entity>
 	<entity name="IntmChartInt" local-service="true"
-		table="nho_Intm_chart_iInt">
+			table="nho_Intm_chart_iInt">
 
 		<!-- PK fields -->
 		<column name="intmChartIntId" primary="true" type="long"></column>
@@ -56,7 +56,7 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
+
 		<!-- other fields -->
 		<column name="chartNum" type="String"></column>
 		<column name="intNum" type="String"></column>
@@ -64,15 +64,15 @@
 		<column name="publishedOn" type="Date"></column>
 		<column name="statusInChartInt" type="String"></column>
 		<column name="status" type="String"></column>
-		
-			<!--fider For fetch values -->
+
+		<!--fider For fetch values -->
 		<finder name="getIntChartData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
-		
+
 	</entity>
 	<entity name="IntmSingleNotice" local-service="true"
-		table="nho_Intm_single_notice">
+			table="nho_Intm_single_notice">
 
 		<!-- PK fields -->
 
@@ -88,8 +88,9 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
+
 		<!-- other fields -->
+		<column name="intmMonthlyReportId"  type="long"></column>
 		<column name="edition" type="String"></column>
 		<column name="year" type="String"></column>
 		<column name="noticeNum" type="String"></column>
@@ -98,14 +99,14 @@
 		<column name="oldNoticeNum" type="String"></column>
 		<column name="status" type="String"></column>
 		<column name="fileEntryId" type="String"></column>
-		
-			<!--fider For fetch values -->
+
+		<!--fider For fetch values -->
 		<finder name="getIntSingleNoticeData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
 	</entity>
 	<entity name="IntmMonthlyReport" local-service="true"
-		table="nho_Intm_monthly_report">
+			table="nho_Intm_monthly_report">
 
 		<!-- PK fields -->
 
@@ -122,29 +123,29 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
+
 		<!-- other fields -->
 		<column name="edition" type="String"></column>
 		<column name="year" type="String"></column>
 		<column name="status" type="String"></column>
 		<column name="fileEntryId" type="String"></column>
-		
-				<!--fider For fetch values -->
+
+		<!--fider For fetch values -->
 		<finder name="getIntMonthlyReportData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
 		<finder name="getIntMonthlyReportData_byUserId" return-type="IntmMonthlyReport">
 			<finder-column name="userId"></finder-column>
 		</finder>
-		
+
 	</entity>
 	<entity name="NauticalPublication" local-service="true"
-		table="nho_nautical_publication">
+			table="nho_nautical_publication">
 
 		<!-- PK fields -->
 
 		<column name="nauticalPublicationId" primary="true"
-			type="long">
+				type="long">
 		</column>
 
 		<!-- Group instance -->
@@ -158,8 +159,8 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
-			<!-- other fields -->
+
+		<!-- other fields -->
 		<column name="name" type="String"></column>
 		<column name="description" type="String"></column>
 		<column name="details" type="String"></column>
@@ -167,8 +168,8 @@
 		<column name="edition" type="String"></column>
 		<column name="statusInNauticalPublication" type="String"></column>
 		<column name="status" type="String"></column>
-		
-				<!--fider For fetch values -->
+
+		<!--fider For fetch values -->
 		<finder name="getNaticalPublicationData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
@@ -190,8 +191,8 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
-					<!-- other fields -->
+
+		<!-- other fields -->
 		<column name="chartNo" type="String"></column>
 		<column name="intValue" type="String"></column>
 		<column name="folio" type="String"></column>
@@ -208,14 +209,14 @@
 		<column name="latTo" type="String"></column>
 		<column name="longTo" type="String"></column>
 		<column name="status" type="String"></column>
-		
+
 		<finder name="getOcChartData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
-		
+
 	</entity>
 	<entity name="IndiaWinsNavtex" local-service="true"
-		table="nho_India_wins_navtex">
+			table="nho_India_wins_navtex">
 
 		<!-- PK fields -->
 
@@ -232,8 +233,8 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
-			<!-- other fields -->
+
+		<!-- other fields -->
 		<column name="feature" type="String"></column>
 		<column name="typeOfNavTex" type="String"></column>
 		<column name="dateOfCreation" type="Date"></column>
@@ -253,9 +254,9 @@
 		<column name="coordinates" type="String"></column>
 		<column name="dtg" type="String"></column>
 		<column name="generalArea" type="String"></column>
-		
-		
-			<!--fider For fetch values -->
+
+
+		<!--fider For fetch values -->
 		<finder name="getIndiaWinNavtexData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
@@ -276,14 +277,14 @@
 
 
 	<entity name="IndiaWinsNavtexAdd" local-service="true"
-		table="nho_india_wins_navtex_Add">
+			table="nho_india_wins_navtex_Add">
 
 
 
 		<!-- PK fields -->
 
 		<column name="indiaWinsNavtexAddId" primary="true"
-			type="long">
+				type="long">
 		</column>
 
 		<!-- Group instance -->
@@ -297,7 +298,7 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
+
 		<!-- other fields -->
 		<column name="latitude" type="String"></column>
 		<column name="latitudeMinute" type="String"></column>
@@ -310,7 +311,7 @@
 	</entity>
 
 	<entity name="IndiaWinsNavarea" local-service="true"
-		table="nho_India_wins_navarea">
+			table="nho_India_wins_navarea">
 
 		<!-- PK fields -->
 
@@ -327,7 +328,7 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
+
 		<!-- other fields -->
 		<column name="feature" type="String"></column>
 		<column name="radius" type="String"></column>
@@ -347,8 +348,8 @@
 		<column name="statusOfNavarea" type="String"></column>
 		<column name="status" type="String"></column>
 		<column name="coordinates" type="String"></column>
-		
-			<!--fider For fetch values -->
+
+		<!--fider For fetch values -->
 		<finder name="getIndiaWinNavareaData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
@@ -367,12 +368,12 @@
 		</finder>
 	</entity>
 	<entity name="IndiaWinsTAndPNotices" local-service="true"
-		table="nho_india_wins_t_and_p_notice">
+			table="nho_india_wins_t_and_p_notice">
 
 		<!-- PK fields -->
 
 		<column name="indiaWinsTAndPNoticesId" primary="true"
-			type="long">
+				type="long">
 		</column>
 
 		<!-- Group instance -->
@@ -386,8 +387,8 @@
 		<column name="userName" type="String"></column>
 		<column name="createDate" type="Date"></column>
 		<column name="modifiedDate" type="Date"></column>
-		
-			<!-- other fields -->
+
+		<!-- other fields -->
 		<column name="feature" type="String"></column>
 		<column name="dateOfCreation" type="Date"></column>
 		<column name="radius" type="String"></column>
@@ -404,7 +405,7 @@
 		<column name="statusOfTAndPNotice" type="String"></column>
 		<column name="status" type="String"></column>
 		<column name="coordinates" type="String"></column>
-		
+
 		<!--fider For fetch values -->
 		<finder name="getTandPNoticeData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
@@ -421,6 +422,40 @@
 		<finder name="getTandPData_byChartNumAndId" return-type="IndiaWinsTAndPNotices">
 			<finder-column name="charts"></finder-column>
 			<finder-column name="indiaWinsTAndPNoticesId"></finder-column>
+		</finder>
+	</entity>
+	<entity name="INTMCharts" local-service="true"
+			table="nho_intm_charts">
+
+		<!-- PK fields -->
+
+		<column name="intmChartsId" primary="true"
+				type="long">
+		</column>
+
+		<!-- Group instance -->
+
+		<column name="groupId" type="long"></column>
+
+		<!-- Audit fields -->
+
+		<column name="companyId" type="long"></column>
+		<column name="userId" type="long"></column>
+		<column name="userName" type="String"></column>
+		<column name="createDate" type="Date"></column>
+		<column name="modifiedDate" type="Date"></column>
+
+		<!-- other fields -->
+		<column name="noticeId" type="long"></column>
+		<column name="intmChartIntId" type="long"></column>
+		<column name="status" type="String"></column>
+
+		<!--fider For fetch values -->
+		<finder name="noticeId" return-type="Collection">
+			<finder-column name="noticeId"></finder-column>
+		</finder>
+		<finder name="intmChartIntId" return-type="Collection">
+			<finder-column name="intmChartIntId"></finder-column>
 		</finder>
 	</entity>
 </service-builder>

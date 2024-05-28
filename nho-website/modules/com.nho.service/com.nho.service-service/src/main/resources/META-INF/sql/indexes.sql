@@ -17,6 +17,9 @@ create index IX_CA149408 on nho_india_wins_t_and_p_notice (charts[$COLUMN_LENGTH
 create index IX_529E21DC on nho_india_wins_t_and_p_notice (status[$COLUMN_LENGTH:75$]);
 create index IX_AC53DFF6 on nho_india_wins_t_and_p_notice (statusOfTAndPNotice[$COLUMN_LENGTH:75$]);
 
+create index IX_AE47DAF0 on nho_intm_charts (intmChartIntId);
+create index IX_CAEA3499 on nho_intm_charts (noticeId);
+
 create index IX_A729D27A on nho_nautical_publication (status[$COLUMN_LENGTH:75$]);
 
 create index IX_97E29929 on nho_oc_chart (status[$COLUMN_LENGTH:75$]);

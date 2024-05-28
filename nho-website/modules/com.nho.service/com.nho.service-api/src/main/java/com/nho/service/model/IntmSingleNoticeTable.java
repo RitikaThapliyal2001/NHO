@@ -41,6 +41,10 @@ public class IntmSingleNoticeTable extends BaseTable<IntmSingleNoticeTable> {
 	public final Column<IntmSingleNoticeTable, Date> modifiedDate =
 		createColumn(
 			"modifiedDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<IntmSingleNoticeTable, Long> intmMonthlyReportId =
+		createColumn(
+			"intmMonthlyReportId", Long.class, Types.BIGINT,
+			Column.FLAG_DEFAULT);
 	public final Column<IntmSingleNoticeTable, String> edition = createColumn(
 		"edition", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<IntmSingleNoticeTable, String> year = createColumn(

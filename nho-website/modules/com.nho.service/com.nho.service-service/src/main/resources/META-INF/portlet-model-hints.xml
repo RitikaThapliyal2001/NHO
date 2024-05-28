@@ -137,6 +137,18 @@
 		<field name="statusInChartInt" type="String" />
 		<field name="status" type="String" />
 	</model>
+	<model name="com.nho.service.model.INTMCharts">
+		<field name="intmChartsId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="noticeId" type="long" />
+		<field name="intmChartIntId" type="long" />
+		<field name="status" type="String" />
+	</model>
 	<model name="com.nho.service.model.IntmMonthlyReport">
 		<field name="intmMonthlyReportId" type="long" />
 		<field name="groupId" type="long" />
@@ -158,6 +170,7 @@
 		<field name="userName" type="String" />
 		<field name="createDate" type="Date" />
 		<field name="modifiedDate" type="Date" />
+		<field name="intmMonthlyReportId" type="long" />
 		<field name="edition" type="String" />
 		<field name="year" type="String" />
 		<field name="noticeNum" type="String" />

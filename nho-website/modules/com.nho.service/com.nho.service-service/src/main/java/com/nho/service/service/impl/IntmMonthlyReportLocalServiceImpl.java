@@ -5,8 +5,11 @@
 
 package com.nho.service.service.impl;
 
+import com.liferay.petra.sql.dsl.DSLQueryFactoryUtil;
+import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.nho.service.model.IntmMonthlyReport;
+import com.nho.service.model.IntmMonthlyReportTable;
 import com.nho.service.service.base.IntmMonthlyReportLocalServiceBaseImpl;
 
 import java.util.List;
@@ -20,5 +23,17 @@ import org.osgi.service.component.annotations.Component;
 public class IntmMonthlyReportLocalServiceImpl extends IntmMonthlyReportLocalServiceBaseImpl {
 	public List<IntmMonthlyReport> getIntMonthlyReportData_byStatus(String status) {
 		return intmMonthlyReportPersistence.findBygetIntMonthlyReportData_byStatus(status);
+	}
+	public List<String> getDistinctYears() {
+		DSLQuery dslQuery = DSLQueryFactoryUtil.selectDistinct(IntmMonthlyReportTable.INSTANCE.year).from(IntmMonthlyReportTable.INSTANCE);
+		return dslQuery(dslQuery);
+	}
+	public List<String> getEditionsByYear(String year) {
+		DSLQuery dslQuery = DSLQueryFactoryUtil.select(IntmMonthlyReportTable.INSTANCE.edition).from(IntmMonthlyReportTable.INSTANCE).where(IntmMonthlyReportTable.INSTANCE.year.eq(year));
+		return dslQuery(dslQuery);
+	}
+	public long getIntmMonthReportIdByYearEdition(String year,String edition) {
+		DSLQuery dslQuery = DSLQueryFactoryUtil.select(IntmMonthlyReportTable.INSTANCE.intmMonthlyReportId).from(IntmMonthlyReportTable.INSTANCE).where(IntmMonthlyReportTable.INSTANCE.year.eq(year).and(IntmMonthlyReportTable.INSTANCE.edition.eq(edition)));
+		return dslQuery(dslQuery);
 	}
 }

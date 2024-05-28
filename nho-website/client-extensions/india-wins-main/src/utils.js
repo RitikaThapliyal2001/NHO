@@ -8,6 +8,11 @@ export const appURL = "http://nho.giksindia.com";
 
 export const googleMapsApiKey = "AIzaSyARU2rr8X3qHbrz72oVswps5VMjldNFHW4";
 
+export const navareaIndicator = "http://nho.giksindia.com/documents/d/asset-library-77782/orange-circle";
+export const navtexIndicator = "http://nho.giksindia.com/documents/d/asset-library-77782/green-circle";
+export const tnpIndicator = "http://nho.giksindia.com/documents/d/asset-library-77782/white-circle";
+export const logo = "http://nho.giksindia.com/documents/d/guest/nho-png";
+
 export const navareaLineOne = [
 	{ lat: -10.500000, lng: 40.500000 },
 	{ lat: -10.500000, lng: 55.000000 },
@@ -37,7 +42,8 @@ export const mapOptions = {
 	  west: -179,
 	}
   },
-  streetViewControl: false
+  streetViewControl: false,
+  gestureHandling: 'cooperative'
 }
 
 function isFloat(n){
@@ -172,6 +178,7 @@ var offset = {
 	x: 20,
 	y: 20
 };
+
 export function injectTooltip(event, data) {
 	if (!tipObj && event) {
 		//create the tooltip object
@@ -192,6 +199,7 @@ export function injectTooltip(event, data) {
 		document.body.appendChild(tipObj);
 	}
 }
+
 export function moveTooltip(event) {
 	if (tipObj && event) {
 		//position it
@@ -200,6 +208,7 @@ export function moveTooltip(event) {
 		tipObj.style.left = event.domEvent.clientX + window.scrollX + offset.x + "px";
 	}
 }
+
 export function deleteTooltip(event) {
 	if (tipObj) {
 		//delete the tooltip if it exists in the DOM

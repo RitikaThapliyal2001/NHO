@@ -242,6 +242,16 @@ public class IntmMonthlyReportLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<String> getDistinctYears() {
+		return _intmMonthlyReportLocalService.getDistinctYears();
+	}
+
+	@Override
+	public java.util.List<String> getEditionsByYear(String year) {
+		return _intmMonthlyReportLocalService.getEditionsByYear(year);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 		getIndexableActionableDynamicQuery() {
 
@@ -291,6 +301,12 @@ public class IntmMonthlyReportLocalServiceWrapper
 	@Override
 	public int getIntmMonthlyReportsCount() {
 		return _intmMonthlyReportLocalService.getIntmMonthlyReportsCount();
+	}
+
+	@Override
+	public long getIntmMonthReportIdByYearEdition(String year, String edition) {
+		return _intmMonthlyReportLocalService.getIntmMonthReportIdByYearEdition(
+			year, edition);
 	}
 
 	@Override

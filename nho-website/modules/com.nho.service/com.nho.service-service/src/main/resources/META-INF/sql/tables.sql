@@ -93,6 +93,7 @@ create table nho_Intm_single_notice (
 	userName VARCHAR(75) null,
 	createDate DATE null,
 	modifiedDate DATE null,
+	intmMonthlyReportId LONG,
 	edition VARCHAR(75) null,
 	year VARCHAR(75) null,
 	noticeNum VARCHAR(75) null,
@@ -145,6 +146,19 @@ create table nho_india_wins_t_and_p_notice (
 	statusOfTAndPNotice VARCHAR(75) null,
 	status VARCHAR(75) null,
 	coordinates TEXT null
+);
+
+create table nho_intm_charts (
+	intmChartsId LONG not null primary key,
+	groupId LONG,
+	companyId LONG,
+	userId LONG,
+	userName VARCHAR(75) null,
+	createDate DATE null,
+	modifiedDate DATE null,
+	noticeId LONG,
+	intmChartIntId LONG,
+	status VARCHAR(75) null
 );
 
 create table nho_nautical_publication (

@@ -216,6 +216,14 @@ public class IntmMonthlyReportLocalServiceUtil {
 		return getService().getActionableDynamicQuery();
 	}
 
+	public static List<String> getDistinctYears() {
+		return getService().getDistinctYears();
+	}
+
+	public static List<String> getEditionsByYear(String year) {
+		return getService().getEditionsByYear(year);
+	}
+
 	public static
 		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 			getIndexableActionableDynamicQuery() {
@@ -261,6 +269,12 @@ public class IntmMonthlyReportLocalServiceUtil {
 	 */
 	public static int getIntmMonthlyReportsCount() {
 		return getService().getIntmMonthlyReportsCount();
+	}
+
+	public static long getIntmMonthReportIdByYearEdition(
+		String year, String edition) {
+
+		return getService().getIntmMonthReportIdByYearEdition(year, edition);
 	}
 
 	public static List<IntmMonthlyReport> getIntMonthlyReportData_byStatus(

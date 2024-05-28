@@ -65,7 +65,8 @@ public class IntmSingleNoticeModelImpl
 		{"intmSingleNoticeId", Types.BIGINT}, {"groupId", Types.BIGINT},
 		{"companyId", Types.BIGINT}, {"userId", Types.BIGINT},
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
-		{"modifiedDate", Types.TIMESTAMP}, {"edition", Types.VARCHAR},
+		{"modifiedDate", Types.TIMESTAMP},
+		{"intmMonthlyReportId", Types.BIGINT}, {"edition", Types.VARCHAR},
 		{"year", Types.VARCHAR}, {"noticeNum", Types.VARCHAR},
 		{"chartNum", Types.VARCHAR}, {"PAndT", Types.VARCHAR},
 		{"oldNoticeNum", Types.VARCHAR}, {"status", Types.VARCHAR},
@@ -83,6 +84,7 @@ public class IntmSingleNoticeModelImpl
 		TABLE_COLUMNS_MAP.put("userName", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("createDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("modifiedDate", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("intmMonthlyReportId", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("edition", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("year", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("noticeNum", Types.VARCHAR);
@@ -94,7 +96,7 @@ public class IntmSingleNoticeModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_Intm_single_notice (intmSingleNoticeId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,edition VARCHAR(75) null,year VARCHAR(75) null,noticeNum VARCHAR(75) null,chartNum VARCHAR(75) null,PAndT VARCHAR(75) null,oldNoticeNum VARCHAR(75) null,status VARCHAR(75) null,fileEntryId VARCHAR(75) null)";
+		"create table nho_Intm_single_notice (intmSingleNoticeId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,intmMonthlyReportId LONG,edition VARCHAR(75) null,year VARCHAR(75) null,noticeNum VARCHAR(75) null,chartNum VARCHAR(75) null,PAndT VARCHAR(75) null,oldNoticeNum VARCHAR(75) null,status VARCHAR(75) null,fileEntryId VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_Intm_single_notice";
@@ -248,6 +250,9 @@ public class IntmSingleNoticeModelImpl
 			attributeGetterFunctions.put(
 				"modifiedDate", IntmSingleNotice::getModifiedDate);
 			attributeGetterFunctions.put(
+				"intmMonthlyReportId",
+				IntmSingleNotice::getIntmMonthlyReportId);
+			attributeGetterFunctions.put(
 				"edition", IntmSingleNotice::getEdition);
 			attributeGetterFunctions.put("year", IntmSingleNotice::getYear);
 			attributeGetterFunctions.put(
@@ -306,6 +311,10 @@ public class IntmSingleNoticeModelImpl
 				"modifiedDate",
 				(BiConsumer<IntmSingleNotice, Date>)
 					IntmSingleNotice::setModifiedDate);
+			attributeSetterBiConsumers.put(
+				"intmMonthlyReportId",
+				(BiConsumer<IntmSingleNotice, Long>)
+					IntmSingleNotice::setIntmMonthlyReportId);
 			attributeSetterBiConsumers.put(
 				"edition",
 				(BiConsumer<IntmSingleNotice, String>)
@@ -475,6 +484,21 @@ public class IntmSingleNoticeModelImpl
 		}
 
 		_modifiedDate = modifiedDate;
+	}
+
+	@JSON
+	@Override
+	public long getIntmMonthlyReportId() {
+		return _intmMonthlyReportId;
+	}
+
+	@Override
+	public void setIntmMonthlyReportId(long intmMonthlyReportId) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_intmMonthlyReportId = intmMonthlyReportId;
 	}
 
 	@JSON
@@ -709,6 +733,7 @@ public class IntmSingleNoticeModelImpl
 		intmSingleNoticeImpl.setUserName(getUserName());
 		intmSingleNoticeImpl.setCreateDate(getCreateDate());
 		intmSingleNoticeImpl.setModifiedDate(getModifiedDate());
+		intmSingleNoticeImpl.setIntmMonthlyReportId(getIntmMonthlyReportId());
 		intmSingleNoticeImpl.setEdition(getEdition());
 		intmSingleNoticeImpl.setYear(getYear());
 		intmSingleNoticeImpl.setNoticeNum(getNoticeNum());
@@ -741,6 +766,8 @@ public class IntmSingleNoticeModelImpl
 			this.<Date>getColumnOriginalValue("createDate"));
 		intmSingleNoticeImpl.setModifiedDate(
 			this.<Date>getColumnOriginalValue("modifiedDate"));
+		intmSingleNoticeImpl.setIntmMonthlyReportId(
+			this.<Long>getColumnOriginalValue("intmMonthlyReportId"));
 		intmSingleNoticeImpl.setEdition(
 			this.<String>getColumnOriginalValue("edition"));
 		intmSingleNoticeImpl.setYear(
@@ -868,6 +895,9 @@ public class IntmSingleNoticeModelImpl
 		else {
 			intmSingleNoticeCacheModel.modifiedDate = Long.MIN_VALUE;
 		}
+
+		intmSingleNoticeCacheModel.intmMonthlyReportId =
+			getIntmMonthlyReportId();
 
 		intmSingleNoticeCacheModel.edition = getEdition();
 
@@ -1003,6 +1033,7 @@ public class IntmSingleNoticeModelImpl
 	private Date _createDate;
 	private Date _modifiedDate;
 	private boolean _setModifiedDate;
+	private long _intmMonthlyReportId;
 	private String _edition;
 	private String _year;
 	private String _noticeNum;
@@ -1047,6 +1078,7 @@ public class IntmSingleNoticeModelImpl
 		_columnOriginalValues.put("userName", _userName);
 		_columnOriginalValues.put("createDate", _createDate);
 		_columnOriginalValues.put("modifiedDate", _modifiedDate);
+		_columnOriginalValues.put("intmMonthlyReportId", _intmMonthlyReportId);
 		_columnOriginalValues.put("edition", _edition);
 		_columnOriginalValues.put("year", _year);
 		_columnOriginalValues.put("noticeNum", _noticeNum);
@@ -1082,21 +1114,23 @@ public class IntmSingleNoticeModelImpl
 
 		columnBitmasks.put("modifiedDate", 64L);
 
-		columnBitmasks.put("edition", 128L);
+		columnBitmasks.put("intmMonthlyReportId", 128L);
 
-		columnBitmasks.put("year", 256L);
+		columnBitmasks.put("edition", 256L);
 
-		columnBitmasks.put("noticeNum", 512L);
+		columnBitmasks.put("year", 512L);
 
-		columnBitmasks.put("chartNum", 1024L);
+		columnBitmasks.put("noticeNum", 1024L);
 
-		columnBitmasks.put("PAndT", 2048L);
+		columnBitmasks.put("chartNum", 2048L);
 
-		columnBitmasks.put("oldNoticeNum", 4096L);
+		columnBitmasks.put("PAndT", 4096L);
 
-		columnBitmasks.put("status", 8192L);
+		columnBitmasks.put("oldNoticeNum", 8192L);
 
-		columnBitmasks.put("fileEntryId", 16384L);
+		columnBitmasks.put("status", 16384L);
+
+		columnBitmasks.put("fileEntryId", 32768L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

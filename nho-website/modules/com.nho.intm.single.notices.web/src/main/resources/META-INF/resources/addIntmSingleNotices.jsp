@@ -1,7 +1,13 @@
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <%@page import="com.nho.service.model.IntmSingleNotice"%>
+<%@page import="com.nho.service.service.IntmMonthlyReportLocalServiceUtil"%>
+<%@page import="java.util.List"%>
 <%@ include file="/init.jsp" %>
+
+<portlet:resourceURL var="getEditionByYearUrl" id="/edition/year"></portlet:resourceURL>
 <portlet:resourceURL var="intmSignleNoticeDataUrl" id="/intm/single/notice"></portlet:resourceURL>
+<%@page import="com.nho.service.service.INTMChartsLocalServiceUtil"%>
+<%@page import="java.util.List"%>
 <portlet:resourceURL var="uplaodDocumentInIntmSingleNoticeUrl" id="/upload/doc/in/intm/single/notice"></portlet:resourceURL>
 <%
 IntmSingleNotice data=null;
@@ -15,40 +21,21 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                 <div class="row">
                     <div class="col-md-6">
                         <label for="bi_year">Year*</label>
-                        <select name="bi_year" id="bi_year" onchange="show_notice(this.value)" required>
-                            <option value="" hidden="">Select Year</option>
-                            <option value="2024"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>2024</option>
-                            <option value="2023"<%=data!=null &&data.getYear().equals("2023")?"selected":""%>>2023</option>
-                            <option value="2022"<%=data!=null &&data.getYear().equals("2022")?"selected":""%>>2022</option>
-                            <option value="2021"<%=data!=null &&data.getYear().equals("2021")?"selected":""%>>2021</option>
-                            <option value="2020"<%=data!=null &&data.getYear().equals("2020")?"selected":""%>>2020</option>
-                            <option value="2019"<%=data!=null &&data.getYear().equals("2019")?"selected":""%>>2019</option>
-                            <option value="2018"<%=data!=null &&data.getYear().equals("2018")?"selected":""%>>2018</option>
-                            <option value="2017"<%=data!=null &&data.getYear().equals("2017")?"selected":""%>>2017</option>
+                        <select name="bi_year" id="bi_year" onchange="getEditionByYear()" required>
+                            <option>Choose Year</option>
+                            <%
+                            List<String> distinctyears = IntmMonthlyReportLocalServiceUtil.getDistinctYears()
+                            for(String year : distinctyears){%>
+                                <option value="<%=year%>" <%=data!=null &&data.getYear().equals(year)?"selected":""%>><%=year%></option>
+                            <%}%>
                         </select>
-                        <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Select Year</p>
+                        <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Enter Notice NO.</p>
                     </div>
                     <div class="col-md-6">
                         <label for="bimonth_id">Edition*</label>
                         <select name="bimonth_id" id="bimonth_id">
-                        <option value="" hidden="">Select Edition</option>
-                            <option value="549"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>1/2017</option>
-                                <option value="550"<%=data!=null &&data.getEdition().equals("550")?"selected":""%>>2/2017</option>
-                                <option value="551"<%=data!=null &&data.getEdition().equals("551")?"selected":""%>>3/2017</option>
-                                <option value="552"<%=data!=null &&data.getEdition().equals("552")?"selected":""%>>4/2017</option>
-                                <option value="553"<%=data!=null &&data.getEdition().equals("553")?"selected":""%>>5/2017</option>
-                                <option value="554"<%=data!=null &&data.getEdition().equals("554")?"selected":""%>>6/2017</option>
-                                <option value="555"<%=data!=null &&data.getEdition().equals("555")?"selected":""%>>7/2017</option>
-                                <option value="556"<%=data!=null &&data.getEdition().equals("556")?"selected":""%>>8/2017</option>
-                                <option value="558"<%=data!=null &&data.getEdition().equals("558")?"selected":""%>>9/2017</option>
-                                <option value="559"<%=data!=null &&data.getEdition().equals("559")?"selected":""%>>10/2017</option>
-                                <option value="560"<%=data!=null &&data.getEdition().equals("560")?"selected":""%>>11/2017</option>
-                                <option value="561"<%=data!=null &&data.getEdition().equals("561")?"selected":""%>>12/2017</option>
-                                <option value="562"<%=data!=null &&data.getEdition().equals("562")?"selected":""%>>13/2017</option>
-                                <option value="563"<%=data!=null &&data.getEdition().equals("563")?"selected":""%>>14/2017</option>
-                                <option value="564"<%=data!=null &&data.getEdition().equals("564")?"selected":""%>>15/2017</option>
                         </select>
-                        <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Select Edition</p>
+                        <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Enter Notice NO.</p>
                     </div>
                     <div class="col-md-6">
                         <label for="notice_no">Notice No:</label>
@@ -164,4 +151,30 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmSingleNoticeId){
         }
     });
 }
+        function getEditionByYear(){
+        	var yearSel = $("#bi_year").val();
+            $
+            .ajax({
+                type : "POST",
+                url : "${getEditionByYearUrl}",
+                data : {
+                    "<portlet:namespace/>yearSel" : yearSel,
+                },
+                success : function() {
+                    var selYear = "<%=data.getYear()%>";
+                	var editions = this.get('responseData').edition;
+                	for(i=0;i<editions.length;i++){
+                	    var temp = editions[i].split(":");
+                	    if(selYear == temp[0]){
+                	       $("#bimonth_id").append("<option value='"+ temp[0] +"' selected >"+ temp[1]+ "</option> ");
+                	    }else{
+                	        $("#bimonth_id").append("<option value='"+ temp[0] +"' >"+ temp[1]+ "</option> ");
+                	    }
+
+                	}
+                },
+                error : function(data) {
+                },
+            });
+        }
 </script>

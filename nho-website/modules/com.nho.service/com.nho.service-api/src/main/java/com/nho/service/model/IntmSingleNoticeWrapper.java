@@ -40,6 +40,7 @@ public class IntmSingleNoticeWrapper
 		attributes.put("userName", getUserName());
 		attributes.put("createDate", getCreateDate());
 		attributes.put("modifiedDate", getModifiedDate());
+		attributes.put("intmMonthlyReportId", getIntmMonthlyReportId());
 		attributes.put("edition", getEdition());
 		attributes.put("year", getYear());
 		attributes.put("noticeNum", getNoticeNum());
@@ -94,6 +95,12 @@ public class IntmSingleNoticeWrapper
 
 		if (modifiedDate != null) {
 			setModifiedDate(modifiedDate);
+		}
+
+		Long intmMonthlyReportId = (Long)attributes.get("intmMonthlyReportId");
+
+		if (intmMonthlyReportId != null) {
+			setIntmMonthlyReportId(intmMonthlyReportId);
 		}
 
 		String edition = (String)attributes.get("edition");
@@ -208,6 +215,16 @@ public class IntmSingleNoticeWrapper
 	@Override
 	public long getGroupId() {
 		return model.getGroupId();
+	}
+
+	/**
+	 * Returns the intm monthly report ID of this intm single notice.
+	 *
+	 * @return the intm monthly report ID of this intm single notice
+	 */
+	@Override
+	public long getIntmMonthlyReportId() {
+		return model.getIntmMonthlyReportId();
 	}
 
 	/**
@@ -383,6 +400,16 @@ public class IntmSingleNoticeWrapper
 	@Override
 	public void setGroupId(long groupId) {
 		model.setGroupId(groupId);
+	}
+
+	/**
+	 * Sets the intm monthly report ID of this intm single notice.
+	 *
+	 * @param intmMonthlyReportId the intm monthly report ID of this intm single notice
+	 */
+	@Override
+	public void setIntmMonthlyReportId(long intmMonthlyReportId) {
+		model.setIntmMonthlyReportId(intmMonthlyReportId);
 	}
 
 	/**

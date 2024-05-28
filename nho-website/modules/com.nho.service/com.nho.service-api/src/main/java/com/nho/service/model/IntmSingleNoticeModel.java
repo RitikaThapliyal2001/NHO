@@ -177,6 +177,20 @@ public interface IntmSingleNoticeModel
 	public void setModifiedDate(Date modifiedDate);
 
 	/**
+	 * Returns the intm monthly report ID of this intm single notice.
+	 *
+	 * @return the intm monthly report ID of this intm single notice
+	 */
+	public long getIntmMonthlyReportId();
+
+	/**
+	 * Sets the intm monthly report ID of this intm single notice.
+	 *
+	 * @param intmMonthlyReportId the intm monthly report ID of this intm single notice
+	 */
+	public void setIntmMonthlyReportId(long intmMonthlyReportId);
+
+	/**
 	 * Returns the edition of this intm single notice.
 	 *
 	 * @return the edition of this intm single notice

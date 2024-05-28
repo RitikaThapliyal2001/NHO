@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.nho.service.model.IntmMonthlyReport;
 import com.nho.service.service.IntmMonthlyReportService;
 import com.nho.service.service.IntmMonthlyReportServiceUtil;
+import com.nho.service.service.persistence.INTMChartsPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
@@ -132,6 +133,9 @@ public abstract class IntmMonthlyReportServiceBaseImpl
 
 	@Reference
 	protected IntmChartIntPersistence intmChartIntPersistence;
+
+	@Reference
+	protected INTMChartsPersistence intmChartsPersistence;
 
 	@Reference
 	protected com.nho.service.service.IntmMonthlyReportLocalService

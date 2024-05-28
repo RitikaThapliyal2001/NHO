@@ -198,6 +198,12 @@ public interface IntmMonthlyReportLocalService
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<String> getDistinctYears();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<String> getEditionsByYear(String year);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 	/**
@@ -232,6 +238,9 @@ public interface IntmMonthlyReportLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getIntmMonthlyReportsCount();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public long getIntmMonthReportIdByYearEdition(String year, String edition);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<IntmMonthlyReport> getIntMonthlyReportData_byStatus(

@@ -35,6 +35,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.nho.service.model.NauticalPublication;
 import com.nho.service.service.NauticalPublicationLocalService;
 import com.nho.service.service.NauticalPublicationLocalServiceUtil;
+import com.nho.service.service.persistence.INTMChartsPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
@@ -488,6 +489,9 @@ public abstract class NauticalPublicationLocalServiceBaseImpl
 
 	@Reference
 	protected IntmChartIntPersistence intmChartIntPersistence;
+
+	@Reference
+	protected INTMChartsPersistence intmChartsPersistence;
 
 	@Reference
 	protected IntmMonthlyReportPersistence intmMonthlyReportPersistence;

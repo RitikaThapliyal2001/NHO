@@ -1,6 +1,6 @@
-import { CircleF, GoogleMap, InfoWindowF, MarkerF, PolygonF, PolylineF, RectangleF, useJsApiLoader } from '@react-google-maps/api';
+import { CircleF, GoogleMap, MarkerF, PolygonF, PolylineF, RectangleF, useJsApiLoader } from '@react-google-maps/api';
 import { useEffect, useMemo, useState } from 'react';
-import { DDtoDMS, appURL, bearing, decodeHtml, deleteTooltip, distanceFrom, drawArc, format, formatDate, googleMapsApiKey, injectTooltip, mapOptions, moveTooltip, navareaLineOne, navareaLineTwo, params, toChartCord } from './utils';
+import { DDtoDMS, appURL, bearing, decodeHtml, deleteTooltip, distanceFrom, drawArc, format, formatDate, googleMapsApiKey, injectTooltip, logo, mapOptions, moveTooltip, navareaIndicator, navareaLineOne, navareaLineTwo, navtexIndicator, params, tnpIndicator, toChartCord } from './utils';
 import Cookies from 'universal-cookie';
 import axios from 'axios';
 import { IoIosArrowBack } from "react-icons/io";
@@ -29,6 +29,12 @@ function App() {
     }
 
   },[])
+
+  useEffect(()=>{
+    if(error){
+      console.error(error);
+    }
+  },[error])
 
   const getAuthToken = async () => {
     try {
@@ -280,34 +286,39 @@ function App() {
   }
 
   return (<>
+  {loading ? 
+  <div className="loader">
+  Loading...
+  </div>
+  :
   <main className="india-wins-wrapper">
     <aside className="warning-control px-3">
       <div className='aside-wrapper'>
         <div className='logo-wrapper'>
-          <img src="/logo.png" alt='Indian national hydrographic office' width="30" className='img-fluid me-2'/>
+          <img src={logo} alt='Indian national hydrographic office' width="40" className='img-fluid me-2'/>
           <h1 className='title'>India Wins</h1>
         </div>
         <hr className='mt-1 mb-5'/>
         <h2 className='warnings-heading'> Warnings</h2>
         <div className='checkbox-form-wrapper'>
             <hr/>
-            <div className='d-flex'>
+            <div className='d-flex mb-2'>
               <input type='checkbox' id="allWarnings" name='allWarning' value="all" onChange={handleWarningToggle} checked={allChecked}/>
               <label htmlFor='allWarnings'>All</label>
             </div>
-            <div className='d-flex'>
+            <div className='d-flex mb-2'>
               <input type='checkbox' id="navarea" name='navarea' value="navarea" onChange={handleWarningToggle} checked={renderOption.includes('navarea') ? true : false}/>
               <label htmlFor='navarea'>Navarea</label>
             </div>
-            <div className='d-flex'>
+            <div className='d-flex mb-2'>
               <input type='checkbox' id="t_p_notices" name='t_p_notices' value="t_p_notices" onChange={handleWarningToggle} checked={renderOption.includes('t_p_notices') ? true : false}/>
               <label htmlFor='t_p_notices'>T&P Notices</label>
             </div>
-            <div className='d-flex'>
+            <div className='d-flex mb-2'>
               <input type='checkbox' id="navtex" name='navtex' value="navtex" onChange={handleWarningToggle} checked={renderOption.includes('navtex') ? true : false}/>
               <label htmlFor='navtex'>Navtex</label>
             </div>
-            <div className='d-flex'>
+            <div className='d-flex mb-2'>
               <input type='checkbox' id="misc" name='misc' value="misc" onChange={handleWarningToggle} checked={renderOption.includes('misc') ? true : false}/>
               <label htmlFor='misc'>Miscellaneous</label>
             </div>
@@ -315,7 +326,7 @@ function App() {
           <hr className="mt-5"/>
           <div className='show-all-charts-wrapper'>
             <input type='checkbox' id="allCharts" onChange={(e)=>renderAllCharts(e.target.checked)} checked={showAllCharts ? true : false}/>
-            <label htmlFor='allCharts'>Show All Charts</label>
+            <label htmlFor='allCharts' className='m-0'>Show All Charts</label>
           </div>
           <hr/>
           <div className='text-center'>
@@ -331,21 +342,22 @@ function App() {
       <div className='map-area toggle-info'>
         <aside className="info-aside-wrapper">
           <div className='container'>
-            <ul className="nav nav-pills justify-content-center" id="pills-tab" role="tablist">
-              <li className="nav-item" role="presentation">
-                <button className="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Warning Info</button>
-              </li>
-              <li className="nav-item" role="presentation">
-                <button className="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Chart Info</button>
-              </li>
-              <li className="nav-item" role="presentation">
-                <button className="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">ENC Info</button>
-              </li>
-            </ul>
-            <div className="tab-content text-white" id="pills-tabContent">
-              <div className="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabIndex="0">
-                {/* Warning Info */}
-                <div className='warning-info-wrapper'>
+            {/* Bootstrap 4.0 Tabs */}
+            <ul class="nav nav-tabs justify-content-center" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="pills-home-tab" data-toggle="tab" data-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Warning Info</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="pills-profile-tab" data-toggle="tab" data-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Chart Info</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="pills-contact-tab" data-toggle="tab" data-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">ENC Info</button>
+            </li>
+          </ul>
+          <div class="tab-content text-white" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+              {/* Warning Info */}
+              <div className='warning-info-wrapper'>
                   <h2 className='warning-title'>
                     {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea" : currentWarningData.key == 'navtex' ? "Navtex" : "T & P Notices" : null}
                   </h2>
@@ -426,10 +438,10 @@ function App() {
                   </>
                   }
                 </div>
-              </div>
-              <div className="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabIndex="0">
-                {/* Chart Info */}
-                <div className='warning-info-wrapper'>
+            </div>
+            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+              {/* Chart Info */}
+              <div className='warning-info-wrapper'>
                   <h2 className='warning-title'>
                   {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea" : currentWarningData.key == 'navtex' ? "Navtex" : "T & P Notices" : null}
                   </h2>
@@ -456,9 +468,10 @@ function App() {
                     </>)
                   })}
                 </div>
-              </div>
-              <div className="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabIndex="0">
-              <div className='warning-info-wrapper'>
+            </div>
+            <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">
+              {/* ENC Info */}
+                <div className='warning-info-wrapper'>
                   <h2 className='warning-title'>
                   {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea" : currentWarningData.key == 'navtex' ? "Navtex" : "T & P Notices" : null}
                   </h2>
@@ -499,258 +512,301 @@ function App() {
                   </>
                   )})}
                 </div>
-              </div>
             </div>
+          </div>
           </div>
           {hideInfo ? 
             null
             :
-            <button className='toggle-info-aside-btn' type='button' onClick={()=>setHideInfo(true)}>
+            <button className='toggle-info-aside-btn close-btn' type='button' onClick={()=>setHideInfo(true)}>
             <IoIosArrowBack/>
           </button>
           }
-        </aside>
-        <div className='custom-google-map-wrapper'>
-        {isLoaded ?
-          <>
           {hideInfo && (currentWarningData || currentWarningCharts || currentWarningEncs) ? 
-            <button className='toggle-info-aside-btn' type='button' onClick={()=>setHideInfo(false)}>
+            <button className='toggle-info-aside-btn open-btn' type='button' onClick={()=>setHideInfo(false)}>
               <IoIosArrowForward/>
             </button>
-            :
+             :
             null
-          }
-            
-              <GoogleMap
-                mapContainerStyle={mapContainerStyle}
-                options={mapOptions}
-              >
-                {/* Static Navarea VIII polyline */}
+          } 
+        </aside>
+        <div className='custom-google-map-wrapper'>
+          {renderOption && Array.isArray(renderOption) && renderOption.length === 1 && renderOption.includes('misc') ? null:
+          <div className='position-relative'>
+            {isLoaded ?
+              <>            
+                  <GoogleMap
+                    mapContainerStyle={mapContainerStyle}
+                    options={mapOptions}
+                  >
+                    {/* Static Navarea VIII polyline */}
 
-                <PolylineF
-                  path={navareaLineOne}
-                  options={{
-                    strokeColor: "#FF0000",
-                    strokeOpacity: 1.0,
-                    strokeWeight: 2,
-                  }}
-                />
+                    <PolylineF
+                      path={navareaLineOne}
+                      options={{
+                        strokeColor: "#FF0000",
+                        strokeOpacity: 1.0,
+                        strokeWeight: 2,
+                      }}
+                    />
 
-                <PolylineF
-                  path={navareaLineTwo}
-                  options={{
-                    strokeColor: "#FF0000",
-                    strokeOpacity: 1.0,
-                    strokeWeight: 2,
-                  }}
-                />
+                    <PolylineF
+                      path={navareaLineTwo}
+                      options={{
+                        strokeColor: "#FF0000",
+                        strokeOpacity: 1.0,
+                        strokeWeight: 2,
+                      }}
+                    />
 
-                {/* Points rendered */}
-                {allPoints && Array.isArray(allPoints) && allPoints.length > 0 && allPoints.map((item, ind) => {
-                  return item && item.coordinates && Array.isArray(item.coordinates) && item.coordinates.length > 0 ?
-                    item.coordinates.map((coords, index) => {
-                      return <MarkerF
-                        key={item.key + ind +'point' + index}
-                        title={`${item.key == 'navarea' ? `Navarea Warning:` : item.key == 'navtex' ? `Navtex Warning:` : `T & P Notices:`} ${item.identifier}`}
-                        position={coords}
-                        icon={{
-                          url: item.key == 'navarea' ? '/assets/images/orange-circle.png' : item.key == 'navtex' ? '/assets/images/green-circle.png' : '/assets/images/white-circle.png'
-                        }}
-                        onClick={()=>showWarningData(item)}
-                      />
+                    {/* Points rendered */}
+                    {allPoints && Array.isArray(allPoints) && allPoints.length > 0 && allPoints.map((item, ind) => {
+                      return item && item.coordinates && Array.isArray(item.coordinates) && item.coordinates.length > 0 ?
+                        item.coordinates.map((coords, index) => {
+                          return <MarkerF
+                            key={item.key + ind +'point' + index}
+                            title={`${item.key == 'navarea' ? `Navarea Warning:` : item.key == 'navtex' ? `Navtex Warning:` : `T & P Notices:`} ${item.identifier}`}
+                            position={coords}
+                            icon={{
+                              url: item.key == 'navarea' ? navareaIndicator : item.key == 'navtex' ? navtexIndicator : tnpIndicator
+                            }}
+                            onClick={()=>showWarningData(item)}
+                          />
+                        })
+                        :
+                        null
                     })
-                    :
-                    null
-                })
-                }
+                    }
 
-                {/* Polygon rendered */}
-                {allPolygon && Array.isArray(allPolygon) && allPolygon.length > 0 && allPolygon.map((item,ind) => {
-                  let title = `${item.key == 'navarea' ? `Navarea Warning:` : item.key == 'navtex' ? `Navtex Warning:` : `T & P Notices:`} ${item.identifier}`;
-                  return item && item.coordinates && Array.isArray(item.coordinates) && item.coordinates.length > 0 ?
-                    <PolygonF
-                      key={item.key + ('polygon' + ind)}
-                      paths={item.coordinates}
-                      options={{
-                        fillColor: item.key == 'navarea' ? '#FF9933' : item.key == "navtex" ? 'green' : 'white',
-                        fillOpacity: 0.35,
-                        strokeColor: item.key == 'navarea' ? '#FF9933' : item.key == "navtex" ? 'green' : 'white',
-                        strokeOpacity: 0.5,
-                        strokeWeight: 2,
-                        draggable: false,
-                        editable: false,
-                        geodesic: false,
-                        zIndex: 9
+                    {/* Polygon rendered */}
+                    {allPolygon && Array.isArray(allPolygon) && allPolygon.length > 0 && allPolygon.map((item,ind) => {
+                      let title = `${item.key == 'navarea' ? `Navarea Warning:` : item.key == 'navtex' ? `Navtex Warning:` : `T & P Notices:`} ${item.identifier}`;
+                      return item && item.coordinates && Array.isArray(item.coordinates) && item.coordinates.length > 0 ?
+                        <PolygonF
+                          key={item.key + ('polygon' + ind)}
+                          paths={item.coordinates}
+                          options={{
+                            fillColor: item.key == 'navarea' ? '#FF9933' : item.key == "navtex" ? 'green' : 'white',
+                            fillOpacity: 0.35,
+                            strokeColor: item.key == 'navarea' ? '#FF9933' : item.key == "navtex" ? 'green' : 'white',
+                            strokeOpacity: 0.5,
+                            strokeWeight: 2,
+                            draggable: false,
+                            editable: false,
+                            geodesic: false,
+                            zIndex: 9
+                          }}
+                          onMouseOver={function(e){handleMouseOver(this,e,title)}}
+                          onMouseMove={(e)=>moveTooltip(e)}
+                          onMouseOut={handleMouseOut}
+                          onClick={()=>showWarningData(item)}
+                        />
+                        :
+                        null
+                    })}
+
+                    {/* Circles rendered */}
+                    {allCircles && Array.isArray(allCircles) && allCircles.length > 0 && allCircles.map((item, ind) => {
+                      let title = `${item.key == 'navarea' ? `Navarea Warning:` : item.key == 'navtex' ? `Navtex Warning:` : `T & P Notices:`} ${item.identifier}`;
+                      return item && item.coordinates && Array.isArray(item.coordinates) && item.coordinates.length > 0 ?
+                        <CircleF
+                          key={item.key + ('circle'+ ind)}
+                          center={item.coordinates[0]}
+                          options={{
+                            strokeColor: item.key == 'navarea' ? '#FF9933' : item.key == "navtex" ? 'green' : 'white',
+                            strokeOpacity: 0.5,
+                            strokeWeight: 2,
+                            fillColor: item.key == 'navarea' ? '#FF9933' : item.key == "navtex" ? 'green' : 'white',
+                            fillOpacity: 0.35,
+                            draggable: false,
+                            editable: false,
+                            visible: true,
+                            radius: item.radius * 1000, // in meters
+                            zIndex: 1
+                          }}
+                          
+                          onMouseOver={function(e){handleMouseOver(this,e,title)}}
+                          onMouseMove={(e)=>moveTooltip(e)}
+                          onMouseOut={handleMouseOut}
+                          onClick={()=>showWarningData(item)}
+                        />
+                        :
+                        null
+                    })
+                    }
+
+                    {/* Arc rendered */}
+
+                    {allArcs && Array.isArray(allArcs) && allArcs.length > 0 && allArcs.map((data, index) => {
+                      if(data.coordinates.length < 3) return null;
+                      let title = `${data.key == 'navarea' ? `Navarea Warning:` : data.key == 'navtex' ? `Navtex Warning:` : `T & P Notices:`} ${data.identifier}`;
+                      const initialLatLng = { lat: data.coordinates[0].lat, lng: data.coordinates[0].lng };
+                      const firstLatLng = { lat: data.coordinates[1].lat, lng: data.coordinates[1].lng };
+                      const secondLatLng = { lat: data.coordinates[2].lat, lng: data.coordinates[2].lng };
+
+                      const arcPts = drawArc(
+                        initialLatLng,
+                        bearing(initialLatLng, firstLatLng),
+                        bearing(initialLatLng, secondLatLng),
+                        distanceFrom(initialLatLng, firstLatLng)
+                      );
+
+                      // Add start and end lines to close the arc
+                      arcPts.push(initialLatLng);
+                      arcPts.push(firstLatLng);
+
+                      return (
+                        <PolygonF
+                          key={data.key + ('arc'+index)}
+                          paths={arcPts.map(pt => ({ lat: pt.lat, lng: pt.lng }))}
+                          options={{
+                            strokeColor: data.key === 'navarea' ? '#FF9933' : 'green',
+                            strokeOpacity: 0.8,
+                            strokeWeight: 2,
+                            fillColor: data.key === 'navarea' ? '#FF9933' : 'green',
+                            fillOpacity:0.35,
+                          }}
+                          
+                          onMouseOver={function(e){handleMouseOver(this,e,title)}}
+                          onMouseMove={(e)=>moveTooltip(e)}
+                          onMouseOut={handleMouseOut}
+                          onClick={()=>showWarningData(data)}
+                        />
+                      );
+                    })}
+
+                    {/* Show All rectangles */}
+
+                    {showAllCharts && allCharts && Array.isArray(allCharts) && allCharts.length > 0 && allCharts.map((item,index)=>{
+                      let title = "Chart No: " + item.chartNo;
+                      return <RectangleF
+                      key={data.key + ('chart' + index)}
+                      bounds= {{
+                        north: toChartCord(item.latTo),
+                        south: toChartCord(item.latFrom),
+                        east: toChartCord(item.longTo),
+                        west: toChartCord(item.longFrom),
                       }}
-                      onMouseOver={function(e){handleMouseOver(this,e,title)}}
-                      onMouseMove={(e)=>moveTooltip(e)}
-                      onMouseOut={handleMouseOut}
-                      onClick={()=>showWarningData(item)}
-                    />
-                    :
-                    null
-                })}
-
-                {/* Circles rendered */}
-                {allCircles && Array.isArray(allCircles) && allCircles.length > 0 && allCircles.map((item, ind) => {
-                  let title = `${item.key == 'navarea' ? `Navarea Warning:` : item.key == 'navtex' ? `Navtex Warning:` : `T & P Notices:`} ${item.identifier}`;
-                  return item && item.coordinates && Array.isArray(item.coordinates) && item.coordinates.length > 0 ?
-                    <CircleF
-                      key={item.key + ('circle'+ ind)}
-                      center={item.coordinates[0]}
                       options={{
-                        strokeColor: item.key == 'navarea' ? '#FF9933' : item.key == "navtex" ? 'green' : 'white',
-                        strokeOpacity: 0.5,
-                        strokeWeight: 2,
-                        fillColor: item.key == 'navarea' ? '#FF9933' : item.key == "navtex" ? 'green' : 'white',
-                        fillOpacity: 0.35,
-                        draggable: false,
-                        editable: false,
-                        visible: true,
-                        radius: item.radius * 1000, // in meters
-                        zIndex: 1
-                      }}
-                      
-                      onMouseOver={function(e){handleMouseOver(this,e,title)}}
-                      onMouseMove={(e)=>moveTooltip(e)}
-                      onMouseOut={handleMouseOut}
-                      onClick={()=>showWarningData(item)}
-                    />
-                    :
-                    null
-                })
-                }
-
-                {/* Arc rendered */}
-
-                {allArcs && Array.isArray(allArcs) && allArcs.length > 0 && allArcs.map((data, index) => {
-                  if(data.coordinates.length < 3) return null;
-                  let title = `${data.key == 'navarea' ? `Navarea Warning:` : data.key == 'navtex' ? `Navtex Warning:` : `T & P Notices:`} ${data.identifier}`;
-                  const initialLatLng = { lat: data.coordinates[0].lat, lng: data.coordinates[0].lng };
-                  const firstLatLng = { lat: data.coordinates[1].lat, lng: data.coordinates[1].lng };
-                  const secondLatLng = { lat: data.coordinates[2].lat, lng: data.coordinates[2].lng };
-
-                  const arcPts = drawArc(
-                    initialLatLng,
-                    bearing(initialLatLng, firstLatLng),
-                    bearing(initialLatLng, secondLatLng),
-                    distanceFrom(initialLatLng, firstLatLng)
-                  );
-
-                  // Add start and end lines to close the arc
-                  arcPts.push(initialLatLng);
-                  arcPts.push(firstLatLng);
-
-                  return (
-                    <PolygonF
-                      key={data.key + ('arc'+index)}
-                      paths={arcPts.map(pt => ({ lat: pt.lat, lng: pt.lng }))}
-                      options={{
-                        strokeColor: data.key === 'navarea' ? '#FF9933' : 'green',
+                        fillColor: '#eac600',
+                        fillOpacity: 0.0001,
+                        strokeColor: '#eac600',
                         strokeOpacity: 0.8,
                         strokeWeight: 2,
-                        fillColor: data.key === 'navarea' ? '#FF9933' : 'green',
-                        fillOpacity:0.35,
                       }}
-                      
+
                       onMouseOver={function(e){handleMouseOver(this,e,title)}}
                       onMouseMove={(e)=>moveTooltip(e)}
                       onMouseOut={handleMouseOut}
-                      onClick={()=>showWarningData(data)}
-                    />
-                  );
-                })}
+                      onClick={()=>showChartsData(item)}
+                    /> 
+                    })}
 
-                {/* Show All rectangles */}
+                    {/* Warning based rectangle */}
+                    {!showAllCharts && currentWarningCharts && currentWarningCharts && Array.isArray(currentWarningCharts) && currentWarningCharts.length > 0 && currentWarningCharts.map((item,index)=>{
+                      let title = "Chart No: " + item.chartNo;
+                      return <RectangleF
+                      key={data.key + ('chart' + index)}
+                      bounds= {{
+                        north: toChartCord(item.latTo),
+                        south: toChartCord(item.latFrom),
+                        east: toChartCord(item.longTo),
+                        west: toChartCord(item.longFrom),
+                      }}
+                      options={{
+                        fillColor: '#eac600',
+                        fillOpacity: 0.0001,
+                        strokeColor: '#eac600',
+                        strokeOpacity: 0.8,
+                        strokeWeight: 2,
+                      }}
 
-                {showAllCharts && allCharts && Array.isArray(allCharts) && allCharts.length > 0 && allCharts.map((item,index)=>{
-                  let title = "Chart No: " + item.chartNo;
-                  return <RectangleF
-                  key={data.key + ('chart' + index)}
-                  bounds= {{
-                    north: toChartCord(item.latTo),
-                    south: toChartCord(item.latFrom),
-                    east: toChartCord(item.longTo),
-                    west: toChartCord(item.longFrom),
-                  }}
-                  options={{
-                    fillColor: '#eac600',
-                    fillOpacity: 0.0001,
-                    strokeColor: '#eac600',
-                    strokeOpacity: 0.8,
-                    strokeWeight: 2,
-                  }}
+                      onMouseOver={function(e){handleMouseOver(this,e,title)}}
+                      onMouseMove={(e)=>moveTooltip(e)}
+                      onMouseOut={handleMouseOut}
+                      onClick={()=>showChartsData(item)}
+                    /> 
+                    })}
 
-                  onMouseOver={function(e){handleMouseOver(this,e,title)}}
-                  onMouseMove={(e)=>moveTooltip(e)}
-                  onMouseOut={handleMouseOut}
-                  onClick={()=>showChartsData(item)}
-                /> 
-                })}
-
-                {/* Warning based rectangle */}
-                {!showAllCharts && currentWarningCharts && currentWarningCharts && Array.isArray(currentWarningCharts) && currentWarningCharts.length > 0 && currentWarningCharts.map((item,index)=>{
-                  let title = "Chart No: " + item.chartNo;
-                  return <RectangleF
-                  key={data.key + ('chart' + index)}
-                  bounds= {{
-                    north: toChartCord(item.latTo),
-                    south: toChartCord(item.latFrom),
-                    east: toChartCord(item.longTo),
-                    west: toChartCord(item.longFrom),
-                  }}
-                  options={{
-                    fillColor: '#eac600',
-                    fillOpacity: 0.0001,
-                    strokeColor: '#eac600',
-                    strokeOpacity: 0.8,
-                    strokeWeight: 2,
-                  }}
-
-                  onMouseOver={function(e){handleMouseOver(this,e,title)}}
-                  onMouseMove={(e)=>moveTooltip(e)}
-                  onMouseOut={handleMouseOut}
-                  onClick={()=>showChartsData(item)}
-                /> 
-                })}
-
-              </GoogleMap>
-              
-            <div className='map-warning-idicators-wrapper'>
-                <h2 className='heading'>Indian Warnings Information and Navigation Services</h2>
-                <div className='indicator-wrapper'>
-                  <span>
-                    <img src='/assets/images/orange-circle.png'/>
-                  </span>
-                  <span className='indicator-heading'>
-                    Navarea
-                  </span>
-                  <span className='indicator-vr'></span>
-                  <span>
-                    <img src='/assets/images/white-circle.png'/>
-                  </span>
-                  <span className='indicator-heading'>
-                    T & P Notices
-                  </span>
-                  <span className='indicator-vr'></span>
-                  <span>
-                    <img src='/assets/images/green-circle.png'/>
-                  </span>
-                  <span className='indicator-heading'>
-                    Navtex
-                  </span>
+                  </GoogleMap>
+                  
+                <div className='map-warning-idicators-wrapper'>
+                    <h2 className='heading'>Indian Warnings Information and Navigation Services</h2>
+                    <div className='indicator-wrapper'>
+                      <span>
+                        <img src={navareaIndicator}/>
+                      </span>
+                      <span className='indicator-heading'>
+                        Navarea
+                      </span>
+                      <span className='indicator-vr'></span>
+                      <span>
+                        <img src={tnpIndicator}/>
+                      </span>
+                      <span className='indicator-heading'>
+                        T & P Notices
+                      </span>
+                      <span className='indicator-vr'></span>
+                      <span>
+                        <img src={navtexIndicator}/>
+                      </span>
+                      <span className='indicator-heading'>
+                        Navtex
+                      </span>
+                    </div>
                 </div>
-            </div>
-            </>
-            :
-            <div className="loader">
-              Loading
-            </div>
+                </>
+                :
+                <div className="loader">
+                  Loading...
+                </div>
+              }
+          </div>
           }
+          {renderOption && Array.isArray(renderOption) && (renderOption.length === 0 || renderOption.includes('misc')) && allMisc && Array.isArray(allMisc) && allMisc.length > 0 ?
+          <div className='misc-warnings-wrapper'>
+            <h2>All Miscellaneous Warnings</h2>
+            <table border="4">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Identifier</th>
+                  <th>Place</th>
+                  <th>Charts</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody>
+                {allMisc.map((item,index)=>{
+                return (<tr key={"miscellaniousWarning"+index}>
+                  <td>
+                    {formatDate(item.date)}
+                  </td>
+                  <td>
+                  {item.identifier}
+                  </td>
+                  <td>
+                    {item.place}
+                  </td>
+                  <td>
+                    {JSON.parse(item.charts).join(', ')}
+                  </td>
+                  <td>
+                    {item.message}
+                  </td>
+                </tr>)
+                })}
+              </tbody>
+            </table>
+          </div>
+          :
+          null
+        }
         </div>
       </div>
     </section>
   </main>
+  }
   </>
   );
 }
