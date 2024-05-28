@@ -40,7 +40,7 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 				</div>
 			 </div>
                     <div class="col-sm-6">
-                        <label for="types">Type</label>
+                        <label for="types">Type*</label>
                         <div class="form-group form-float">
                             <select name="types" style="width:100%;" fdprocessedid="tkoymn" id="navtex-type">
                                 <option value="" hidden="">Select Type</option>
@@ -57,14 +57,16 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
                                 <option value="Buoy"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Buoy")?"selected":""%>>Buoy</option>
                                 <option value="Light"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Light")?"selected":""%>>Light</option>
                             </select>
+                            <p class="tab-form-sub-heading fieldAlert hide" id="typeValidation" style="color: red;">Please Select Type</p>
                         </div>
                     </div>
                 </div>
                 <div class="row clearfix">
                     <div class="col-sm-6">
-                        <label for="date">Date</label>
+                        <label for="date">Date*</label>
                         <div class="form-group form-float">
                             <input id="datedatepicker" name="date" type="date" style="width: 100%" value="<%=dataOfIndiawinsNavtex!=null&&dataOfIndiawinsNavtex.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(dataOfIndiawinsNavtex.getDateOfCreation()):StringPool.BLANK %>" class="code">
+                       <p class="tab-form-sub-heading fieldAlert hide" id="dateValidation" style="color: red;">Please Enter Date</p>
                         </div>
                     </div>
                     <div class="col-sm-6">
@@ -82,7 +84,7 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <label for="general_area">Station</label>
+                        <label for="general_area">Station*</label>
                         <div class="form-group form-float">
                             <select name="general_area" id="station" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
                                 <option value="" hidden="">Select Station</option>
@@ -94,6 +96,7 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
                                 <option value="Indian Ocean"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Indian Ocean")?"selected":""%>>Indian Ocean</option>
                                 <option value="Lakshadweep Sea"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Lakshadweep Sea")?"selected":""%>>Lakshadweep Sea</option>
                             </select>
+                            <p class="tab-form-sub-heading fieldAlert hide" id="stationValidation" style="color: red;">Please Select Station</p>
                         </div>
                     </div>
                 </div>
@@ -134,15 +137,16 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 
                     <div class="row clearfix">
                     <div class="col-sm-6">
-                        <label for="place">Place</label>
+                        <label for="place">Place*</label>
                         <div class="form-group form-float">
                         <input type="text" name="place" id="place" style="width: 100%" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getPlace())?dataOfIndiawinsNavtex.getPlace():""%>" size="50" class="code" fdprocessedid="cfs1nb">
+                        <p class="tab-form-sub-heading fieldAlert hide" id="placeValidation" style="color: red;">Please Enter Place</p>
                         </div>
                     </div>
                      <div class="row">
 						<div class="col-md-12">
 							<div class="form-group">
-								<p class="tab-form-main-heading">Charts</p>
+								<p class="tab-form-main-heading">Charts*</p>
 								<div class="select-wrapper position-relative">
 								 <select id="charts-data-in-navtex" name="charts-data-in-navtex" class="form-control selectpicker" multiple>
 								<option value=" ">Please Select</option>
@@ -156,6 +160,7 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
                     }catch(Exception e){
                     }%>
                                 </select>
+                                <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please Select Charts</p>
 								</div>
 							</div>
 						</div>
@@ -199,7 +204,6 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
         
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
 	function indiaWinsNavTexData(indiaWinsNavtexId) {
-    	debugger;
 		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
     	coditionForLoop=counterInIndiaWinsNavTexForAdd*4;
 		feature = $("input[name='feature']:checked").val();
@@ -243,6 +247,45 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 		  }
    	    var valueOfData=addedFieldValues.toString();
    		console.log("addedFieldValues------"+addedFieldValues);
+   		/*apply validation in fields*/
+ 		submitForm= true;
+ 		if(!navtexType){
+			$("#typeValidation").removeClass("hide");
+			$("#navtex-type").focus();
+			submitForm= false;
+		}else{
+			$("#typeValidation").addClass("hide");
+		}
+ 		
+ 		if(!dateOfCreation){
+			$("#dateValidation").removeClass("hide");
+			$("#datedatepicker").focus();
+			submitForm= false;
+		}else{
+			$("#dateValidation").addClass("hide");
+		}
+ 		if(!station){
+			$("#stationValidation").removeClass("hide");
+			$("#station").focus();
+			submitForm= false;
+		}else{
+			$("#stationValidation").addClass("hide");
+		}
+ 		if(!place){
+			$("#placeValidation").removeClass("hide");
+			$("#place").focus();
+			submitForm= false;
+		}else{
+			$("#placeValidation").addClass("hide");
+		}
+ 		if(!charts){
+			$("#chartsValidation").removeClass("hide");
+			$("#charts-data-in-navtex").focus();
+			submitForm= false;
+		}else{
+			$("#chartsValidation").addClass("hide");
+		}
+ 		if(submitForm){
 		$
 				.ajax({
 					type : "POST",
@@ -273,8 +316,8 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 						   window.location.reload();
 					},
 				});
-	}
-	
+	}}
+    
     let counterForNavtex = 1; // To keep track of the number of added input fields
     function addInputFields() {
        counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
