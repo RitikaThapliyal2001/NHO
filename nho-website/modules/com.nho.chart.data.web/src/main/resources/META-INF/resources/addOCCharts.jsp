@@ -1,14 +1,14 @@
+<%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
-<%@ include file="/init.jsp" %>
+<%@ include file="../init.jsp" %>
 <portlet:resourceURL var ="chartDataUrl" id="/chart/data"></portlet:resourceURL>
 <%
 OcChart ocChart=null;
-if(Validator.isNotNull(request.getAttribute("ocChart"))){
-	ocChart=(OcChart)request.getAttribute("ocChart");
-} %>
+ocChart=OcChartLocalServiceUtil.getOcChart(chartId);
+%>
 <div class="chart-data">
     <h2 class="chart-data-top-heading">Chart Data</h2>
         <div id="hb_enc_form_meta_box" class="postbox">

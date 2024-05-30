@@ -22,12 +22,12 @@ public class EditFormDataResourceCommand implements MVCResourceCommand {
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		long ocChartId = ParamUtil.getLong(resourceRequest, "ocChartId");
-		OcChart ocChart=null;
+		OcChart data=null;
 		try {
-			ocChart=OcChartLocalServiceUtil.getOcChart(ocChartId);
+			data=OcChartLocalServiceUtil.getOcChart(ocChartId);
 		} catch (PortalException e) {
 		}
-		resourceRequest.setAttribute("ocChart",ocChart);
+		resourceRequest.setAttribute("data",data);
 		try {
 			resourceRequest.getPortletContext().getRequestDispatcher("/addOCCharts.jsp").include(resourceRequest, resourceResponse);
 	       }catch(Exception e){

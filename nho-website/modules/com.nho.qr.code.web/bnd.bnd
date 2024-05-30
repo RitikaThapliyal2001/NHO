@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.qr.code.web
+Bundle-SymbolicName: com.nho.qr.code.web
+Bundle-Version: 1.0.0
+Export-Package: com.nho.qr.code.web.constants
