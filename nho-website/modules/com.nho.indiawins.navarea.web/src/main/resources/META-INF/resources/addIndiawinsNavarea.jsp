@@ -313,6 +313,7 @@ align-items: center;
     		}else{
     			$("#typeValidation").addClass("hide");
     		}
+     		
      		if(!dtg){
     			$("#dtgValidation").removeClass("hide");
     			$("#dtg").focus();
@@ -320,6 +321,7 @@ align-items: center;
     		}else{
     			$("#dtgValidation").addClass("hide");
     		}
+     		
      		if(!identifier){
     			$("#identifierValidation").removeClass("hide");
     			$("#identifier").focus();
@@ -327,6 +329,7 @@ align-items: center;
     		}else{
     			$("#identifierValidation").addClass("hide");
     		}
+     		
      		if(!generalArea){
     			$("#generalAreaValidation").removeClass("hide");
     			$("#general_area").focus();
@@ -334,6 +337,7 @@ align-items: center;
     		}else{
     			$("#generalAreaValidation").addClass("hide");
     		}
+     		
      		if(!place){
     			$("#placeValidation").removeClass("hide");
     			$("#place").focus();
@@ -372,8 +376,7 @@ align-items: center;
 	     	   	   "<portlet:namespace/>status": status,
 	     	       "<portlet:namespace/>radius" : radius,
 	     	   	   "<portlet:namespace/>valueOfData": valueOfData,
-	     	   	"<portlet:namespace/>indiaWinsNavareaId": indiaWinsNavareaId,
-     	   		
+	     	   	   "<portlet:namespace/>indiaWinsNavareaId": indiaWinsNavareaId,
         	   },
      	   success: function (data) {
 	     	   $(".add-new-button").removeClass("hide");

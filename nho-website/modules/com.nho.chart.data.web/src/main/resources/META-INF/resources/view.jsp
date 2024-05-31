@@ -1,9 +1,11 @@
+<%@page import="java.util.ArrayList"%>
 <%@ include file="/init.jsp" %>
  <%@page import="com.liferay.portal.kernel.util.Validator"%>
  <%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
  <%@page import="com.nho.service.service.OcChartLocalService"%>
  <%@page import="com.nho.service.model.OcChart"%>
  <%@page import="java.util.List"%>
+ <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
 <div id="content-box">
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
      <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
@@ -17,7 +19,15 @@
      <portlet:resourceURL var="editFormDataInOcChartUrl" id="/edit/form/data/in/ocChart"></portlet:resourceURL>
      <%
      List<OcChart> ocChartdatas= OcChartLocalServiceUtil.getOcCharts(-1, -1);
-     %>
+     long ocChartId=0;
+     for(OcChart applications :ocChartdatas){
+    	 ocChartId= applications.getOcChartId();
+     }
+     OcChart ocChart=null;
+     ocChart=OcChartLocalServiceUtil.getOcChart(ocChartId);
+     String QrCodeRenderURL = PortalUtil.getPortalURL(request)+"/group/guest"+"/chart-details/?chartId=";
+     
+ %>
      <table id="ocCharts"  class="show-quick-actions-on-hover table table-autofit table-lis table-nowrap">
         <thead>
             <tr>
@@ -25,6 +35,7 @@
                 <th><span class="inline-item">Chart number</span></th>
                 <th><span class="inline-item">General Area</span></th>
                 <th><span class="inline-item">Action</span></th>
+                <th><span class="inline-item">Qr Code</span></th>
             </tr>
         </thead>
         <tbody>
@@ -64,6 +75,18 @@
                                             fill="#002E72" />
                                 </svg>
                                 <!-- </div> -->
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex">
+                                <span>
+                                    <div id="Qr-code" onClick="getOcChartDetail('<%=QrCodeRenderURL%>','<%=ocChartData.getOcChartId()%>')">
+                                <svg width="40px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+	                        <path d="M12.5 4V17M12.5 17L7 12.2105M12.5 17L18 12.2105" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+	                        <path d="M6 21H19" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                               </svg>
+                                    </div>
                                 </span>
                             </div>
                         </td>
@@ -128,6 +151,9 @@
                 },
             });
         }
+        function getOcChartDetail(QrCodeRenderURL,ocChartId) {
+        	window.location.href=QrCodeRenderURL+ocChartId;
+    	}
         
      </script>
 </div>
