@@ -254,6 +254,10 @@ public interface IndiaWinsTAndPNoticesLocalService
 		throws PortalException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiaWinsTAndPNotices> getTandPNoticeData_byChartNum(
+		String ChartNum);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<IndiaWinsTAndPNotices> getTandPNoticeData_byStatus(
 		String status);
 

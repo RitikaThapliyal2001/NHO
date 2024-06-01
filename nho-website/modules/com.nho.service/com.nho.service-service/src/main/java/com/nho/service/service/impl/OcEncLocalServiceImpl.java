@@ -6,6 +6,7 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
+import com.nho.service.exception.NoSuchOcEncException;
 import com.nho.service.model.OcEnc;
 import com.nho.service.service.base.OcEncLocalServiceBaseImpl;
 
@@ -20,5 +21,8 @@ import org.osgi.service.component.annotations.Component;
 public class OcEncLocalServiceImpl extends OcEncLocalServiceBaseImpl {
 	public List<OcEnc> getOcEncData_byStatus(String status) {
 		return ocEncPersistence.findBygetOcEncData_byStatus(status);
+	}
+	public OcEnc getOcEncData_byChartNum(String chartNum) throws NoSuchOcEncException {
+		return ocEncPersistence.findBygetOcEncData_byChartNum(chartNum);
 	}
 }

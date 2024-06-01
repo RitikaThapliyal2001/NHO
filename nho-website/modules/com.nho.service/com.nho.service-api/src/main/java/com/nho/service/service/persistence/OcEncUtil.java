@@ -276,6 +276,65 @@ public class OcEncUtil {
 	}
 
 	/**
+	 * Returns the oc enc where chartNum = &#63; or throws a <code>NoSuchOcEncException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching oc enc
+	 * @throws NoSuchOcEncException if a matching oc enc could not be found
+	 */
+	public static OcEnc findBygetOcEncData_byChartNum(String chartNum)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return getPersistence().findBygetOcEncData_byChartNum(chartNum);
+	}
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public static OcEnc fetchBygetOcEncData_byChartNum(String chartNum) {
+		return getPersistence().fetchBygetOcEncData_byChartNum(chartNum);
+	}
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public static OcEnc fetchBygetOcEncData_byChartNum(
+		String chartNum, boolean useFinderCache) {
+
+		return getPersistence().fetchBygetOcEncData_byChartNum(
+			chartNum, useFinderCache);
+	}
+
+	/**
+	 * Removes the oc enc where chartNum = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @return the oc enc that was removed
+	 */
+	public static OcEnc removeBygetOcEncData_byChartNum(String chartNum)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return getPersistence().removeBygetOcEncData_byChartNum(chartNum);
+	}
+
+	/**
+	 * Returns the number of oc encs where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @return the number of matching oc encs
+	 */
+	public static int countBygetOcEncData_byChartNum(String chartNum) {
+		return getPersistence().countBygetOcEncData_byChartNum(chartNum);
+	}
+
+	/**
 	 * Caches the oc enc in the entity cache if it is enabled.
 	 *
 	 * @param ocEnc the oc enc

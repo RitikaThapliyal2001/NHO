@@ -14,7 +14,11 @@
      <portlet:resourceURL var="deleteRowInIntmSingleNoticeUrl" id="/delete/row/in/intm/single/notice"></portlet:resourceURL>
      <portlet:resourceURL var="addIntmSingleNoticeUrl" id="/add/intm/single/notice"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInIntmSingleNoticeUrl" id="/edit/form/data/in/intm/single/notice"></portlet:resourceURL>
-    <%List<IntmSingleNotice> intmSingleNotices= IntmSingleNoticeLocalServiceUtil.getIntmSingleNotices(-1, -1);
+    <%List<IntmSingleNotice> intmSingleNotices= null;
+    try{
+    intmSingleNotices=IntmSingleNoticeLocalServiceUtil.getIntmSingleNotices(-1, -1);
+    }catch(Exception e){
+    }
 %>
 
 <table id="intmSingleNotice"

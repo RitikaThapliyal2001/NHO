@@ -321,6 +321,14 @@ public class IndiaWinsTAndPNoticesLocalServiceWrapper
 
 	@Override
 	public java.util.List<com.nho.service.model.IndiaWinsTAndPNotices>
+		getTandPNoticeData_byChartNum(String ChartNum) {
+
+		return _indiaWinsTAndPNoticesLocalService.getTandPNoticeData_byChartNum(
+			ChartNum);
+	}
+
+	@Override
+	public java.util.List<com.nho.service.model.IndiaWinsTAndPNotices>
 		getTandPNoticeData_byStatus(String status) {
 
 		return _indiaWinsTAndPNoticesLocalService.getTandPNoticeData_byStatus(

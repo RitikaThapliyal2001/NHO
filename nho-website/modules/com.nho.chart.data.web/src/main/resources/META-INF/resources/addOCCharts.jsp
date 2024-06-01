@@ -3,12 +3,12 @@
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
-<%@ include file="../init.jsp" %>
 <portlet:resourceURL var ="chartDataUrl" id="/chart/data"></portlet:resourceURL>
 <%
 OcChart ocChart=null;
-ocChart=OcChartLocalServiceUtil.getOcChart(chartId);
-%>
+if(Validator.isNotNull(request.getAttribute("data"))){
+	ocChart=(OcChart)request.getAttribute("data");
+} %>
 <div class="chart-data">
     <h2 class="chart-data-top-heading">Chart Data</h2>
         <div id="hb_enc_form_meta_box" class="postbox">

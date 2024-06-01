@@ -258,6 +258,14 @@ public class IndiaWinsNavareaLocalServiceWrapper
 
 	@Override
 	public java.util.List<com.nho.service.model.IndiaWinsNavarea>
+		getIndiaWinNavareaData_byChartNum(String ChartNum) {
+
+		return _indiaWinsNavareaLocalService.getIndiaWinNavareaData_byChartNum(
+			ChartNum);
+	}
+
+	@Override
+	public java.util.List<com.nho.service.model.IndiaWinsNavarea>
 		getIndiaWinNavareaData_byStatus(String status) {
 
 		return _indiaWinsNavareaLocalService.getIndiaWinNavareaData_byStatus(

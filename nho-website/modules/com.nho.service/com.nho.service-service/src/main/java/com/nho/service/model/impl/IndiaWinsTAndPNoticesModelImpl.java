@@ -128,20 +128,26 @@ public class IndiaWinsTAndPNoticesModelImpl
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long STATUS_COLUMN_BITMASK = 1L;
+	public static final long CHARTS_COLUMN_BITMASK = 1L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long STATUSOFTANDPNOTICE_COLUMN_BITMASK = 2L;
+	public static final long STATUS_COLUMN_BITMASK = 2L;
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long STATUSOFTANDPNOTICE_COLUMN_BITMASK = 4L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long INDIAWINSTANDPNOTICESID_COLUMN_BITMASK = 4L;
+	public static final long INDIAWINSTANDPNOTICESID_COLUMN_BITMASK = 8L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -766,6 +772,15 @@ public class IndiaWinsTAndPNoticesModelImpl
 		}
 
 		_charts = charts;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public String getOriginalCharts() {
+		return getColumnOriginalValue("charts");
 	}
 
 	@JSON

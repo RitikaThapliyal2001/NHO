@@ -21,7 +21,12 @@ public class IndiaWinsNavareaLocalServiceImpl extends IndiaWinsNavareaLocalServi
 	public List<IndiaWinsNavarea> getIndiaWinNavareaData_byStatus(String status) {
 		return indiaWinsNavareaPersistence.findBygetIndiaWinNavareaData_byStatus(status);
 	}
+
 	public List<IndiaWinsNavarea> getIndiaWinNavarea(String status) {
 		return indiaWinsNavareaPersistence.findBystatusOfNavarea(status);
+	}
+
+	public List<IndiaWinsNavarea> getIndiaWinNavareaData_byChartNum(String ChartNum) {
+		return indiaWinsNavareaPersistence.findBygetIndiaWinNavareaData_byChartNum(ChartNum);
 	}
 }

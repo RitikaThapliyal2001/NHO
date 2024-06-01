@@ -18,7 +18,11 @@
      <portlet:resourceURL var="deleteRowInIndiawinsNavtexUrl" id="/delete/row/in/indiawins/navtex"></portlet:resourceURL>
      <portlet:resourceURL var="addIndiawinsNavtexUrl" id="/add/indiawins/navtex"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInIndiawinsNavtexUrl" id="/edit/form/data/in/indiawins/navtex"></portlet:resourceURL>
-     <%List<IndiaWinsNavtex> indiaWinsNavtexs= IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexes(-1, -1);
+     <%List<IndiaWinsNavtex> indiaWinsNavtexs=null;
+     try{
+     indiaWinsNavtexs=IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexes(-1, -1);
+     }catch(Exception e){
+     }
 %>
 
 <table id="indiawins-navtex" class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">

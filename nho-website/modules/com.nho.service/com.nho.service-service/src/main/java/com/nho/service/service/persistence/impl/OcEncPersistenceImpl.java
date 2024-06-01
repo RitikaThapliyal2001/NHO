@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import com.nho.service.exception.NoSuchOcEncException;
 import com.nho.service.model.OcEnc;
@@ -40,6 +41,7 @@ import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -621,6 +623,251 @@ public class OcEncPersistenceImpl
 	private static final String _FINDER_COLUMN_GETOCENCDATA_BYSTATUS_STATUS_3 =
 		"(ocEnc.status IS NULL OR ocEnc.status = '')";
 
+	private FinderPath _finderPathFetchBygetOcEncData_byChartNum;
+	private FinderPath _finderPathCountBygetOcEncData_byChartNum;
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; or throws a <code>NoSuchOcEncException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching oc enc
+	 * @throws NoSuchOcEncException if a matching oc enc could not be found
+	 */
+	@Override
+	public OcEnc findBygetOcEncData_byChartNum(String chartNum)
+		throws NoSuchOcEncException {
+
+		OcEnc ocEnc = fetchBygetOcEncData_byChartNum(chartNum);
+
+		if (ocEnc == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("chartNum=");
+			sb.append(chartNum);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchOcEncException(sb.toString());
+		}
+
+		return ocEnc;
+	}
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	@Override
+	public OcEnc fetchBygetOcEncData_byChartNum(String chartNum) {
+		return fetchBygetOcEncData_byChartNum(chartNum, true);
+	}
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	@Override
+	public OcEnc fetchBygetOcEncData_byChartNum(
+		String chartNum, boolean useFinderCache) {
+
+		chartNum = Objects.toString(chartNum, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {chartNum};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBygetOcEncData_byChartNum, finderArgs, this);
+		}
+
+		if (result instanceof OcEnc) {
+			OcEnc ocEnc = (OcEnc)result;
+
+			if (!Objects.equals(chartNum, ocEnc.getChartNum())) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_OCENC_WHERE);
+
+			boolean bindChartNum = false;
+
+			if (chartNum.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETOCENCDATA_BYCHARTNUM_CHARTNUM_3);
+			}
+			else {
+				bindChartNum = true;
+
+				sb.append(_FINDER_COLUMN_GETOCENCDATA_BYCHARTNUM_CHARTNUM_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindChartNum) {
+					queryPos.add(chartNum);
+				}
+
+				List<OcEnc> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBygetOcEncData_byChartNum,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {chartNum};
+							}
+
+							_log.warn(
+								"OcEncPersistenceImpl.fetchBygetOcEncData_byChartNum(String, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					OcEnc ocEnc = list.get(0);
+
+					result = ocEnc;
+
+					cacheResult(ocEnc);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (OcEnc)result;
+		}
+	}
+
+	/**
+	 * Removes the oc enc where chartNum = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @return the oc enc that was removed
+	 */
+	@Override
+	public OcEnc removeBygetOcEncData_byChartNum(String chartNum)
+		throws NoSuchOcEncException {
+
+		OcEnc ocEnc = findBygetOcEncData_byChartNum(chartNum);
+
+		return remove(ocEnc);
+	}
+
+	/**
+	 * Returns the number of oc encs where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @return the number of matching oc encs
+	 */
+	@Override
+	public int countBygetOcEncData_byChartNum(String chartNum) {
+		chartNum = Objects.toString(chartNum, "");
+
+		FinderPath finderPath = _finderPathCountBygetOcEncData_byChartNum;
+
+		Object[] finderArgs = new Object[] {chartNum};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_OCENC_WHERE);
+
+			boolean bindChartNum = false;
+
+			if (chartNum.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETOCENCDATA_BYCHARTNUM_CHARTNUM_3);
+			}
+			else {
+				bindChartNum = true;
+
+				sb.append(_FINDER_COLUMN_GETOCENCDATA_BYCHARTNUM_CHARTNUM_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindChartNum) {
+					queryPos.add(chartNum);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETOCENCDATA_BYCHARTNUM_CHARTNUM_2 =
+			"ocEnc.chartNum = ?";
+
+	private static final String
+		_FINDER_COLUMN_GETOCENCDATA_BYCHARTNUM_CHARTNUM_3 =
+			"(ocEnc.chartNum IS NULL OR ocEnc.chartNum = '')";
+
 	public OcEncPersistenceImpl() {
 		setModelClass(OcEnc.class);
 
@@ -638,6 +885,10 @@ public class OcEncPersistenceImpl
 	@Override
 	public void cacheResult(OcEnc ocEnc) {
 		entityCache.putResult(OcEncImpl.class, ocEnc.getPrimaryKey(), ocEnc);
+
+		finderCache.putResult(
+			_finderPathFetchBygetOcEncData_byChartNum,
+			new Object[] {ocEnc.getChartNum()}, ocEnc);
 	}
 
 	private int _valueObjectFinderCacheListThreshold;
@@ -705,6 +956,15 @@ public class OcEncPersistenceImpl
 		for (Serializable primaryKey : primaryKeys) {
 			entityCache.removeResult(OcEncImpl.class, primaryKey);
 		}
+	}
+
+	protected void cacheUniqueFindersCache(OcEncModelImpl ocEncModelImpl) {
+		Object[] args = new Object[] {ocEncModelImpl.getChartNum()};
+
+		finderCache.putResult(
+			_finderPathCountBygetOcEncData_byChartNum, args, Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBygetOcEncData_byChartNum, args, ocEncModelImpl);
 	}
 
 	/**
@@ -870,6 +1130,8 @@ public class OcEncPersistenceImpl
 		}
 
 		entityCache.putResult(OcEncImpl.class, ocEncModelImpl, false, true);
+
+		cacheUniqueFindersCache(ocEncModelImpl);
 
 		if (isNew) {
 			ocEnc.setNew(false);
@@ -1167,6 +1429,17 @@ public class OcEncPersistenceImpl
 			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
 			"countBygetOcEncData_byStatus",
 			new String[] {String.class.getName()}, new String[] {"status"},
+			false);
+
+		_finderPathFetchBygetOcEncData_byChartNum = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBygetOcEncData_byChartNum",
+			new String[] {String.class.getName()}, new String[] {"chartNum"},
+			true);
+
+		_finderPathCountBygetOcEncData_byChartNum = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetOcEncData_byChartNum",
+			new String[] {String.class.getName()}, new String[] {"chartNum"},
 			false);
 
 		OcEncUtil.setPersistence(this);

@@ -203,6 +203,10 @@ public interface IndiaWinsNavtexLocalService
 	public List<IndiaWinsNavtex> getIndiaWinNavtex(String status);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiaWinsNavtex> getIndiaWinNavtexData_byChartNum(
+		String ChartNum);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<IndiaWinsNavtex> getIndiaWinNavtexData_byStatus(String status);
 
 	/**

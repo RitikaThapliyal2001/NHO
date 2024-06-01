@@ -19,7 +19,11 @@
      <portlet:resourceURL var="deleteRowInIntmMonthlyUrl" id="/delete/row/in/intm/monthly"></portlet:resourceURL>
      <portlet:resourceURL var="addIntmMontlyUrl" id="/add/intm/monthly"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInIntmMonthlyUrl" id="/edit/form/data/in/intm/monthly"></portlet:resourceURL>
-    <%List<IntmMonthlyReport> intmMonthlyReports= IntmMonthlyReportLocalServiceUtil.getIntmMonthlyReports(-1, -1);
+    <%List<IntmMonthlyReport> intmMonthlyReports=null;
+    try{
+    IntmMonthlyReportLocalServiceUtil.getIntmMonthlyReports(-1, -1);
+    }catch(Exception e){
+    }
 %>
 <table id="intmMonthly"
 	class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">

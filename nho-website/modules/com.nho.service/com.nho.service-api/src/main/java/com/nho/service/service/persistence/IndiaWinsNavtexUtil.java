@@ -462,6 +462,180 @@ public class IndiaWinsNavtexUtil {
 	}
 
 	/**
+	 * Returns all the india wins navtexes where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins navtexes
+	 */
+	public static List<IndiaWinsNavtex> findBygetIndiaWinNavtexData_byChartNum(
+		String charts) {
+
+		return getPersistence().findBygetIndiaWinNavtexData_byChartNum(charts);
+	}
+
+	/**
+	 * Returns a range of all the india wins navtexes where charts = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavtexModelImpl</code>.
+	 * </p>
+	 *
+	 * @param charts the charts
+	 * @param start the lower bound of the range of india wins navtexes
+	 * @param end the upper bound of the range of india wins navtexes (not inclusive)
+	 * @return the range of matching india wins navtexes
+	 */
+	public static List<IndiaWinsNavtex> findBygetIndiaWinNavtexData_byChartNum(
+		String charts, int start, int end) {
+
+		return getPersistence().findBygetIndiaWinNavtexData_byChartNum(
+			charts, start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins navtexes where charts = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavtexModelImpl</code>.
+	 * </p>
+	 *
+	 * @param charts the charts
+	 * @param start the lower bound of the range of india wins navtexes
+	 * @param end the upper bound of the range of india wins navtexes (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching india wins navtexes
+	 */
+	public static List<IndiaWinsNavtex> findBygetIndiaWinNavtexData_byChartNum(
+		String charts, int start, int end,
+		OrderByComparator<IndiaWinsNavtex> orderByComparator) {
+
+		return getPersistence().findBygetIndiaWinNavtexData_byChartNum(
+			charts, start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins navtexes where charts = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsNavtexModelImpl</code>.
+	 * </p>
+	 *
+	 * @param charts the charts
+	 * @param start the lower bound of the range of india wins navtexes
+	 * @param end the upper bound of the range of india wins navtexes (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching india wins navtexes
+	 */
+	public static List<IndiaWinsNavtex> findBygetIndiaWinNavtexData_byChartNum(
+		String charts, int start, int end,
+		OrderByComparator<IndiaWinsNavtex> orderByComparator,
+		boolean useFinderCache) {
+
+		return getPersistence().findBygetIndiaWinNavtexData_byChartNum(
+			charts, start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Returns the first india wins navtex in the ordered set where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a matching india wins navtex could not be found
+	 */
+	public static IndiaWinsNavtex findBygetIndiaWinNavtexData_byChartNum_First(
+			String charts, OrderByComparator<IndiaWinsNavtex> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexException {
+
+		return getPersistence().findBygetIndiaWinNavtexData_byChartNum_First(
+			charts, orderByComparator);
+	}
+
+	/**
+	 * Returns the first india wins navtex in the ordered set where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	public static IndiaWinsNavtex fetchBygetIndiaWinNavtexData_byChartNum_First(
+		String charts, OrderByComparator<IndiaWinsNavtex> orderByComparator) {
+
+		return getPersistence().fetchBygetIndiaWinNavtexData_byChartNum_First(
+			charts, orderByComparator);
+	}
+
+	/**
+	 * Returns the last india wins navtex in the ordered set where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a matching india wins navtex could not be found
+	 */
+	public static IndiaWinsNavtex findBygetIndiaWinNavtexData_byChartNum_Last(
+			String charts, OrderByComparator<IndiaWinsNavtex> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexException {
+
+		return getPersistence().findBygetIndiaWinNavtexData_byChartNum_Last(
+			charts, orderByComparator);
+	}
+
+	/**
+	 * Returns the last india wins navtex in the ordered set where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	public static IndiaWinsNavtex fetchBygetIndiaWinNavtexData_byChartNum_Last(
+		String charts, OrderByComparator<IndiaWinsNavtex> orderByComparator) {
+
+		return getPersistence().fetchBygetIndiaWinNavtexData_byChartNum_Last(
+			charts, orderByComparator);
+	}
+
+	/**
+	 * Returns the india wins navtexes before and after the current india wins navtex in the ordered set where charts = &#63;.
+	 *
+	 * @param indiaWinsNavtexId the primary key of the current india wins navtex
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a india wins navtex with the primary key could not be found
+	 */
+	public static IndiaWinsNavtex[]
+			findBygetIndiaWinNavtexData_byChartNum_PrevAndNext(
+				long indiaWinsNavtexId, String charts,
+				OrderByComparator<IndiaWinsNavtex> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexException {
+
+		return getPersistence().
+			findBygetIndiaWinNavtexData_byChartNum_PrevAndNext(
+				indiaWinsNavtexId, charts, orderByComparator);
+	}
+
+	/**
+	 * Removes all the india wins navtexes where charts = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 */
+	public static void removeBygetIndiaWinNavtexData_byChartNum(String charts) {
+		getPersistence().removeBygetIndiaWinNavtexData_byChartNum(charts);
+	}
+
+	/**
+	 * Returns the number of india wins navtexes where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the number of matching india wins navtexes
+	 */
+	public static int countBygetIndiaWinNavtexData_byChartNum(String charts) {
+		return getPersistence().countBygetIndiaWinNavtexData_byChartNum(charts);
+	}
+
+	/**
 	 * Caches the india wins navtex in the entity cache if it is enabled.
 	 *
 	 * @param indiaWinsNavtex the india wins navtex

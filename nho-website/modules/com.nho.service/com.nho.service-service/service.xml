@@ -37,6 +37,9 @@
 		<finder name="getOcEncData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
+		<finder name="getOcEncData_byChartNum" return-type="OcEnc">
+			<finder-column name="chartNum"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IntmChartInt" local-service="true"
 		table="nho_Intm_chart_iInt">
@@ -259,6 +262,9 @@
 		<finder name="statusofNavtex" return-type="Collection">
 			<finder-column name="statusofNavtex"></finder-column>
 		</finder>
+		<finder name="getIndiaWinNavtexData_byChartNum" return-type="Collection">
+			<finder-column name="charts"></finder-column>
+		</finder>
 	</entity>
 
 
@@ -342,6 +348,9 @@
 		<finder name="statusOfNavarea" return-type="Collection">
 			<finder-column name="statusOfNavarea"></finder-column>
 		</finder>
+		<finder name="getIndiaWinNavareaData_byChartNum" return-type="Collection">
+			<finder-column name="charts"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IndiaWinsTAndPNotices" local-service="true"
 		table="nho_india_wins_t_and_p_notice">
@@ -388,6 +397,9 @@
 		</finder>
 		<finder name="statusOfTAndPNotice" return-type="Collection">
 			<finder-column name="statusOfTAndPNotice"></finder-column>
+		</finder>
+		<finder name="getTandPNoticeData_byChartNum" return-type="Collection">
+			<finder-column name="charts"></finder-column>
 		</finder>
 	</entity>
 </service-builder>

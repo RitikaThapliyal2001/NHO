@@ -469,6 +469,189 @@ public class IndiaWinsTAndPNoticesUtil {
 	}
 
 	/**
+	 * Returns all the india wins t and p noticeses where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins t and p noticeses
+	 */
+	public static List<IndiaWinsTAndPNotices>
+		findBygetTandPNoticeData_byChartNum(String charts) {
+
+		return getPersistence().findBygetTandPNoticeData_byChartNum(charts);
+	}
+
+	/**
+	 * Returns a range of all the india wins t and p noticeses where charts = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param charts the charts
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @return the range of matching india wins t and p noticeses
+	 */
+	public static List<IndiaWinsTAndPNotices>
+		findBygetTandPNoticeData_byChartNum(String charts, int start, int end) {
+
+		return getPersistence().findBygetTandPNoticeData_byChartNum(
+			charts, start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins t and p noticeses where charts = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param charts the charts
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching india wins t and p noticeses
+	 */
+	public static List<IndiaWinsTAndPNotices>
+		findBygetTandPNoticeData_byChartNum(
+			String charts, int start, int end,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		return getPersistence().findBygetTandPNoticeData_byChartNum(
+			charts, start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the india wins t and p noticeses where charts = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>IndiaWinsTAndPNoticesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param charts the charts
+	 * @param start the lower bound of the range of india wins t and p noticeses
+	 * @param end the upper bound of the range of india wins t and p noticeses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching india wins t and p noticeses
+	 */
+	public static List<IndiaWinsTAndPNotices>
+		findBygetTandPNoticeData_byChartNum(
+			String charts, int start, int end,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator,
+			boolean useFinderCache) {
+
+		return getPersistence().findBygetTandPNoticeData_byChartNum(
+			charts, start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Returns the first india wins t and p notices in the ordered set where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	public static IndiaWinsTAndPNotices
+			findBygetTandPNoticeData_byChartNum_First(
+				String charts,
+				OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return getPersistence().findBygetTandPNoticeData_byChartNum_First(
+			charts, orderByComparator);
+	}
+
+	/**
+	 * Returns the first india wins t and p notices in the ordered set where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	public static IndiaWinsTAndPNotices
+		fetchBygetTandPNoticeData_byChartNum_First(
+			String charts,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		return getPersistence().fetchBygetTandPNoticeData_byChartNum_First(
+			charts, orderByComparator);
+	}
+
+	/**
+	 * Returns the last india wins t and p notices in the ordered set where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	public static IndiaWinsTAndPNotices
+			findBygetTandPNoticeData_byChartNum_Last(
+				String charts,
+				OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return getPersistence().findBygetTandPNoticeData_byChartNum_Last(
+			charts, orderByComparator);
+	}
+
+	/**
+	 * Returns the last india wins t and p notices in the ordered set where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	public static IndiaWinsTAndPNotices
+		fetchBygetTandPNoticeData_byChartNum_Last(
+			String charts,
+			OrderByComparator<IndiaWinsTAndPNotices> orderByComparator) {
+
+		return getPersistence().fetchBygetTandPNoticeData_byChartNum_Last(
+			charts, orderByComparator);
+	}
+
+	/**
+	 * Returns the india wins t and p noticeses before and after the current india wins t and p notices in the ordered set where charts = &#63;.
+	 *
+	 * @param indiaWinsTAndPNoticesId the primary key of the current india wins t and p notices
+	 * @param charts the charts
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a india wins t and p notices with the primary key could not be found
+	 */
+	public static IndiaWinsTAndPNotices[]
+			findBygetTandPNoticeData_byChartNum_PrevAndNext(
+				long indiaWinsTAndPNoticesId, String charts,
+				OrderByComparator<IndiaWinsTAndPNotices> orderByComparator)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return getPersistence().findBygetTandPNoticeData_byChartNum_PrevAndNext(
+			indiaWinsTAndPNoticesId, charts, orderByComparator);
+	}
+
+	/**
+	 * Removes all the india wins t and p noticeses where charts = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 */
+	public static void removeBygetTandPNoticeData_byChartNum(String charts) {
+		getPersistence().removeBygetTandPNoticeData_byChartNum(charts);
+	}
+
+	/**
+	 * Returns the number of india wins t and p noticeses where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the number of matching india wins t and p noticeses
+	 */
+	public static int countBygetTandPNoticeData_byChartNum(String charts) {
+		return getPersistence().countBygetTandPNoticeData_byChartNum(charts);
+	}
+
+	/**
 	 * Caches the india wins t and p notices in the entity cache if it is enabled.
 	 *
 	 * @param indiaWinsTAndPNotices the india wins t and p notices

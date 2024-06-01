@@ -176,6 +176,51 @@ public interface OcEncPersistence extends BasePersistence<OcEnc> {
 	public int countBygetOcEncData_byStatus(String status);
 
 	/**
+	 * Returns the oc enc where chartNum = &#63; or throws a <code>NoSuchOcEncException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching oc enc
+	 * @throws NoSuchOcEncException if a matching oc enc could not be found
+	 */
+	public OcEnc findBygetOcEncData_byChartNum(String chartNum)
+		throws NoSuchOcEncException;
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public OcEnc fetchBygetOcEncData_byChartNum(String chartNum);
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public OcEnc fetchBygetOcEncData_byChartNum(
+		String chartNum, boolean useFinderCache);
+
+	/**
+	 * Removes the oc enc where chartNum = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @return the oc enc that was removed
+	 */
+	public OcEnc removeBygetOcEncData_byChartNum(String chartNum)
+		throws NoSuchOcEncException;
+
+	/**
+	 * Returns the number of oc encs where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @return the number of matching oc encs
+	 */
+	public int countBygetOcEncData_byChartNum(String chartNum);
+
+	/**
 	 * Caches the oc enc in the entity cache if it is enabled.
 	 *
 	 * @param ocEnc the oc enc

@@ -19,7 +19,11 @@
      <portlet:resourceURL var="deleteRowInOcNavareaUrl" id="/delete/row/in/navarea"></portlet:resourceURL>
      <portlet:resourceURL var="addIndiawinsNavareaUrl" id="/add/indiawins/navarea"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInIndiawinsNavareaUrl" id="/edit/form/data/in/navarea"></portlet:resourceURL>
-     <%List<IndiaWinsNavarea> indiaWinsNavareas= IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareas(-1, -1);
+     <%List<IndiaWinsNavarea> indiaWinsNavareas=null;
+     try{
+     indiaWinsNavareas= IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareas(-1, -1);
+     }catch(Exception e){
+     }
 %>
 
 <table id="indiaNavarea" class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
