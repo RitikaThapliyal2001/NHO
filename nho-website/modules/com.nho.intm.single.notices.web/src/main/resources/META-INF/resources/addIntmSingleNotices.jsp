@@ -9,7 +9,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(IntmSingleNotice)request.getAttribute("data");
 } %>
     <div id="intm_notice_form_meta_box" class="postbox-intm-single-notices-form">
-        <h2 class="hndle"><span>Chart Data</span></h2>
+        <h2 class="hndle heading-color py-3">Chart Data</h2>
         <div class="inside">
             <form id="intmSingleNoticesForm" class="intm-single-notices-form">
                 <div class="row">

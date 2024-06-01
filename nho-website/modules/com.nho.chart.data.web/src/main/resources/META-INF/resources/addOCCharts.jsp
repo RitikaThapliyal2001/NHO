@@ -10,7 +10,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 	ocChart=(OcChart)request.getAttribute("data");
 } %>
 <div class="chart-data">
-    <h2 class="chart-data-top-heading">Chart Data</h2>
+    <h2 class="chart-data-top-heading py-3 heading-color">Chart Data</h2>
         <div id="hb_enc_form_meta_box" class="postbox">
             <div class="inside">
             	<div class="row">
@@ -28,7 +28,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
             	<input id="Folio" name="Folio" type="number"  value="<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getFolio())?ocChart.getFolio():""%>" size="50" class="code" placeholder="Folio" fdprocessedid="96txsj">
             	</div>
             	<div class="col-md-6">
-            	<label for="name">name*</label>
+            	<label for="name">Name*</label>
             	 <input id="name" name="name" type="text"  value="<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getName())?ocChart.getName():""%>" size="50" class="code" placeholder="name" fdprocessedid="xd6hhw">
             	<p class="tab-form-sub-heading fieldAlert hide" id="nameValidation" style="color: red;">Please Enter Name</p>
             	</div>
@@ -42,7 +42,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
             	<p class="tab-form-sub-heading fieldAlert hide" id="generalAreaValidation" style="color: red;">Please Enter General area</p>
             	</div>
             	<div class="col-md-6">
-            	 <label for="Dpub">date of publication*</label>
+            	 <label for="Dpub">Date of publication*</label>
             	  <input id="Dpub" name="Dpub" type="date"  value="<%=ocChart!=null&&ocChart.getDpub()!=null?new SimpleDateFormat("yyyy-MM-dd").format(ocChart.getDpub()):StringPool.BLANK %>" size="50" class="code" placeholder="Dpub">
             	  <p class="tab-form-sub-heading fieldAlert hide" id="dateOfPubValidation" style="color: red;">Please Enter Date Of Publication</p>
             	</div>

@@ -11,7 +11,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 } %>
 
   <div class="INTM-Monthly-Data postbox">
-                <h2 class="hndle"><span>INTM Monthly Data</span></h2>
+                <h2 class="hndle heading-color py-3">INTM Monthly Data</h2>
                 <div class="inside">
                         <div class="row">
                             <div class="col-md-6">

@@ -69,7 +69,7 @@ width:100% !important;
                     </div>
 					<div class="col-md-6 hide radius">
 						<div class="form-group">
-							<p class="tab-form-main-heading">radius</p>
+							<p class="tab-form-main-heading">Radius</p>
 							<input type="text" class="form-control" id="radius" value="<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getRadius())?dataForEdit.getRadius():"" %>"
 								placeholder="" />
 						</div>
