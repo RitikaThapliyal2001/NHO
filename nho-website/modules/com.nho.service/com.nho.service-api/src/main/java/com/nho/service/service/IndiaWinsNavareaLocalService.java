@@ -204,6 +204,10 @@ public interface IndiaWinsNavareaLocalService
 	public List<IndiaWinsNavarea> getIndiaWinNavarea(String status);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiaWinsNavarea> getIndiaWinNavareaData_byChartNum(
+		String ChartNum);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<IndiaWinsNavarea> getIndiaWinNavareaData_byStatus(
 		String status);
 

@@ -18,13 +18,20 @@
      <portlet:resourceURL var="addOcChartUrl" id="/add/ocChart"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInOcChartUrl" id="/edit/form/data/in/ocChart"></portlet:resourceURL>
      <%
-     List<OcChart> ocChartdatas= OcChartLocalServiceUtil.getOcCharts(-1, -1);
+     List<OcChart> ocChartdatas=null;
+     try{
+    	 ocChartdatas= OcChartLocalServiceUtil.getOcCharts(-1, -1);
+     }catch(Exception e){
+     }
      long ocChartId=0;
      for(OcChart applications :ocChartdatas){
     	 ocChartId= applications.getOcChartId();
      }
      OcChart ocChart=null;
+     try{
      ocChart=OcChartLocalServiceUtil.getOcChart(ocChartId);
+     }catch(Exception e){
+     }
      String QrCodeRenderURL = PortalUtil.getPortalURL(request)+"/group/guest"+"/chart-details/?chartId=";
      
  %>

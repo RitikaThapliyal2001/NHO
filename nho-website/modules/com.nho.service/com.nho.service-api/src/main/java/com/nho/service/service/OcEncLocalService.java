@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
+import com.nho.service.exception.NoSuchOcEncException;
 import com.nho.service.model.OcEnc;
 
 import java.io.Serializable;
@@ -206,6 +207,10 @@ public interface OcEncLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public OcEnc getOcEnc(long ocEncId) throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public OcEnc getOcEncData_byChartNum(String chartNum)
+		throws NoSuchOcEncException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<OcEnc> getOcEncData_byStatus(String status);

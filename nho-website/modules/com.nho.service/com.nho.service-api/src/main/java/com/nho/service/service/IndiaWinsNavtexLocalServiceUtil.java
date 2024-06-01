@@ -224,6 +224,12 @@ public class IndiaWinsNavtexLocalServiceUtil {
 		return getService().getIndiaWinNavtex(status);
 	}
 
+	public static List<IndiaWinsNavtex> getIndiaWinNavtexData_byChartNum(
+		String ChartNum) {
+
+		return getService().getIndiaWinNavtexData_byChartNum(ChartNum);
+	}
+
 	public static List<IndiaWinsNavtex> getIndiaWinNavtexData_byStatus(
 		String status) {
 

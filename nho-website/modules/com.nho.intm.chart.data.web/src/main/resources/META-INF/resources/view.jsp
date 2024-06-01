@@ -18,7 +18,11 @@
      <portlet:resourceURL var="addIntmChartsUrl" id="/add/intm/charts"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInIntmChartUrl" id="/edit/form/data/in/intm/chart"></portlet:resourceURL>
      <%
-     List<IntmChartInt> intChartDatas= IntmChartIntLocalServiceUtil.getIntmChartInts(-1, -1);
+     List<IntmChartInt> intChartDatas=null;
+     try{
+     intChartDatas= IntmChartIntLocalServiceUtil.getIntmChartInts(-1, -1);
+     }catch(Exception e){
+     }
 %>
 
 <table id="intmCharts" class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">

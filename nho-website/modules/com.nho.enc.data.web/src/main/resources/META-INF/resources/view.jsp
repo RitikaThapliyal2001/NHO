@@ -14,7 +14,12 @@
      <portlet:resourceURL var="deleteRowInOcEncUrl" id="/delete/row/in/oc/enc"></portlet:resourceURL>
      <portlet:resourceURL var="addOcEncUrl" id="/add/ocEnc"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInOcEncUrl" id="/edit/form/data/in/ocEnc"></portlet:resourceURL>
-     <%List<OcEnc> encDatas= OcEncLocalServiceUtil.getOcEncs(-1, -1);
+     <%
+     List<OcEnc> encDatas=null;
+      try{
+     encDatas= OcEncLocalServiceUtil.getOcEncs(-1, -1);
+      }catch(Exception e){
+      }
 %>
 
 <table id="ocEnc" class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">

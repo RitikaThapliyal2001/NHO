@@ -21,7 +21,12 @@
      <portlet:resourceURL var="deleteRowInIndiawinsNoticeUrl" id="/delete/row/in/indiawins/notice"></portlet:resourceURL>
      <portlet:resourceURL var="addIndiawinsNoticeUrl" id="/add/indiawins/notice"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInIndiawinsPAndTNoticeUrl" id="/edit/form/data/in/indiawins/pandtnotice"></portlet:resourceURL>
-     <%List<IndiaWinsTAndPNotices> tAndPNotices= IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticeses(-1, -1);%>
+     <%List<IndiaWinsTAndPNotices> tAndPNotices=null;
+     try{
+    	 tAndPNotices=IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticeses(-1, -1);
+     }catch(Exception e){
+     }
+    	 %>
 
 <table id="indiawins_p_and_t_notice"
 	class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">

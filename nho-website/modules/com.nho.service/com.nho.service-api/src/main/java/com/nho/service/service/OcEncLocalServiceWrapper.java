@@ -246,6 +246,13 @@ public class OcEncLocalServiceWrapper
 	}
 
 	@Override
+	public com.nho.service.model.OcEnc getOcEncData_byChartNum(String chartNum)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return _ocEncLocalService.getOcEncData_byChartNum(chartNum);
+	}
+
+	@Override
 	public java.util.List<com.nho.service.model.OcEnc> getOcEncData_byStatus(
 		String status) {
 

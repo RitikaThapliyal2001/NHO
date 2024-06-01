@@ -19,7 +19,11 @@
      <portlet:resourceURL var="deleteRowInNauticalPublicationUrl" id="/delete/row/in/nautical/publication"></portlet:resourceURL>
      <portlet:resourceURL var="addNauticalPublicationUrl" id="/add/nautical/publication"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInNauticalPublicationUrl" id="/edit/form/data/in/nautical/publication"></portlet:resourceURL>
-    <%List<NauticalPublication> nauticalPublications= NauticalPublicationLocalServiceUtil.getNauticalPublications(-1, -1);
+    <%List<NauticalPublication> nauticalPublications=null;
+    try{
+    	nauticalPublications=NauticalPublicationLocalServiceUtil.getNauticalPublications(-1, -1);
+    }catch(Exception e){
+    }
 %>
 <table id="nauticalPublication"
 	class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">

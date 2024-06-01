@@ -24,4 +24,7 @@ public class IndiaWinsNavtexLocalServiceImpl extends IndiaWinsNavtexLocalService
 	public List<IndiaWinsNavtex> getIndiaWinNavtex(String status) {
 		return indiaWinsNavtexPersistence.findBystatusofNavtex(status);
 	}
+	public List<IndiaWinsNavtex> getIndiaWinNavtexData_byChartNum(String ChartNum) {
+		return indiaWinsNavtexPersistence.findBygetIndiaWinNavtexData_byChartNum(ChartNum);
+	}
 }

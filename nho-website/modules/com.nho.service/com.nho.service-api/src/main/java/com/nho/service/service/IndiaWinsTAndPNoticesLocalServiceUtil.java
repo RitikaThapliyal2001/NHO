@@ -283,6 +283,12 @@ public class IndiaWinsTAndPNoticesLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
+	public static List<IndiaWinsTAndPNotices> getTandPNoticeData_byChartNum(
+		String ChartNum) {
+
+		return getService().getTandPNoticeData_byChartNum(ChartNum);
+	}
+
 	public static List<IndiaWinsTAndPNotices> getTandPNoticeData_byStatus(
 		String status) {
 

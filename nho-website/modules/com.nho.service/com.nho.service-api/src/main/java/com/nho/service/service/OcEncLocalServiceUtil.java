@@ -223,6 +223,12 @@ public class OcEncLocalServiceUtil {
 		return getService().getOcEnc(ocEncId);
 	}
 
+	public static OcEnc getOcEncData_byChartNum(String chartNum)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return getService().getOcEncData_byChartNum(chartNum);
+	}
+
 	public static List<OcEnc> getOcEncData_byStatus(String status) {
 		return getService().getOcEncData_byStatus(status);
 	}
