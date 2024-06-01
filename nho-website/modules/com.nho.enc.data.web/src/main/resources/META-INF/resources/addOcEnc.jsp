@@ -10,7 +10,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(OcEnc)request.getAttribute("data");
 } %>
 <div class="oc-encs">
-    <h2 class="oc-encs-top-heading">ENCs Data</h2>
+    <h2 class="oc-encs-top-heading py-3 heading-color">ENCs Data</h2>
         <div id="hb_enc_form_meta_box" class="postbox">
            <div class="inside">
            <div class="row">
@@ -25,7 +25,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 	             <p class="tab-form-sub-heading fieldAlert hide" id="chartNumValidation" style="color: red;">Please Enter ChartNo</p>
 	           </div>
                 <div class="col-6">
-			        <label for="name">name*</label>
+			        <label for="name">Name*</label>
 			        <input id="name" name="name" type="text"  value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getName())?data.getName():""%>" size="50" class="code" placeholder="name" fdprocessedid="xd6hhw">
                 <p class="tab-form-sub-heading fieldAlert hide" id="nameValidation" style="color: red;">Please Enter Name</p>
                 </div>

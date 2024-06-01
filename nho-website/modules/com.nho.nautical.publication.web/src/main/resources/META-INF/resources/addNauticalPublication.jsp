@@ -150,7 +150,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 </head>
 <body>
 <div class="publication-data">
-    <h2 class="publication-data-top-heading">Publications Data</h2>
+    <h2 class="publication-data-top-heading heading-color py-3">Publications Data</h2>
         <div id="hb_enc_form_meta_box" class="postbox">
             <div class="inside">
 

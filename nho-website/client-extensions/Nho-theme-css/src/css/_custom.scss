@@ -67,12 +67,18 @@ table.dataTable > thead > tr > th{
 }
 .dt-layout-row {
 	label{
-		margin-bottom: 0 !important;
+		margin-bottom: 15px !important;
 	}
 	.dt-layout-cell.dt-start .dt-length, .dt-layout-cell.dt-end .dt-search{
 		display: flex !important;
 		align-items: center !important;
 		justify-content: center !important;
+	}
+	.action-btn{
+		background-color: #002E72 !important;
+		padding: 0.3rem 0.5rem 0.5rem !important;
+		border-radius: 0.3rem !important;
+		margin: 0rem 0.2rem !important;
 	}
 }
 

@@ -74,7 +74,7 @@ align-items: center;
                         </div>
 	               <div class="col-md-6 hide radius">
 					<div class="form-group">
-						<p class="tab-form-main-heading">radius</p>
+						<p class="tab-form-main-heading">Radius</p>
 						<input type="text" class="form-control" id="radius" value="" placeholder=""/>	
 					</div>
 				 </div>

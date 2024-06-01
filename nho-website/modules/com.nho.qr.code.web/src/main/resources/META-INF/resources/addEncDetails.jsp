@@ -11,7 +11,7 @@ label {
     font-weight: bold;
 }
 </style>
-<h2 class="heading-color">ENC DETAILS</h2>
+<h2 class="heading-color py-3">ENC Details</h2>
     <div class="chart detail">
         <div id="chart_detail_box" class="postbox ">
             <div class="inside">
