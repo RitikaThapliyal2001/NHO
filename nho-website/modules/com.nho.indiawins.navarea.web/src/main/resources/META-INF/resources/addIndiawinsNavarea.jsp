@@ -239,17 +239,33 @@ align-items: center;
         <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIndiaWinsNavareaId())?data.getIndiaWinsNavareaId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
     </div>
     </div>
-     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
+     <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.15.2/css/selectize.default.min.css"
+  integrity="sha512-pTaEn+6gF1IeWv3W1+7X7eM60TFu/agjgoHmYhAfLEU8Phuf6JKiiE8YmsNC0aCgQv4192s4Vai8YZ6VNM6vyQ=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.15.2/js/selectize.min.js"
+  integrity="sha512-IOebNkvA/HZjMM7MxL0NYeLYEalloZ8ckak+NDtOViP7oiYzG5vn6WVXyrJDiJPhl4yRdmNAG49iuLmhkUdVsQ=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+></script>
+    
     <script>
     
-    $(document).ready(function () {
+    $(function () {
+      $("#charts-data-in-navarea").selectize();
+    });
+    
+     $(document).ready(function () {
     	var selector = $('#charts-data-in-navarea');
 		selector.selectize({
 		  plugins: ['remove_button']
 		});
 
-    });
+    }); 
         /*for fetch the value from jQuery for backend code by ritika thapliyal*/
         function indiaWinsNavAreaData(indiaWinsNavareaId){
      	   counterInIndiaWinsNavAreaForAdd=$("#numberOfNavAreaForAdd").val();
