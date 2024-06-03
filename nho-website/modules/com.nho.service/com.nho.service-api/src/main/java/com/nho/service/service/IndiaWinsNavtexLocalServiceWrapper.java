@@ -314,6 +314,23 @@ public class IndiaWinsNavtexLocalServiceWrapper
 		return _indiaWinsNavtexLocalService.getIndiaWinsNavtexesCount();
 	}
 
+	@Override
+	public com.nho.service.model.IndiaWinsNavtex getNavtexData_byChartNum(
+			String ChartNum)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexException {
+
+		return _indiaWinsNavtexLocalService.getNavtexData_byChartNum(ChartNum);
+	}
+
+	@Override
+	public com.nho.service.model.IndiaWinsNavtex getNavtexData_byChartNumAndId(
+			String ChartNum, long indiaWinsNavtexId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexException {
+
+		return _indiaWinsNavtexLocalService.getNavtexData_byChartNumAndId(
+			ChartNum, indiaWinsNavtexId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

@@ -1,3 +1,8 @@
+<%@page import="com.nho.service.service.IndiaWinsNavareaLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IndiaWinsNavarea"%>
+<%@page import="com.nho.service.service.IndiaWinsNavtexLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IndiaWinsNavtex"%>
+<%@page import="java.util.ArrayList"%>
 <%@page import="java.util.Arrays"%>
 <%@page import="java.util.List"%>
 <%@page import="com.nho.service.service.IndiaWinsTAndPNoticesLocalServiceUtil"%>
@@ -43,23 +48,80 @@ dataOfOcEnc=OcEncLocalServiceUtil.getOcEncData_byChartNum(chartnum);
 }
 
 List<IndiaWinsTAndPNotices> dataOfPandTnotices=null;
-List<IndiaWinsTAndPNotices> dataForFetchValues=null;
+IndiaWinsTAndPNotices dataForFetchValues=null;
+ArrayList<IndiaWinsTAndPNotices> dataOfArayList =new ArrayList<IndiaWinsTAndPNotices>();
 try{
 	dataOfPandTnotices=IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticeses(-1, -1);
-	System.out.println("dataOfPandTnotices********"+dataOfPandTnotices);
 }catch(Exception e){
 }
-	for(IndiaWinsTAndPNotices PandT:dataOfPandTnotices ){
-		String arrayList=PandT.getCharts();
-		String cleanString = arrayList.replace("[", "").replace("]", "");
-		System.out.println(cleanString);
-		String[] values = cleanString.split("\",\"");
-		 for (String value : values) {
-			 System.out.println("value****"+value);
-	         if(value.equals(primaryKey)){
-	  dataForFetchValues=IndiaWinsTAndPNoticesLocalServiceUtil.getTandPNoticeData_byChartNum(String.valueOf(primaryKey));
-	  System.out.println("dataForFetchValues***********"+dataForFetchValues);
-	         }
-	      }
-	}
+for(IndiaWinsTAndPNotices PandT:dataOfPandTnotices ){
+	String arrayList=PandT.getCharts();
+	System.out.println("arrayList**********"+arrayList);
+	String cleanString = arrayList.replace("[", "").replace("]", "");
+	System.out.println(cleanString);
+	String[] values=cleanString.split(",");
+     for(String value:values){
+    	 String numberWithoutQuotes = value.replace("\"", "");
+    	 if(numberWithoutQuotes.contains(String.valueOf(primaryKey))){
+    		 try{
+    		 dataForFetchValues=IndiaWinsTAndPNoticesLocalServiceUtil.getTandPData_byChartNumAndId(arrayList,PandT.getIndiaWinsTAndPNoticesId());
+    		 dataOfArayList.add(dataForFetchValues);
+    		 }catch(Exception e){
+    			 e.printStackTrace();
+    		 }
+    	 }
+     }
+}
+
+
+List<IndiaWinsNavtex> dataOfNavtexs=null;
+IndiaWinsNavtex fetchValuesOfNavtex=null;
+ArrayList<IndiaWinsNavtex> convertIntoArrayListOfNavtex =new ArrayList<IndiaWinsNavtex>();
+try{
+	dataOfNavtexs=IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexes(-1, -1);
+}catch(Exception e){
+}
+for(IndiaWinsNavtex navtexData:dataOfNavtexs ){
+	String arrayListInNavtex=navtexData.getCharts();
+	String cleanStringInNavtex = arrayListInNavtex.replace("[", "").replace("]", "");
+	System.out.println(cleanStringInNavtex);
+	String[] valuesOfNavtex=cleanStringInNavtex.split(",");
+     for(String valueOfNavtex:valuesOfNavtex){
+    	 String numberWithoutQuotesInNavtex = valueOfNavtex.replace("\"", "");
+    	 if(numberWithoutQuotesInNavtex.contains(String.valueOf(primaryKey))){
+    		 try{
+    			fetchValuesOfNavtex=IndiaWinsNavtexLocalServiceUtil.getNavtexData_byChartNumAndId(arrayListInNavtex, navtexData.getIndiaWinsNavtexId());
+    			convertIntoArrayListOfNavtex.add(fetchValuesOfNavtex);
+    		 }catch(Exception e){
+    			 e.printStackTrace();
+    		 }
+    	 }
+     }
+}
+
+
+
+List<IndiaWinsNavarea> dataOfNavarea=null;
+IndiaWinsNavarea fetchValuesOfNavarea=null;
+ArrayList<IndiaWinsNavarea> convertIntoArrayListOfNavarea =new ArrayList<IndiaWinsNavarea>();
+try{
+	dataOfNavarea=IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareas(-1, -1);
+}catch(Exception e){
+}
+for(IndiaWinsNavarea navareaData:dataOfNavarea ){
+	String arrayListInNavarea=navareaData.getCharts();
+	String cleanStringInNavarea = arrayListInNavarea.replace("[", "").replace("]", "");
+	String[] valuesOfNavarea=cleanStringInNavarea.split(",");
+     for(String valueOfNavarea:valuesOfNavarea){
+    	 String numberWithoutQuotesInNavarea = valueOfNavarea.replace("\"", "");
+    	 if(numberWithoutQuotesInNavarea.contains(String.valueOf(primaryKey))){
+    		 try{
+    			 fetchValuesOfNavarea=IndiaWinsNavareaLocalServiceUtil.getNavareaData_byChartNumAndId(arrayListInNavarea, navareaData.getIndiaWinsNavareaId());
+    			 convertIntoArrayListOfNavarea.add(fetchValuesOfNavarea);
+    		 }catch(Exception e){
+    			 e.printStackTrace();
+    		 }
+    	 }
+     }
+}
 %>

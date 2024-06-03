@@ -36,6 +36,7 @@
 	</thead>
 	<tbody>
 			<%  
+			try{
             int counter =1;
         	for(IntmMonthlyReport intmMonthlyData:intmMonthlyReports){
         		%>
@@ -78,6 +79,7 @@
 		</tr>
 		<%
 			counter++;
+		}}catch(Exception e){
 		}
 	%>
 	</tbody>

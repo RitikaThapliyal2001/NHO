@@ -299,19 +299,19 @@ align-items: center;
      		/*apply validation in fields*/
      		submitForm= true;
      		if(!typeOfNavArea){
-    			$("#dateValidation").removeClass("hide");
+    			$("#typeValidation").removeClass("hide");
     			$("#type-of-nav-area").focus();
     			submitForm= false;
     		}else{
-    			$("#dateValidation").addClass("hide");
+    			$("#typeValidation").addClass("hide");
     		}
      		
      		if(!dateOfCreation){
-    			$("#typeValidation").removeClass("hide");
+    			$("#dateValidation").removeClass("hide");
     			$("#datedatepicker").focus();
     			submitForm= false;
     		}else{
-    			$("#typeValidation").addClass("hide");
+    			$("#dateValidation").addClass("hide");
     		}
      		
      		if(!dtg){

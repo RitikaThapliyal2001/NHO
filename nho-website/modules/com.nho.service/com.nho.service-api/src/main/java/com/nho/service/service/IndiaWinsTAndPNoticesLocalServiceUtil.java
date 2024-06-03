@@ -283,6 +283,20 @@ public class IndiaWinsTAndPNoticesLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
+	public static IndiaWinsTAndPNotices getTandPData_byChartNum(String ChartNum)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return getService().getTandPData_byChartNum(ChartNum);
+	}
+
+	public static IndiaWinsTAndPNotices getTandPData_byChartNumAndId(
+			String ChartNum, long indiaWinsTAndPNoticesId)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return getService().getTandPData_byChartNumAndId(
+			ChartNum, indiaWinsTAndPNoticesId);
+	}
+
 	public static List<IndiaWinsTAndPNotices> getTandPNoticeData_byChartNum(
 		String ChartNum) {
 

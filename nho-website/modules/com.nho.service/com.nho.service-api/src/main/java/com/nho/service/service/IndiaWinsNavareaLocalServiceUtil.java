@@ -278,6 +278,20 @@ public class IndiaWinsNavareaLocalServiceUtil {
 		return getService().getIndiaWinsNavareasCount();
 	}
 
+	public static IndiaWinsNavarea getNavareaData_byChartNum(String ChartNum)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavareaException {
+
+		return getService().getNavareaData_byChartNum(ChartNum);
+	}
+
+	public static IndiaWinsNavarea getNavareaData_byChartNumAndId(
+			String ChartNum, long indiaWinsNavareaId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavareaException {
+
+		return getService().getNavareaData_byChartNumAndId(
+			ChartNum, indiaWinsNavareaId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

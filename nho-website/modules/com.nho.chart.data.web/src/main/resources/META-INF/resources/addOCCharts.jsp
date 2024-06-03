@@ -2,6 +2,7 @@
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.nho.service.model.OcChart"%>
+<%@ include file="/init.jsp" %>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <portlet:resourceURL var ="chartDataUrl" id="/chart/data"></portlet:resourceURL>
 <%

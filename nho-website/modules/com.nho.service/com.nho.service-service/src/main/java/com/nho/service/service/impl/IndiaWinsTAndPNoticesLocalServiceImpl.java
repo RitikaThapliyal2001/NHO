@@ -6,6 +6,7 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
+import com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException;
 import com.nho.service.model.IndiaWinsTAndPNotices;
 import com.nho.service.service.base.IndiaWinsTAndPNoticesLocalServiceBaseImpl;
 
@@ -28,5 +29,14 @@ public class IndiaWinsTAndPNoticesLocalServiceImpl extends IndiaWinsTAndPNotices
 
 	public List<IndiaWinsTAndPNotices> getTandPNoticeData_byChartNum(String ChartNum) {
 		return indiaWinsTAndPNoticesPersistence.findBygetTandPNoticeData_byChartNum(ChartNum);
+	}
+
+	public IndiaWinsTAndPNotices getTandPData_byChartNum(String ChartNum) throws NoSuchIndiaWinsTAndPNoticesException {
+		return indiaWinsTAndPNoticesPersistence.findBygetTandPData_byChartNum(ChartNum);
+	}
+
+	public IndiaWinsTAndPNotices getTandPData_byChartNumAndId(String ChartNum, long indiaWinsTAndPNoticesId)
+			throws NoSuchIndiaWinsTAndPNoticesException {
+		return indiaWinsTAndPNoticesPersistence.findBygetTandPData_byChartNumAndId(ChartNum, indiaWinsTAndPNoticesId);
 	}
 }

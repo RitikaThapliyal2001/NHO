@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException;
 import com.nho.service.model.IndiaWinsTAndPNotices;
@@ -40,6 +41,7 @@ import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -1768,6 +1770,538 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 		_FINDER_COLUMN_GETTANDPNOTICEDATA_BYCHARTNUM_CHARTS_3 =
 			"(indiaWinsTAndPNotices.charts IS NULL OR indiaWinsTAndPNotices.charts = '')";
 
+	private FinderPath _finderPathFetchBygetTandPData_byChartNum;
+	private FinderPath _finderPathCountBygetTandPData_byChartNum;
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; or throws a <code>NoSuchIndiaWinsTAndPNoticesException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices findBygetTandPData_byChartNum(String charts)
+		throws NoSuchIndiaWinsTAndPNoticesException {
+
+		IndiaWinsTAndPNotices indiaWinsTAndPNotices =
+			fetchBygetTandPData_byChartNum(charts);
+
+		if (indiaWinsTAndPNotices == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("charts=");
+			sb.append(charts);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchIndiaWinsTAndPNoticesException(sb.toString());
+		}
+
+		return indiaWinsTAndPNotices;
+	}
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices fetchBygetTandPData_byChartNum(String charts) {
+		return fetchBygetTandPData_byChartNum(charts, true);
+	}
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices fetchBygetTandPData_byChartNum(
+		String charts, boolean useFinderCache) {
+
+		charts = Objects.toString(charts, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {charts};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBygetTandPData_byChartNum, finderArgs, this);
+		}
+
+		if (result instanceof IndiaWinsTAndPNotices) {
+			IndiaWinsTAndPNotices indiaWinsTAndPNotices =
+				(IndiaWinsTAndPNotices)result;
+
+			if (!Objects.equals(charts, indiaWinsTAndPNotices.getCharts())) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_INDIAWINSTANDPNOTICES_WHERE);
+
+			boolean bindCharts = false;
+
+			if (charts.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUM_CHARTS_3);
+			}
+			else {
+				bindCharts = true;
+
+				sb.append(_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUM_CHARTS_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindCharts) {
+					queryPos.add(charts);
+				}
+
+				List<IndiaWinsTAndPNotices> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBygetTandPData_byChartNum,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {charts};
+							}
+
+							_log.warn(
+								"IndiaWinsTAndPNoticesPersistenceImpl.fetchBygetTandPData_byChartNum(String, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					IndiaWinsTAndPNotices indiaWinsTAndPNotices = list.get(0);
+
+					result = indiaWinsTAndPNotices;
+
+					cacheResult(indiaWinsTAndPNotices);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (IndiaWinsTAndPNotices)result;
+		}
+	}
+
+	/**
+	 * Removes the india wins t and p notices where charts = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @return the india wins t and p notices that was removed
+	 */
+	@Override
+	public IndiaWinsTAndPNotices removeBygetTandPData_byChartNum(String charts)
+		throws NoSuchIndiaWinsTAndPNoticesException {
+
+		IndiaWinsTAndPNotices indiaWinsTAndPNotices =
+			findBygetTandPData_byChartNum(charts);
+
+		return remove(indiaWinsTAndPNotices);
+	}
+
+	/**
+	 * Returns the number of india wins t and p noticeses where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the number of matching india wins t and p noticeses
+	 */
+	@Override
+	public int countBygetTandPData_byChartNum(String charts) {
+		charts = Objects.toString(charts, "");
+
+		FinderPath finderPath = _finderPathCountBygetTandPData_byChartNum;
+
+		Object[] finderArgs = new Object[] {charts};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_INDIAWINSTANDPNOTICES_WHERE);
+
+			boolean bindCharts = false;
+
+			if (charts.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUM_CHARTS_3);
+			}
+			else {
+				bindCharts = true;
+
+				sb.append(_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUM_CHARTS_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindCharts) {
+					queryPos.add(charts);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUM_CHARTS_2 =
+			"indiaWinsTAndPNotices.charts = ?";
+
+	private static final String
+		_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUM_CHARTS_3 =
+			"(indiaWinsTAndPNotices.charts IS NULL OR indiaWinsTAndPNotices.charts = '')";
+
+	private FinderPath _finderPathFetchBygetTandPData_byChartNumAndId;
+	private FinderPath _finderPathCountBygetTandPData_byChartNumAndId;
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; and indiaWinsTAndPNoticesId = &#63; or throws a <code>NoSuchIndiaWinsTAndPNoticesException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @return the matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices findBygetTandPData_byChartNumAndId(
+			String charts, long indiaWinsTAndPNoticesId)
+		throws NoSuchIndiaWinsTAndPNoticesException {
+
+		IndiaWinsTAndPNotices indiaWinsTAndPNotices =
+			fetchBygetTandPData_byChartNumAndId(
+				charts, indiaWinsTAndPNoticesId);
+
+		if (indiaWinsTAndPNotices == null) {
+			StringBundler sb = new StringBundler(6);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("charts=");
+			sb.append(charts);
+
+			sb.append(", indiaWinsTAndPNoticesId=");
+			sb.append(indiaWinsTAndPNoticesId);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchIndiaWinsTAndPNoticesException(sb.toString());
+		}
+
+		return indiaWinsTAndPNotices;
+	}
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; and indiaWinsTAndPNoticesId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @return the matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices fetchBygetTandPData_byChartNumAndId(
+		String charts, long indiaWinsTAndPNoticesId) {
+
+		return fetchBygetTandPData_byChartNumAndId(
+			charts, indiaWinsTAndPNoticesId, true);
+	}
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; and indiaWinsTAndPNoticesId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	@Override
+	public IndiaWinsTAndPNotices fetchBygetTandPData_byChartNumAndId(
+		String charts, long indiaWinsTAndPNoticesId, boolean useFinderCache) {
+
+		charts = Objects.toString(charts, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {charts, indiaWinsTAndPNoticesId};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBygetTandPData_byChartNumAndId, finderArgs,
+				this);
+		}
+
+		if (result instanceof IndiaWinsTAndPNotices) {
+			IndiaWinsTAndPNotices indiaWinsTAndPNotices =
+				(IndiaWinsTAndPNotices)result;
+
+			if (!Objects.equals(charts, indiaWinsTAndPNotices.getCharts()) ||
+				(indiaWinsTAndPNoticesId !=
+					indiaWinsTAndPNotices.getIndiaWinsTAndPNoticesId())) {
+
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_SQL_SELECT_INDIAWINSTANDPNOTICES_WHERE);
+
+			boolean bindCharts = false;
+
+			if (charts.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_CHARTS_3);
+			}
+			else {
+				bindCharts = true;
+
+				sb.append(_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_CHARTS_2);
+			}
+
+			sb.append(
+				_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_INDIAWINSTANDPNOTICESID_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindCharts) {
+					queryPos.add(charts);
+				}
+
+				queryPos.add(indiaWinsTAndPNoticesId);
+
+				List<IndiaWinsTAndPNotices> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBygetTandPData_byChartNumAndId,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {
+									charts, indiaWinsTAndPNoticesId
+								};
+							}
+
+							_log.warn(
+								"IndiaWinsTAndPNoticesPersistenceImpl.fetchBygetTandPData_byChartNumAndId(String, long, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					IndiaWinsTAndPNotices indiaWinsTAndPNotices = list.get(0);
+
+					result = indiaWinsTAndPNotices;
+
+					cacheResult(indiaWinsTAndPNotices);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (IndiaWinsTAndPNotices)result;
+		}
+	}
+
+	/**
+	 * Removes the india wins t and p notices where charts = &#63; and indiaWinsTAndPNoticesId = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @return the india wins t and p notices that was removed
+	 */
+	@Override
+	public IndiaWinsTAndPNotices removeBygetTandPData_byChartNumAndId(
+			String charts, long indiaWinsTAndPNoticesId)
+		throws NoSuchIndiaWinsTAndPNoticesException {
+
+		IndiaWinsTAndPNotices indiaWinsTAndPNotices =
+			findBygetTandPData_byChartNumAndId(charts, indiaWinsTAndPNoticesId);
+
+		return remove(indiaWinsTAndPNotices);
+	}
+
+	/**
+	 * Returns the number of india wins t and p noticeses where charts = &#63; and indiaWinsTAndPNoticesId = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @return the number of matching india wins t and p noticeses
+	 */
+	@Override
+	public int countBygetTandPData_byChartNumAndId(
+		String charts, long indiaWinsTAndPNoticesId) {
+
+		charts = Objects.toString(charts, "");
+
+		FinderPath finderPath = _finderPathCountBygetTandPData_byChartNumAndId;
+
+		Object[] finderArgs = new Object[] {charts, indiaWinsTAndPNoticesId};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_COUNT_INDIAWINSTANDPNOTICES_WHERE);
+
+			boolean bindCharts = false;
+
+			if (charts.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_CHARTS_3);
+			}
+			else {
+				bindCharts = true;
+
+				sb.append(_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_CHARTS_2);
+			}
+
+			sb.append(
+				_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_INDIAWINSTANDPNOTICESID_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindCharts) {
+					queryPos.add(charts);
+				}
+
+				queryPos.add(indiaWinsTAndPNoticesId);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_CHARTS_2 =
+			"indiaWinsTAndPNotices.charts = ? AND ";
+
+	private static final String
+		_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_CHARTS_3 =
+			"(indiaWinsTAndPNotices.charts IS NULL OR indiaWinsTAndPNotices.charts = '') AND ";
+
+	private static final String
+		_FINDER_COLUMN_GETTANDPDATA_BYCHARTNUMANDID_INDIAWINSTANDPNOTICESID_2 =
+			"indiaWinsTAndPNotices.indiaWinsTAndPNoticesId = ?";
+
 	public IndiaWinsTAndPNoticesPersistenceImpl() {
 		setModelClass(IndiaWinsTAndPNotices.class);
 
@@ -1787,6 +2321,19 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 		entityCache.putResult(
 			IndiaWinsTAndPNoticesImpl.class,
 			indiaWinsTAndPNotices.getPrimaryKey(), indiaWinsTAndPNotices);
+
+		finderCache.putResult(
+			_finderPathFetchBygetTandPData_byChartNum,
+			new Object[] {indiaWinsTAndPNotices.getCharts()},
+			indiaWinsTAndPNotices);
+
+		finderCache.putResult(
+			_finderPathFetchBygetTandPData_byChartNumAndId,
+			new Object[] {
+				indiaWinsTAndPNotices.getCharts(),
+				indiaWinsTAndPNotices.getIndiaWinsTAndPNoticesId()
+			},
+			indiaWinsTAndPNotices);
 	}
 
 	private int _valueObjectFinderCacheListThreshold;
@@ -1867,6 +2414,32 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 			entityCache.removeResult(
 				IndiaWinsTAndPNoticesImpl.class, primaryKey);
 		}
+	}
+
+	protected void cacheUniqueFindersCache(
+		IndiaWinsTAndPNoticesModelImpl indiaWinsTAndPNoticesModelImpl) {
+
+		Object[] args = new Object[] {
+			indiaWinsTAndPNoticesModelImpl.getCharts()
+		};
+
+		finderCache.putResult(
+			_finderPathCountBygetTandPData_byChartNum, args, Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBygetTandPData_byChartNum, args,
+			indiaWinsTAndPNoticesModelImpl);
+
+		args = new Object[] {
+			indiaWinsTAndPNoticesModelImpl.getCharts(),
+			indiaWinsTAndPNoticesModelImpl.getIndiaWinsTAndPNoticesId()
+		};
+
+		finderCache.putResult(
+			_finderPathCountBygetTandPData_byChartNumAndId, args,
+			Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBygetTandPData_byChartNumAndId, args,
+			indiaWinsTAndPNoticesModelImpl);
 	}
 
 	/**
@@ -2053,6 +2626,8 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 		entityCache.putResult(
 			IndiaWinsTAndPNoticesImpl.class, indiaWinsTAndPNoticesModelImpl,
 			false, true);
+
+		cacheUniqueFindersCache(indiaWinsTAndPNoticesModelImpl);
 
 		if (isNew) {
 			indiaWinsTAndPNotices.setNew(false);
@@ -2401,6 +2976,28 @@ public class IndiaWinsTAndPNoticesPersistenceImpl
 			"countBygetTandPNoticeData_byChartNum",
 			new String[] {String.class.getName()}, new String[] {"charts"},
 			false);
+
+		_finderPathFetchBygetTandPData_byChartNum = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBygetTandPData_byChartNum",
+			new String[] {String.class.getName()}, new String[] {"charts"},
+			true);
+
+		_finderPathCountBygetTandPData_byChartNum = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetTandPData_byChartNum",
+			new String[] {String.class.getName()}, new String[] {"charts"},
+			false);
+
+		_finderPathFetchBygetTandPData_byChartNumAndId = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBygetTandPData_byChartNumAndId",
+			new String[] {String.class.getName(), Long.class.getName()},
+			new String[] {"charts", "indiaWinsTAndPNoticesId"}, true);
+
+		_finderPathCountBygetTandPData_byChartNumAndId = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetTandPData_byChartNumAndId",
+			new String[] {String.class.getName(), Long.class.getName()},
+			new String[] {"charts", "indiaWinsTAndPNoticesId"}, false);
 
 		IndiaWinsTAndPNoticesUtil.setPersistence(this);
 	}

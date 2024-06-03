@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
+import com.nho.service.exception.NoSuchIndiaWinsNavtexException;
 import com.nho.service.model.IndiaWinsNavtex;
 
 import java.io.Serializable;
@@ -241,6 +242,15 @@ public interface IndiaWinsNavtexLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getIndiaWinsNavtexesCount();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public IndiaWinsNavtex getNavtexData_byChartNum(String ChartNum)
+		throws NoSuchIndiaWinsNavtexException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public IndiaWinsNavtex getNavtexData_byChartNumAndId(
+			String ChartNum, long indiaWinsNavtexId)
+		throws NoSuchIndiaWinsNavtexException;
 
 	/**
 	 * Returns the OSGi service identifier.

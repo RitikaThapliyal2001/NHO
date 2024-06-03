@@ -469,6 +469,105 @@ public interface IndiaWinsNavtexPersistence
 	public int countBygetIndiaWinNavtexData_byChartNum(String charts);
 
 	/**
+	 * Returns the india wins navtex where charts = &#63; or throws a <code>NoSuchIndiaWinsNavtexException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex findBygetNavtexData_byChartNum(String charts)
+		throws NoSuchIndiaWinsNavtexException;
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex fetchBygetNavtexData_byChartNum(String charts);
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex fetchBygetNavtexData_byChartNum(
+		String charts, boolean useFinderCache);
+
+	/**
+	 * Removes the india wins navtex where charts = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @return the india wins navtex that was removed
+	 */
+	public IndiaWinsNavtex removeBygetNavtexData_byChartNum(String charts)
+		throws NoSuchIndiaWinsNavtexException;
+
+	/**
+	 * Returns the number of india wins navtexes where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the number of matching india wins navtexes
+	 */
+	public int countBygetNavtexData_byChartNum(String charts);
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; and indiaWinsNavtexId = &#63; or throws a <code>NoSuchIndiaWinsNavtexException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @return the matching india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex findBygetNavtexData_byChartNumAndId(
+			String charts, long indiaWinsNavtexId)
+		throws NoSuchIndiaWinsNavtexException;
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; and indiaWinsNavtexId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @return the matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex fetchBygetNavtexData_byChartNumAndId(
+		String charts, long indiaWinsNavtexId);
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; and indiaWinsNavtexId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	public IndiaWinsNavtex fetchBygetNavtexData_byChartNumAndId(
+		String charts, long indiaWinsNavtexId, boolean useFinderCache);
+
+	/**
+	 * Removes the india wins navtex where charts = &#63; and indiaWinsNavtexId = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @return the india wins navtex that was removed
+	 */
+	public IndiaWinsNavtex removeBygetNavtexData_byChartNumAndId(
+			String charts, long indiaWinsNavtexId)
+		throws NoSuchIndiaWinsNavtexException;
+
+	/**
+	 * Returns the number of india wins navtexes where charts = &#63; and indiaWinsNavtexId = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @return the number of matching india wins navtexes
+	 */
+	public int countBygetNavtexData_byChartNumAndId(
+		String charts, long indiaWinsNavtexId);
+
+	/**
 	 * Caches the india wins navtex in the entity cache if it is enabled.
 	 *
 	 * @param indiaWinsNavtex the india wins navtex

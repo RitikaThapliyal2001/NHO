@@ -275,6 +275,20 @@ public class IndiaWinsNavtexLocalServiceUtil {
 		return getService().getIndiaWinsNavtexesCount();
 	}
 
+	public static IndiaWinsNavtex getNavtexData_byChartNum(String ChartNum)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexException {
+
+		return getService().getNavtexData_byChartNum(ChartNum);
+	}
+
+	public static IndiaWinsNavtex getNavtexData_byChartNumAndId(
+			String ChartNum, long indiaWinsNavtexId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexException {
+
+		return getService().getNavtexData_byChartNumAndId(
+			ChartNum, indiaWinsNavtexId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

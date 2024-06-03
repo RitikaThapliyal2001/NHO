@@ -34,6 +34,7 @@
 	</thead>
 	<tbody>
 			<%  
+			try{
             int counter =1;
         	for(IntmSingleNotice intmNotice:intmSingleNotices){
         		%>
@@ -78,6 +79,7 @@
 		</tr>
 		<%
 			counter++;
+		}}catch(Exception e){
 		}
 	%>
 	</tbody>
