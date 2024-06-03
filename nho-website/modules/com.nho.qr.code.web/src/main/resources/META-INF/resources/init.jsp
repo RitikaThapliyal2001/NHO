@@ -56,7 +56,6 @@ try{
 }
 for(IndiaWinsTAndPNotices PandT:dataOfPandTnotices ){
 	String arrayList=PandT.getCharts();
-	System.out.println("arrayList**********"+arrayList);
 	String cleanString = arrayList.replace("[", "").replace("]", "");
 	System.out.println(cleanString);
 	String[] values=cleanString.split(",");
@@ -84,7 +83,6 @@ try{
 for(IndiaWinsNavtex navtexData:dataOfNavtexs ){
 	String arrayListInNavtex=navtexData.getCharts();
 	String cleanStringInNavtex = arrayListInNavtex.replace("[", "").replace("]", "");
-	System.out.println(cleanStringInNavtex);
 	String[] valuesOfNavtex=cleanStringInNavtex.split(",");
      for(String valueOfNavtex:valuesOfNavtex){
     	 String numberWithoutQuotesInNavtex = valueOfNavtex.replace("\"", "");

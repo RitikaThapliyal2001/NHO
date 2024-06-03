@@ -1,3 +1,13 @@
+<%@page import="com.nho.service.service.IndiaWinsNavareaLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IndiaWinsNavarea"%>
+<%@page import="com.nho.service.service.IndiaWinsTAndPNoticesLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IndiaWinsTAndPNotices"%>
+<%@page import="com.nho.service.service.IndiaWinsNavtexLocalServiceUtil"%>
+<%@page import="com.nho.service.model.IndiaWinsNavtex"%>
+<%@page import="com.nho.service.service.OcEncLocalServiceUtil"%>
+<%@page import="com.nho.service.service.OcEncLocalService"%>
+<%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
+<%@page import="com.nho.service.model.OcChart"%>
 <%@ include file="/init.jsp" %>
 <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
 <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
@@ -29,7 +39,7 @@
  				<div class="row align-items-center">
  				  <div class="col-md-6">
  					<div class="text-xs mb-1">Charts</div>
- 					<div class="h5 card-data">16</div>
+ 					<div class="h5 card-data"><%=(OcChartLocalServiceUtil.getOcChartsCount()!=0)?OcChartLocalServiceUtil.getOcChartsCount():0%></div>
  				  </div>
  				  <div class="col-md-6">
  					<svg width="90" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -56,7 +66,7 @@
  				<div class="row align-items-center">
  				  <div class="col-md-6">
  					<div class="text-xs mb-1">ENC</div>
- 					<div class="h5 card-data">36</div>
+ 					<div class="h5 card-data"><%=(OcEncLocalServiceUtil.getOcEncsCount()!=0)?OcEncLocalServiceUtil.getOcEncsCount():0 %></div>
  				  </div>
  				  <div class="col-md-6">
  					<svg width="90" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -139,7 +149,7 @@
 				</svg>
 				</span>
 				<h4 class="mt-3">Navarea</h4>
-				<p>85 New Items</p>
+				<p><%=(IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareasCount()!=0)?IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareasCount():0 %></p>
 				</div>
 			</div>
 			</div>
@@ -160,7 +170,7 @@
 
 				</span>
 				<h4 class="mt-3">T&P Notices</h4>
-				<p>30 Support New Cases</p>
+				<p><%=(IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticesesCount()!=0)?IndiaWinsTAndPNoticesLocalServiceUtil.getIndiaWinsTAndPNoticesesCount():0 %></p>
 				</div>
 			</div>
 			</div>
@@ -174,7 +184,7 @@
 
 				</span>
 				<h4 class="mt-3">Navtex</h4>
-				<p>20 New Packages</p>
+				<p><%=(IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexesCount()!=0)?IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexesCount():0 %></p>
 				</div>
 			</div>
 			</div>
