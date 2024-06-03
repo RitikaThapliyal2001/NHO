@@ -3,9 +3,21 @@
 
 .cust-card{
 background-color: #002E72;
-
-.text-xs, .card-data{
-    color: #fff;;
+.card-body{
+    padding-bottom:0px;
+}
+.text-xs{
+    color: #fff;
+font-size: 16px;
+font-weight: 600;
+line-height: 16px;
+} 
+.card-data{
+ 
+font-size: 67.46px;
+font-weight: 700;
+line-height: 84.32px;
+    color: #FEA802;
 } 
 }
 
