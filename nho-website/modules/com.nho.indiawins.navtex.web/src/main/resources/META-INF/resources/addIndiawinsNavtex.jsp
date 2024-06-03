@@ -151,7 +151,7 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 								 <select id="charts-data-in-navtex" name="charts-data-in-navtex" class="form-control selectpicker" multiple>
 								
 								 
-								<option value=" ">Please Select</option>
+								<option value="">Please Select</option>
                                                        <%
                     List<OcChart> ocChartDatas =null;
                     try{
