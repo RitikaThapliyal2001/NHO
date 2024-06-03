@@ -7,9 +7,23 @@
 <%@page import="com.nho.service.model.OcEnc"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <%@page import="java.util.List"%>
-<div id="content-box">
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.15.2/css/selectize.default.min.css"
+  integrity="sha512-pTaEn+6gF1IeWv3W1+7X7eM60TFu/agjgoHmYhAfLEU8Phuf6JKiiE8YmsNC0aCgQv4192s4Vai8YZ6VNM6vyQ=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.15.2/js/selectize.min.js"
+  integrity="sha512-IOebNkvA/HZjMM7MxL0NYeLYEalloZ8ckak+NDtOViP7oiYzG5vn6WVXyrJDiJPhl4yRdmNAG49iuLmhkUdVsQ=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
      <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+<div id="content-box">
+    
     <div class="add-new-button d-flex justify-content-between py-3">
 <h2 class="heading-color">India Wins Navtex</h2>
 <button class="btn btn-primary" type="button" id="add-new">Add new</button>
@@ -86,6 +100,15 @@
 	</tbody>
 </table>
      <script type="text/javascript">
+     
+     $(document).ready(function () {
+      	var selector = $('#charts-data-in-navtex');
+  		selector.selectize({
+  		  plugins: ['remove_button']
+  		});
+
+      });
+     
      
          $(document).ready(function() {
              $('#indiawins-navtex').DataTable();
