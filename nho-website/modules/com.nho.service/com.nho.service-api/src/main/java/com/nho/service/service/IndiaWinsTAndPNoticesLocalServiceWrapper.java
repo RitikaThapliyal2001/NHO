@@ -320,6 +320,25 @@ public class IndiaWinsTAndPNoticesLocalServiceWrapper
 	}
 
 	@Override
+	public com.nho.service.model.IndiaWinsTAndPNotices getTandPData_byChartNum(
+			String ChartNum)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return _indiaWinsTAndPNoticesLocalService.getTandPData_byChartNum(
+			ChartNum);
+	}
+
+	@Override
+	public com.nho.service.model.IndiaWinsTAndPNotices
+			getTandPData_byChartNumAndId(
+				String ChartNum, long indiaWinsTAndPNoticesId)
+		throws com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException {
+
+		return _indiaWinsTAndPNoticesLocalService.getTandPData_byChartNumAndId(
+			ChartNum, indiaWinsTAndPNoticesId);
+	}
+
+	@Override
 	public java.util.List<com.nho.service.model.IndiaWinsTAndPNotices>
 		getTandPNoticeData_byChartNum(String ChartNum) {
 

@@ -316,6 +316,25 @@ public class IndiaWinsNavareaLocalServiceWrapper
 		return _indiaWinsNavareaLocalService.getIndiaWinsNavareasCount();
 	}
 
+	@Override
+	public com.nho.service.model.IndiaWinsNavarea getNavareaData_byChartNum(
+			String ChartNum)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavareaException {
+
+		return _indiaWinsNavareaLocalService.getNavareaData_byChartNum(
+			ChartNum);
+	}
+
+	@Override
+	public com.nho.service.model.IndiaWinsNavarea
+			getNavareaData_byChartNumAndId(
+				String ChartNum, long indiaWinsNavareaId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavareaException {
+
+		return _indiaWinsNavareaLocalService.getNavareaData_byChartNumAndId(
+			ChartNum, indiaWinsNavareaId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

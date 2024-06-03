@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
+import com.nho.service.exception.NoSuchIndiaWinsTAndPNoticesException;
 import com.nho.service.model.IndiaWinsTAndPNotices;
 
 import java.io.Serializable;
@@ -252,6 +253,15 @@ public interface IndiaWinsTAndPNoticesLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public IndiaWinsTAndPNotices getTandPData_byChartNum(String ChartNum)
+		throws NoSuchIndiaWinsTAndPNoticesException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public IndiaWinsTAndPNotices getTandPData_byChartNumAndId(
+			String ChartNum, long indiaWinsTAndPNoticesId)
+		throws NoSuchIndiaWinsTAndPNoticesException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<IndiaWinsTAndPNotices> getTandPNoticeData_byChartNum(

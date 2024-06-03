@@ -47,6 +47,7 @@
         </thead>
         <tbody>
                 <%
+                try{
                  int counter =1;
                 for(OcChart ocChartData:ocChartdatas){
                     %>
@@ -100,6 +101,7 @@
                    </tr>
                 <%
                 counter++;
+            }}catch(Exception e){
             }
         %>
         </tbody>

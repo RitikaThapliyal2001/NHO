@@ -1,8 +1,8 @@
-create index IX_4A165889 on nho_India_wins_navarea (charts[$COLUMN_LENGTH:500$]);
+create index IX_ACA5365A on nho_India_wins_navarea (charts[$COLUMN_LENGTH:500$], indiaWinsNavareaId);
 create index IX_431090E6 on nho_India_wins_navarea (status[$COLUMN_LENGTH:75$]);
 create index IX_B21CA3F7 on nho_India_wins_navarea (statusOfNavarea[$COLUMN_LENGTH:75$]);
 
-create index IX_33447E29 on nho_India_wins_navtex (charts[$COLUMN_LENGTH:500$]);
+create index IX_2BF85A14 on nho_India_wins_navtex (charts[$COLUMN_LENGTH:500$], indiaWinsNavtexId);
 create index IX_2C3EB686 on nho_India_wins_navtex (status[$COLUMN_LENGTH:75$]);
 create index IX_8654B4A1 on nho_India_wins_navtex (statusofNavtex[$COLUMN_LENGTH:75$]);
 
@@ -13,7 +13,7 @@ create index IX_24BA09FD on nho_Intm_monthly_report (userId);
 
 create index IX_B9C4C3E4 on nho_Intm_single_notice (status[$COLUMN_LENGTH:75$]);
 
-create index IX_59A3E97F on nho_india_wins_t_and_p_notice (charts[$COLUMN_LENGTH:500$]);
+create index IX_CA149408 on nho_india_wins_t_and_p_notice (charts[$COLUMN_LENGTH:500$], indiaWinsTAndPNoticesId);
 create index IX_529E21DC on nho_india_wins_t_and_p_notice (status[$COLUMN_LENGTH:75$]);
 create index IX_AC53DFF6 on nho_india_wins_t_and_p_notice (statusOfTAndPNotice[$COLUMN_LENGTH:75$]);
 

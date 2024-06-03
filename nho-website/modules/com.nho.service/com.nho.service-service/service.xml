@@ -265,6 +265,13 @@
 		<finder name="getIndiaWinNavtexData_byChartNum" return-type="Collection">
 			<finder-column name="charts"></finder-column>
 		</finder>
+		<finder name="getNavtexData_byChartNum" return-type="IndiaWinsNavtex">
+			<finder-column name="charts"></finder-column>
+		</finder>
+		<finder name="getNavtexData_byChartNumAndId" return-type="IndiaWinsNavtex">
+			<finder-column name="charts"></finder-column>
+			<finder-column name="indiaWinsNavtexId"></finder-column>
+		</finder>
 	</entity>
 
 
@@ -351,6 +358,13 @@
 		<finder name="getIndiaWinNavareaData_byChartNum" return-type="Collection">
 			<finder-column name="charts"></finder-column>
 		</finder>
+		<finder name="getNavareaData_byChartNum" return-type="IndiaWinsNavarea">
+			<finder-column name="charts"></finder-column>
+		</finder>
+		<finder name="getNavareaData_byChartNumAndId" return-type="IndiaWinsNavarea">
+			<finder-column name="charts"></finder-column>
+			<finder-column name="indiaWinsNavareaId"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IndiaWinsTAndPNotices" local-service="true"
 		table="nho_india_wins_t_and_p_notice">
@@ -400,6 +414,13 @@
 		</finder>
 		<finder name="getTandPNoticeData_byChartNum" return-type="Collection">
 			<finder-column name="charts"></finder-column>
+		</finder>
+		<finder name="getTandPData_byChartNum" return-type="IndiaWinsTAndPNotices">
+			<finder-column name="charts"></finder-column>
+		</finder>
+		<finder name="getTandPData_byChartNumAndId" return-type="IndiaWinsTAndPNotices">
+			<finder-column name="charts"></finder-column>
+			<finder-column name="indiaWinsTAndPNoticesId"></finder-column>
 		</finder>
 	</entity>
 </service-builder>

@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import com.nho.service.exception.NoSuchIndiaWinsNavtexException;
 import com.nho.service.model.IndiaWinsNavtex;
@@ -40,6 +41,7 @@ import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -1743,6 +1745,538 @@ public class IndiaWinsNavtexPersistenceImpl
 		_FINDER_COLUMN_GETINDIAWINNAVTEXDATA_BYCHARTNUM_CHARTS_3 =
 			"(indiaWinsNavtex.charts IS NULL OR indiaWinsNavtex.charts = '')";
 
+	private FinderPath _finderPathFetchBygetNavtexData_byChartNum;
+	private FinderPath _finderPathCountBygetNavtexData_byChartNum;
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; or throws a <code>NoSuchIndiaWinsNavtexException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a matching india wins navtex could not be found
+	 */
+	@Override
+	public IndiaWinsNavtex findBygetNavtexData_byChartNum(String charts)
+		throws NoSuchIndiaWinsNavtexException {
+
+		IndiaWinsNavtex indiaWinsNavtex = fetchBygetNavtexData_byChartNum(
+			charts);
+
+		if (indiaWinsNavtex == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("charts=");
+			sb.append(charts);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchIndiaWinsNavtexException(sb.toString());
+		}
+
+		return indiaWinsNavtex;
+	}
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	@Override
+	public IndiaWinsNavtex fetchBygetNavtexData_byChartNum(String charts) {
+		return fetchBygetNavtexData_byChartNum(charts, true);
+	}
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	@Override
+	public IndiaWinsNavtex fetchBygetNavtexData_byChartNum(
+		String charts, boolean useFinderCache) {
+
+		charts = Objects.toString(charts, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {charts};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBygetNavtexData_byChartNum, finderArgs, this);
+		}
+
+		if (result instanceof IndiaWinsNavtex) {
+			IndiaWinsNavtex indiaWinsNavtex = (IndiaWinsNavtex)result;
+
+			if (!Objects.equals(charts, indiaWinsNavtex.getCharts())) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_INDIAWINSNAVTEX_WHERE);
+
+			boolean bindCharts = false;
+
+			if (charts.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUM_CHARTS_3);
+			}
+			else {
+				bindCharts = true;
+
+				sb.append(_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUM_CHARTS_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindCharts) {
+					queryPos.add(charts);
+				}
+
+				List<IndiaWinsNavtex> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBygetNavtexData_byChartNum,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {charts};
+							}
+
+							_log.warn(
+								"IndiaWinsNavtexPersistenceImpl.fetchBygetNavtexData_byChartNum(String, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					IndiaWinsNavtex indiaWinsNavtex = list.get(0);
+
+					result = indiaWinsNavtex;
+
+					cacheResult(indiaWinsNavtex);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (IndiaWinsNavtex)result;
+		}
+	}
+
+	/**
+	 * Removes the india wins navtex where charts = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @return the india wins navtex that was removed
+	 */
+	@Override
+	public IndiaWinsNavtex removeBygetNavtexData_byChartNum(String charts)
+		throws NoSuchIndiaWinsNavtexException {
+
+		IndiaWinsNavtex indiaWinsNavtex = findBygetNavtexData_byChartNum(
+			charts);
+
+		return remove(indiaWinsNavtex);
+	}
+
+	/**
+	 * Returns the number of india wins navtexes where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the number of matching india wins navtexes
+	 */
+	@Override
+	public int countBygetNavtexData_byChartNum(String charts) {
+		charts = Objects.toString(charts, "");
+
+		FinderPath finderPath = _finderPathCountBygetNavtexData_byChartNum;
+
+		Object[] finderArgs = new Object[] {charts};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_INDIAWINSNAVTEX_WHERE);
+
+			boolean bindCharts = false;
+
+			if (charts.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUM_CHARTS_3);
+			}
+			else {
+				bindCharts = true;
+
+				sb.append(_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUM_CHARTS_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindCharts) {
+					queryPos.add(charts);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUM_CHARTS_2 =
+			"indiaWinsNavtex.charts = ?";
+
+	private static final String
+		_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUM_CHARTS_3 =
+			"(indiaWinsNavtex.charts IS NULL OR indiaWinsNavtex.charts = '')";
+
+	private FinderPath _finderPathFetchBygetNavtexData_byChartNumAndId;
+	private FinderPath _finderPathCountBygetNavtexData_byChartNumAndId;
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; and indiaWinsNavtexId = &#63; or throws a <code>NoSuchIndiaWinsNavtexException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @return the matching india wins navtex
+	 * @throws NoSuchIndiaWinsNavtexException if a matching india wins navtex could not be found
+	 */
+	@Override
+	public IndiaWinsNavtex findBygetNavtexData_byChartNumAndId(
+			String charts, long indiaWinsNavtexId)
+		throws NoSuchIndiaWinsNavtexException {
+
+		IndiaWinsNavtex indiaWinsNavtex = fetchBygetNavtexData_byChartNumAndId(
+			charts, indiaWinsNavtexId);
+
+		if (indiaWinsNavtex == null) {
+			StringBundler sb = new StringBundler(6);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("charts=");
+			sb.append(charts);
+
+			sb.append(", indiaWinsNavtexId=");
+			sb.append(indiaWinsNavtexId);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchIndiaWinsNavtexException(sb.toString());
+		}
+
+		return indiaWinsNavtex;
+	}
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; and indiaWinsNavtexId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @return the matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	@Override
+	public IndiaWinsNavtex fetchBygetNavtexData_byChartNumAndId(
+		String charts, long indiaWinsNavtexId) {
+
+		return fetchBygetNavtexData_byChartNumAndId(
+			charts, indiaWinsNavtexId, true);
+	}
+
+	/**
+	 * Returns the india wins navtex where charts = &#63; and indiaWinsNavtexId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins navtex, or <code>null</code> if a matching india wins navtex could not be found
+	 */
+	@Override
+	public IndiaWinsNavtex fetchBygetNavtexData_byChartNumAndId(
+		String charts, long indiaWinsNavtexId, boolean useFinderCache) {
+
+		charts = Objects.toString(charts, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {charts, indiaWinsNavtexId};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBygetNavtexData_byChartNumAndId, finderArgs,
+				this);
+		}
+
+		if (result instanceof IndiaWinsNavtex) {
+			IndiaWinsNavtex indiaWinsNavtex = (IndiaWinsNavtex)result;
+
+			if (!Objects.equals(charts, indiaWinsNavtex.getCharts()) ||
+				(indiaWinsNavtexId != indiaWinsNavtex.getIndiaWinsNavtexId())) {
+
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_SQL_SELECT_INDIAWINSNAVTEX_WHERE);
+
+			boolean bindCharts = false;
+
+			if (charts.isEmpty()) {
+				sb.append(
+					_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_CHARTS_3);
+			}
+			else {
+				bindCharts = true;
+
+				sb.append(
+					_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_CHARTS_2);
+			}
+
+			sb.append(
+				_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_INDIAWINSNAVTEXID_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindCharts) {
+					queryPos.add(charts);
+				}
+
+				queryPos.add(indiaWinsNavtexId);
+
+				List<IndiaWinsNavtex> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBygetNavtexData_byChartNumAndId,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {
+									charts, indiaWinsNavtexId
+								};
+							}
+
+							_log.warn(
+								"IndiaWinsNavtexPersistenceImpl.fetchBygetNavtexData_byChartNumAndId(String, long, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					IndiaWinsNavtex indiaWinsNavtex = list.get(0);
+
+					result = indiaWinsNavtex;
+
+					cacheResult(indiaWinsNavtex);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (IndiaWinsNavtex)result;
+		}
+	}
+
+	/**
+	 * Removes the india wins navtex where charts = &#63; and indiaWinsNavtexId = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @return the india wins navtex that was removed
+	 */
+	@Override
+	public IndiaWinsNavtex removeBygetNavtexData_byChartNumAndId(
+			String charts, long indiaWinsNavtexId)
+		throws NoSuchIndiaWinsNavtexException {
+
+		IndiaWinsNavtex indiaWinsNavtex = findBygetNavtexData_byChartNumAndId(
+			charts, indiaWinsNavtexId);
+
+		return remove(indiaWinsNavtex);
+	}
+
+	/**
+	 * Returns the number of india wins navtexes where charts = &#63; and indiaWinsNavtexId = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavtexId the india wins navtex ID
+	 * @return the number of matching india wins navtexes
+	 */
+	@Override
+	public int countBygetNavtexData_byChartNumAndId(
+		String charts, long indiaWinsNavtexId) {
+
+		charts = Objects.toString(charts, "");
+
+		FinderPath finderPath = _finderPathCountBygetNavtexData_byChartNumAndId;
+
+		Object[] finderArgs = new Object[] {charts, indiaWinsNavtexId};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_COUNT_INDIAWINSNAVTEX_WHERE);
+
+			boolean bindCharts = false;
+
+			if (charts.isEmpty()) {
+				sb.append(
+					_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_CHARTS_3);
+			}
+			else {
+				bindCharts = true;
+
+				sb.append(
+					_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_CHARTS_2);
+			}
+
+			sb.append(
+				_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_INDIAWINSNAVTEXID_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindCharts) {
+					queryPos.add(charts);
+				}
+
+				queryPos.add(indiaWinsNavtexId);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_CHARTS_2 =
+			"indiaWinsNavtex.charts = ? AND ";
+
+	private static final String
+		_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_CHARTS_3 =
+			"(indiaWinsNavtex.charts IS NULL OR indiaWinsNavtex.charts = '') AND ";
+
+	private static final String
+		_FINDER_COLUMN_GETNAVTEXDATA_BYCHARTNUMANDID_INDIAWINSNAVTEXID_2 =
+			"indiaWinsNavtex.indiaWinsNavtexId = ?";
+
 	public IndiaWinsNavtexPersistenceImpl() {
 		setModelClass(IndiaWinsNavtex.class);
 
@@ -1761,6 +2295,18 @@ public class IndiaWinsNavtexPersistenceImpl
 	public void cacheResult(IndiaWinsNavtex indiaWinsNavtex) {
 		entityCache.putResult(
 			IndiaWinsNavtexImpl.class, indiaWinsNavtex.getPrimaryKey(),
+			indiaWinsNavtex);
+
+		finderCache.putResult(
+			_finderPathFetchBygetNavtexData_byChartNum,
+			new Object[] {indiaWinsNavtex.getCharts()}, indiaWinsNavtex);
+
+		finderCache.putResult(
+			_finderPathFetchBygetNavtexData_byChartNumAndId,
+			new Object[] {
+				indiaWinsNavtex.getCharts(),
+				indiaWinsNavtex.getIndiaWinsNavtexId()
+			},
 			indiaWinsNavtex);
 	}
 
@@ -1832,6 +2378,30 @@ public class IndiaWinsNavtexPersistenceImpl
 		for (Serializable primaryKey : primaryKeys) {
 			entityCache.removeResult(IndiaWinsNavtexImpl.class, primaryKey);
 		}
+	}
+
+	protected void cacheUniqueFindersCache(
+		IndiaWinsNavtexModelImpl indiaWinsNavtexModelImpl) {
+
+		Object[] args = new Object[] {indiaWinsNavtexModelImpl.getCharts()};
+
+		finderCache.putResult(
+			_finderPathCountBygetNavtexData_byChartNum, args, Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBygetNavtexData_byChartNum, args,
+			indiaWinsNavtexModelImpl);
+
+		args = new Object[] {
+			indiaWinsNavtexModelImpl.getCharts(),
+			indiaWinsNavtexModelImpl.getIndiaWinsNavtexId()
+		};
+
+		finderCache.putResult(
+			_finderPathCountBygetNavtexData_byChartNumAndId, args,
+			Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBygetNavtexData_byChartNumAndId, args,
+			indiaWinsNavtexModelImpl);
 	}
 
 	/**
@@ -2009,6 +2579,8 @@ public class IndiaWinsNavtexPersistenceImpl
 
 		entityCache.putResult(
 			IndiaWinsNavtexImpl.class, indiaWinsNavtexModelImpl, false, true);
+
+		cacheUniqueFindersCache(indiaWinsNavtexModelImpl);
 
 		if (isNew) {
 			indiaWinsNavtex.setNew(false);
@@ -2353,6 +2925,28 @@ public class IndiaWinsNavtexPersistenceImpl
 			"countBygetIndiaWinNavtexData_byChartNum",
 			new String[] {String.class.getName()}, new String[] {"charts"},
 			false);
+
+		_finderPathFetchBygetNavtexData_byChartNum = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBygetNavtexData_byChartNum",
+			new String[] {String.class.getName()}, new String[] {"charts"},
+			true);
+
+		_finderPathCountBygetNavtexData_byChartNum = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetNavtexData_byChartNum",
+			new String[] {String.class.getName()}, new String[] {"charts"},
+			false);
+
+		_finderPathFetchBygetNavtexData_byChartNumAndId = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBygetNavtexData_byChartNumAndId",
+			new String[] {String.class.getName(), Long.class.getName()},
+			new String[] {"charts", "indiaWinsNavtexId"}, true);
+
+		_finderPathCountBygetNavtexData_byChartNumAndId = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetNavtexData_byChartNumAndId",
+			new String[] {String.class.getName(), Long.class.getName()},
+			new String[] {"charts", "indiaWinsNavtexId"}, false);
 
 		IndiaWinsNavtexUtil.setPersistence(this);
 	}

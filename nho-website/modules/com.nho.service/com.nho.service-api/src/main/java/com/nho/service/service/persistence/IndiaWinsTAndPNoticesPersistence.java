@@ -472,6 +472,105 @@ public interface IndiaWinsTAndPNoticesPersistence
 	public int countBygetTandPNoticeData_byChartNum(String charts);
 
 	/**
+	 * Returns the india wins t and p notices where charts = &#63; or throws a <code>NoSuchIndiaWinsTAndPNoticesException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	public IndiaWinsTAndPNotices findBygetTandPData_byChartNum(String charts)
+		throws NoSuchIndiaWinsTAndPNoticesException;
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	public IndiaWinsTAndPNotices fetchBygetTandPData_byChartNum(String charts);
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	public IndiaWinsTAndPNotices fetchBygetTandPData_byChartNum(
+		String charts, boolean useFinderCache);
+
+	/**
+	 * Removes the india wins t and p notices where charts = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @return the india wins t and p notices that was removed
+	 */
+	public IndiaWinsTAndPNotices removeBygetTandPData_byChartNum(String charts)
+		throws NoSuchIndiaWinsTAndPNoticesException;
+
+	/**
+	 * Returns the number of india wins t and p noticeses where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the number of matching india wins t and p noticeses
+	 */
+	public int countBygetTandPData_byChartNum(String charts);
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; and indiaWinsTAndPNoticesId = &#63; or throws a <code>NoSuchIndiaWinsTAndPNoticesException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @return the matching india wins t and p notices
+	 * @throws NoSuchIndiaWinsTAndPNoticesException if a matching india wins t and p notices could not be found
+	 */
+	public IndiaWinsTAndPNotices findBygetTandPData_byChartNumAndId(
+			String charts, long indiaWinsTAndPNoticesId)
+		throws NoSuchIndiaWinsTAndPNoticesException;
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; and indiaWinsTAndPNoticesId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @return the matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	public IndiaWinsTAndPNotices fetchBygetTandPData_byChartNumAndId(
+		String charts, long indiaWinsTAndPNoticesId);
+
+	/**
+	 * Returns the india wins t and p notices where charts = &#63; and indiaWinsTAndPNoticesId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins t and p notices, or <code>null</code> if a matching india wins t and p notices could not be found
+	 */
+	public IndiaWinsTAndPNotices fetchBygetTandPData_byChartNumAndId(
+		String charts, long indiaWinsTAndPNoticesId, boolean useFinderCache);
+
+	/**
+	 * Removes the india wins t and p notices where charts = &#63; and indiaWinsTAndPNoticesId = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @return the india wins t and p notices that was removed
+	 */
+	public IndiaWinsTAndPNotices removeBygetTandPData_byChartNumAndId(
+			String charts, long indiaWinsTAndPNoticesId)
+		throws NoSuchIndiaWinsTAndPNoticesException;
+
+	/**
+	 * Returns the number of india wins t and p noticeses where charts = &#63; and indiaWinsTAndPNoticesId = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsTAndPNoticesId the india wins t and p notices ID
+	 * @return the number of matching india wins t and p noticeses
+	 */
+	public int countBygetTandPData_byChartNumAndId(
+		String charts, long indiaWinsTAndPNoticesId);
+
+	/**
 	 * Caches the india wins t and p notices in the entity cache if it is enabled.
 	 *
 	 * @param indiaWinsTAndPNotices the india wins t and p notices

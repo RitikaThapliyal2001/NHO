@@ -6,6 +6,7 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
+import com.nho.service.exception.NoSuchIndiaWinsNavtexException;
 import com.nho.service.model.IndiaWinsNavtex;
 import com.nho.service.service.base.IndiaWinsNavtexLocalServiceBaseImpl;
 
@@ -21,10 +22,21 @@ public class IndiaWinsNavtexLocalServiceImpl extends IndiaWinsNavtexLocalService
 	public List<IndiaWinsNavtex> getIndiaWinNavtexData_byStatus(String status) {
 		return indiaWinsNavtexPersistence.findBygetIndiaWinNavtexData_byStatus(status);
 	}
+
 	public List<IndiaWinsNavtex> getIndiaWinNavtex(String status) {
 		return indiaWinsNavtexPersistence.findBystatusofNavtex(status);
 	}
+
 	public List<IndiaWinsNavtex> getIndiaWinNavtexData_byChartNum(String ChartNum) {
 		return indiaWinsNavtexPersistence.findBygetIndiaWinNavtexData_byChartNum(ChartNum);
+	}
+
+	public IndiaWinsNavtex getNavtexData_byChartNum(String ChartNum) throws NoSuchIndiaWinsNavtexException {
+		return indiaWinsNavtexPersistence.findBygetNavtexData_byChartNum(ChartNum);
+	}
+
+	public IndiaWinsNavtex getNavtexData_byChartNumAndId(String ChartNum, long indiaWinsNavtexId)
+			throws NoSuchIndiaWinsNavtexException {
+		return indiaWinsNavtexPersistence.fetchBygetNavtexData_byChartNumAndId(ChartNum, indiaWinsNavtexId);
 	}
 }

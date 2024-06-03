@@ -33,6 +33,7 @@
 	</thead>
 	<tbody>
 	        <%  
+	        try{
             int counter =1;
         	for(OcEnc encData:encDatas){
         		%><tr id="row<%=counter%>">
@@ -74,6 +75,7 @@
 		</tr>
 			<%
 			counter++;
+		}}catch(Exception e){
 		}
 	%>
 </tbody>

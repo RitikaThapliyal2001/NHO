@@ -37,6 +37,7 @@
 	</thead>
 	<tbody>
 	        <%  
+	        try{
             int counter =1;
         	for(IntmChartInt intChartData:intChartDatas){
         		%><tr id="row<%=counter%>">
@@ -79,6 +80,7 @@
 		</tr>
 			<%
 			counter++;
+		}}catch(Exception e){
 		}
 	%>
 	</tbody>

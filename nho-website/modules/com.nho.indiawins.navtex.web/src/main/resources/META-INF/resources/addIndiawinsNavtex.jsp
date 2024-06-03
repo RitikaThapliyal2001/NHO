@@ -149,7 +149,11 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 								<p class="tab-form-main-heading">Charts*</p>
 								<div class="select-wrapper position-relative">
 								 <select id="charts-data-in-navtex" name="charts-data-in-navtex" class="form-control selectpicker" multiple>
-								<option value=" ">Please Select</option>
+								 <option value="chartsData">chartData</option>
+								 <option value="chartsData">chartData</option>
+								 <option value="chartsData">chartData</option>
+								 
+								<%-- <option value=" ">Please Select</option>
                                                        <%
                     List<OcChart> ocChartDatas =null;
                     try{
@@ -158,7 +162,7 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
                                                         <option value="<%=data.getOcChartId()%>"><%=data.getOcChartId()%> -- <%=data.getName()%></option>
                                                         <% }
                     }catch(Exception e){
-                    }%>
+                    }%> --%>
                                 </select>
                                 <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please Select Charts</p>
 								</div>
@@ -190,17 +194,17 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
    </div>
 
-<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script> -->
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
     
-/*     $(document).ready(function () {
-    	var selector = $('#charts');
+  $(document).ready(function () {
+    	var selector = $('#charts-data-in-navtex');
 		selector.selectize({
 		  plugins: ['remove_button']
 		});
 
-    }); */
+    });
         
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
 	function indiaWinsNavTexData(indiaWinsNavtexId) {

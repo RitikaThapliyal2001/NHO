@@ -37,7 +37,8 @@
 		</tr>
 	</thead>
 	<tbody>
-			<%  
+			<% 
+			try{
             int counter =1;
         	for(NauticalPublication nauticalPublication:nauticalPublications){
         		%>
@@ -81,7 +82,8 @@
 		</tr>
 		<%
 			counter++;
-		}
+		}}catch(Exception e){
+			}
 	%>
 	</tbody>
 </table>

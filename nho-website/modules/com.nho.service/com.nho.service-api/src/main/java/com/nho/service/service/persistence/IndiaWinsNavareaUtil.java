@@ -651,6 +651,143 @@ public class IndiaWinsNavareaUtil {
 	}
 
 	/**
+	 * Returns the india wins navarea where charts = &#63; or throws a <code>NoSuchIndiaWinsNavareaException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins navarea
+	 * @throws NoSuchIndiaWinsNavareaException if a matching india wins navarea could not be found
+	 */
+	public static IndiaWinsNavarea findBygetNavareaData_byChartNum(
+			String charts)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavareaException {
+
+		return getPersistence().findBygetNavareaData_byChartNum(charts);
+	}
+
+	/**
+	 * Returns the india wins navarea where charts = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @return the matching india wins navarea, or <code>null</code> if a matching india wins navarea could not be found
+	 */
+	public static IndiaWinsNavarea fetchBygetNavareaData_byChartNum(
+		String charts) {
+
+		return getPersistence().fetchBygetNavareaData_byChartNum(charts);
+	}
+
+	/**
+	 * Returns the india wins navarea where charts = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins navarea, or <code>null</code> if a matching india wins navarea could not be found
+	 */
+	public static IndiaWinsNavarea fetchBygetNavareaData_byChartNum(
+		String charts, boolean useFinderCache) {
+
+		return getPersistence().fetchBygetNavareaData_byChartNum(
+			charts, useFinderCache);
+	}
+
+	/**
+	 * Removes the india wins navarea where charts = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @return the india wins navarea that was removed
+	 */
+	public static IndiaWinsNavarea removeBygetNavareaData_byChartNum(
+			String charts)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavareaException {
+
+		return getPersistence().removeBygetNavareaData_byChartNum(charts);
+	}
+
+	/**
+	 * Returns the number of india wins navareas where charts = &#63;.
+	 *
+	 * @param charts the charts
+	 * @return the number of matching india wins navareas
+	 */
+	public static int countBygetNavareaData_byChartNum(String charts) {
+		return getPersistence().countBygetNavareaData_byChartNum(charts);
+	}
+
+	/**
+	 * Returns the india wins navarea where charts = &#63; and indiaWinsNavareaId = &#63; or throws a <code>NoSuchIndiaWinsNavareaException</code> if it could not be found.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavareaId the india wins navarea ID
+	 * @return the matching india wins navarea
+	 * @throws NoSuchIndiaWinsNavareaException if a matching india wins navarea could not be found
+	 */
+	public static IndiaWinsNavarea findBygetNavareaData_byChartNumAndId(
+			String charts, long indiaWinsNavareaId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavareaException {
+
+		return getPersistence().findBygetNavareaData_byChartNumAndId(
+			charts, indiaWinsNavareaId);
+	}
+
+	/**
+	 * Returns the india wins navarea where charts = &#63; and indiaWinsNavareaId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavareaId the india wins navarea ID
+	 * @return the matching india wins navarea, or <code>null</code> if a matching india wins navarea could not be found
+	 */
+	public static IndiaWinsNavarea fetchBygetNavareaData_byChartNumAndId(
+		String charts, long indiaWinsNavareaId) {
+
+		return getPersistence().fetchBygetNavareaData_byChartNumAndId(
+			charts, indiaWinsNavareaId);
+	}
+
+	/**
+	 * Returns the india wins navarea where charts = &#63; and indiaWinsNavareaId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavareaId the india wins navarea ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching india wins navarea, or <code>null</code> if a matching india wins navarea could not be found
+	 */
+	public static IndiaWinsNavarea fetchBygetNavareaData_byChartNumAndId(
+		String charts, long indiaWinsNavareaId, boolean useFinderCache) {
+
+		return getPersistence().fetchBygetNavareaData_byChartNumAndId(
+			charts, indiaWinsNavareaId, useFinderCache);
+	}
+
+	/**
+	 * Removes the india wins navarea where charts = &#63; and indiaWinsNavareaId = &#63; from the database.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavareaId the india wins navarea ID
+	 * @return the india wins navarea that was removed
+	 */
+	public static IndiaWinsNavarea removeBygetNavareaData_byChartNumAndId(
+			String charts, long indiaWinsNavareaId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavareaException {
+
+		return getPersistence().removeBygetNavareaData_byChartNumAndId(
+			charts, indiaWinsNavareaId);
+	}
+
+	/**
+	 * Returns the number of india wins navareas where charts = &#63; and indiaWinsNavareaId = &#63;.
+	 *
+	 * @param charts the charts
+	 * @param indiaWinsNavareaId the india wins navarea ID
+	 * @return the number of matching india wins navareas
+	 */
+	public static int countBygetNavareaData_byChartNumAndId(
+		String charts, long indiaWinsNavareaId) {
+
+		return getPersistence().countBygetNavareaData_byChartNumAndId(
+			charts, indiaWinsNavareaId);
+	}
+
+	/**
 	 * Caches the india wins navarea in the entity cache if it is enabled.
 	 *
 	 * @param indiaWinsNavarea the india wins navarea
