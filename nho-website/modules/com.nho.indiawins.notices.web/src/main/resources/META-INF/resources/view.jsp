@@ -40,7 +40,8 @@
 		</tr>
 	</thead>
 	<tbody>
-			<%  
+			<% 
+			try{
             int counter =1;
         	for(IndiaWinsTAndPNotices data:tAndPNotices){
         		%>
@@ -85,6 +86,7 @@
 		</tr>
 		<%
 			counter++;
+		}}catch(Exception e){
 		}
 	%>
 	</tbody>

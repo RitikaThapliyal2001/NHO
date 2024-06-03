@@ -38,7 +38,9 @@
 		</tr>
 	</thead>
 	<tbody>
+	
 	        <%  
+	        try{
             int counter =1;
         	for(IndiaWinsNavarea data:indiaWinsNavareas){
         		%><tr id="row<%=counter%>">
@@ -80,9 +82,10 @@
 
 			</td>
 		</tr>
-			<%
-			counter++;
-		}
+			<%}counter++;
+			}catch(Exception e){
+			}
+		
 	%>
 	</tbody>
 </table>
