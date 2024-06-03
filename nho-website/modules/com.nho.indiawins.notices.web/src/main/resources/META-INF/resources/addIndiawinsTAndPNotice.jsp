@@ -203,7 +203,7 @@ width:100% !important;
     <script>
 	        $(document).ready(function () {
 	        //multiselect
-				var selector = $('#charts');
+				var selector = $('#charts-data-in-np_notice');
 				selector.selectize({
 				  plugins: ['remove_button']
 				});
