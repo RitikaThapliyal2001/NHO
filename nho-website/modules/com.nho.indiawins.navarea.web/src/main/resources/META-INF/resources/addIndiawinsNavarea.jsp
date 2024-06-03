@@ -128,7 +128,7 @@ align-items: center;
                     <div class="col-sm-6">
                         <label for="general_area">General Area*</label>
                         <div class="form-group form-float">
-                            <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe" >
+                            <select name="general_area" id="general_area" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe"  >
                                 <option value="" hidden="">Select general area</option>
                                 <option value="Indian East Coast"<%=data!=null &&data.getGeneralArea().equals("Indian East Coast")?"selected":""%>>Indian East Coast</option>
                                 <option value="Indian West Coast"<%=data!=null &&data.getGeneralArea().equals("Indian West Coast")?"selected":""%>>Indian West Coast</option>
@@ -244,7 +244,7 @@ align-items: center;
     <script>
     
     $(document).ready(function () {
-    	var selector = $('#charts');
+    	var selector = $('#charts-data-in-navarea');
 		selector.selectize({
 		  plugins: ['remove_button']
 		});

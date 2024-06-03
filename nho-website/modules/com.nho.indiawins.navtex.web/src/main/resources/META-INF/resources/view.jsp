@@ -36,7 +36,8 @@
 		</tr>
 	</thead>
 	<tbody>
-	        <%  
+	        <% 
+	        try{
             int counter =1;
         	for(IndiaWinsNavtex data:indiaWinsNavtexs){
         		%><tr id="row<%=counter%>">
@@ -79,6 +80,7 @@
 		</tr>
 			<%
 			counter++;
+		}}catch(Exception e){
 		}
 	%>
 	</tbody>
