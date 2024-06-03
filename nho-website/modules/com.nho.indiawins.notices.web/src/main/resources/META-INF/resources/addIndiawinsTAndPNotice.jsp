@@ -142,8 +142,8 @@ width:100% !important;
                        <p class="tab-form-sub-heading fieldAlert hide" id="placeValidation" style="color: red;">Please Enter Place</p>
                         </div>
                     </div>
-                     <div class="row">
-						<div class="col-md-12">
+                    
+						<div class="col-md-6">
 							<div class="form-group">
 								<p class="tab-form-main-heading">Charts*</p>
 								<div class="select-wrapper position-relative">
@@ -163,7 +163,7 @@ width:100% !important;
                         <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please Select Charts</p>
 								</div>
 							</div>
-						</div>
+						
 					</div>
                 </div>
                 <div class="row clearfix">
