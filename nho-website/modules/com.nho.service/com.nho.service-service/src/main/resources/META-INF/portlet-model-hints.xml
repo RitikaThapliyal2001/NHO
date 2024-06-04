@@ -22,9 +22,11 @@
 		<field name="latitudeMinute" type="String" />
 		<field name="longitude" type="String" />
 		<field name="longitudeMinute" type="String" />
-		<field name="place" type="String" />
+		<field name="place" type="String">
+			<hint name="max-length">5000</hint>
+		</field>
 		<field name="charts" type="String">
-			<hint name="max-length">500</hint>
+			<hint name="max-length">5000</hint>
 		</field>
 		<field name="saveAsNavtex" type="String" />
 		<field name="message" type="String">
