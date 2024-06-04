@@ -1,10 +1,11 @@
 import { CircleF, GoogleMap, MarkerF, PolygonF, PolylineF, RectangleF, useJsApiLoader } from '@react-google-maps/api';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { DDtoDMS, appURL, bearing, decodeHtml, deleteTooltip, distanceFrom, drawArc, format, formatDate, googleMapsApiKey, injectTooltip, logo, mapOptions, moveTooltip, navareaIndicator, navareaLineOne, navareaLineTwo, navtexIndicator, params, tnpIndicator, toChartCord } from './utils';
 import Cookies from 'universal-cookie';
 import axios from 'axios';
 import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from "react-icons/io";
+import Loader from './loader';
 
 function App() {
 
@@ -18,6 +19,23 @@ function App() {
   const [currentWarningData,setCurrentWarningData] = useState(null);
   const [currentWarningCharts,setCurrentWarningCharts] = useState(null);
   const [currentWarningEncs,setCurrentWarningEncs] = useState(null);
+
+  const [width, setWidth] = useState(window.innerWidth);
+  const [showSidebar,setShowSidebar] = useState(false);
+  const sidebarRef = useRef();
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWidth(window.innerWidth);
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup the event listener on component unmount
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   useEffect(()=>{
     let token = cookies.get('X-ACCESS-TOKEN')
@@ -160,7 +178,7 @@ function App() {
 
   const mapContainerStyle = {
     width: '100%',
-    height: '100vh',
+    height: width < 1024 ? `calc(100vh - 60px)` : '100vh',
   };
 
   const allPoints = useMemo(()=>{
@@ -224,6 +242,10 @@ function App() {
         setRenderOption(filterdOption)
       }
     }
+
+    if(width < 1024){
+      setShowSidebar(prev => !prev);
+    }
   }
 
   const allChecked = useMemo(()=>{
@@ -237,6 +259,16 @@ function App() {
 
   function handleMouseOut(e){
     this.setOptions({ fillOpacity: 0.35});
+    deleteTooltip(e);
+  }
+
+  function handleRecMouseOver(props,e,title){
+    props.setOptions({ fillOpacity: 0.2 });
+    injectTooltip(e, title);
+  }
+
+  function handleRecMouseOut(e){
+    this.setOptions({ fillOpacity: 0});
     deleteTooltip(e);
   }
 
@@ -261,9 +293,9 @@ function App() {
     setShowAllCharts(false);
     setCurrentWarningData({date, identifier, types, dtg, b_char, general_area, station, place, notice, message, key});
     if(hideInfo){
-      document.getElementById('pills-home-tab').click();
       setHideInfo(false);
     }
+    document.getElementById('pills-home-tab').click();
   }
 
   const showChartsData = (data) =>{
@@ -271,9 +303,9 @@ function App() {
     setCurrentWarningEncs(filteredEncs);
     setCurrentWarningCharts([data]);
     if(hideInfo){
-      document.getElementById('pills-profile-tab').click();
       setHideInfo(false);
     }
+    document.getElementById('pills-profile-tab').click();
   }
 
   const renderAllCharts = (check) =>{
@@ -283,22 +315,51 @@ function App() {
     else{
       setShowAllCharts(false);
     }
+    if(width < 1024) return setShowSidebar(prev => !prev);
   }
+
+  const wrapperClass = useMemo(()=>{
+    return width < 1024 &&  showSidebar ? 'india-wins-md-wrapper' : '';
+  })
+
+  const handleOnBlur = (event) => {
+    if (event.target === sidebarRef.current) {
+      setShowSidebar(prev => !prev) 
+    } else {
+      event.stopPropagation(); // Prevent bubbling to parent if clicked on child
+    }
+  };
 
   return (<>
   {loading ? 
-  <div className="loader">
-  Loading...
-  </div>
+  <Loader/>
   :
-  <main className="india-wins-wrapper">
-    <aside className="warning-control px-3">
+  <main className={`india-wins-wrapper ${wrapperClass}`}>
+    <header>
+        <div className='logo-wrapper'>
+          <img src={logo} alt='Indian national hydrographic office' width="40" className='img-fluid me-2'/>
+          <h1 className='title'>Indian Warnings Information and Navigation Services</h1>
+        </div>
+        <div className='toggle-btn'>
+          <button type="button" className='btn p-0' onClick={()=>{setShowSidebar(prev => !prev)}}>
+          <svg width="40px" height="40px" viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5.5 7.75C5.08579 7.75 4.75 8.08579 4.75 8.5C4.75 8.91421 5.08579 9.25 5.5 9.25V7.75ZM19.5 9.25C19.9142 9.25 20.25 8.91421 20.25 8.5C20.25 8.08579 19.9142 7.75 19.5 7.75V9.25ZM5.5 11.75C5.08579 11.75 4.75 12.0858 4.75 12.5C4.75 12.9142 5.08579 13.25 5.5 13.25V11.75ZM17.5 13.25C17.9142 13.25 18.25 12.9142 18.25 12.5C18.25 12.0858 17.9142 11.75 17.5 11.75V13.25ZM5.5 15.75C5.08579 15.75 4.75 16.0858 4.75 16.5C4.75 16.9142 5.08579 17.25 5.5 17.25V15.75ZM12.5 17.25C12.9142 17.25 13.25 16.9142 13.25 16.5C13.25 16.0858 12.9142 15.75 12.5 15.75V17.25ZM5.5 9.25H19.5V7.75H5.5V9.25ZM5.5 13.25H17.5V11.75H5.5V13.25ZM5.5 17.25H12.5V15.75H5.5V17.25Z" fill="#000000"/>
+          </svg>
+          </button>
+        </div>
+    </header>
+    <aside className="warning-control px-3" ref={sidebarRef} onClick={width < 1024 ? handleOnBlur : null}>
       <div className='aside-wrapper'>
         <div className='logo-wrapper'>
           <img src={logo} alt='Indian national hydrographic office' width="40" className='img-fluid me-2'/>
-          <h1 className='title'>India Wins</h1>
+          <h1 className='title'>Indian Warnings Information and Navigation Services</h1>
+          {width < 1024 ? <button type='button ' className='btn p-0' onClick={()=>{setShowSidebar(prev => !prev)}}>
+          <svg width="40px" height="40px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM8.96963 8.96965C9.26252 8.67676 9.73739 8.67676 10.0303 8.96965L12 10.9393L13.9696 8.96967C14.2625 8.67678 14.7374 8.67678 15.0303 8.96967C15.3232 9.26256 15.3232 9.73744 15.0303 10.0303L13.0606 12L15.0303 13.9696C15.3232 14.2625 15.3232 14.7374 15.0303 15.0303C14.7374 15.3232 14.2625 15.3232 13.9696 15.0303L12 13.0607L10.0303 15.0303C9.73742 15.3232 9.26254 15.3232 8.96965 15.0303C8.67676 14.7374 8.67676 14.2625 8.96965 13.9697L10.9393 12L8.96963 10.0303C8.67673 9.73742 8.67673 9.26254 8.96963 8.96965Z" fill="#1C274C"/>
+          </svg>
+          </button> : ''}
         </div>
-        <hr className='mt-1 mb-5'/>
+        <hr className='mt-1 mb-3'/>
         <h2 className='warnings-heading'> Warnings</h2>
         <div className='checkbox-form-wrapper'>
             <hr/>
@@ -323,14 +384,21 @@ function App() {
               <label htmlFor='misc'>Miscellaneous</label>
             </div>
         </div>
-          <hr className="mt-5"/>
+        <hr className='my-3'/>
+        <h2 className='warnings-heading'> Charts</h2>
+          <hr className="my-3"/>
           <div className='show-all-charts-wrapper'>
             <input type='checkbox' id="allCharts" onChange={(e)=>renderAllCharts(e.target.checked)} checked={showAllCharts ? true : false}/>
             <label htmlFor='allCharts' className='m-0'>Show All Charts</label>
           </div>
           <hr/>
-          <div className='text-center'>
-            <button type='button' className='refresh-btn btn' onClick={()=>{window.location.reload()}}>Refresh</button>
+          <div className='d-flex flex-wrap justify-content-between'>
+            <div className='text-center mb-2 mr-2'>
+              <button type='button' className='refresh-btn btn' onClick={()=>{window.location.reload()}}>Refresh</button>
+            </div>
+            <div className='text-center'>
+              <a href='http://nho.giksindia.com' className='refresh-btn btn' >Back to Website</a>
+            </div>
           </div>
           <div className='copyright-section'>
             <hr/>
@@ -359,7 +427,7 @@ function App() {
               {/* Warning Info */}
               <div className='warning-info-wrapper'>
                   <h2 className='warning-title'>
-                    {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea" : currentWarningData.key == 'navtex' ? "Navtex" : "T & P Notices" : null}
+                    {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea " + currentWarningData.identifier : currentWarningData.key == 'navtex' ? "Navtex " + currentWarningData.identifier : "T & P Notices " + currentWarningData.identifier : null}
                   </h2>
                   <hr/>
                   {/* Date */}
@@ -415,14 +483,14 @@ function App() {
                   {currentWarningData && currentWarningData.place && 
                   <div className='common-details'>
                     <p>Place:</p>
-                    <p>{currentWarningData.place}</p>
+                    <p>{decodeHtml(currentWarningData.place)}</p>
                   </div>
                   } 
                   {/* Notice */}
                   {currentWarningData && currentWarningData.notice && 
                   <div className='common-details'>
                     <p>Notice:</p>
-                    <p>{currentWarningData.notice}</p>
+                    <p>{decodeHtml(currentWarningData.notice)}</p>
                   </div>
                   } 
                   
@@ -443,7 +511,7 @@ function App() {
               {/* Chart Info */}
               <div className='warning-info-wrapper'>
                   <h2 className='warning-title'>
-                  {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea" : currentWarningData.key == 'navtex' ? "Navtex" : "T & P Notices" : null}
+                  {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea " + currentWarningData.identifier : currentWarningData.key == 'navtex' ? "Navtex " + currentWarningData.identifier : "T & P Notices " + currentWarningData.identifier : null}
                   </h2>
                   {currentWarningCharts && Array.isArray(currentWarningCharts) && currentWarningCharts.length > 0 && currentWarningCharts.map((item)=>{
                     return (<>
@@ -473,7 +541,7 @@ function App() {
               {/* ENC Info */}
                 <div className='warning-info-wrapper'>
                   <h2 className='warning-title'>
-                  {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea" : currentWarningData.key == 'navtex' ? "Navtex" : "T & P Notices" : null}
+                  {currentWarningData && currentWarningData.key ? currentWarningData.key == 'navarea' ? "Navarea " + currentWarningData.identifier : currentWarningData.key == 'navtex' ? "Navtex " + currentWarningData.identifier : "T & P Notices " + currentWarningData.identifier : null}
                   </h2>
                   {currentWarningEncs && Array.isArray(currentWarningEncs) && currentWarningEncs.length > 0 && currentWarningEncs.map((item)=>{
                     return (<>
@@ -695,9 +763,9 @@ function App() {
                         strokeWeight: 2,
                       }}
 
-                      onMouseOver={function(e){handleMouseOver(this,e,title)}}
+                      onMouseOver={function(e){handleRecMouseOver(this,e,title)}}
                       onMouseMove={(e)=>moveTooltip(e)}
-                      onMouseOut={handleMouseOut}
+                      onMouseOut={handleRecMouseOut}
                       onClick={()=>showChartsData(item)}
                     /> 
                     })}
@@ -721,9 +789,9 @@ function App() {
                         strokeWeight: 2,
                       }}
 
-                      onMouseOver={function(e){handleMouseOver(this,e,title)}}
+                      onMouseOver={function(e){handleRecMouseOver(this,e,title)}}
                       onMouseMove={(e)=>moveTooltip(e)}
-                      onMouseOut={handleMouseOut}
+                      onMouseOut={handleRecMouseOut}
                       onClick={()=>showChartsData(item)}
                     /> 
                     })}
@@ -757,16 +825,14 @@ function App() {
                 </div>
                 </>
                 :
-                <div className="loader">
-                  Loading...
-                </div>
+                <Loader/>
               }
           </div>
           }
-          {renderOption && Array.isArray(renderOption) && (renderOption.length === 0 || renderOption.includes('misc')) && allMisc && Array.isArray(allMisc) && allMisc.length > 0 ?
+          {renderOption && Array.isArray(renderOption) && renderOption.includes('misc') && allMisc && Array.isArray(allMisc) && allMisc.length > 0 ?
           <div className='misc-warnings-wrapper'>
             <h2>All Miscellaneous Warnings</h2>
-            <table border="4">
+            <table border="4" className='table-responsive'>
               <thead>
                 <tr>
                   <th>Date</th>
@@ -786,13 +852,13 @@ function App() {
                   {item.identifier}
                   </td>
                   <td>
-                    {item.place}
+                    {decodeHtml(item.place)}
                   </td>
                   <td>
                     {JSON.parse(item.charts).join(', ')}
                   </td>
                   <td>
-                    {item.message}
+                  <div dangerouslySetInnerHTML={{ __html: item.message }}></div>
                   </td>
                 </tr>)
                 })}

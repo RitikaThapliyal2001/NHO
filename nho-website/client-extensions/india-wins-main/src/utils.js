@@ -31,8 +31,8 @@ export const navareaLineTwo = [
 
 export const mapOptions = {
 	mapTypeId: "hybrid",
-	zoom: 3.5,
-	center: { lat: -4.861277, lng: 86.359059 },
+	zoom: 3,
+	center: { lat: -12.861277, lng: 86.359059 },
 	minZoom: 2,
 	restriction: {
 	latLngBounds: {
