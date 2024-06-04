@@ -12,6 +12,11 @@ IndiaWinsNavtex dataOfIndiawinsNavtex=null;
 if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 	dataOfIndiawinsNavtex=(IndiaWinsNavtex)request.getAttribute("dataOfIndiawinsNavtex");
 } %>
+<style>
+    .nho-btn-group{
+    gap:10px;        
+    }
+</style>
     <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
@@ -189,7 +194,10 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
             </div>
         </div>
     </div>
-      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
+      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
+      <button type="button" class="btn btn-primary sub" id="navtexDataCancle">
+							Cancle
+						</button>
    </div>
 
      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -391,4 +399,8 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 });
+            
+ $("#navtexDataCancle").click(function () {
+ 	window.location.reload();
+ });
 </script>

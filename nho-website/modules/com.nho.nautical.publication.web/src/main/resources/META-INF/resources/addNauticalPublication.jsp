@@ -146,6 +146,9 @@ if(Validator.isNotNull(request.getAttribute("data"))){
             box-shadow: 0 0 0 1px #007cba;
             outline: 2px solid transparent;
         }
+	    .nho-btn-group{
+	    gap:10px;        
+	     }
     </style>
 </head>
 <body>
@@ -213,7 +216,16 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                 </table>
             </div>
         </div>
-        <input type="submit" value="Save" id="submit" class="button-primary" onClick="nauticalPublicationData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNauticalPublicationId())?data.getNauticalPublicationId():""%>');" name="submit" fdprocessedid="9osca">
+         <div class="col-md-6">
+					<div class="d-flex align-items-center h-100 nho-btn-group">
+					<button type="button" id="submit"  class="btn btn-primary sub" onClick="nauticalPublicationData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNauticalPublicationId())?data.getNauticalPublicationId():""%>');" name="submit">
+						Update
+					</button>
+			        <button type="button" class="btn btn-primary sub" id="naticalPublicationDataCancle">
+					 Cancle
+				    </button>
+				</div>
+				 </div>
 </div>
 <script>
 
@@ -280,4 +292,8 @@ function nauticalPublicationData(nauticalPublicationId){
 		   window.location.reload();
 	    },});
 }}
+
+$("#naticalPublicationDataCancle").click(function () {
+	window.location.reload();
+});
 </script>

@@ -5,11 +5,19 @@
 <%@ include file="/init.jsp" %>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <portlet:resourceURL var ="chartDataUrl" id="/chart/data"></portlet:resourceURL>
+
 <%
 OcChart ocChart=null;
 if(Validator.isNotNull(request.getAttribute("data"))){
 	ocChart=(OcChart)request.getAttribute("data");
 } %>
+
+<style>
+    .nho-btn-group{
+    gap:10px;        
+    }
+</style>
+
 <div class="chart-data">
     <h2 class="chart-data-top-heading py-3 heading-color">Chart Data</h2>
         <div id="hb_enc_form_meta_box" class="postbox">
@@ -84,13 +92,16 @@ if(Validator.isNotNull(request.getAttribute("data"))){
             	 <input id="long_to" name="LongTo" type="number"  value="<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getLongTo())?ocChart.getLongTo():""%>" size="50" class="code" placeholder="LongTo" fdprocessedid="mg5cmr">
             	 <p class="tab-form-sub-heading fieldAlert hide" id="longToValidation" style="color: red;">Please Enter Long To</p>
             	</div>
-				<div class="col-md-6">
-					<div class="d-flex align-items-center h-100">
-					<button type="button" class="btn btn-primary sub" onclick="chartData('<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getOcChartId())?ocChart.getOcChartId():""%>');">
-						save
-					</button>
+				<div class="col-md-3">
+					<div class="d-flex align-items-center h-100 nho-btn-group">
+						<button type="button" class="btn btn-primary sub" onclick="chartData('<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getOcChartId())?ocChart.getOcChartId():""%>');">
+							Update
+						</button>
+						<button type="button" class="btn btn-primary sub" id="chartDataCancle">
+							Cancle
+						</button>
+				    </div>
 				</div>
-				   </div>
             	</div>
 
             </div>
@@ -208,4 +219,9 @@ function chartData(ocChartId){
 		   window.location.reload();
 	    },});
 }}
+
+
+$("#chartDataCancle").click(function () {
+	window.location.reload();
+});
 </script>

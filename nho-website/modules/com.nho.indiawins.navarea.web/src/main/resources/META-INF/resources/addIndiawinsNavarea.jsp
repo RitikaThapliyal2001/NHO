@@ -50,7 +50,12 @@ align-items: center;
     justify-content: end;
     display: flex;
 }
+
+.nho-btn-group{
+    gap:10px;        
+    }
 </style>
+
 
     <div class="INTM-Monthly-Data postbox indiaWinsNavareaDataform">
         <div id="hb_navarea_form_meta_box" class="postbox ">
@@ -236,7 +241,10 @@ align-items: center;
             </div>
             </div>
         </div>
-        <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIndiaWinsNavareaId())?data.getIndiaWinsNavareaId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
+        <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIndiaWinsNavareaId())?data.getIndiaWinsNavareaId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Update</button>
+        <button type="button" class="btn btn-primary sub" id="indiawinsNavareaDataCancle">
+							Cancle
+		</button>
     </div>
     </div>
      <link
@@ -500,5 +508,9 @@ align-items: center;
 	            }
 	        });
 	    });
+	});
+	
+	$("#indiawinsNavareaDataCancle").click(function () {
+		window.location.reload();
 	});
 </script>
