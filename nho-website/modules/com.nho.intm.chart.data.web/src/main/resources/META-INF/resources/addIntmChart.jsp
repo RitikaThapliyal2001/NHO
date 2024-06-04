@@ -25,6 +25,11 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 	border: 1px solid #ccc;
 	border-radius: 5px;
 }
+
+  .nho-btn-group{
+    gap:10px;        
+    }
+
 </style>
 
 <div class="chart-int">
@@ -81,7 +86,10 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 					<div class="col-6">
 						<button type="submit" value="Save" id="submit"
 							onClick="chartIntData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmChartIntId())?data.getIntmChartIntId():""%>');" class="btn btn-primary" name="submit"
-							fdprocessedid="9osca">Save</button>
+							fdprocessedid="9osca">Update</button>
+						<button type="button" class="btn btn-primary sub" id="intmChartDataCancle">
+							Cancle
+						</button>
 					</div>
 				</div>
 
@@ -146,4 +154,8 @@ function chartIntData(intmChartIntId){
 	   window.location.reload();
 	    },});
 }}
+
+$("#intmChartDataCancle").click(function () {
+	window.location.reload();
+});
 </script>

@@ -86,7 +86,7 @@
  				<div class="row align-items-center">
  				  <div class="col-md-6">
  					<div class="text-xs mb-1">Batches</div>
- 					<div class="h5 card-data">45</div>
+ 					<div class="h5 card-data"><%=(IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareasCount()!=0)?IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareasCount():0%></div>
  				  </div>
  				  <div class="col-md-6">
  					<svg width="90" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -108,7 +108,7 @@
  				<div class="row align-items-center">
  				  <div class="col-md-6">
  					<div class="text-xs mb-1">Batches</div>
- 					<div class="h5 card-data">15</div>
+ 					<div class="h5 card-data"><%=(IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexesCount()!=0)?IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexesCount():0%></div>
  				  </div>
  				  <div class="col-md-6">
  					<svg width="90" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">

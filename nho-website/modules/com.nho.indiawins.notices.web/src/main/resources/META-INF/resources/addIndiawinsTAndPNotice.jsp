@@ -45,6 +45,9 @@ display:none;
 .indiaWinsNotice .charts-list input{
 width:100% !important;
 }
+ .nho-btn-group{
+    gap:10px;        
+  }
 
 </style>
     <div class="INTM-Monthly-Data postbox indiaWinsNotice">
@@ -190,7 +193,10 @@ width:100% !important;
 							</div>
 					</div>
                     <input id="numberOfPandTForAdd" type="hidden" name="numberOfPandTForAdd" value="">
-                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
+                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Update</button>
+                <button type="button" class="btn btn-primary sub" id="PandTNoticeDataCancle">
+							Cancle
+				</button>
             </div>
             </div>
         </div>
@@ -401,5 +407,9 @@ width:100% !important;
    	            }
    	        });
    	    });
+   	});
+ 
+   	$("#PandTNoticeDataCancle").click(function () {
+   		window.location.reload();
    	});
 </script>

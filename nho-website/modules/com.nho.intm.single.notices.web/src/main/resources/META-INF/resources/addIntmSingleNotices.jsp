@@ -14,8 +14,13 @@ IntmSingleNotice data=null;
 if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(IntmSingleNotice)request.getAttribute("data");
 } %>
+<style>
+    .nho-btn-group{
+    gap:10px;        
+    }
+</style>
     <div id="intm_notice_form_meta_box" class="postbox-intm-single-notices-form">
-        <h2 class="hndle heading-color py-3">Chart Data</h2>
+        <h2 class="hndle heading-color py-3">Intm Single Notice</h2>
         <div class="inside">
             <form id="intmSingleNoticesForm" class="intm-single-notices-form">
                 <div class="row">
@@ -24,7 +29,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                         <select name="bi_year" id="bi_year" onchange="getEditionByYear()" required>
                             <option>Choose Year</option>
                             <%
-                            List<String> distinctyears = IntmMonthlyReportLocalServiceUtil.getDistinctYears()
+                            List<String> distinctyears = IntmMonthlyReportLocalServiceUtil.getDistinctYears();
                             for(String year : distinctyears){%>
                                 <option value="<%=year%>" <%=data!=null &&data.getYear().equals(year)?"selected":""%>><%=year%></option>
                             <%}%>
@@ -61,12 +66,15 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                     </div>
                 </div>
                 <div class="col-md-6">
-					<div class="d-flex align-items-center h-100">
+					<div class="d-flex align-items-center h-100 nho-btn-group">
 					<button type="button" id="submit"  class="btn btn-primary sub" onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
-						save
+						Update
 					</button>
+			        <button type="button" class="btn btn-primary sub" id="intmSingleNoticeDataCancle">
+					 Cancle
+				    </button>
 				</div>
-				   </div>
+				 </div>
             </form>
         </div>
     </div>
@@ -177,4 +185,7 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmSingleNoticeId){
                 },
             });
         }
+        $("#intmSingleNoticeDataCancle").click(function () {
+        	window.location.reload();
+        });
 </script>

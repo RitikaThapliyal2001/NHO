@@ -9,6 +9,11 @@ OcEnc data=null;
 if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(OcEnc)request.getAttribute("data");
 } %>
+<style>
+    .nho-btn-group{
+    gap:10px;        
+    }
+</style>
 <div class="oc-encs">
     <h2 class="oc-encs-top-heading py-3 heading-color">ENCs Data</h2>
         <div id="hb_enc_form_meta_box" class="postbox">
@@ -68,8 +73,11 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                 <p class="tab-form-sub-heading fieldAlert hide" id="longToValidation" style="color: red;">Please Enter Long To</p>
                 </div>
             <div class="col-6">
-                <div class="d-flex align-items-center h-100">
-            	<button type="submit"   value="Save" id="submit" class="btn btn-primary mt-2" onClick='encData("<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getOcEncId())?data.getOcEncId():""%>");' name="submit" fdprocessedid="9osca">Save</button>
+                <div class="d-flex align-items-center h-100 nho-btn-group">
+            	<button type="submit"   value="Save" id="submit" class="btn btn-primary mt-2" onClick='encData("<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getOcEncId())?data.getOcEncId():""%>");' name="submit" fdprocessedid="9osca">Update</button>
+                <button type="button" class="btn btn-primary sub" id="encDataCancle">
+							Cancle
+				</button>
                  </div>
             </div>
          </div>
@@ -184,4 +192,8 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 			},
 		});
 	}}
+	
+	$("#encDataCancle").click(function () {
+		window.location.reload();
+	});
 </script>

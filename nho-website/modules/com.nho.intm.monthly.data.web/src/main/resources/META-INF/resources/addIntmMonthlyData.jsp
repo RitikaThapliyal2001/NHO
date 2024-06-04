@@ -9,7 +9,11 @@ IntmMonthlyReport data=null;
 if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(IntmMonthlyReport)request.getAttribute("data");
 } %>
-
+<style>
+    .nho-btn-group{
+    gap:10px;        
+    }
+</style>
   <div class="INTM-Monthly-Data postbox">
                 <h2 class="hndle heading-color py-3">INTM Monthly Data</h2>
                 <div class="inside">
@@ -45,8 +49,11 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                                 <input id="file_upload_bimonth" name="<portlet:namespace/>file_upload_bimonth" type="file" value="" class="code" placeholder="File Upload" multiple="">
                             </div>
                             <div class="col-md-6">
-                                <div class="d-flex align-items-center h-100">
-                                <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Save</button>
+                                <div class="d-flex align-items-center h-100 nho-btn-group">
+                                <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Update</button>
+                            <button type="button" class="btn btn-primary sub" id="intmMonthlyDataCancle">
+							Cancle
+						    </button>
                             </div>
                             </div>
                         </div>
@@ -114,4 +121,8 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmMonthlyReportId){
         }
     });
 }
+
+$("#intmMonthlyDataCancle").click(function () {
+	window.location.reload();
+});
 </script>
