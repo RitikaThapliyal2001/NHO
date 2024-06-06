@@ -94,7 +94,7 @@ public class NauticalPublicationModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_nautical_publication (nauticalPublicationId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,name VARCHAR(75) null,description VARCHAR(500) null,details VARCHAR(75) null,pubNum VARCHAR(75) null,edition VARCHAR(75) null,statusInNauticalPublication VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_nautical_publication (nauticalPublicationId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,name VARCHAR(75) null,description TEXT null,details TEXT null,pubNum VARCHAR(75) null,edition VARCHAR(75) null,statusInNauticalPublication VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_nautical_publication";

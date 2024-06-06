@@ -236,6 +236,21 @@ public interface IntmChartIntModel
 	public void setPublishedOn(Date publishedOn);
 
 	/**
+	 * Returns the e date of this intm chart int.
+	 *
+	 * @return the e date of this intm chart int
+	 */
+	@AutoEscape
+	public String getEDate();
+
+	/**
+	 * Sets the e date of this intm chart int.
+	 *
+	 * @param eDate the e date of this intm chart int
+	 */
+	public void setEDate(String eDate);
+
+	/**
 	 * Returns the status in chart int of this intm chart int.
 	 *
 	 * @return the status in chart int of this intm chart int

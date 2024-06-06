@@ -67,6 +67,7 @@ create table nho_Intm_chart_iInt (
 	intNum VARCHAR(75) null,
 	editionTitle VARCHAR(75) null,
 	publishedOn DATE null,
+	eDate VARCHAR(75) null,
 	statusInChartInt VARCHAR(75) null,
 	status VARCHAR(75) null
 );
@@ -170,8 +171,8 @@ create table nho_nautical_publication (
 	createDate DATE null,
 	modifiedDate DATE null,
 	name VARCHAR(75) null,
-	description VARCHAR(500) null,
-	details VARCHAR(75) null,
+	description TEXT null,
+	details TEXT null,
 	pubNum VARCHAR(75) null,
 	edition VARCHAR(75) null,
 	statusInNauticalPublication VARCHAR(75) null,

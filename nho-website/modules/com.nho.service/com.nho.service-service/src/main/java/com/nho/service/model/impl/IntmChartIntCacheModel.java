@@ -54,7 +54,7 @@ public class IntmChartIntCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(27);
+		StringBundler sb = new StringBundler(29);
 
 		sb.append("{intmChartIntId=");
 		sb.append(intmChartIntId);
@@ -78,6 +78,8 @@ public class IntmChartIntCacheModel
 		sb.append(editionTitle);
 		sb.append(", publishedOn=");
 		sb.append(publishedOn);
+		sb.append(", eDate=");
+		sb.append(eDate);
 		sb.append(", statusInChartInt=");
 		sb.append(statusInChartInt);
 		sb.append(", status=");
@@ -145,6 +147,13 @@ public class IntmChartIntCacheModel
 			intmChartIntImpl.setPublishedOn(new Date(publishedOn));
 		}
 
+		if (eDate == null) {
+			intmChartIntImpl.setEDate("");
+		}
+		else {
+			intmChartIntImpl.setEDate(eDate);
+		}
+
 		if (statusInChartInt == null) {
 			intmChartIntImpl.setStatusInChartInt("");
 		}
@@ -180,6 +189,7 @@ public class IntmChartIntCacheModel
 		intNum = objectInput.readUTF();
 		editionTitle = objectInput.readUTF();
 		publishedOn = objectInput.readLong();
+		eDate = objectInput.readUTF();
 		statusInChartInt = objectInput.readUTF();
 		status = objectInput.readUTF();
 	}
@@ -227,6 +237,13 @@ public class IntmChartIntCacheModel
 
 		objectOutput.writeLong(publishedOn);
 
+		if (eDate == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(eDate);
+		}
+
 		if (statusInChartInt == null) {
 			objectOutput.writeUTF("");
 		}
@@ -253,6 +270,7 @@ public class IntmChartIntCacheModel
 	public String intNum;
 	public String editionTitle;
 	public long publishedOn;
+	public String eDate;
 	public String statusInChartInt;
 	public String status;
 

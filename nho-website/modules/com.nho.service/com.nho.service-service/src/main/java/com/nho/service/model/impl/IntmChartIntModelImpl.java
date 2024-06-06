@@ -67,8 +67,8 @@ public class IntmChartIntModelImpl
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
 		{"modifiedDate", Types.TIMESTAMP}, {"chartNum", Types.VARCHAR},
 		{"intNum", Types.VARCHAR}, {"editionTitle", Types.VARCHAR},
-		{"publishedOn", Types.TIMESTAMP}, {"statusInChartInt", Types.VARCHAR},
-		{"status", Types.VARCHAR}
+		{"publishedOn", Types.TIMESTAMP}, {"eDate", Types.VARCHAR},
+		{"statusInChartInt", Types.VARCHAR}, {"status", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -86,12 +86,13 @@ public class IntmChartIntModelImpl
 		TABLE_COLUMNS_MAP.put("intNum", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("editionTitle", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("publishedOn", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("eDate", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("statusInChartInt", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_Intm_chart_iInt (intmChartIntId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,chartNum VARCHAR(75) null,intNum VARCHAR(75) null,editionTitle VARCHAR(75) null,publishedOn DATE null,statusInChartInt VARCHAR(75) null,status VARCHAR(75) null)";
+		"create table nho_Intm_chart_iInt (intmChartIntId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,chartNum VARCHAR(75) null,intNum VARCHAR(75) null,editionTitle VARCHAR(75) null,publishedOn DATE null,eDate VARCHAR(75) null,statusInChartInt VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_Intm_chart_iInt";
@@ -247,6 +248,7 @@ public class IntmChartIntModelImpl
 				"editionTitle", IntmChartInt::getEditionTitle);
 			attributeGetterFunctions.put(
 				"publishedOn", IntmChartInt::getPublishedOn);
+			attributeGetterFunctions.put("eDate", IntmChartInt::getEDate);
 			attributeGetterFunctions.put(
 				"statusInChartInt", IntmChartInt::getStatusInChartInt);
 			attributeGetterFunctions.put("status", IntmChartInt::getStatus);
@@ -302,6 +304,9 @@ public class IntmChartIntModelImpl
 			attributeSetterBiConsumers.put(
 				"publishedOn",
 				(BiConsumer<IntmChartInt, Date>)IntmChartInt::setPublishedOn);
+			attributeSetterBiConsumers.put(
+				"eDate",
+				(BiConsumer<IntmChartInt, String>)IntmChartInt::setEDate);
 			attributeSetterBiConsumers.put(
 				"statusInChartInt",
 				(BiConsumer<IntmChartInt, String>)
@@ -525,6 +530,26 @@ public class IntmChartIntModelImpl
 
 	@JSON
 	@Override
+	public String getEDate() {
+		if (_eDate == null) {
+			return "";
+		}
+		else {
+			return _eDate;
+		}
+	}
+
+	@Override
+	public void setEDate(String eDate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_eDate = eDate;
+	}
+
+	@JSON
+	@Override
 	public String getStatusInChartInt() {
 		if (_statusInChartInt == null) {
 			return "";
@@ -639,6 +664,7 @@ public class IntmChartIntModelImpl
 		intmChartIntImpl.setIntNum(getIntNum());
 		intmChartIntImpl.setEditionTitle(getEditionTitle());
 		intmChartIntImpl.setPublishedOn(getPublishedOn());
+		intmChartIntImpl.setEDate(getEDate());
 		intmChartIntImpl.setStatusInChartInt(getStatusInChartInt());
 		intmChartIntImpl.setStatus(getStatus());
 
@@ -672,6 +698,7 @@ public class IntmChartIntModelImpl
 			this.<String>getColumnOriginalValue("editionTitle"));
 		intmChartIntImpl.setPublishedOn(
 			this.<Date>getColumnOriginalValue("publishedOn"));
+		intmChartIntImpl.setEDate(this.<String>getColumnOriginalValue("eDate"));
 		intmChartIntImpl.setStatusInChartInt(
 			this.<String>getColumnOriginalValue("statusInChartInt"));
 		intmChartIntImpl.setStatus(
@@ -821,6 +848,14 @@ public class IntmChartIntModelImpl
 			intmChartIntCacheModel.publishedOn = Long.MIN_VALUE;
 		}
 
+		intmChartIntCacheModel.eDate = getEDate();
+
+		String eDate = intmChartIntCacheModel.eDate;
+
+		if ((eDate != null) && (eDate.length() == 0)) {
+			intmChartIntCacheModel.eDate = null;
+		}
+
 		intmChartIntCacheModel.statusInChartInt = getStatusInChartInt();
 
 		String statusInChartInt = intmChartIntCacheModel.statusInChartInt;
@@ -910,6 +945,7 @@ public class IntmChartIntModelImpl
 	private String _intNum;
 	private String _editionTitle;
 	private Date _publishedOn;
+	private String _eDate;
 	private String _statusInChartInt;
 	private String _status;
 
@@ -952,6 +988,7 @@ public class IntmChartIntModelImpl
 		_columnOriginalValues.put("intNum", _intNum);
 		_columnOriginalValues.put("editionTitle", _editionTitle);
 		_columnOriginalValues.put("publishedOn", _publishedOn);
+		_columnOriginalValues.put("eDate", _eDate);
 		_columnOriginalValues.put("statusInChartInt", _statusInChartInt);
 		_columnOriginalValues.put("status", _status);
 	}
@@ -989,9 +1026,11 @@ public class IntmChartIntModelImpl
 
 		columnBitmasks.put("publishedOn", 1024L);
 
-		columnBitmasks.put("statusInChartInt", 2048L);
+		columnBitmasks.put("eDate", 2048L);
 
-		columnBitmasks.put("status", 4096L);
+		columnBitmasks.put("statusInChartInt", 4096L);
+
+		columnBitmasks.put("status", 8192L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

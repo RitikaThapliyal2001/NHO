@@ -44,6 +44,7 @@ public class IntmChartIntWrapper
 		attributes.put("intNum", getIntNum());
 		attributes.put("editionTitle", getEditionTitle());
 		attributes.put("publishedOn", getPublishedOn());
+		attributes.put("eDate", getEDate());
 		attributes.put("statusInChartInt", getStatusInChartInt());
 		attributes.put("status", getStatus());
 
@@ -118,6 +119,12 @@ public class IntmChartIntWrapper
 			setPublishedOn(publishedOn);
 		}
 
+		String eDate = (String)attributes.get("eDate");
+
+		if (eDate != null) {
+			setEDate(eDate);
+		}
+
 		String statusInChartInt = (String)attributes.get("statusInChartInt");
 
 		if (statusInChartInt != null) {
@@ -164,6 +171,16 @@ public class IntmChartIntWrapper
 	@Override
 	public Date getCreateDate() {
 		return model.getCreateDate();
+	}
+
+	/**
+	 * Returns the e date of this intm chart int.
+	 *
+	 * @return the e date of this intm chart int
+	 */
+	@Override
+	public String getEDate() {
+		return model.getEDate();
 	}
 
 	/**
@@ -319,6 +336,16 @@ public class IntmChartIntWrapper
 	@Override
 	public void setCreateDate(Date createDate) {
 		model.setCreateDate(createDate);
+	}
+
+	/**
+	 * Sets the e date of this intm chart int.
+	 *
+	 * @param eDate the e date of this intm chart int
+	 */
+	@Override
+	public void setEDate(String eDate) {
+		model.setEDate(eDate);
 	}
 
 	/**

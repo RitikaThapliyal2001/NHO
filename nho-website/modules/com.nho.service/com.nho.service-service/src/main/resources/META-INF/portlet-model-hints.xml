@@ -136,6 +136,7 @@
 		<field name="intNum" type="String" />
 		<field name="editionTitle" type="String" />
 		<field name="publishedOn" type="Date" />
+		<field name="eDate" type="String" />
 		<field name="statusInChartInt" type="String" />
 		<field name="status" type="String" />
 	</model>
@@ -194,7 +195,7 @@
 		<field name="description" type="String">
 			<hint name="max-length">5000</hint>
 		</field>
-		<field name="details" type="String" >
+		<field name="details" type="String">
 			<hint name="max-length">5000</hint>
 		</field>
 		<field name="pubNum" type="String" />
