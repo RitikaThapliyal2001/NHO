@@ -192,9 +192,11 @@
 		<field name="modifiedDate" type="Date" />
 		<field name="name" type="String" />
 		<field name="description" type="String">
-			<hint name="max-length">500</hint>
+			<hint name="max-length">5000</hint>
 		</field>
-		<field name="details" type="String" />
+		<field name="details" type="String" >
+			<hint name="max-length">5000</hint>
+		</field>
 		<field name="pubNum" type="String" />
 		<field name="edition" type="String" />
 		<field name="statusInNauticalPublication" type="String" />

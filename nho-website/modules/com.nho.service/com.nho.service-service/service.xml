@@ -62,6 +62,7 @@
 		<column name="intNum" type="String"></column>
 		<column name="editionTitle" type="String"></column>
 		<column name="publishedOn" type="Date"></column>
+		<column name="eDate" type="String"></column>
 		<column name="statusInChartInt" type="String"></column>
 		<column name="status" type="String"></column>
 
