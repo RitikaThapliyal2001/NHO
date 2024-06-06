@@ -9,8 +9,13 @@
 <portlet:resourceURL var ="indiaWinsNavAreaDataUrl" id="/india/wins/nav/area/data"></portlet:resourceURL>
 <%
 IndiaWinsNavarea data=null;
+String cleanStringInNavtex="";
 if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(IndiaWinsNavarea)request.getAttribute("data");
+	System.out.println("Charts data******"+data.getCharts());
+	String ChartsDataInNavtes=data.getCharts();
+	 cleanStringInNavtex = ChartsDataInNavtes.replace("[", "").replace("]", "");
+	System.out.println("cleanStringInNavtex******"+cleanStringInNavtex);
 } %>
 <style>
 .indiaWinsNavareaDataform .form-group .input-group.latlonginput input{
@@ -224,7 +229,7 @@ align-items: center;
 					<div class="col-md-12">
 						<div class="form-group">
 							<label for="message">Message</label>
-							 <div id="message"> </div>
+							 <div id="message"><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getMessage())?data.getMessage():"" %> </div>
 							
 						</div>
 					</div>
@@ -232,8 +237,8 @@ align-items: center;
                         <label for="status">Status</label>
                         <div class="form-group form-float">
                             <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
-                                <option value="Active"<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusOfNavarea())?data.getStatusOfNavarea():""%>>Active</option>
-                                <option value="Inactive"<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getStatusOfNavarea())?data.getStatusOfNavarea():""%>>Inactive</option>
+                                <option value="Active"<%=data!=null &&data.getStatusOfNavarea().equals("Active")?"selected":""%>>Active</option>
+                                <option value="Inactive"<%=data!=null &&data.getStatusOfNavarea().equals("Inactive")?"selected":""%>>Inactive</option>
                             </select>
                         </div>
                     </div>
@@ -241,10 +246,14 @@ align-items: center;
             </div>
             </div>
         </div>
+        <%if(data==null){ %>
+         <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIndiaWinsNavareaId())?data.getIndiaWinsNavareaId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
+        <%}if(data!=null){ %>
         <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIndiaWinsNavareaId())?data.getIndiaWinsNavareaId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Update</button>
         <button type="button" class="btn btn-primary sub" id="indiawinsNavareaDataCancle">
 							Cancle
 		</button>
+		<%} %>
     </div>
     </div>
      <link

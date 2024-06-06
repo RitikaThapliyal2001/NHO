@@ -22,6 +22,7 @@
 ></script>
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
      <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+     <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
 <div id="content-box">
     
     <div class="add-new-button d-flex justify-content-between py-3">
@@ -57,12 +58,12 @@
         		%><tr id="row<%=counter%>">
 		        	<td><%=data!=null&&data.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getDateOfCreation()):StringPool.BLANK %></td>
 		            <td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getTypeOfNavTex())?data.getTypeOfNavTex():""%></td>
-		            <td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getCharts())?data.getCharts():""%></td>
+		            <td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getBChar())?data.getBChar():""%></td>
 		            <td><%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIdentifier())?data.getIdentifier():""%></td>
 			<td>
 				<div class="d-flex">
 					<span>
-					<div onClick="editFormDataInIndiawinsNavtex('<%=counter%>','<%=data.getIndiaWinsNavtexId()%>')" class="action-btn">
+					<div onClick="editFormDataInIndiawinsNavtex('<%=counter%>','<%=data.getIndiaWinsNavtexId()%>')" id="edit_button" class="action-btn">
 					<svg width="16" height="16" viewBox="0 0 16 16" fill="none"
 							xmlns="http://www.w3.org/2000/svg">
 							<g clip-path="url(#clip0_5435_1776)">
@@ -101,14 +102,12 @@
 </table>
      <script type="text/javascript">
      
-     $(document).ready(function () {
-      	var selector = $('#charts-data-in-navtex');
-  		selector.selectize({
-  		  plugins: ['remove_button']
-  		});
-
-      });
-     
+	     $(document).ready(function () {
+	       	var selector = $('#charts-data-in-navtex');
+	   		selector.selectize({
+	   		  plugins: ['remove_button']
+	   		});
+	       });
      
          $(document).ready(function() {
              $('#indiawins-navtex').DataTable();
@@ -162,5 +161,6 @@
                 },
             });
         }
+        
      </script>
 </div>

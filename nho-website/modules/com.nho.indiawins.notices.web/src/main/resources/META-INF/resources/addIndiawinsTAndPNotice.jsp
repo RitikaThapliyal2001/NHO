@@ -181,22 +181,26 @@ width:100% !important;
                         <label for="status">Status</label>
                         <div class="form-group form-float">
                             <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
-                                <option value="Active">Active</option>
-                                <option value="Inactive">Inactive</option>
+                                <option value="Active"<%=dataForEdit!=null &&dataForEdit.getStatusOfTAndPNotice().equals("Active")?"selected":""%>>Active</option>
+                                <option value="Inactive"<%=dataForEdit!=null &&dataForEdit.getStatusOfTAndPNotice().equals("Inactive")?"selected":""%>>Inactive</option>
                             </select>
                     </div>
                     </div> 
                     <div class="col-md-12">
 							<div class="form-group">
 								<label for="message">Message</label>
-								<div id="message"> </div>
+								<div id="message"><%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getMessage())?dataForEdit.getMessage():"" %></div>
 							</div>
 					</div>
                     <input id="numberOfPandTForAdd" type="hidden" name="numberOfPandTForAdd" value="">
+                  <%if(dataForEdit==null){ %>
+                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
+                  <%}if(dataForEdit!=null){ %>
                 <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Update</button>
                 <button type="button" class="btn btn-primary sub" id="PandTNoticeDataCancle">
 							Cancle
 				</button>
+				<%} %>
             </div>
             </div>
         </div>
