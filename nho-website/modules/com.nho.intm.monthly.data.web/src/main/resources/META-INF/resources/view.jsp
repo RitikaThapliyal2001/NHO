@@ -21,7 +21,7 @@
      <portlet:resourceURL var="editFormDataInIntmMonthlyUrl" id="/edit/form/data/in/intm/monthly"></portlet:resourceURL>
     <%List<IntmMonthlyReport> intmMonthlyReports=null;
     try{
-    IntmMonthlyReportLocalServiceUtil.getIntmMonthlyReports(-1, -1);
+    	intmMonthlyReports=IntmMonthlyReportLocalServiceUtil.getIntmMonthlyReports(-1, -1);
     }catch(Exception e){
     }
 %>

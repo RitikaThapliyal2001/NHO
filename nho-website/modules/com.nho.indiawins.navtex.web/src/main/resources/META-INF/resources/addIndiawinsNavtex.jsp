@@ -1,7 +1,7 @@
+<%@page import="com.nho.service.model.IndiaWinsNavtex"%>
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
-<%@page import="com.liferay.portal.kernel.util.Validator"%>
-<%@page import="com.nho.service.model.IndiaWinsNavtex"%>
 <%@page import="com.nho.service.service.OcChartLocalServiceUtil"%>
 <%@page import="com.nho.service.model.OcChart"%>
 <%@page import="java.util.List"%>
@@ -9,9 +9,13 @@
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
 <%
 IndiaWinsNavtex dataOfIndiawinsNavtex=null;
+String feature="";
 if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 	dataOfIndiawinsNavtex=(IndiaWinsNavtex)request.getAttribute("dataOfIndiawinsNavtex");
-} %>
+	feature =dataOfIndiawinsNavtex.getFeature();
+	System.out.println("feature********"+feature);
+}
+%>
 <style>
     .nho-btn-group{
     gap:10px;        
@@ -177,15 +181,15 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
                     <div class="col-md-12">
 							<div class="form-group">
 								<label for="message">Message</label>
-								<div id="message"></div>
+								<div id="message"><%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getMessage())?dataOfIndiawinsNavtex.getMessage():"" %></div>
 							</div>
 					</div>
                     <div class="col-sm-12">
                         <label for="status">Status</label>
                         <div class="form-group form-float">
                             <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
-                                <option value="Active"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStatus().equals("Active")?"selected":""%>>Active</option>
-                                <option value="Inactive"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStatus().equals("Inactive")?"selected":""%>>Inactive</option>
+                                <option value="Active"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStatusofNavtex().equals("Active")?"selected":""%>>Active</option>
+                                <option value="Inactive"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStatusofNavtex().equals("Inactive")?"selected":""%>>Inactive</option>
                             </select>
                         </div>
                     </div>
@@ -194,14 +198,19 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
             </div>
         </div>
     </div>
+    <%if(dataOfIndiawinsNavtex==null){ %>
+     <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
+     <%}if(dataOfIndiawinsNavtex!=null){ %>
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
       <button type="button" class="btn btn-primary sub" id="navtexDataCancle">
 							Cancle
 						</button>
+	<%} %>
    </div>
 
      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
+     <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
     <script>
     
   $(document).ready(function () {
@@ -358,6 +367,13 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
         document.getElementById('inputrow').appendChild(row);
         counterForNavtex = counterForNavtex + 4; // Increment the counter for next set of input fields
     }
+    
+    //editor
+    ClassicEditor
+    .create( document.querySelector( '#message' ) )
+    .catch( error => {
+        console.error( error );
+    });
 	
      /*for showing radius field in click of circle and arc by ritika thapliyal*/
 	$("input[name='feature']").change(function() {
@@ -368,17 +384,6 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 		   }
 		});
      
-	//editor script
-/* 	ClassicEditor
-            .create( document.querySelector( '#message' ) )
-            .catch( error => {
-                console.error( error );
-            } ); */
-	
-	
-	//hide button on radio checked
-	
-	
 document.addEventListener("DOMContentLoaded", function() {
     // Get all radio buttons with class radio-field
     var radioButtons = document.querySelectorAll('.radio-field');

@@ -50,10 +50,19 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                             </div>
                             <div class="col-md-6">
                                 <div class="d-flex align-items-center h-100 nho-btn-group">
-                                <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Update</button>
+                                	<%
+						if (data == null) {
+					           %>
+                                  <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Save</button>
+						<%}
+						if (data != null) {
+					    %>
+                         <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Update</button>
                             <button type="button" class="btn btn-primary sub" id="intmMonthlyDataCancle">
 							Cancle
 						    </button>
+						    <%}
+%>
                             </div>
                             </div>
                         </div>
@@ -97,7 +106,7 @@ function intmMonthlyData(intmMonthlyReportId){
 		   $(".table-nowrap").removeClass("hide");
 		   uplaodDocumentInIntmMonth('file_upload_bimonth','Intm Monthly Supported Documents',intmMonthlyReportId);
 	    },});
-}}
+	}}
 
 /*save file in document and media folder code by ritika thapliyal*/
 function uplaodDocumentInIntmMonth(fileID,folderName,intmMonthlyReportId){

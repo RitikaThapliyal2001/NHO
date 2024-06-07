@@ -83,15 +83,29 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 						</select>
 
 					</div>
-					<div class="col-6">
-						<button type="submit" value="Save" id="submit"
-							onClick="chartIntData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmChartIntId())?data.getIntmChartIntId():""%>');" class="btn btn-primary" name="submit"
-							fdprocessedid="9osca">Update</button>
-						<button type="button" class="btn btn-primary sub" id="intmChartDataCancle">
-							Cancle
-						</button>
-					</div>
+				<div class="col-6">
+					<%
+						if (data == null) {
+					%>
+					<button type="submit" value="Save" id="submit"
+						onClick="chartIntData('<%=Validator.isNotNull(data) && Validator.isNotNull(data.getIntmChartIntId())
+						? data.getIntmChartIntId()
+						: ""%>');"
+						class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
+					<%}if (data != null) {
+					%>
+					<button type="submit" value="Save" id="submit"
+						onClick="chartIntData('<%=Validator.isNotNull(data) && Validator.isNotNull(data.getIntmChartIntId())
+						? data.getIntmChartIntId()
+						: ""%>');"
+						class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
+					<button type="button" class="btn btn-primary sub"
+						id="intmChartDataCancle">Cancle</button>
+					<%
+						}
+					%>
 				</div>
+			</div>
 
 
 			</div>

@@ -218,12 +218,18 @@ if(Validator.isNotNull(request.getAttribute("data"))){
         </div>
          <div class="col-md-6">
 					<div class="d-flex align-items-center h-100 nho-btn-group">
+					<%if(data==null){ %>
+					<button type="button" id="submit"  class="btn btn-primary sub" onClick="nauticalPublicationData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNauticalPublicationId())?data.getNauticalPublicationId():""%>');" name="submit">
+						Save
+					</button>
+					<%}if(data!=null){ %>
 					<button type="button" id="submit"  class="btn btn-primary sub" onClick="nauticalPublicationData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNauticalPublicationId())?data.getNauticalPublicationId():""%>');" name="submit">
 						Update
 					</button>
 			        <button type="button" class="btn btn-primary sub" id="naticalPublicationDataCancle">
 					 Cancle
 				    </button>
+				    <%}%>
 				</div>
 				 </div>
 </div>

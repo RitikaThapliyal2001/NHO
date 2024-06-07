@@ -74,10 +74,14 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                 </div>
             <div class="col-6">
                 <div class="d-flex align-items-center h-100 nho-btn-group">
+                <%if(data==null){ %>
+                <button type="submit" value="Save" id="submit" class="btn btn-primary mt-2" onClick='encData("<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getOcEncId())?data.getOcEncId():""%>");' name="submit" fdprocessedid="9osca">Save</button>
+                <%}if(data!=null){ %>
             	<button type="submit"   value="Save" id="submit" class="btn btn-primary mt-2" onClick='encData("<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getOcEncId())?data.getOcEncId():""%>");' name="submit" fdprocessedid="9osca">Update</button>
                 <button type="button" class="btn btn-primary sub" id="encDataCancle">
 							Cancle
 				</button>
+				<%} %>
                  </div>
             </div>
          </div>

@@ -94,15 +94,30 @@ if(Validator.isNotNull(request.getAttribute("data"))){
             	</div>
 				<div class="col-md-3">
 					<div class="d-flex align-items-center h-100 nho-btn-group">
-						<button type="button" class="btn btn-primary sub" onclick="chartData('<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getOcChartId())?ocChart.getOcChartId():""%>');">
-							Update
-						</button>
-						<button type="button" class="btn btn-primary sub" id="chartDataCancle">
-							Cancle
-						</button>
-				    </div>
+						<%
+							if (ocChart == null) {
+						%>
+						<button type="button" class="btn btn-primary sub" onclick="chartData('<%=Validator.isNotNull(ocChart) && Validator.isNotNull(ocChart.getOcChartId())
+						? ocChart.getOcChartId()
+						: ""%>');">
+							Save</button>
+						<%
+							}
+							if (ocChart != null) {
+						%>
+						<button type="button" class="btn btn-primary sub"
+							onclick="chartData('<%=Validator.isNotNull(ocChart) && Validator.isNotNull(ocChart.getOcChartId())
+						? ocChart.getOcChartId()
+						: ""%>');">
+							Update</button>
+						<button type="button" class="btn btn-primary sub"
+							id="chartDataCancle">Cancle</button>
+						<%
+							}
+						%>
+					</div>
 				</div>
-            	</div>
+			</div>
 
             </div>
         </div>

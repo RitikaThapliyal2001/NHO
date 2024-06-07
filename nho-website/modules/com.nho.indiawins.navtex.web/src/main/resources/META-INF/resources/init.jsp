@@ -10,3 +10,15 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 <liferay-theme:defineObjects />
 
 <portlet:defineObjects />
+
+<script>
+<%-- $(".action-btn").click(function () {
+	debugger;
+	var feature="<%=feature%>";
+	 	if(feature=="circle"||(feature=="arc")){
+	 		 $(".radius").removeClass("hide");
+	 	}else{
+			   $(".radius").addClass("hide");
+		   }
+}); --%>
+</script>
