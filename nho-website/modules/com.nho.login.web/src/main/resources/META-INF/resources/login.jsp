@@ -273,8 +273,6 @@ align-items: center;
 					<aui:button type="submit" value="sign-in"  />
 				</aui:button-row>
 			</aui:form>
-
-			<%@ include file="/navigation.jspf" %>
 		</div>
 
 		<aui:script sandbox="<%= true %>">

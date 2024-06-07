@@ -1,4 +1,0 @@
-Bundle-Name: com.nho.ckeditor.web
-Bundle-SymbolicName: com.nho.ckeditor.web
-Bundle-Version: 1.0.0
-Export-Package: com.nho.ckeditor.web.constants
