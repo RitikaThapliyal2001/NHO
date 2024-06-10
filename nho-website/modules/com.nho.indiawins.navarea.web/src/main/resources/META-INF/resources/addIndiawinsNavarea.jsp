@@ -251,7 +251,7 @@ align-items: center;
         <%}if(data!=null){ %>
         <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsNavAreaData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIndiaWinsNavareaId())?data.getIndiaWinsNavareaId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Update</button>
         <button type="button" class="btn btn-primary sub" id="indiawinsNavareaDataCancle">
-							Cancle
+							Cancel
 		</button>
 		<%} %>
     </div>

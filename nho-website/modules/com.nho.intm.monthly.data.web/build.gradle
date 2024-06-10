@@ -3,4 +3,5 @@ dependencies {
 
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.1.0"
 	compile project(":modules:com.nho.service:com.nho.service-api")
+	compile project(":modules:com.nho.commons.util")
 }

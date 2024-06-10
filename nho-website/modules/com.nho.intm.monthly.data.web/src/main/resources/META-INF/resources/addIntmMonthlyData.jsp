@@ -59,7 +59,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 					    %>
                          <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Update</button>
                             <button type="button" class="btn btn-primary sub" id="intmMonthlyDataCancle">
-							Cancle
+							Cancel
 						    </button>
 						    <%}
 %>
@@ -99,6 +99,7 @@ function intmMonthlyData(intmMonthlyReportId){
 		   "<portlet:namespace/>intmMonthlyReportId": intmMonthlyReportId,
 	   },
 	   success: function (data) {
+		   debugger;
 		   var result = data.APP_DATA;
 	    	var intmMonthlyReportId = result["intmMonthlyReportId"];
 	       $(".add-new-button").removeClass("hide");

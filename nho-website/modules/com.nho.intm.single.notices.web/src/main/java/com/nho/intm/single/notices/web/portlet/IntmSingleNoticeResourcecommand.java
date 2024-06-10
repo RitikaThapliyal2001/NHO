@@ -42,15 +42,17 @@ public class IntmSingleNoticeResourcecommand implements MVCResourceCommand {
 		String year = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "year"));
 		String edition = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "edition"));
 		String noticeNum = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "noticeNum"));
+		String checkboxStateOfPandT = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "checkboxStateOfPandT"));
+		String oldNoticeNum = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "oldNoticeNum"));
 		String chartNum = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "chartNum"));
-
+		_log.info("checkboxStateOfPandT****" + checkboxStateOfPandT);
 		long intmSingleNoticeId = ParamUtil.getLong(resourceRequest, "intmSingleNoticeId");
 
 		IntmSingleNotice intmsigleNotice = null;
 		long intmMonthlyReportId = 0;
 		try {
 			intmsigleNotice = IntmSingleNoticeLocalServiceUtil.getIntmSingleNotice(intmSingleNoticeId);
-			intmMonthlyReportId =	IntmMonthlyReportLocalServiceUtil.getIntmMonthReportIdByYearEdition(year,edition);
+			intmMonthlyReportId = IntmMonthlyReportLocalServiceUtil.getIntmMonthReportIdByYearEdition(year, edition);
 		} catch (Exception e) {
 		}
 		if (intmsigleNotice == null) {
@@ -60,15 +62,12 @@ public class IntmSingleNoticeResourcecommand implements MVCResourceCommand {
 		intmsigleNotice.setYear(year);
 		intmsigleNotice.setEdition(edition);
 		intmsigleNotice.setNoticeNum(noticeNum);
+		intmsigleNotice.setPAndT(checkboxStateOfPandT);
+		intmsigleNotice.setOldNoticeNum(oldNoticeNum);
 		intmsigleNotice.setChartNum(chartNum);
-		intmsigleNotice.setIntmSingleNoticeId(intmMonthlyReportId);
+//		intmsigleNotice.setIntmSingleNoticeId(intmMonthlyReportId);
 		intmsigleNotice.setStatus(IntmSingleNoticesWorkflowConstants.SUBMITTED_Label);
 		IntmSingleNoticeLocalServiceUtil.updateIntmSingleNotice(intmsigleNotice);
-		try {
-			addIntmChartData(chartNum, intmSingleNoticeId);
-		} catch (JSONException e) {
-			throw new RuntimeException(e);
-		}
 		jsonOBJ.put("intmSingleNoticeId", intmsigleNotice.getIntmSingleNoticeId());
 		jsonFeed.put("APP_DATA", jsonOBJ);
 		resourceResponse.setContentType("application/json");
@@ -78,21 +77,27 @@ public class IntmSingleNoticeResourcecommand implements MVCResourceCommand {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		try {
+			addIntmChartData(chartNum, intmSingleNoticeId);
+		} catch (JSONException e) {
+			throw new RuntimeException(e);
+		}
 		return false;
 	}
 
 	private void addIntmChartData(String chartNum, long intmSingleNoticeId) throws JSONException {
-		if(Validator.isNotNull(chartNum) ){
+		if (Validator.isNotNull(chartNum)) {
 			JSONArray jsonArray = JSONFactoryUtil.createJSONArray(chartNum);
 			INTMCharts intmCharts = null;
 			for (int i = 0; i < jsonArray.length(); i++) {
-				 if(Validator.isNotNull(jsonArray.getString(i))){
-					 intmCharts =	INTMChartsLocalServiceUtil.createINTMCharts(CounterLocalServiceUtil.increment(INTMCharts.class.getName()));
-					 intmCharts.setIntmChartsId(Long.valueOf(jsonArray.getString(i)));
-					 intmCharts.setNoticeId(intmSingleNoticeId);
-					 intmCharts.setStatus("1");
-					 INTMChartsLocalServiceUtil.updateINTMCharts(intmCharts);
-				 }
+				if (Validator.isNotNull(jsonArray.getString(i))) {
+					intmCharts = INTMChartsLocalServiceUtil
+							.createINTMCharts(CounterLocalServiceUtil.increment(INTMCharts.class.getName()));
+					intmCharts.setIntmChartsId(Long.valueOf(jsonArray.getString(i)));
+					intmCharts.setNoticeId(intmSingleNoticeId);
+					intmCharts.setStatus("1");
+					INTMChartsLocalServiceUtil.updateINTMCharts(intmCharts);
+				}
 				System.out.println();
 			}
 		}

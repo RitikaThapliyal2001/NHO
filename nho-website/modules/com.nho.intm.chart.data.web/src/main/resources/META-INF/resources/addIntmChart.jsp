@@ -100,7 +100,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 						: ""%>');"
 						class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
 					<button type="button" class="btn btn-primary sub"
-						id="intmChartDataCancle">Cancle</button>
+						id="intmChartDataCancle">Cancel</button>
 					<%
 						}
 					%>

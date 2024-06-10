@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
+import com.nho.commons.util.api.ComNhoCommonsUtil;
 import com.nho.intm.single.notices.web.constants.IntmSingleNoticesPortletKeys;
 import com.nho.service.model.IntmSingleNotice;
 import com.nho.service.service.IntmSingleNoticeLocalServiceUtil;
@@ -72,6 +73,12 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 			dlFolder = IntmSingleNoticeApplicationUtil.createSubFolder(themeDisplay.getUserId(),
 					themeDisplay.getScopeGroupId(), folderName, "Intm Sigle Notice Supported Documents",
 					intmSingleNoticeId);
+			try {
+				_commonUtil.updateFolderPermissionGuest(dlFolder);
+				_log.info("update View as guest permission");
+			} catch (Exception e1) {
+				e1.printStackTrace();
+			}
 			List<Long> fileEntryList = new ArrayList<Long>();
 			for (File fileItem : fileList) {
 				try {
@@ -119,4 +126,6 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 
 	@Reference
 	DLAppLocalService _dlAppLocalService;
+	@Reference
+	ComNhoCommonsUtil _commonUtil;
 }

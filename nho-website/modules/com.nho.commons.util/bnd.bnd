@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.commons.util
+Bundle-SymbolicName: com.nho.commons.util
+Bundle-Version: 1.0.0
+Export-Package: com.nho.commons.util.api
