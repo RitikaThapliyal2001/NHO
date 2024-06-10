@@ -2,6 +2,7 @@
     "private": true,
     "workspaces": {
         "packages": [
+            "client-extensions/home-journey-init",
             "client-extensions/india-wins-catalog",
             "client-extensions/india-wins-main"
         ]

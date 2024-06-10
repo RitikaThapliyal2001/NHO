@@ -11,8 +11,10 @@
 <portlet:resourceURL var="uplaodDocumentInIntmSingleNoticeUrl" id="/upload/doc/in/intm/single/notice"></portlet:resourceURL>
 <%
 IntmSingleNotice data=null;
+String selectedEdition ="";
 if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(IntmSingleNotice)request.getAttribute("data");
+	selectedEdition = data.getEdition();
 } %>
 <style>
     .nho-btn-group{
@@ -167,6 +169,7 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmSingleNoticeId){
 }
         function getEditionByYear(){
         	var yearSel = $("#bi_year").val();
+        	console.log("yearSel-------------"+yearSel);
             $
             .ajax({
                 type : "POST",
@@ -174,9 +177,10 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmSingleNoticeId){
                 data : {
                     "<portlet:namespace/>yearSel" : yearSel,
                 },
-                success : function() {
-                    var selEdition = "<%=data.getEdition()%>";
-                	var editions = this.get('responseData').edition;
+                success : function(data) {
+                    var selEdition = "<%=selectedEdition%>";
+                	var editions = data.edition;
+                	$("#bimonth_id").html("");
                 	for(i=0;i<editions.length;i++){
                 	    var temp = editions[i].split(":");
                 	    if(selEdition == temp[0]){

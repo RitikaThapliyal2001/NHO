@@ -87,6 +87,7 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 								fileName, mimeType, title, StringPool.BLANK, StringPool.BLANK, fileName, fileItem, null,
 								null, serviceContext);
 						long fileEntryId = addFileEntry.getFileEntryId();
+
 						fileEntryList.add(fileEntryId);
 					}
 				} catch (Exception e) {
