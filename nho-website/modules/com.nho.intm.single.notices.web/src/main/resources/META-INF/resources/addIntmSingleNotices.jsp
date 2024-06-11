@@ -48,14 +48,14 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                         <label for="notice_no">Notice No:</label>
                         <input name="notice_no" type="text" id="notice_no" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNoticeNum())?data.getNoticeNum():"" %>">
                          <p class="tab-form-sub-heading fieldAlert hide" id="noticeNoValidation" style="color: red;">Please Enter Notice NO.</p>
-                        <input type="checkbox" name="pnt" id="pnt" value="1">P & T
+                        <input type="checkbox" name="pnt" id="pnt" value="pnt">P & T
                     </div>
                     <div class="col-md-6">
                         <label>Old Notice Details</label>
-                        <fieldset id="oldnoticebox" style="display:none;">
-                            <div><label>Notice No: </label><input type="text" name="pnt_old" id="pnt_old"></div>
-                            <div id="notice_log"></div>
-                        </fieldset>
+                       <div class="col-md-6 old_notice_num hide">
+                        <label for="old_notice_num">Notice No:</label>
+                        <input type="text" id="old_notice_num" value="">
+                       </div>
                     </div>
                     <div class="col-md-6">
                         <label for="chart_no">Chart No.:</label>
@@ -78,7 +78,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 						Update
 					</button>
 			        <button type="button" class="btn btn-primary sub" id="intmSingleNoticeDataCancle">
-					 Cancle
+					 Cancel
 				    </button>
 				    <%} %>
 				</div>
@@ -88,12 +88,17 @@ if(Validator.isNotNull(request.getAttribute("data"))){
     </div>
 
 <script>
-
 /* for fetch the value from jQuery for backend code by ritika thapliyal*/
 function intmSignleNoticeData(intmSingleNoticeId){
 	year= $("#bi_year").val();
 	edition= $("#bimonth_id").val();
 	noticeNum= $("#notice_no").val();
+	if($('#pnt').is(':checked')){
+	        var checkboxStateOfPandT = 'checked';
+	}else{
+		var checkboxStateOfPandT = 'unChecked';
+	}
+	oldNoticeNum= $("#old_notice_num").val();
 	chartNum= $("#chart_no").val();
 	submitForm= true;
 	if(!year){
@@ -132,6 +137,8 @@ function intmSignleNoticeData(intmSingleNoticeId){
 		   "<portlet:namespace/>year": year,
  		   "<portlet:namespace/>edition": edition,
  		   "<portlet:namespace/>noticeNum": noticeNum,
+ 		   "<portlet:namespace/>checkboxStateOfPandT": checkboxStateOfPandT,
+ 		   "<portlet:namespace/>oldNoticeNum": oldNoticeNum,
  		   "<portlet:namespace/>chartNum": chartNum,
 		   "<portlet:namespace/>intmSingleNoticeId": intmSingleNoticeId,
 	   },
@@ -198,4 +205,16 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmSingleNoticeId){
         $("#intmSingleNoticeDataCancle").click(function () {
         	window.location.reload();
         });
+     
+	$("#pnt").click(function() {
+		if ($('#pnt').is(':checked')) {
+			var checkboxStateOfPandT = 'checked';
+			console.log('Checkbox is checked. State: ' + checkboxStateOfPandT);
+			$(".old_notice_num").removeClass("hide");
+		} else {
+			var checkboxStateOfPandT = 'unChecked';
+			$(".old_notice_num").addClass("hide");
+			console.log('Checkbox is checked. State: ' + checkboxStateOfPandT);
+		}
+	});
 </script>

@@ -203,7 +203,7 @@ if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
      <%}if(dataOfIndiawinsNavtex!=null){ %>
       <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
       <button type="button" class="btn btn-primary sub" id="navtexDataCancle">
-							Cancle
+							Cancel
 						</button>
 	<%} %>
    </div>

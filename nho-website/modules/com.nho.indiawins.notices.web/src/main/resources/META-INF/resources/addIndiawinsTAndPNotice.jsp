@@ -198,7 +198,7 @@ width:100% !important;
                   <%}if(dataForEdit!=null){ %>
                 <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Update</button>
                 <button type="button" class="btn btn-primary sub" id="PandTNoticeDataCancle">
-							Cancle
+							Cancel
 				</button>
 				<%} %>
             </div>

@@ -21,10 +21,9 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
+import com.nho.commons.util.api.ComNhoCommonsUtil;
 import com.nho.intm.monthly.data.web.constants.IntmMontlyDataPortletKeys;
-import com.nho.intm.monthly.data.web.constants.IntmMontlyDataWorkflowConstants;
 import com.nho.service.model.IntmMonthlyReport;
-import com.nho.service.service.IntmMonthlyReportLocalService;
 import com.nho.service.service.IntmMonthlyReportLocalServiceUtil;
 
 import java.io.File;
@@ -48,8 +47,8 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		_log.info("File upload started-----------------------");
-		long intmMonthlyReportId=ParamUtil.getLong(resourceRequest, "intmMonthlyReportId");
-		IntmMonthlyReport intmMonthlyReportData=null;
+		long intmMonthlyReportId = ParamUtil.getLong(resourceRequest, "intmMonthlyReportId");
+		IntmMonthlyReport intmMonthlyReportData = null;
 		String fileId = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "fileID"));
 		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 		String fileID = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "fileID"));
@@ -68,8 +67,14 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 		int counter = 0;
 		if (Validator.isNotNull(fileList) && fileList.length > 0) {
 			dlFolder = IntmMonthlyApplicationUtil.createSubFolder(themeDisplay.getUserId(),
-					themeDisplay.getScopeGroupId(), folderName, "Intm Monthly Supported Documents",intmMonthlyReportId);
-           List<Long> fileEntryList= new ArrayList<Long>();
+					themeDisplay.getScopeGroupId(), folderName, "Intm Monthly Supported Documents",
+					intmMonthlyReportId);
+			
+			  try { _commonUtil.updateFolderPermissionGuest(dlFolder);
+			  _log.info("update View as guest permission"); } catch (Exception e1) {
+			  e1.printStackTrace(); }
+			 
+			List<Long> fileEntryList = new ArrayList<Long>();
 			for (File fileItem : fileList) {
 				try {
 					fileName = fileNames[counter];
@@ -78,14 +83,16 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 						title = fileNames[counter];
 						serviceContext = ServiceContextFactory.getInstance(DLFileEntry.class.getName(),
 								resourceRequest);
-						FileEntry addFileEntry = _dlAppLocalService.addFileEntry(fileName + dlFolder.getFolderId()+CounterLocalServiceUtil.increment(), themeDisplay.getUserId(),
-								themeDisplay.getScopeGroupId(), dlFolder.getFolderId(), fileName, mimeType, title,
-								StringPool.BLANK, StringPool.BLANK, fileName, fileItem, null, null, serviceContext);
-						long fileEntryId=addFileEntry.getFileEntryId();
+						FileEntry addFileEntry = _dlAppLocalService.addFileEntry(
+								fileName + dlFolder.getFolderId() + CounterLocalServiceUtil.increment(),
+								themeDisplay.getUserId(), themeDisplay.getScopeGroupId(), dlFolder.getFolderId(),
+								fileName, mimeType, title, StringPool.BLANK, StringPool.BLANK, fileName, fileItem, null,
+								null, serviceContext);
+						long fileEntryId = addFileEntry.getFileEntryId();
 						fileEntryList.add(fileEntryId);
 					}
 				} catch (Exception e) {
-				} 
+				}
 				counter = counter + 1;
 			}
 			System.out.println(fileEntryList);
@@ -94,10 +101,11 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 				intmMonthlyReportData.setFileEntryId(String.valueOf(fileEntryList));
 			} catch (Exception e) {
 			}
-			if(intmMonthlyReportData==null) {
-				intmMonthlyReportData = IntmMonthlyReportLocalServiceUtil.createIntmMonthlyReport(CounterLocalServiceUtil.increment());	
+			if (intmMonthlyReportData == null) {
+				intmMonthlyReportData = IntmMonthlyReportLocalServiceUtil
+						.createIntmMonthlyReport(CounterLocalServiceUtil.increment());
 				intmMonthlyReportData.setFileEntryId(String.valueOf(fileEntryList));
-				}
+			}
 			IntmMonthlyReportLocalServiceUtil.updateIntmMonthlyReport(intmMonthlyReportData);
 		}
 
@@ -114,4 +122,8 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 
 	@Reference
 	DLAppLocalService _dlAppLocalService;
+
+    @Reference 
+    private ComNhoCommonsUtil _commonUtil;
+	 
 }

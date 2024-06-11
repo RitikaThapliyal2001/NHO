@@ -227,7 +227,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 						Update
 					</button>
 			        <button type="button" class="btn btn-primary sub" id="naticalPublicationDataCancle">
-					 Cancle
+					 Cancel
 				    </button>
 				    <%}%>
 				</div>
