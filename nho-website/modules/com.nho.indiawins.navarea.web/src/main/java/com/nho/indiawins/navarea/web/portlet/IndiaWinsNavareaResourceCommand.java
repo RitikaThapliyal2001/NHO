@@ -106,8 +106,8 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}
-//		when user click on saveAsNavtex in Ui then the navarea form shouuld be save in qws
-		if(saveAsNavtex.equals("on")) {
+//		when user click on saveAsNavtex in Ui then the navarea form shouuld be save in navtex also
+		if(saveAsNavtex.equals("checked")) {
 			_log.info("when saveAsNavtex is selected");
 			IndiaWinsNavtex navtexData=null;
 			try {
