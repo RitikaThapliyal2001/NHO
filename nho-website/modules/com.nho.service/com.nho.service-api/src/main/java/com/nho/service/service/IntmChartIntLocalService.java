@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
+import com.nho.service.exception.NoSuchIntmChartIntException;
 import com.nho.service.model.IntmChartInt;
 
 import java.io.Serializable;
@@ -197,6 +198,14 @@ public interface IntmChartIntLocalService
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public IntmChartInt getIntChartData_byChartNumber(String chartNum)
+		throws NoSuchIntmChartIntException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public IntmChartInt getIntChartData_byChartNumberStatus(String chartNum)
+		throws NoSuchIntmChartIntException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<IntmChartInt> getIntChartData_byStatus(String status);

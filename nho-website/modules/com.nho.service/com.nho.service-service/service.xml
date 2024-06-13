@@ -70,7 +70,13 @@
 		<finder name="getIntChartData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
-
+		<finder name="getIntChartData_chartNum" return-type="IntmChartInt">
+			<finder-column name="chartNum"></finder-column>
+		</finder>
+		<finder name="getIntChartData_chartNumStatus" return-type="IntmChartInt">
+			<finder-column name="chartNum"></finder-column>
+			<finder-column name="status"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IntmSingleNotice" local-service="true"
 			table="nho_Intm_single_notice">

@@ -6,6 +6,7 @@
 package com.nho.service.service.impl;
 
 import com.liferay.portal.aop.AopService;
+import com.nho.service.exception.NoSuchIntmChartIntException;
 import com.nho.service.model.IntmChartInt;
 import com.nho.service.service.base.IntmChartIntLocalServiceBaseImpl;
 
@@ -20,5 +21,11 @@ import org.osgi.service.component.annotations.Component;
 public class IntmChartIntLocalServiceImpl extends IntmChartIntLocalServiceBaseImpl {
 	public List<IntmChartInt> getIntChartData_byStatus(String status) {
 		return intmChartIntPersistence.findBygetIntChartData_byStatus(status);
+	}
+	public IntmChartInt getIntChartData_byChartNumber(String chartNum) throws NoSuchIntmChartIntException {
+		return intmChartIntPersistence.findBygetIntChartData_chartNum(chartNum);
+	}
+	public IntmChartInt getIntChartData_byChartNumberStatus(String chartNum) throws NoSuchIntmChartIntException {
+		return intmChartIntPersistence.findBygetIntChartData_chartNumStatus(chartNum,"1");
 	}
 }

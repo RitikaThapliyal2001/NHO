@@ -16,4 +16,11 @@ public interface IntmSingleNoticeFinder {
 
 	public java.util.List<Object> searchByChartNumber(String chartNumber);
 
+	public java.util.List<Object> searchByChartInt(String intNumber);
+
+	public java.util.List<Object> searchByNoticeAndYear(
+		String notice, String year);
+
+	public java.util.List<Object> getNotices(String noticeNum);
+
 }

@@ -286,10 +286,22 @@ public class IntmSingleNoticeLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
-	public static List<Object> getSearchResultsByCharNumber(
-		String chartNumber) {
+	public static com.liferay.portal.kernel.json.JSONArray
+		getSearchResultsByCharNumber(String chartNumber) {
 
 		return getService().getSearchResultsByCharNumber(chartNumber);
+	}
+
+	public static com.liferay.portal.kernel.json.JSONArray
+		getSearchResultsByIntNumber(String chartNumber) {
+
+		return getService().getSearchResultsByIntNumber(chartNumber);
+	}
+
+	public static com.liferay.portal.kernel.json.JSONArray
+		getSearchResultsByNoticeAndYear(String noticeNumber, String year) {
+
+		return getService().getSearchResultsByNoticeAndYear(noticeNumber, year);
 	}
 
 	/**

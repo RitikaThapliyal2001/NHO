@@ -241,6 +241,24 @@ public class IntmChartIntLocalServiceWrapper
 	}
 
 	@Override
+	public com.nho.service.model.IntmChartInt getIntChartData_byChartNumber(
+			String chartNum)
+		throws com.nho.service.exception.NoSuchIntmChartIntException {
+
+		return _intmChartIntLocalService.getIntChartData_byChartNumber(
+			chartNum);
+	}
+
+	@Override
+	public com.nho.service.model.IntmChartInt
+			getIntChartData_byChartNumberStatus(String chartNum)
+		throws com.nho.service.exception.NoSuchIntmChartIntException {
+
+		return _intmChartIntLocalService.getIntChartData_byChartNumberStatus(
+			chartNum);
+	}
+
+	@Override
 	public java.util.List<com.nho.service.model.IntmChartInt>
 		getIntChartData_byStatus(String status) {
 

@@ -12,6 +12,7 @@ import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.search.Indexable;
 import com.liferay.portal.kernel.search.IndexableType;
@@ -253,7 +254,14 @@ public interface IntmSingleNoticeLocalService
 		throws PortalException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<Object> getSearchResultsByCharNumber(String chartNumber);
+	public JSONArray getSearchResultsByCharNumber(String chartNumber);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public JSONArray getSearchResultsByIntNumber(String chartNumber);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public JSONArray getSearchResultsByNoticeAndYear(
+		String noticeNumber, String year);
 
 	/**
 	 * Updates the intm single notice in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

@@ -323,11 +323,27 @@ public class IntmSingleNoticeLocalServiceWrapper
 	}
 
 	@Override
-	public java.util.List<Object> getSearchResultsByCharNumber(
-		String chartNumber) {
+	public com.liferay.portal.kernel.json.JSONArray
+		getSearchResultsByCharNumber(String chartNumber) {
 
 		return _intmSingleNoticeLocalService.getSearchResultsByCharNumber(
 			chartNumber);
+	}
+
+	@Override
+	public com.liferay.portal.kernel.json.JSONArray getSearchResultsByIntNumber(
+		String chartNumber) {
+
+		return _intmSingleNoticeLocalService.getSearchResultsByIntNumber(
+			chartNumber);
+	}
+
+	@Override
+	public com.liferay.portal.kernel.json.JSONArray
+		getSearchResultsByNoticeAndYear(String noticeNumber, String year) {
+
+		return _intmSingleNoticeLocalService.getSearchResultsByNoticeAndYear(
+			noticeNumber, year);
 	}
 
 	/**

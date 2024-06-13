@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import com.nho.service.exception.NoSuchIntmChartIntException;
 import com.nho.service.model.IntmChartInt;
@@ -40,6 +41,7 @@ import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -627,6 +629,564 @@ public class IntmChartIntPersistenceImpl
 		_FINDER_COLUMN_GETINTCHARTDATA_BYSTATUS_STATUS_3 =
 			"(intmChartInt.status IS NULL OR intmChartInt.status = '')";
 
+	private FinderPath _finderPathFetchBygetIntChartData_chartNum;
+	private FinderPath _finderPathCountBygetIntChartData_chartNum;
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching intm chart int
+	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
+	 */
+	@Override
+	public IntmChartInt findBygetIntChartData_chartNum(String chartNum)
+		throws NoSuchIntmChartIntException {
+
+		IntmChartInt intmChartInt = fetchBygetIntChartData_chartNum(chartNum);
+
+		if (intmChartInt == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("chartNum=");
+			sb.append(chartNum);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchIntmChartIntException(sb.toString());
+		}
+
+		return intmChartInt;
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	@Override
+	public IntmChartInt fetchBygetIntChartData_chartNum(String chartNum) {
+		return fetchBygetIntChartData_chartNum(chartNum, true);
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	@Override
+	public IntmChartInt fetchBygetIntChartData_chartNum(
+		String chartNum, boolean useFinderCache) {
+
+		chartNum = Objects.toString(chartNum, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {chartNum};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBygetIntChartData_chartNum, finderArgs, this);
+		}
+
+		if (result instanceof IntmChartInt) {
+			IntmChartInt intmChartInt = (IntmChartInt)result;
+
+			if (!Objects.equals(chartNum, intmChartInt.getChartNum())) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_INTMCHARTINT_WHERE);
+
+			boolean bindChartNum = false;
+
+			if (chartNum.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUM_CHARTNUM_3);
+			}
+			else {
+				bindChartNum = true;
+
+				sb.append(_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUM_CHARTNUM_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindChartNum) {
+					queryPos.add(chartNum);
+				}
+
+				List<IntmChartInt> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBygetIntChartData_chartNum,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {chartNum};
+							}
+
+							_log.warn(
+								"IntmChartIntPersistenceImpl.fetchBygetIntChartData_chartNum(String, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					IntmChartInt intmChartInt = list.get(0);
+
+					result = intmChartInt;
+
+					cacheResult(intmChartInt);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (IntmChartInt)result;
+		}
+	}
+
+	/**
+	 * Removes the intm chart int where chartNum = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @return the intm chart int that was removed
+	 */
+	@Override
+	public IntmChartInt removeBygetIntChartData_chartNum(String chartNum)
+		throws NoSuchIntmChartIntException {
+
+		IntmChartInt intmChartInt = findBygetIntChartData_chartNum(chartNum);
+
+		return remove(intmChartInt);
+	}
+
+	/**
+	 * Returns the number of intm chart ints where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @return the number of matching intm chart ints
+	 */
+	@Override
+	public int countBygetIntChartData_chartNum(String chartNum) {
+		chartNum = Objects.toString(chartNum, "");
+
+		FinderPath finderPath = _finderPathCountBygetIntChartData_chartNum;
+
+		Object[] finderArgs = new Object[] {chartNum};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_INTMCHARTINT_WHERE);
+
+			boolean bindChartNum = false;
+
+			if (chartNum.isEmpty()) {
+				sb.append(_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUM_CHARTNUM_3);
+			}
+			else {
+				bindChartNum = true;
+
+				sb.append(_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUM_CHARTNUM_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindChartNum) {
+					queryPos.add(chartNum);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUM_CHARTNUM_2 =
+			"intmChartInt.chartNum = ?";
+
+	private static final String
+		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUM_CHARTNUM_3 =
+			"(intmChartInt.chartNum IS NULL OR intmChartInt.chartNum = '')";
+
+	private FinderPath _finderPathFetchBygetIntChartData_chartNumStatus;
+	private FinderPath _finderPathCountBygetIntChartData_chartNumStatus;
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the matching intm chart int
+	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
+	 */
+	@Override
+	public IntmChartInt findBygetIntChartData_chartNumStatus(
+			String chartNum, String status)
+		throws NoSuchIntmChartIntException {
+
+		IntmChartInt intmChartInt = fetchBygetIntChartData_chartNumStatus(
+			chartNum, status);
+
+		if (intmChartInt == null) {
+			StringBundler sb = new StringBundler(6);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("chartNum=");
+			sb.append(chartNum);
+
+			sb.append(", status=");
+			sb.append(status);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchIntmChartIntException(sb.toString());
+		}
+
+		return intmChartInt;
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	@Override
+	public IntmChartInt fetchBygetIntChartData_chartNumStatus(
+		String chartNum, String status) {
+
+		return fetchBygetIntChartData_chartNumStatus(chartNum, status, true);
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	@Override
+	public IntmChartInt fetchBygetIntChartData_chartNumStatus(
+		String chartNum, String status, boolean useFinderCache) {
+
+		chartNum = Objects.toString(chartNum, "");
+		status = Objects.toString(status, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {chartNum, status};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBygetIntChartData_chartNumStatus, finderArgs,
+				this);
+		}
+
+		if (result instanceof IntmChartInt) {
+			IntmChartInt intmChartInt = (IntmChartInt)result;
+
+			if (!Objects.equals(chartNum, intmChartInt.getChartNum()) ||
+				!Objects.equals(status, intmChartInt.getStatus())) {
+
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_SQL_SELECT_INTMCHARTINT_WHERE);
+
+			boolean bindChartNum = false;
+
+			if (chartNum.isEmpty()) {
+				sb.append(
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_CHARTNUM_3);
+			}
+			else {
+				bindChartNum = true;
+
+				sb.append(
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_CHARTNUM_2);
+			}
+
+			boolean bindStatus = false;
+
+			if (status.isEmpty()) {
+				sb.append(
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_3);
+			}
+			else {
+				bindStatus = true;
+
+				sb.append(
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindChartNum) {
+					queryPos.add(chartNum);
+				}
+
+				if (bindStatus) {
+					queryPos.add(status);
+				}
+
+				List<IntmChartInt> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBygetIntChartData_chartNumStatus,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {chartNum, status};
+							}
+
+							_log.warn(
+								"IntmChartIntPersistenceImpl.fetchBygetIntChartData_chartNumStatus(String, String, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					IntmChartInt intmChartInt = list.get(0);
+
+					result = intmChartInt;
+
+					cacheResult(intmChartInt);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (IntmChartInt)result;
+		}
+	}
+
+	/**
+	 * Removes the intm chart int where chartNum = &#63; and status = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the intm chart int that was removed
+	 */
+	@Override
+	public IntmChartInt removeBygetIntChartData_chartNumStatus(
+			String chartNum, String status)
+		throws NoSuchIntmChartIntException {
+
+		IntmChartInt intmChartInt = findBygetIntChartData_chartNumStatus(
+			chartNum, status);
+
+		return remove(intmChartInt);
+	}
+
+	/**
+	 * Returns the number of intm chart ints where chartNum = &#63; and status = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the number of matching intm chart ints
+	 */
+	@Override
+	public int countBygetIntChartData_chartNumStatus(
+		String chartNum, String status) {
+
+		chartNum = Objects.toString(chartNum, "");
+		status = Objects.toString(status, "");
+
+		FinderPath finderPath =
+			_finderPathCountBygetIntChartData_chartNumStatus;
+
+		Object[] finderArgs = new Object[] {chartNum, status};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_COUNT_INTMCHARTINT_WHERE);
+
+			boolean bindChartNum = false;
+
+			if (chartNum.isEmpty()) {
+				sb.append(
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_CHARTNUM_3);
+			}
+			else {
+				bindChartNum = true;
+
+				sb.append(
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_CHARTNUM_2);
+			}
+
+			boolean bindStatus = false;
+
+			if (status.isEmpty()) {
+				sb.append(
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_3);
+			}
+			else {
+				bindStatus = true;
+
+				sb.append(
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindChartNum) {
+					queryPos.add(chartNum);
+				}
+
+				if (bindStatus) {
+					queryPos.add(status);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_CHARTNUM_2 =
+			"intmChartInt.chartNum = ? AND ";
+
+	private static final String
+		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_CHARTNUM_3 =
+			"(intmChartInt.chartNum IS NULL OR intmChartInt.chartNum = '') AND ";
+
+	private static final String
+		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_2 =
+			"intmChartInt.status = ?";
+
+	private static final String
+		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_3 =
+			"(intmChartInt.status IS NULL OR intmChartInt.status = '')";
+
 	public IntmChartIntPersistenceImpl() {
 		setModelClass(IntmChartInt.class);
 
@@ -645,6 +1205,15 @@ public class IntmChartIntPersistenceImpl
 	public void cacheResult(IntmChartInt intmChartInt) {
 		entityCache.putResult(
 			IntmChartIntImpl.class, intmChartInt.getPrimaryKey(), intmChartInt);
+
+		finderCache.putResult(
+			_finderPathFetchBygetIntChartData_chartNum,
+			new Object[] {intmChartInt.getChartNum()}, intmChartInt);
+
+		finderCache.putResult(
+			_finderPathFetchBygetIntChartData_chartNumStatus,
+			new Object[] {intmChartInt.getChartNum(), intmChartInt.getStatus()},
+			intmChartInt);
 	}
 
 	private int _valueObjectFinderCacheListThreshold;
@@ -713,6 +1282,30 @@ public class IntmChartIntPersistenceImpl
 		for (Serializable primaryKey : primaryKeys) {
 			entityCache.removeResult(IntmChartIntImpl.class, primaryKey);
 		}
+	}
+
+	protected void cacheUniqueFindersCache(
+		IntmChartIntModelImpl intmChartIntModelImpl) {
+
+		Object[] args = new Object[] {intmChartIntModelImpl.getChartNum()};
+
+		finderCache.putResult(
+			_finderPathCountBygetIntChartData_chartNum, args, Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBygetIntChartData_chartNum, args,
+			intmChartIntModelImpl);
+
+		args = new Object[] {
+			intmChartIntModelImpl.getChartNum(),
+			intmChartIntModelImpl.getStatus()
+		};
+
+		finderCache.putResult(
+			_finderPathCountBygetIntChartData_chartNumStatus, args,
+			Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBygetIntChartData_chartNumStatus, args,
+			intmChartIntModelImpl);
 	}
 
 	/**
@@ -887,6 +1480,8 @@ public class IntmChartIntPersistenceImpl
 
 		entityCache.putResult(
 			IntmChartIntImpl.class, intmChartIntModelImpl, false, true);
+
+		cacheUniqueFindersCache(intmChartIntModelImpl);
 
 		if (isNew) {
 			intmChartInt.setNew(false);
@@ -1188,6 +1783,28 @@ public class IntmChartIntPersistenceImpl
 			"countBygetIntChartData_byStatus",
 			new String[] {String.class.getName()}, new String[] {"status"},
 			false);
+
+		_finderPathFetchBygetIntChartData_chartNum = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBygetIntChartData_chartNum",
+			new String[] {String.class.getName()}, new String[] {"chartNum"},
+			true);
+
+		_finderPathCountBygetIntChartData_chartNum = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetIntChartData_chartNum",
+			new String[] {String.class.getName()}, new String[] {"chartNum"},
+			false);
+
+		_finderPathFetchBygetIntChartData_chartNumStatus = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBygetIntChartData_chartNumStatus",
+			new String[] {String.class.getName(), String.class.getName()},
+			new String[] {"chartNum", "status"}, true);
+
+		_finderPathCountBygetIntChartData_chartNumStatus = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBygetIntChartData_chartNumStatus",
+			new String[] {String.class.getName(), String.class.getName()},
+			new String[] {"chartNum", "status"}, false);
 
 		IntmChartIntUtil.setPersistence(this);
 	}

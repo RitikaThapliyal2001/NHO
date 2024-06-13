@@ -284,6 +284,141 @@ public class IntmChartIntUtil {
 	}
 
 	/**
+	 * Returns the intm chart int where chartNum = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching intm chart int
+	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
+	 */
+	public static IntmChartInt findBygetIntChartData_chartNum(String chartNum)
+		throws com.nho.service.exception.NoSuchIntmChartIntException {
+
+		return getPersistence().findBygetIntChartData_chartNum(chartNum);
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public static IntmChartInt fetchBygetIntChartData_chartNum(
+		String chartNum) {
+
+		return getPersistence().fetchBygetIntChartData_chartNum(chartNum);
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public static IntmChartInt fetchBygetIntChartData_chartNum(
+		String chartNum, boolean useFinderCache) {
+
+		return getPersistence().fetchBygetIntChartData_chartNum(
+			chartNum, useFinderCache);
+	}
+
+	/**
+	 * Removes the intm chart int where chartNum = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @return the intm chart int that was removed
+	 */
+	public static IntmChartInt removeBygetIntChartData_chartNum(String chartNum)
+		throws com.nho.service.exception.NoSuchIntmChartIntException {
+
+		return getPersistence().removeBygetIntChartData_chartNum(chartNum);
+	}
+
+	/**
+	 * Returns the number of intm chart ints where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @return the number of matching intm chart ints
+	 */
+	public static int countBygetIntChartData_chartNum(String chartNum) {
+		return getPersistence().countBygetIntChartData_chartNum(chartNum);
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the matching intm chart int
+	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
+	 */
+	public static IntmChartInt findBygetIntChartData_chartNumStatus(
+			String chartNum, String status)
+		throws com.nho.service.exception.NoSuchIntmChartIntException {
+
+		return getPersistence().findBygetIntChartData_chartNumStatus(
+			chartNum, status);
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public static IntmChartInt fetchBygetIntChartData_chartNumStatus(
+		String chartNum, String status) {
+
+		return getPersistence().fetchBygetIntChartData_chartNumStatus(
+			chartNum, status);
+	}
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public static IntmChartInt fetchBygetIntChartData_chartNumStatus(
+		String chartNum, String status, boolean useFinderCache) {
+
+		return getPersistence().fetchBygetIntChartData_chartNumStatus(
+			chartNum, status, useFinderCache);
+	}
+
+	/**
+	 * Removes the intm chart int where chartNum = &#63; and status = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the intm chart int that was removed
+	 */
+	public static IntmChartInt removeBygetIntChartData_chartNumStatus(
+			String chartNum, String status)
+		throws com.nho.service.exception.NoSuchIntmChartIntException {
+
+		return getPersistence().removeBygetIntChartData_chartNumStatus(
+			chartNum, status);
+	}
+
+	/**
+	 * Returns the number of intm chart ints where chartNum = &#63; and status = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the number of matching intm chart ints
+	 */
+	public static int countBygetIntChartData_chartNumStatus(
+		String chartNum, String status) {
+
+		return getPersistence().countBygetIntChartData_chartNumStatus(
+			chartNum, status);
+	}
+
+	/**
 	 * Caches the intm chart int in the entity cache if it is enabled.
 	 *
 	 * @param intmChartInt the intm chart int

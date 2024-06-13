@@ -6,6 +6,7 @@ create index IX_2BF85A14 on nho_India_wins_navtex (charts[$COLUMN_LENGTH:500$], 
 create index IX_2C3EB686 on nho_India_wins_navtex (status[$COLUMN_LENGTH:75$]);
 create index IX_8654B4A1 on nho_India_wins_navtex (statusofNavtex[$COLUMN_LENGTH:75$]);
 
+create index IX_C7D8A286 on nho_Intm_chart_iInt (chartNum[$COLUMN_LENGTH:75$], status[$COLUMN_LENGTH:75$]);
 create index IX_31AB7BCA on nho_Intm_chart_iInt (status[$COLUMN_LENGTH:75$]);
 
 create index IX_833AF0A9 on nho_Intm_monthly_report (status[$COLUMN_LENGTH:75$]);

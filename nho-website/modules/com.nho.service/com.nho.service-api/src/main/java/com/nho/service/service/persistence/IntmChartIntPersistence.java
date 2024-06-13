@@ -177,6 +177,105 @@ public interface IntmChartIntPersistence extends BasePersistence<IntmChartInt> {
 	public int countBygetIntChartData_byStatus(String status);
 
 	/**
+	 * Returns the intm chart int where chartNum = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching intm chart int
+	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
+	 */
+	public IntmChartInt findBygetIntChartData_chartNum(String chartNum)
+		throws NoSuchIntmChartIntException;
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public IntmChartInt fetchBygetIntChartData_chartNum(String chartNum);
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public IntmChartInt fetchBygetIntChartData_chartNum(
+		String chartNum, boolean useFinderCache);
+
+	/**
+	 * Removes the intm chart int where chartNum = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @return the intm chart int that was removed
+	 */
+	public IntmChartInt removeBygetIntChartData_chartNum(String chartNum)
+		throws NoSuchIntmChartIntException;
+
+	/**
+	 * Returns the number of intm chart ints where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @return the number of matching intm chart ints
+	 */
+	public int countBygetIntChartData_chartNum(String chartNum);
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the matching intm chart int
+	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
+	 */
+	public IntmChartInt findBygetIntChartData_chartNumStatus(
+			String chartNum, String status)
+		throws NoSuchIntmChartIntException;
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public IntmChartInt fetchBygetIntChartData_chartNumStatus(
+		String chartNum, String status);
+
+	/**
+	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
+	 */
+	public IntmChartInt fetchBygetIntChartData_chartNumStatus(
+		String chartNum, String status, boolean useFinderCache);
+
+	/**
+	 * Removes the intm chart int where chartNum = &#63; and status = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the intm chart int that was removed
+	 */
+	public IntmChartInt removeBygetIntChartData_chartNumStatus(
+			String chartNum, String status)
+		throws NoSuchIntmChartIntException;
+
+	/**
+	 * Returns the number of intm chart ints where chartNum = &#63; and status = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @param status the status
+	 * @return the number of matching intm chart ints
+	 */
+	public int countBygetIntChartData_chartNumStatus(
+		String chartNum, String status);
+
+	/**
 	 * Caches the intm chart int in the entity cache if it is enabled.
 	 *
 	 * @param intmChartInt the intm chart int

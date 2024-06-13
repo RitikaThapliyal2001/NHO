@@ -214,6 +214,19 @@ public class IntmChartIntLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static IntmChartInt getIntChartData_byChartNumber(String chartNum)
+		throws com.nho.service.exception.NoSuchIntmChartIntException {
+
+		return getService().getIntChartData_byChartNumber(chartNum);
+	}
+
+	public static IntmChartInt getIntChartData_byChartNumberStatus(
+			String chartNum)
+		throws com.nho.service.exception.NoSuchIntmChartIntException {
+
+		return getService().getIntChartData_byChartNumberStatus(chartNum);
+	}
+
 	public static List<IntmChartInt> getIntChartData_byStatus(String status) {
 		return getService().getIntChartData_byStatus(status);
 	}
