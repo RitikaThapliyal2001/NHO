@@ -75,7 +75,7 @@
 		</finder>
 		<finder name="getIntChartData_chartNumStatus" return-type="IntmChartInt">
 			<finder-column name="chartNum"></finder-column>
-			<finder-column name="status"></finder-column>
+			<finder-column name="statusInChartInt"></finder-column>
 		</finder>
 	</entity>
 	<entity name="IntmSingleNotice" local-service="true"

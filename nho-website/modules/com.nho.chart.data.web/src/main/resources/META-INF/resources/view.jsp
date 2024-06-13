@@ -162,7 +162,7 @@
             });
         }
         function getOcChartDetail(ocChartId) {
-            var qrURL="<%=showQRCodeUrl.toString()%>"+<portlet:namespace/>ocChartId;
+            var qrURL="<%=showQRCodeUrl.toString()%>"+"&<portlet:namespace/>ocChartId="+<%=ocChartId%>;
             window.open(qrURL);
 
     	}

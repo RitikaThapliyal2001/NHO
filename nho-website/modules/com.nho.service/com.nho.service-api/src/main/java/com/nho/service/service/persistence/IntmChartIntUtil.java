@@ -345,77 +345,77 @@ public class IntmChartIntUtil {
 	}
 
 	/**
-	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
+	 * Returns the intm chart int where chartNum = &#63; and statusInChartInt = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @return the matching intm chart int
 	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
 	 */
 	public static IntmChartInt findBygetIntChartData_chartNumStatus(
-			String chartNum, String status)
+			String chartNum, String statusInChartInt)
 		throws com.nho.service.exception.NoSuchIntmChartIntException {
 
 		return getPersistence().findBygetIntChartData_chartNumStatus(
-			chartNum, status);
+			chartNum, statusInChartInt);
 	}
 
 	/**
-	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 * Returns the intm chart int where chartNum = &#63; and statusInChartInt = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
 	 */
 	public static IntmChartInt fetchBygetIntChartData_chartNumStatus(
-		String chartNum, String status) {
+		String chartNum, String statusInChartInt) {
 
 		return getPersistence().fetchBygetIntChartData_chartNumStatus(
-			chartNum, status);
+			chartNum, statusInChartInt);
 	}
 
 	/**
-	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 * Returns the intm chart int where chartNum = &#63; and statusInChartInt = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @param useFinderCache whether to use the finder cache
 	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
 	 */
 	public static IntmChartInt fetchBygetIntChartData_chartNumStatus(
-		String chartNum, String status, boolean useFinderCache) {
+		String chartNum, String statusInChartInt, boolean useFinderCache) {
 
 		return getPersistence().fetchBygetIntChartData_chartNumStatus(
-			chartNum, status, useFinderCache);
+			chartNum, statusInChartInt, useFinderCache);
 	}
 
 	/**
-	 * Removes the intm chart int where chartNum = &#63; and status = &#63; from the database.
+	 * Removes the intm chart int where chartNum = &#63; and statusInChartInt = &#63; from the database.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @return the intm chart int that was removed
 	 */
 	public static IntmChartInt removeBygetIntChartData_chartNumStatus(
-			String chartNum, String status)
+			String chartNum, String statusInChartInt)
 		throws com.nho.service.exception.NoSuchIntmChartIntException {
 
 		return getPersistence().removeBygetIntChartData_chartNumStatus(
-			chartNum, status);
+			chartNum, statusInChartInt);
 	}
 
 	/**
-	 * Returns the number of intm chart ints where chartNum = &#63; and status = &#63;.
+	 * Returns the number of intm chart ints where chartNum = &#63; and statusInChartInt = &#63;.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @return the number of matching intm chart ints
 	 */
 	public static int countBygetIntChartData_chartNumStatus(
-		String chartNum, String status) {
+		String chartNum, String statusInChartInt) {
 
 		return getPersistence().countBygetIntChartData_chartNumStatus(
-			chartNum, status);
+			chartNum, statusInChartInt);
 	}
 
 	/**
