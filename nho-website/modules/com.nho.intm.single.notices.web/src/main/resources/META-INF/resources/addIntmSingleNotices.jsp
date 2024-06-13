@@ -26,7 +26,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
         <div class="inside">
             <form id="intmSingleNoticesForm" class="intm-single-notices-form">
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <label for="bi_year">Year*</label>
                         <select name="bi_year" id="bi_year" onchange="getEditionByYear()" required>
                             <option>Choose Year</option>
@@ -38,24 +38,22 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                         </select>
                         <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Enter Notice NO.</p>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <label for="bimonth_id">Edition*</label>
                         <select name="bimonth_id" id="bimonth_id">
                         </select>
                         <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Enter Notice NO.</p>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <label for="notice_no">Notice No:</label>
                         <input name="notice_no" type="text" id="notice_no" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNoticeNum())?data.getNoticeNum():"" %>">
                          <p class="tab-form-sub-heading fieldAlert hide" id="noticeNoValidation" style="color: red;">Please Enter Notice NO.</p>
-                        <input type="checkbox" name="pnt" id="pnt" value="pnt">P & T
+                        <label for="P_&_T">P & T</label>
+                        <input type="checkbox" name="pnt" id="pnt" value="pnt">
                     </div>
-                    <div class="col-md-6">
-                        <label>Old Notice Details</label>
-                       <div class="col-md-6 old_notice_num hide">
-                        <label for="old_notice_num">Notice No:</label>
-                        <input type="text" id="old_notice_num" value="">
-                       </div>
+                    <div class="col-md-6 old_notice_num hide">
+                        <label>Please enter Old Notice Details</label>
+                         <input type="text" id="old_notice_num" value="">
                     </div>
                     <div class="col-md-6">
                         <label for="chart_no">Chart No.:</label>
@@ -66,8 +64,8 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                         <label for="notice_file">Upload Notice:</label>
                         <input name="<portlet:namespace/>notice_file" type="file" id="notice_file" accept="application/pdf"  multiple="">
                     </div>
-                </div>
-                <div class="col-md-6">
+                    
+                      <div class="col-md-6">
 					<div class="d-flex align-items-center h-100 nho-btn-group">
 					 <%if(data==null){ %>
 					<button type="button" id="submit"  class="btn btn-primary sub" onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
@@ -83,6 +81,8 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 				    <%} %>
 				</div>
 				 </div>
+                </div>
+              
             </form>
         </div>
     </div>
