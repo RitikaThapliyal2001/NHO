@@ -878,20 +878,20 @@ public class IntmChartIntPersistenceImpl
 	private FinderPath _finderPathCountBygetIntChartData_chartNumStatus;
 
 	/**
-	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
+	 * Returns the intm chart int where chartNum = &#63; and statusInChartInt = &#63; or throws a <code>NoSuchIntmChartIntException</code> if it could not be found.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @return the matching intm chart int
 	 * @throws NoSuchIntmChartIntException if a matching intm chart int could not be found
 	 */
 	@Override
 	public IntmChartInt findBygetIntChartData_chartNumStatus(
-			String chartNum, String status)
+			String chartNum, String statusInChartInt)
 		throws NoSuchIntmChartIntException {
 
 		IntmChartInt intmChartInt = fetchBygetIntChartData_chartNumStatus(
-			chartNum, status);
+			chartNum, statusInChartInt);
 
 		if (intmChartInt == null) {
 			StringBundler sb = new StringBundler(6);
@@ -901,8 +901,8 @@ public class IntmChartIntPersistenceImpl
 			sb.append("chartNum=");
 			sb.append(chartNum);
 
-			sb.append(", status=");
-			sb.append(status);
+			sb.append(", statusInChartInt=");
+			sb.append(statusInChartInt);
 
 			sb.append("}");
 
@@ -917,38 +917,39 @@ public class IntmChartIntPersistenceImpl
 	}
 
 	/**
-	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 * Returns the intm chart int where chartNum = &#63; and statusInChartInt = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
 	 */
 	@Override
 	public IntmChartInt fetchBygetIntChartData_chartNumStatus(
-		String chartNum, String status) {
+		String chartNum, String statusInChartInt) {
 
-		return fetchBygetIntChartData_chartNumStatus(chartNum, status, true);
+		return fetchBygetIntChartData_chartNumStatus(
+			chartNum, statusInChartInt, true);
 	}
 
 	/**
-	 * Returns the intm chart int where chartNum = &#63; and status = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 * Returns the intm chart int where chartNum = &#63; and statusInChartInt = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @param useFinderCache whether to use the finder cache
 	 * @return the matching intm chart int, or <code>null</code> if a matching intm chart int could not be found
 	 */
 	@Override
 	public IntmChartInt fetchBygetIntChartData_chartNumStatus(
-		String chartNum, String status, boolean useFinderCache) {
+		String chartNum, String statusInChartInt, boolean useFinderCache) {
 
 		chartNum = Objects.toString(chartNum, "");
-		status = Objects.toString(status, "");
+		statusInChartInt = Objects.toString(statusInChartInt, "");
 
 		Object[] finderArgs = null;
 
 		if (useFinderCache) {
-			finderArgs = new Object[] {chartNum, status};
+			finderArgs = new Object[] {chartNum, statusInChartInt};
 		}
 
 		Object result = null;
@@ -963,7 +964,8 @@ public class IntmChartIntPersistenceImpl
 			IntmChartInt intmChartInt = (IntmChartInt)result;
 
 			if (!Objects.equals(chartNum, intmChartInt.getChartNum()) ||
-				!Objects.equals(status, intmChartInt.getStatus())) {
+				!Objects.equals(
+					statusInChartInt, intmChartInt.getStatusInChartInt())) {
 
 				result = null;
 			}
@@ -987,17 +989,17 @@ public class IntmChartIntPersistenceImpl
 					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_CHARTNUM_2);
 			}
 
-			boolean bindStatus = false;
+			boolean bindStatusInChartInt = false;
 
-			if (status.isEmpty()) {
+			if (statusInChartInt.isEmpty()) {
 				sb.append(
-					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_3);
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUSINCHARTINT_3);
 			}
 			else {
-				bindStatus = true;
+				bindStatusInChartInt = true;
 
 				sb.append(
-					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_2);
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUSINCHARTINT_2);
 			}
 
 			String sql = sb.toString();
@@ -1015,8 +1017,8 @@ public class IntmChartIntPersistenceImpl
 					queryPos.add(chartNum);
 				}
 
-				if (bindStatus) {
-					queryPos.add(status);
+				if (bindStatusInChartInt) {
+					queryPos.add(statusInChartInt);
 				}
 
 				List<IntmChartInt> list = query.list();
@@ -1034,7 +1036,9 @@ public class IntmChartIntPersistenceImpl
 
 						if (_log.isWarnEnabled()) {
 							if (!useFinderCache) {
-								finderArgs = new Object[] {chartNum, status};
+								finderArgs = new Object[] {
+									chartNum, statusInChartInt
+								};
 							}
 
 							_log.warn(
@@ -1068,41 +1072,41 @@ public class IntmChartIntPersistenceImpl
 	}
 
 	/**
-	 * Removes the intm chart int where chartNum = &#63; and status = &#63; from the database.
+	 * Removes the intm chart int where chartNum = &#63; and statusInChartInt = &#63; from the database.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @return the intm chart int that was removed
 	 */
 	@Override
 	public IntmChartInt removeBygetIntChartData_chartNumStatus(
-			String chartNum, String status)
+			String chartNum, String statusInChartInt)
 		throws NoSuchIntmChartIntException {
 
 		IntmChartInt intmChartInt = findBygetIntChartData_chartNumStatus(
-			chartNum, status);
+			chartNum, statusInChartInt);
 
 		return remove(intmChartInt);
 	}
 
 	/**
-	 * Returns the number of intm chart ints where chartNum = &#63; and status = &#63;.
+	 * Returns the number of intm chart ints where chartNum = &#63; and statusInChartInt = &#63;.
 	 *
 	 * @param chartNum the chart num
-	 * @param status the status
+	 * @param statusInChartInt the status in chart int
 	 * @return the number of matching intm chart ints
 	 */
 	@Override
 	public int countBygetIntChartData_chartNumStatus(
-		String chartNum, String status) {
+		String chartNum, String statusInChartInt) {
 
 		chartNum = Objects.toString(chartNum, "");
-		status = Objects.toString(status, "");
+		statusInChartInt = Objects.toString(statusInChartInt, "");
 
 		FinderPath finderPath =
 			_finderPathCountBygetIntChartData_chartNumStatus;
 
-		Object[] finderArgs = new Object[] {chartNum, status};
+		Object[] finderArgs = new Object[] {chartNum, statusInChartInt};
 
 		Long count = (Long)finderCache.getResult(finderPath, finderArgs, this);
 
@@ -1124,17 +1128,17 @@ public class IntmChartIntPersistenceImpl
 					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_CHARTNUM_2);
 			}
 
-			boolean bindStatus = false;
+			boolean bindStatusInChartInt = false;
 
-			if (status.isEmpty()) {
+			if (statusInChartInt.isEmpty()) {
 				sb.append(
-					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_3);
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUSINCHARTINT_3);
 			}
 			else {
-				bindStatus = true;
+				bindStatusInChartInt = true;
 
 				sb.append(
-					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_2);
+					_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUSINCHARTINT_2);
 			}
 
 			String sql = sb.toString();
@@ -1152,8 +1156,8 @@ public class IntmChartIntPersistenceImpl
 					queryPos.add(chartNum);
 				}
 
-				if (bindStatus) {
-					queryPos.add(status);
+				if (bindStatusInChartInt) {
+					queryPos.add(statusInChartInt);
 				}
 
 				count = (Long)query.uniqueResult();
@@ -1180,12 +1184,12 @@ public class IntmChartIntPersistenceImpl
 			"(intmChartInt.chartNum IS NULL OR intmChartInt.chartNum = '') AND ";
 
 	private static final String
-		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_2 =
-			"intmChartInt.status = ?";
+		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUSINCHARTINT_2 =
+			"intmChartInt.statusInChartInt = ?";
 
 	private static final String
-		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUS_3 =
-			"(intmChartInt.status IS NULL OR intmChartInt.status = '')";
+		_FINDER_COLUMN_GETINTCHARTDATA_CHARTNUMSTATUS_STATUSINCHARTINT_3 =
+			"(intmChartInt.statusInChartInt IS NULL OR intmChartInt.statusInChartInt = '')";
 
 	public IntmChartIntPersistenceImpl() {
 		setModelClass(IntmChartInt.class);
@@ -1212,7 +1216,9 @@ public class IntmChartIntPersistenceImpl
 
 		finderCache.putResult(
 			_finderPathFetchBygetIntChartData_chartNumStatus,
-			new Object[] {intmChartInt.getChartNum(), intmChartInt.getStatus()},
+			new Object[] {
+				intmChartInt.getChartNum(), intmChartInt.getStatusInChartInt()
+			},
 			intmChartInt);
 	}
 
@@ -1297,7 +1303,7 @@ public class IntmChartIntPersistenceImpl
 
 		args = new Object[] {
 			intmChartIntModelImpl.getChartNum(),
-			intmChartIntModelImpl.getStatus()
+			intmChartIntModelImpl.getStatusInChartInt()
 		};
 
 		finderCache.putResult(
@@ -1798,13 +1804,13 @@ public class IntmChartIntPersistenceImpl
 		_finderPathFetchBygetIntChartData_chartNumStatus = new FinderPath(
 			FINDER_CLASS_NAME_ENTITY, "fetchBygetIntChartData_chartNumStatus",
 			new String[] {String.class.getName(), String.class.getName()},
-			new String[] {"chartNum", "status"}, true);
+			new String[] {"chartNum", "statusInChartInt"}, true);
 
 		_finderPathCountBygetIntChartData_chartNumStatus = new FinderPath(
 			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
 			"countBygetIntChartData_chartNumStatus",
 			new String[] {String.class.getName(), String.class.getName()},
-			new String[] {"chartNum", "status"}, false);
+			new String[] {"chartNum", "statusInChartInt"}, false);
 
 		IntmChartIntUtil.setPersistence(this);
 	}
