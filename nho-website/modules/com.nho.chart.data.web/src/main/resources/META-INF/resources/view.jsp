@@ -17,6 +17,7 @@
      <portlet:resourceURL var="deleteRowInOcChartUrl" id="/delete/row/in/oc/chart"></portlet:resourceURL>
      <portlet:resourceURL var="addOcChartUrl" id="/add/ocChart"></portlet:resourceURL>
      <portlet:resourceURL var="editFormDataInOcChartUrl" id="/edit/form/data/in/ocChart"></portlet:resourceURL>
+     <portlet:resourceURL var="showQRCodeUrl" id="/show/chart/QR/"></portlet:resourceURL>
      <%
      List<OcChart> ocChartdatas=null;
      try{
@@ -32,7 +33,7 @@
      ocChart=OcChartLocalServiceUtil.getOcChart(ocChartId);
      }catch(Exception e){
      }
-     String QrCodeRenderURL = PortalUtil.getPortalURL(request)+"/group/guest"+"/chart-details/?chartId=";
+
      
  %>
      <table id="ocCharts"  class="show-quick-actions-on-hover table table-autofit table-lis table-nowrap">
@@ -89,7 +90,7 @@
                         <td>
                             <div class="d-flex">
                                 <span>
-                                    <div id="Qr-code" onClick="getOcChartDetail('<%=QrCodeRenderURL%>','<%=ocChartData.getOcChartId()%>')" class="action-btn">
+                                    <div id="Qr-code" onClick="getOcChartDetail('<%=ocChartData.getOcChartId()%>')" class="action-btn">
                                 <svg width="40px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 	                        <path d="M12.5 4V17M12.5 17L7 12.2105M12.5 17L18 12.2105" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
 	                        <path d="M6 21H19" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -160,8 +161,10 @@
                 },
             });
         }
-        function getOcChartDetail(QrCodeRenderURL,ocChartId) {
-        	window.location.href=QrCodeRenderURL+ocChartId;
+        function getOcChartDetail(ocChartId) {
+            var qrURL="<%=showQRCodeUrl.toString()%>"+<portlet:namespace/>ocChartId;
+            window.open(qrURL);
+
     	}
         
      </script>

@@ -32,9 +32,9 @@ justify-content:center;
 margin-top:3rem;
 }
 </style>
-<portlet:resourceURL var="showSearchResultURL" id="/show/chart/searchResults/"></portlet:resourceURL>
-<portlet:resourceURL var="showSearchResultURL" id="/show/IntNo/searchResults/"></portlet:resourceURL>
-<portlet:resourceURL var="showSearchResultURL" id="/show/noticeYear/searchResults/"></portlet:resourceURL>
+<portlet:resourceURL var="showSearchResultByChartsURL" id="/show/chart/searchResults/"></portlet:resourceURL>
+<portlet:resourceURL var="showSearchResultByIntNoURL" id="/show/IntNo/searchResults/"></portlet:resourceURL>
+<portlet:resourceURL var="showSearchResultByNoticeYearURL" id="/show/noticeYear/searchResults/"></portlet:resourceURL>
 <div class="searchbyForm">
 <ul class="nav nav-tabs justify-content-center search-charts-tabs" id="myTab" role="tablist">
   <li class="nav-item" role="presentation">
@@ -155,7 +155,7 @@ margin-top:3rem;
             $
             .ajax({
                 type : "POST",
-                url : "${showSearchResultURL}",
+                url : "${showSearchResultByChartsURL}",
                 data : {
                     "<portlet:namespace/>chartNumber" : chartNumber,
                 },
@@ -170,7 +170,7 @@ margin-top:3rem;
                 $
                 .ajax({
                     type : "POST",
-                    url : "${showSearchResultURL}",
+                    url : "${showSearchResultByIntNoURL}",
                     data : {
                         "<portlet:namespace/>intNumber" : intNumber,
                     },
@@ -186,7 +186,7 @@ margin-top:3rem;
                         $
                         .ajax({
                             type : "POST",
-                            url : "${showSearchResultURL}",
+                            url : "${showSearchResultByNoticeYearURL}",
                             data : {
                                 "<portlet:namespace/>noticeNumber" : noticeNumber,
                                  "<portlet:namespace/>bi_year" : bi_year,
