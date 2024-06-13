@@ -16,6 +16,23 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 	String ChartsDataInNavtes=data.getCharts();
 	 cleanStringInNavtex = ChartsDataInNavtes.replace("[", "").replace("]", "");
 	System.out.println("cleanStringInNavtex******"+cleanStringInNavtex);
+	String numberWithoutQuotesInNavarea = cleanStringInNavtex.replace("\"", "");
+	System.out.println("numberWithoutQuotesInNavarea******"+numberWithoutQuotesInNavarea);
+	List<OcChart> occharts=null;
+	try{
+		occharts=OcChartLocalServiceUtil.getOcCharts(-1, -1);
+		for(OcChart occhart:occharts){
+			long ocChartId=occhart.getOcChartId();
+			System.out.println("occhart***"+occhart.getOcChartId());
+			if(numberWithoutQuotesInNavarea.contains(String.valueOf(ocChartId))){
+				System.out.println("*******inside if ******");
+				occhart.getName();
+				System.out.println("occhart.getName()"+occhart.getName());
+			}
+		}
+	}catch(Exception e){
+	}
+	
 } %>
 <style>
 .indiaWinsNavareaDataform .form-group .input-group.latlonginput input{
@@ -312,7 +329,11 @@ align-items: center;
   	        var charts = JSON.stringify(chartsValues);
   	        console.log(charts);
   	       }
-     	   saveAsNavtex=$("#navarea_as_navtex").val();
+     	   if($('#navarea_as_navtex').is(':checked')){
+  	        var saveAsNavtex = 'checked';
+  	       }else{
+  		   var saveAsNavtex = 'unChecked';
+  	       }
      	   var message = $(".ck-editor__main").text();
      	   status=$("#status").val();
      	   radius = $("#radius").val();
