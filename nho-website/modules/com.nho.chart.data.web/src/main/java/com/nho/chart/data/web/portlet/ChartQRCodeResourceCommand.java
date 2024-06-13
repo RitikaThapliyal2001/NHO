@@ -22,7 +22,7 @@ public class ChartQRCodeResourceCommand implements MVCResourceCommand {
     @Override
     public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws PortletException {
 
-        String chartId = ParamUtil.getString(resourceRequest,"chartId");
+        String chartId = ParamUtil.getString(resourceRequest,"ocChartId");
         String qrText = PortalUtil.getPortalURL(resourceRequest)+"/chart-details/?chartId="+chartId;
         int width = 250;
         int height = 250;
