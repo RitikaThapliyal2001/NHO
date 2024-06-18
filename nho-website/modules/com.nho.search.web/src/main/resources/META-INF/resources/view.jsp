@@ -35,6 +35,8 @@ margin-top:3rem;
 <portlet:resourceURL var="showSearchResultByChartsURL" id="/show/chart/searchResults/"></portlet:resourceURL>
 <portlet:resourceURL var="showSearchResultByIntNoURL" id="/show/IntNo/searchResults/"></portlet:resourceURL>
 <portlet:resourceURL var="showSearchResultByNoticeYearURL" id="/show/noticeYear/searchResults/"></portlet:resourceURL>
+   <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
+   <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
 <div class="searchbyForm">
 <ul class="nav nav-tabs justify-content-center search-charts-tabs" id="myTab" role="tablist">
   <li class="nav-item" role="presentation">
@@ -74,6 +76,7 @@ margin-top:3rem;
 						</svg>
 			        	</span>Search
 			        </button> 
+			        <div id="content-box-of-search-by-chart"></div>
 			        </div>       
 			</div>
 			  <div class="tab-pane fade" id="SearchbyINT" role="tabpanel" aria-labelledby="Search-by-INT">
@@ -160,6 +163,8 @@ margin-top:3rem;
                     "<portlet:namespace/>chartNumber" : chartNumber,
                 },
                 success : function(data) {
+                	debugger;
+                	$('#content-box-of-search-by-chart').html(data)
                 },
                 error : function(data) {
                 },
