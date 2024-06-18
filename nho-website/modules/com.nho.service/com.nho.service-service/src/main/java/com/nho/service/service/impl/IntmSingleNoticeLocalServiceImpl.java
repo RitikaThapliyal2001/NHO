@@ -18,6 +18,7 @@ import com.nho.service.service.INTMChartsLocalServiceUtil;
 import com.nho.service.service.IntmChartIntLocalServiceUtil;
 import com.nho.service.service.base.IntmSingleNoticeLocalServiceBaseImpl;
 
+import java.util.Arrays;
 import java.util.List;
 
 import com.nho.service.service.persistence.IntmSingleNoticeFinder;
@@ -144,7 +145,7 @@ public class IntmSingleNoticeLocalServiceImpl extends IntmSingleNoticeLocalServi
 
 			} else {
 				noticeId = "";
-			}if (Validator.isNotNull(row[0])) {
+			}if (Validator.isNotNull(row[2])) {
 				resStr = resStr +"("+ row[2].toString() +")";
 
 			} else {
@@ -152,7 +153,8 @@ public class IntmSingleNoticeLocalServiceImpl extends IntmSingleNoticeLocalServi
 			}
 			resArray[i]=resStr;
 		}
-		return resArray.toString();
+		return Arrays.toString(resArray);
+		
 	}
 
 }
