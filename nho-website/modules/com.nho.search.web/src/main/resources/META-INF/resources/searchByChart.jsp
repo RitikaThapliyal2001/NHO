@@ -1,4 +1,3 @@
-<%@page import="com.google.gson.Gson"%>
 <%@page import="java.util.Arrays"%>
 <%@page import="com.liferay.portal.kernel.json.JSONObject"%>
 <%@page import="java.util.ArrayList"%>

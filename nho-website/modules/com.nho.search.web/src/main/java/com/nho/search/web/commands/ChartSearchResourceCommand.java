@@ -32,6 +32,10 @@ public class ChartSearchResourceCommand implements MVCResourceCommand {
 		try {
 			String chartNumber = ParamUtil.getString(resourceRequest, "chartNumber");
 			JSONArray jsonArray = IntmSingleNoticeLocalServiceUtil.getSearchResultsByCharNumber(chartNumber);
+			if (jsonArray == null) {
+                _logger.error("Search results are null.");
+                return false;
+            }
 			_logger.info("Search Results ==========" + jsonArray.toString());
 //			 Initializes a map to group notices by year
 			Map<String, List<String>> groupedByYear = new HashMap<>();
@@ -39,31 +43,38 @@ public class ChartSearchResourceCommand implements MVCResourceCommand {
 			ArrayList<String> gettingValues = new ArrayList<String>();
 //iterate loop
 			for (int i = 0; i < jsonArray.length(); i++) {
+				try {
 				JSONObject supportingDocumentObject = jsonArray.getJSONObject(i);
 				String noticeNum = supportingDocumentObject.getString("noticeNum");
 				String year = supportingDocumentObject.getString("year");
 				String fileEntryId = supportingDocumentObject.getString("fileEntryId");
 				String noticeEntry = noticeNum + "(" + fileEntryId + ")";
-				System.out.println("noticeEntry****" + noticeEntry);
 				groupedByYear.computeIfAbsent(year, k -> new ArrayList<>()).add(noticeEntry);
+				}catch (Exception e) {
+				}
 			}
+			try {
 			for (Map.Entry<String, List<String>> entry : groupedByYear.entrySet()) {
 				String year = entry.getKey();
 				List<String> noticesList = entry.getValue();
 				String noticeNumAndFileEntries = String.join(", ", noticesList);
 				gettingValues.add(year);
 				gettingValues.add(noticeNumAndFileEntries);
-				System.out.println("year*********" + year);
-				System.out.println("noticeNumAndFileEntries*********" + noticeNumAndFileEntries);
-				System.out.println("groupedByYear*********" + groupedByYear);
-
+				_logger.info("year*********" + year);
+				_logger.info("noticeNumAndFileEntries*********" + noticeNumAndFileEntries);
+				_logger.info("groupedByYear*********" + groupedByYear);
+			}}catch (Exception e) {
 			}
+			try {
 			resourceRequest.setAttribute("chartNumber", chartNumber);
 			resourceRequest.setAttribute("searchResults", groupedByYear);
 			resourceRequest.getPortletContext().getRequestDispatcher("/searchByChart.jsp").include(resourceRequest,
 					resourceResponse);
+			   } catch (Exception e) {
+	                _logger.error("Error forwarding to JSP", e);
+	            }
 		} catch (Exception e) {
-			_logger.info(e.getMessage());
+			e.printStackTrace();
 		}
 		return false;
 	}

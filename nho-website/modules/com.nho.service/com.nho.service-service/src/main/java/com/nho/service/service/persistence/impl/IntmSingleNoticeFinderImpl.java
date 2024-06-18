@@ -167,7 +167,7 @@ Log _logger = LogFactoryUtil.getLog(IntmSingleNoticeFinderImpl.class);
      */
     public List<Object> getNotices(String noticeNum){
         StringBundler query = new StringBundler("SELECT distinct nho_Intm_chart_iInt.chartNum,nho_intm_charts.noticeId," +
-                " nho_Intm_chart_iInt.intNum," +
+                " nho_Intm_chart_iInt.intNum" +
                 " FROM" +
                 " nho_intm_charts" +
                 " INNER JOIN" +
@@ -223,7 +223,7 @@ Log _logger = LogFactoryUtil.getLog(IntmSingleNoticeFinderImpl.class);
     private String _generateNoticeAndYearQuery(String noticeNum,String year){
         StringBundler query = new StringBundler();
         if(Validator.isNotNull(noticeNum)){
-            query.append(" WHERE nho_Intm_single_notice.noticeNum like ''%"+noticeNum+"'%'");
+            query.append(" WHERE nho_Intm_single_notice.noticeNum like '%"+noticeNum+"%'");
             query.append(" AND nho_Intm_monthly_report.year ="+year);
         }
         _logger.info("subquery----------"+query.toString());
