@@ -125,8 +125,8 @@ width:100% !important;
                         </div>
                     </div>
                     <div class="col-md-2">
-                    <div class="d-flex justify-content-end align-items-center">
-                    <a class="btn btn-primary mb-3" onclick="addInputFields()" id="addMoreButton">Add more
+                    <div class="d-flex  align-items-center h-100">
+                    <a class="btn btn-primary mb-3 mt-5" onclick="addInputFields()" id="addMoreButton">Add more
                     <span class="input-group-addon">
                                     <span class="add_content_file" ><i class="fas fa-plus"></i></span>
                                 </span>
@@ -347,8 +347,19 @@ width:100% !important;
           counterInPandTForAdd++;
           $("#numberOfPandTForAdd").val(counterInPandTForAdd);
           
-           const row = document.createElement("div");
-           row.setAttribute("class", "input-row");
+          const row = document.createElement("div");
+          row.setAttribute("class", "input-row row mt-3"); // Ensure the row uses Bootstrap's row class and adds some margin-top
+
+          // Create two col-6 containers
+          const col1 = document.createElement("div");
+          col1.setAttribute("class", "col-5");
+
+          const col2 = document.createElement("div");
+          col2.setAttribute("class", "col-5");
+          
+          const col3 = document.createElement("div");
+          col3.setAttribute("class", "col-2 align-items-center d-flex");
+          const placeholders = ["Degree", "Minute", "Degree", "Minute"];
 
            // Create four input fields with unique IDs
            for (let i = 0; i < 4; i++) {
@@ -357,8 +368,12 @@ width:100% !important;
                input.setAttribute("type", "text");
                input.setAttribute("id", inputId);
                input.setAttribute("class", "input-field");
-               input.setAttribute("placeholder", "Input " + (i + 1));
-               row.appendChild(input);
+               input.setAttribute("placeholder", placeholders[i]);
+               if (i < 2) {
+                   col1.appendChild(input);
+               } else {
+                   col2.appendChild(input);
+               }
            }
            const removeButton = document.createElement("button");
            removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
@@ -368,20 +383,45 @@ width:100% !important;
            removeButton.onclick = function() {
            inputrow.removeChild(row); // Remove the row when the remove button is clicked
            };
-           row.appendChild(removeButton);
+           col3.appendChild(removeButton);
+           // Append columns to the row
+           row.appendChild(col1);
+           row.appendChild(col2);
+
+           // Append the remove button to the row
+           row.appendChild(col3);
+
+           // Append the row to the container
            document.getElementById('inputrow').appendChild(row);
            counterInPandTNotice = counterInPandTNotice + 4; // Increment the counter for next set of input fields
        }
        
 
        /*for showing radius field in click of circle and arc by ritika thapliyal*/
-   	$("input[name='feature']").change(function() {
-   		   if($(this).val() == "circle" || $(this).val() == "arc" ){
-   		      $(".radius").removeClass("hide");
-   		   }else{
-   			   $(".radius").addClass("hide");
-   		   }
-   		});
+   		$("input[name='feature']").change(function() {
+    var featureValue = $(this).val();
+    
+    // Handling .radius visibility
+    if (featureValue == "circle" || featureValue == "arc") {
+        $(".radius").removeClass("hide");
+    } else {
+        $(".radius").addClass("hide");
+    }
+
+    // Handling #addMoreButton visibility
+    if (featureValue == "circle") {
+        $("#addMoreButton").addClass("hide");
+    } else {
+        $("#addMoreButton").removeClass("hide");
+    }
+
+    // Handling #coordinates visibility
+    if (featureValue == "misc") {
+        $("#coordinates").addClass("hide");
+    } else {
+        $("#coordinates").removeClass("hide");
+    }
+});
        
        
 	//editor script
@@ -391,27 +431,6 @@ width:100% !important;
                    console.error( error );
                } );
 	
-  //hide button on radio checked
-   	document.addEventListener("DOMContentLoaded", function() {
-   	    // Get all radio buttons with class radio-field
-   	    var radioButtons = document.querySelectorAll('.radio-field');
-   	    // Get the button to hide/show
-   	    var addMoreButton = document.getElementById('addMoreButton');
-
-   	    // Add change event listener to each radio button
-   	    radioButtons.forEach(function(radioButton) {
-   	        radioButton.addEventListener('change', function() {
-   	            // If the second radio button is checked
-   	            if (document.getElementById('circle').checked) {
-   	                // Hide the button
-   	                addMoreButton.style.display = 'none';
-   	            } else {
-   	                // Otherwise, show the button
-   	                addMoreButton.style.display = 'block';
-   	            }
-   	        });
-   	    });
-   	});
  
    	$("#PandTNoticeDataCancle").click(function () {
    		window.location.reload();

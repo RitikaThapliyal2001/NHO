@@ -512,34 +512,30 @@ align-items: center;
    
    /*for showing radius field in click of circle and arc by ritika thapliyal*/
 	$("input[name='feature']").change(function() {
-		   if($(this).val() == "circle" || $(this).val() == "arc" ){
-		      $(".radius").removeClass("hide");
-		   }else{
-			   $(".radius").addClass("hide");
-		   }
-		});
-   
-	document.addEventListener("DOMContentLoaded", function() {
-	    // Get all radio buttons with class radio-field
-	    var radioButtons = document.querySelectorAll('.radio-field');
-	    // Get the button to hide/show
-	    var addMoreButton = document.getElementById('addMoreButton');
+    var featureValue = $(this).val();
+    
+    // Handling .radius visibility
+    if (featureValue == "circle" || featureValue == "arc") {
+        $(".radius").removeClass("hide");
+    } else {
+        $(".radius").addClass("hide");
+    }
 
-	    // Add change event listener to each radio button
-	    radioButtons.forEach(function(radioButton) {
-	        radioButton.addEventListener('change', function() {
-	            // If the second radio button is checked
-	            if (document.getElementById('circle').checked) {
-	                // Hide the button
-	                addMoreButton.style.display = 'none';
-	            } else {
-	                // Otherwise, show the button
-	                addMoreButton.style.display = 'block';
-	            }
-	        });
-	    });
-	});
-	
+    // Handling #addMoreButton visibility
+    if (featureValue == "circle") {
+        $("#addMoreButton").addClass("hide");
+    } else {
+        $("#addMoreButton").removeClass("hide");
+    }
+
+    // Handling #coordinates visibility
+    if (featureValue == "misc") {
+        $("#coordinates").addClass("hide");
+    } else {
+        $("#coordinates").removeClass("hide");
+    }
+});
+   
 	$("#indiawinsNavareaDataCancle").click(function () {
 		window.location.reload();
 	});
