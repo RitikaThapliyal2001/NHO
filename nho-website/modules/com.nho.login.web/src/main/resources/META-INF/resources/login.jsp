@@ -58,7 +58,7 @@ align-items: center;
 </style>
 
 <%@ include file="/init.jsp" %>
-
+<%@page import="com.liferay.captcha.util.CaptchaUtil"%>
 <c:choose>
 	<c:when test="<%= themeDisplay.isSignedIn() %>">
 
@@ -268,9 +268,12 @@ align-items: center;
 						<aui:input checked="<%= rememberMe %>" name="rememberMe" type="checkbox" />
 					</c:if>
 				</aui:fieldset>
-
+                   <div>
+                       <img src="<%= themeDisplay.getURLPortal() %>/o/captcha-servlet" alt="CAPTCHA" />
+                   </div>
+                   <aui:input name="captchaText" type="text" label="captcha" />
 				<aui:button-row>
-					<aui:button type="submit" value="sign-in"  />
+					<aui:button type="submit" value="LOGIN"  />
 				</aui:button-row>
 			</aui:form>
 		</div>

@@ -36,4 +36,9 @@ public class IntmMonthlyReportLocalServiceImpl extends IntmMonthlyReportLocalSer
 		DSLQuery dslQuery = DSLQueryFactoryUtil.select(IntmMonthlyReportTable.INSTANCE.intmMonthlyReportId).from(IntmMonthlyReportTable.INSTANCE).where(IntmMonthlyReportTable.INSTANCE.year.eq(year).and(IntmMonthlyReportTable.INSTANCE.edition.eq(edition)));
 		return dslQuery(dslQuery);
 	}
+	public List<IntmMonthlyReport> getSearchResultsByYear(String year){
+		DSLQuery DslQuery = DSLQueryFactoryUtil.select().from(IntmMonthlyReportTable.INSTANCE).where(IntmMonthlyReportTable.INSTANCE.year.eq(year)).orderBy(IntmMonthlyReportTable.INSTANCE.edition.ascending());
+		List<IntmMonthlyReport> intmMonthlyReports = dslQuery(DslQuery);
+		return intmMonthlyReports;
+	}
 }

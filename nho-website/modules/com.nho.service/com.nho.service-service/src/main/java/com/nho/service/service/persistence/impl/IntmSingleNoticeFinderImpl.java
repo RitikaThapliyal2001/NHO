@@ -196,7 +196,6 @@ Log _logger = LogFactoryUtil.getLog(IntmSingleNoticeFinderImpl.class);
         }
         return searchResults;
     }
-
     /***
      *
      * @param chartNumber
