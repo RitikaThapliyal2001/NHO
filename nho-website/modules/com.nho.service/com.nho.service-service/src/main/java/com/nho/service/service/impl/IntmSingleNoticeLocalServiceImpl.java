@@ -44,9 +44,9 @@ public class IntmSingleNoticeLocalServiceImpl extends IntmSingleNoticeLocalServi
 		}
 
 	}
-	public JSONArray getSearchResultsByIntNumber(String chartNumber){
+	public JSONArray getSearchResultsByIntNumber(String intNumber){
 		try {
-			List<Object> charts = intmSingleNoticeFinder.searchByChartInt(chartNumber);
+			List<Object> charts = intmSingleNoticeFinder.searchByChartInt(intNumber);
 			return castToJsonArray(charts);
 		} catch (Exception e) {
 			throw new RuntimeException(e);

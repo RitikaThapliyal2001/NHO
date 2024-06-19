@@ -1,11 +1,19 @@
 package com.nho.search.web.commands;
 
+import com.liferay.document.library.kernel.model.DLFileEntryTable;
+import com.liferay.document.library.kernel.model.DLFolder;
+import com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil;
+import com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil;
+import com.liferay.petra.sql.dsl.DSLQueryFactoryUtil;
+import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.WebKeys;
 import com.nho.search.web.constants.SearchPortletKeys;
 import com.nho.service.service.IntmSingleNoticeLocalServiceUtil;
 
@@ -30,6 +38,7 @@ public class ChartSearchResourceCommand implements MVCResourceCommand {
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		try {
+			ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 			String chartNumber = ParamUtil.getString(resourceRequest, "chartNumber");
 			JSONArray jsonArray = IntmSingleNoticeLocalServiceUtil.getSearchResultsByCharNumber(chartNumber);
 			if (jsonArray == null) {
@@ -48,9 +57,22 @@ public class ChartSearchResourceCommand implements MVCResourceCommand {
 				String noticeNum = supportingDocumentObject.getString("noticeNum");
 				String year = supportingDocumentObject.getString("year");
 				String fileEntryId = supportingDocumentObject.getString("fileEntryId");
-				String noticeEntry = noticeNum + "(" + fileEntryId + ")";
-				groupedByYear.computeIfAbsent(year, k -> new ArrayList<>()).add(noticeEntry);
+				DLFolder dlFolder =null;
+				String fileEntry=null;
+				try {
+				dlFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), 87553,year);
+				DSLQuery dslQuery = DSLQueryFactoryUtil.select(DLFileEntryTable.INSTANCE.fileEntryId).from(DLFileEntryTable.INSTANCE).where(DLFileEntryTable.INSTANCE.title.eq(fileEntryId).and(DLFileEntryTable.INSTANCE.folderId.eq(dlFolder.getFolderId())));
+				fileEntry  = DLFileEntryLocalServiceUtil.dslQuery(dslQuery);
 				}catch (Exception e) {
+					 _logger.info("error for dlFolder******"+e.getMessage());
+				}
+				String noticeEntry = noticeNum + " (<a href=\"" + fileEntry + "/" + fileEntryId + "\">" + fileEntryId + "</a>)";
+				System.out.println("noticeEntry****" + noticeEntry);
+				System.out.println("noticeEntry****"+noticeEntry);
+				groupedByYear.computeIfAbsent(year, k -> new ArrayList<>()).add(noticeEntry);
+				System.out.println("groupedByYear****" + groupedByYear);
+				}catch (Exception e) {
+					_logger.info("error******"+e.getMessage());
 				}
 			}
 			try {
@@ -63,6 +85,7 @@ public class ChartSearchResourceCommand implements MVCResourceCommand {
 				_logger.info("year*********" + year);
 				_logger.info("noticeNumAndFileEntries*********" + noticeNumAndFileEntries);
 				_logger.info("groupedByYear*********" + groupedByYear);
+				
 			}}catch (Exception e) {
 			}
 			try {
@@ -78,5 +101,4 @@ public class ChartSearchResourceCommand implements MVCResourceCommand {
 		}
 		return false;
 	}
-
 }

@@ -1,32 +1,86 @@
 package com.nho.search.web.commands;
-import com.fasterxml.jackson.databind.deser.impl.CreatorCandidate;
+import com.liferay.document.library.kernel.model.DLFileEntryTable;
+import com.liferay.document.library.kernel.model.DLFolder;
+import com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil;
+import com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil;
+import com.liferay.petra.sql.dsl.DSLQueryFactoryUtil;
+import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.WebKeys;
 import com.nho.search.web.constants.SearchPortletKeys;
 import com.nho.service.service.IntmSingleNoticeLocalServiceUtil;
-import org.osgi.service.component.annotations.Component;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
+import org.osgi.service.component.annotations.Component;
+
 @Component(immediate = true, property = { "javax.portlet.name=" + SearchPortletKeys.SEARCH,
 
         "mvc.command.name=/show/IntNo/searchResults/" }, service = MVCResourceCommand.class)
 public class INTSearchResourceCommand implements MVCResourceCommand{
-    Log _logger = LogFactoryUtil.getLog(ChartSearchResourceCommand.class);
+    Log _logger = LogFactoryUtil.getLog(INTSearchResourceCommand.class);
     @Override
     public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws PortletException {
         try {
+        	ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
             String intNumber = ParamUtil.getString(resourceRequest,"intNumber");
             JSONArray jsonArray = IntmSingleNoticeLocalServiceUtil.getSearchResultsByIntNumber(intNumber);
             _logger.info("Search Results =========="+jsonArray.toString());
-            resourceRequest.setAttribute("searchResults",jsonArray.toString());
-            resourceRequest.getPortletContext().getRequestDispatcher("/searchByINT.jsp").include(resourceRequest, resourceResponse);
-        }catch(Exception e){
+        	Map<String, List<String>> groupedByYear = new HashMap<>();
+            ArrayList<String> gettingValues = new ArrayList<String>();
+        	for (int i = 0; i < jsonArray.length(); i++) {
+				try {
+				JSONObject value = jsonArray.getJSONObject(i);
+				String noticeNum = value.getString("noticeNum");
+				String year = value.getString("year");
+				String fileEntryId = value.getString("fileEntryId");
+				DLFolder dlFolder =null;
+				String fileEntry=null;
+				try {
+				dlFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), 87553,year);
+				DSLQuery dslQuery = DSLQueryFactoryUtil.select(DLFileEntryTable.INSTANCE.fileEntryId).from(DLFileEntryTable.INSTANCE).where(DLFileEntryTable.INSTANCE.title.eq(fileEntryId).and(DLFileEntryTable.INSTANCE.folderId.eq(dlFolder.getFolderId())));
+				fileEntry  = DLFileEntryLocalServiceUtil.dslQuery(dslQuery);
+				}catch (Exception e) {
+					 _logger.info("error for dlFolder******"+e.getMessage());
+				}
+				String noticeEntry = "<a href=\"" + fileEntry + "/" + fileEntryId + "\">" + noticeNum + "</a>";
+				_logger.info("noticeEntry****" + noticeEntry);
+				groupedByYear.computeIfAbsent(year, k -> new ArrayList<>()).add(noticeEntry);
+				_logger.info("groupedByYear****" + groupedByYear);
+				}catch (Exception e) {
+					_logger.info("error******"+e.getMessage());
+				}
+			}
+			try {
+			for (Map.Entry<String, List<String>> entry : groupedByYear.entrySet()) {
+				String year = entry.getKey();
+				List<String> noticesList = entry.getValue();
+				String noticeNumAndFileEntries = String.join(", ", noticesList);
+				gettingValues.add(year);
+				gettingValues.add(noticeNumAndFileEntries);
+				_logger.info("year*********" + year);
+				_logger.info("noticeNumAndFileEntries*********" + noticeNumAndFileEntries);
+				_logger.info("groupedByYear*********" + groupedByYear);
+				
+			}}catch (Exception e) {
+			}
+			resourceRequest.setAttribute("searchResults", groupedByYear);
+			resourceRequest.setAttribute("intNumber", intNumber);
+            resourceRequest.getPortletContext().getRequestDispatcher("/searchByInt.jsp").include(resourceRequest, resourceResponse);
+            }catch(Exception e){
             _logger.info(e.getMessage());
         }
         return false;
