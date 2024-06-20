@@ -332,10 +332,10 @@ public class IntmSingleNoticeLocalServiceWrapper
 
 	@Override
 	public com.liferay.portal.kernel.json.JSONArray getSearchResultsByIntNumber(
-		String chartNumber) {
+		String intNumber) {
 
 		return _intmSingleNoticeLocalService.getSearchResultsByIntNumber(
-			chartNumber);
+			intNumber);
 	}
 
 	@Override

@@ -338,6 +338,13 @@ public class IntmMonthlyReportLocalServiceWrapper
 		return _intmMonthlyReportLocalService.getPersistedModel(primaryKeyObj);
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IntmMonthlyReport>
+		getSearchResultsByYear(String year) {
+
+		return _intmMonthlyReportLocalService.getSearchResultsByYear(year);
+	}
+
 	/**
 	 * Updates the intm monthly report in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

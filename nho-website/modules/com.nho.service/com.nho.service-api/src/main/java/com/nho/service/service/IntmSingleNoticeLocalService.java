@@ -257,7 +257,7 @@ public interface IntmSingleNoticeLocalService
 	public JSONArray getSearchResultsByCharNumber(String chartNumber);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public JSONArray getSearchResultsByIntNumber(String chartNumber);
+	public JSONArray getSearchResultsByIntNumber(String intNumber);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public JSONArray getSearchResultsByNoticeAndYear(

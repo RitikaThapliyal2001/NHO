@@ -301,6 +301,10 @@ public class IntmMonthlyReportLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
+	public static List<IntmMonthlyReport> getSearchResultsByYear(String year) {
+		return getService().getSearchResultsByYear(year);
+	}
+
 	/**
 	 * Updates the intm monthly report in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
