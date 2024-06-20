@@ -23,6 +23,8 @@ import javax.portlet.ResourceResponse;
 
 import org.osgi.service.component.annotations.Component;
 
+import java.util.List;
+
 @Component(immediate = true, property = { "javax.portlet.name=" + SearchPortletKeys.SEARCH,
 
 		"mvc.command.name=/show/noticeYear/searchResults/" }, service = MVCResourceCommand.class)
@@ -52,23 +54,19 @@ public class NoticeSearchResourceCommand implements MVCResourceCommand {
 						fileEntryId = jsonObject.getString("fileEntryId");
 					}
 				}
-				_logger.info("Search Results ==========" + jsonArray.toString());
-				_logger.info("noticeNum ==========" + noticeNum);
-				_logger.info("charts ==========" + charts);
-				_logger.info("edition ==========" + edition);
-				_logger.info("fileEntryId ==========" + fileEntryId);
 				String fileEntry ="";
 				try {
 				DLFolder dlFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), 87553,bi_year);
-				DSLQuery dslQuery = DSLQueryFactoryUtil.select(DLFileEntryTable.INSTANCE.fileEntryId).from(DLFileEntryTable.INSTANCE).where(DLFileEntryTable.INSTANCE.title.eq(fileEntryId).and(DLFileEntryTable.INSTANCE.folderId.eq(dlFolder.getFolderId())));
-				fileEntry  = DLFileEntryLocalServiceUtil.dslQuery(dslQuery);
+				DSLQuery dslQuery = DSLQueryFactoryUtil.select(DLFileEntryTable.INSTANCE.fileEntryId).from(DLFileEntryTable.INSTANCE).where(DLFileEntryTable.INSTANCE.fileName.eq(fileEntryId).and(DLFileEntryTable.INSTANCE.folderId.eq(dlFolder.getFolderId())));
+				List<Long> dlFileEntryIds = DLFileEntryLocalServiceUtil.dslQuery(dslQuery);
+				_logger.info("dlFileEntryIds******"+dlFileEntryIds.toString());
+				resourceRequest.setAttribute("fileEntryId", dlFileEntryIds.size()>0?String.valueOf(dlFileEntryIds.get(0)):0);
 				}catch (Exception e) {
+					_logger.info("error for dlFolder******"+e.getMessage());
 				}
-				resourceRequest.setAttribute("fileEntryId", fileEntry);
 				resourceRequest.setAttribute("noticeNum", noticeNum);
 				resourceRequest.setAttribute("charts", charts);
 				resourceRequest.setAttribute("edition", edition);
-				resourceRequest.setAttribute("fileEntryId", fileEntryId);
 				resourceRequest.getPortletContext().getRequestDispatcher("/searchByNotices.jsp")
 						.include(resourceRequest, resourceResponse);
 			} else {

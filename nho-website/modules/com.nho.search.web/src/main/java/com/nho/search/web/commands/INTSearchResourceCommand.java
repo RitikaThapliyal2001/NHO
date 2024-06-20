@@ -1,15 +1,19 @@
 package com.nho.search.web.commands;
 import com.liferay.document.library.kernel.model.DLFileEntryTable;
 import com.liferay.document.library.kernel.model.DLFolder;
+import com.liferay.document.library.kernel.service.DLAppLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil;
+import com.liferay.document.library.util.DLURLHelperUtil;
 import com.liferay.petra.sql.dsl.DSLQueryFactoryUtil;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
+import com.liferay.portal.kernel.repository.model.FileEntry;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.WebKeys;
@@ -49,15 +53,22 @@ public class INTSearchResourceCommand implements MVCResourceCommand{
 				String fileEntryId = value.getString("fileEntryId");
 				DLFolder dlFolder =null;
 				String fileEntry=null;
+				String pdfFileUrl ="";
 				try {
 				dlFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), 87553,year);
-				DSLQuery dslQuery = DSLQueryFactoryUtil.select(DLFileEntryTable.INSTANCE.fileEntryId).from(DLFileEntryTable.INSTANCE).where(DLFileEntryTable.INSTANCE.title.eq(fileEntryId).and(DLFileEntryTable.INSTANCE.folderId.eq(dlFolder.getFolderId())));
-				fileEntry  = DLFileEntryLocalServiceUtil.dslQuery(dslQuery);
+				DSLQuery dslQuery = DSLQueryFactoryUtil.select(DLFileEntryTable.INSTANCE.fileEntryId).from(DLFileEntryTable.INSTANCE).where(DLFileEntryTable.INSTANCE.fileName.eq(fileEntryId).and(DLFileEntryTable.INSTANCE.folderId.eq(dlFolder.getFolderId())));
+					List<Long> dlFileEntryIds  = DLFileEntryLocalServiceUtil.dslQuery(dslQuery);
+					try{
+						FileEntry pdffileEntry = DLAppLocalServiceUtil.getFileEntry(dlFileEntryIds.size()>0?dlFileEntryIds.get(0):0);
+						pdfFileUrl = DLURLHelperUtil.getPreviewURL(pdffileEntry, pdffileEntry.getFileVersion(), themeDisplay,
+								StringPool.BLANK, false, true);
+					}catch(Exception e){
+						_logger.info("error for DLFILE URL******"+e.getMessage());
+					}
 				}catch (Exception e) {
-					 _logger.info("error for dlFolder******"+e.getMessage());
+					_logger.info("error for dlFolder******"+e.getMessage());
 				}
-				String noticeEntry = "<a href=\"" + fileEntry + "/" + fileEntryId + "\">" + noticeNum + "</a>";
-				_logger.info("noticeEntry****" + noticeEntry);
+				String noticeEntry = noticeNum + " (<a href=\"" + pdfFileUrl +"\" target='_blank'>" + fileEntryId + "</a>)";
 				groupedByYear.computeIfAbsent(year, k -> new ArrayList<>()).add(noticeEntry);
 				_logger.info("groupedByYear****" + groupedByYear);
 				}catch (Exception e) {

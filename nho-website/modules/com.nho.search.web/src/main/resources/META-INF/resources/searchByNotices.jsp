@@ -8,22 +8,22 @@
 
 <%
 ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
-	String noticeNumber = StringPool.BLANK;
-	String charts = StringPool.BLANK;
-	String edition = StringPool.BLANK;
-	String fileEntryId =StringPool.BLANK;
-	if (Validator.isNotNull(request.getAttribute("noticeNum"))) {
-		noticeNumber = (String) request.getAttribute("noticeNum");
-	}
-	if (Validator.isNotNull(request.getAttribute("charts"))) {
-		charts = (String) request.getAttribute("charts");
-	}
-	if (Validator.isNotNull(request.getAttribute("edition"))) {
-		edition = (String) request.getAttribute("edition");
-	}
-	if (Validator.isNotNull(request.getAttribute("fileEntryId"))) {
-		fileEntryId = (String) request.getAttribute("fileEntryId");
-	}
+String noticeNumber = StringPool.BLANK;
+String charts = StringPool.BLANK;
+String edition = StringPool.BLANK;
+String fileEntryId =StringPool.BLANK;
+if (Validator.isNotNull(request.getAttribute("noticeNum"))) {
+    noticeNumber = (String) request.getAttribute("noticeNum");
+}
+if (Validator.isNotNull(request.getAttribute("charts"))) {
+    charts = (String) request.getAttribute("charts");
+}
+if (Validator.isNotNull(request.getAttribute("edition"))) {
+    edition = (String) request.getAttribute("edition");
+}
+if (Validator.isNotNull(request.getAttribute("fileEntryId"))) {
+    fileEntryId = (String) request.getAttribute("fileEntryId");
+}
 %>
 <%
 String cleanStringForChart = charts.replace("[", "").replace("]", "");
@@ -31,9 +31,11 @@ String pdfFileUrl ="";
 FileEntry pdffileEntry = null;
 try{
 	  pdffileEntry = DLAppLocalServiceUtil.getFileEntry(Long.valueOf(fileEntryId));
-	  pdfFileUrl = DLURLHelperUtil.getDownloadURL(pdffileEntry, pdffileEntry.getFileVersion(), themeDisplay,
+	  pdfFileUrl = DLURLHelperUtil.getPreviewURL(pdffileEntry, pdffileEntry.getFileVersion(), themeDisplay,
 				StringPool.BLANK, false, true);
-	  }catch(Exception e){}
+	  }catch(Exception e){
+	   System.out.println("FileEntry-----------ERROR---------"+e.getMessage());
+	  }
 %>
 <table id="search-By_notice"
 	class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
@@ -50,7 +52,7 @@ try{
 			<td><%=Validator.isNotNull(noticeNumber) ? noticeNumber : ""%></td>
 			<td><%=Validator.isNotNull(edition)?edition:""%></td>
 			<td><%=Validator.isNotNull(cleanStringForChart)?cleanStringForChart:""%></td>
-			<td><a href="<%=Validator.isNotNull(pdfFileUrl)?pdfFileUrl:"javascript:void(0)" %>">
+			<td><a target="_blank" href="<%=Validator.isNotNull(pdfFileUrl)?pdfFileUrl:"javascript:void(0)" %>">
 			<img width="30" src="https://hydrobharat.gov.in/wp-content/themes/nho/images/file.png"></a></td>
 		</tr>
 	</tbody>
