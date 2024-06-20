@@ -293,9 +293,9 @@ public class IntmSingleNoticeLocalServiceUtil {
 	}
 
 	public static com.liferay.portal.kernel.json.JSONArray
-		getSearchResultsByIntNumber(String chartNumber) {
+		getSearchResultsByIntNumber(String intNumber) {
 
-		return getService().getSearchResultsByIntNumber(chartNumber);
+		return getService().getSearchResultsByIntNumber(intNumber);
 	}
 
 	public static com.liferay.portal.kernel.json.JSONArray

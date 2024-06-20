@@ -68,7 +68,7 @@ public class INTSearchResourceCommand implements MVCResourceCommand{
 				}catch (Exception e) {
 					_logger.info("error for dlFolder******"+e.getMessage());
 				}
-				String noticeEntry = noticeNum + " (<a href=\"" + pdfFileUrl +"\" target='_blank'>" + fileEntryId + "</a>)";
+				String noticeEntry = "<a href=\"" + pdfFileUrl +"\" target='_blank'>" + noticeNum + "</a>";
 				groupedByYear.computeIfAbsent(year, k -> new ArrayList<>()).add(noticeEntry);
 				_logger.info("groupedByYear****" + groupedByYear);
 				}catch (Exception e) {
