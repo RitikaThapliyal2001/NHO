@@ -1,27 +1,22 @@
 package com.nho.service.service.persistence.impl;
 
-import com.liferay.petra.sql.dsl.DSLFunctionFactoryUtil;
 import com.liferay.petra.sql.dsl.DSLQueryFactoryUtil;
-import com.liferay.petra.sql.dsl.factory.DSLQueryFactory;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.petra.string.StringBundler;
-import com.liferay.portal.kernel.bean.PortalBeanLocatorUtil;
 import com.liferay.portal.kernel.dao.orm.QueryUtil;
 import com.liferay.portal.kernel.dao.orm.SQLQuery;
 import com.liferay.portal.kernel.dao.orm.Session;
-import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONArray;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.Validator;
-import com.nho.service.model.*;
+import com.nho.service.model.IntmChartIntTable;
+import com.nho.service.service.IntmChartIntLocalServiceUtil;
 import com.nho.service.service.persistence.IntmSingleNoticeFinder;
-import org.osgi.service.component.annotations.Component;
+
 import java.util.List;
+
+import org.osgi.service.component.annotations.Component;
 @Component(service = IntmSingleNoticeFinder.class)
 public class IntmSingleNoticeFinderImpl extends IntmSingleNoticeFinderBaseImpl
         implements IntmSingleNoticeFinder {
@@ -77,9 +72,13 @@ Log _logger = LogFactoryUtil.getLog(IntmSingleNoticeFinderImpl.class);
      */
     public List<Object> searchByChartInt(String intNumber) {
 
-      DSLQuery DslQuery = DSLQueryFactoryUtil.select(IntmChartIntTable.INSTANCE.intmChartIntId).from(IntmChartIntTable.INSTANCE).where(IntmChartIntTable.INSTANCE.intNum.like('%'+intNumber+'%').and(IntmChartIntTable.INSTANCE.statusInChartInt.eq("1")));
-      String chartNumber = dslQuery(DslQuery);
-
+      DSLQuery dslQuery = DSLQueryFactoryUtil.select(IntmChartIntTable.INSTANCE.intmChartIntId).from(IntmChartIntTable.INSTANCE).where(IntmChartIntTable.INSTANCE.intNum.like('%'+intNumber+'%').and(IntmChartIntTable.INSTANCE.statusInChartInt.eq("1")));
+     List<String>  chartNumber=null;
+      try {
+      chartNumber = IntmChartIntLocalServiceUtil.dslQuery(dslQuery);
+      }catch (Exception e) {
+    	  _logger.info("Error executing DSL query: " + e.getMessage());
+	}
         StringBundler query = new StringBundler("SELECT nho_Intm_single_notice.noticeNum," +
                 " nho_Intm_single_notice.fileEntryId," +
                 " nho_Intm_monthly_report.year," +
@@ -91,7 +90,7 @@ Log _logger = LogFactoryUtil.getLog(IntmSingleNoticeFinderImpl.class);
                 " INNER JOIN" +
                 " nho_Intm_monthly_report ON nho_Intm_single_notice.intmMonthlyReportId = nho_Intm_monthly_report.intmMonthlyReportId");
 
-        String subQuery = _generateQuery(chartNumber);
+        String subQuery = _generateQuery(String.valueOf(chartNumber.get(0)));
         query.append(subQuery);
         _logger.info("Query----------" + query.toString());
         Session session = null;
@@ -102,7 +101,7 @@ Log _logger = LogFactoryUtil.getLog(IntmSingleNoticeFinderImpl.class);
             session = openSession();
             SQLQuery q = session.createSQLQuery(query.toString());
             searchResults = (List<Object>) QueryUtil.list(q, getDialect(), -1, -1);
-            _logger.info("searchResults----------"+searchResults.size());
+            _logger.info("searchResults----------"+searchResults.toString());
         }
         catch (Exception e) {
             try {

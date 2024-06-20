@@ -44,16 +44,14 @@
 						String year = entry.getKey();
 						List<String> notices = entry.getValue();
 						String concatenatedString = String.join(", ", notices);
-						System.out.println(concatenatedString);
-						System.out.println("notices**" + notices);
+						System.out.println("concatenatedString********"+concatenatedString);
 			%>
 			<td><%=Validator.isNotNull(chartNumber) ? chartNumber : ""%></td>
 			<td><%=Validator.isNotNull(year)?year:""%></td>
 			<td><%=Validator.isNotNull(concatenatedString)?concatenatedString:""%></td>
 		</tr>
 		<%
-			}
-			}
+		}}
 		%>
 	</tbody>
 </table>
