@@ -9,7 +9,6 @@ import com.nho.service.model.IntmMonthlyReport;
 import com.nho.service.service.IntmMonthlyReportLocalServiceUtil;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.portlet.PortletException;
