@@ -21,7 +21,7 @@ import org.osgi.service.component.annotations.Component;
 
 		"mvc.command.name=/show/year/searchResults/" }, service = MVCResourceCommand.class)
 public class YearSearchResourceCommand implements MVCResourceCommand {
-	Log _logger = LogFactoryUtil.getLog(INTSearchResourceCommand.class);
+	Log _logger = LogFactoryUtil.getLog(YearSearchResourceCommand.class);
 
 	@Override
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
@@ -30,7 +30,6 @@ public class YearSearchResourceCommand implements MVCResourceCommand {
 		List<IntmMonthlyReport> intmMonthlyReports = null;
 		try {
 			intmMonthlyReports = IntmMonthlyReportLocalServiceUtil.getSearchResultsByYear(year);
-			_logger.info("intmMonthlyReports********" + intmMonthlyReports);
 		} catch (Exception e) {
 			_logger.info("error for getting list by year ****" + e.getMessage());
 		}

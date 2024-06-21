@@ -30,10 +30,10 @@ List<IntmMonthlyReport> searchByYearResult = (List<IntmMonthlyReport>) request.g
 		year = intmMonthlyReport.getYear();
         edition = intmMonthlyReport.getEdition();
         fileEntries = intmMonthlyReport.getFileEntryId();
-        files = fileEntries.split(",");
-        if(files.length>2){
-                String file1 = files[0].trim().replaceAll("^\"|\"$", "");
-                String file2 = files[1].trim().replaceAll("^\"|\"$", "");
+        files = fileEntries.replace("[", "").replace("]", "").replace("\"", "").split(",");
+        if(files.length>1){
+                String file1 = files[0].trim();
+                String file2 = files[1].trim();
                 pdfFileUrlForFileFirst =  SearchWebUtil.getSearchByYearFilePreviewURL(themeDisplay,year,file1);
                 pdfFileUrlForFileSecond = SearchWebUtil.getSearchByYearFilePreviewURL(themeDisplay,year,file2);
         }
