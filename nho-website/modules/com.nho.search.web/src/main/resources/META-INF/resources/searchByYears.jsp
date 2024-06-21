@@ -1,15 +1,8 @@
-<%@page import="com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil"%>
-<%@page import="com.liferay.document.library.kernel.model.DLFileEntryTable"%>
-<%@page import="com.liferay.petra.sql.dsl.DSLQueryFactoryUtil"%>
-<%@page import="com.liferay.petra.sql.dsl.query.DSLQuery"%>
-<%@page import="com.liferay.document.library.kernel.model.DLFolder"%>
-<%@page import="com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.kernel.theme.ThemeDisplay"%>
 <%@page import="com.liferay.portal.kernel.util.WebKeys"%>
-<%@page import="com.liferay.document.library.util.DLURLHelperUtil"%>
-<%@page import="com.liferay.document.library.kernel.service.DLAppLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.repository.model.FileEntry"%>
+<%@page import="java.util.List"%>
+<%@page import="com.nho.search.web.util.SearchWebUtil"%>
+<%@page import="com.nho.service.model.IntmMonthlyReport"%>
+<%@page import="com.liferay.portal.kernel.theme.ThemeDisplay"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <%
@@ -29,12 +22,16 @@ List<IntmMonthlyReport> searchByYearResult = (List<IntmMonthlyReport>) request.g
 	<%
     String pdfFileUrlForFileFirst="";
     String pdfFileUrlForFileSecond="";
+    String year="";
+    String edition="";
+    String fileEntries="";
+    String[] files=null;
 	for (IntmMonthlyReport intmMonthlyReport:searchByYearResult) {
-		String year = intmMonthlyReport.getYear();
-        String edition = intmMonthlyReport.getEdition();
-        String fileEntries = intmMonthlyReport.getFileEntryId();
-        String[] files = fileEntries.split(",");
-        if(files.length()>2){
+		year = intmMonthlyReport.getYear();
+        edition = intmMonthlyReport.getEdition();
+        fileEntries = intmMonthlyReport.getFileEntryId();
+        files = fileEntries.split(",");
+        if(files.length>2){
                 String file1 = files[0].trim().replaceAll("^\"|\"$", "");
                 String file2 = files[1].trim().replaceAll("^\"|\"$", "");
                 pdfFileUrlForFileFirst =  SearchWebUtil.getSearchByYearFilePreviewURL(themeDisplay,year,file1);
