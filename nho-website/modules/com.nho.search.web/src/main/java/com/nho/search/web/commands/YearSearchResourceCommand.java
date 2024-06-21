@@ -35,21 +35,7 @@ public class YearSearchResourceCommand implements MVCResourceCommand {
 		} catch (Exception e) {
 			_logger.info("error for getting list by year ****" + e.getMessage());
 		}
-		ArrayList<String> gettingValues = new ArrayList<String>();
-		if (intmMonthlyReports != null) {
-			for (IntmMonthlyReport data : intmMonthlyReports) {
-				String edition = data.getEdition();
-				String yearInIntmMonthlyData = data.getYear();
-				String pdfFileEntry = data.getFileEntryId();
-				gettingValues.add(edition);
-				gettingValues.add(yearInIntmMonthlyData);
-				gettingValues.add(pdfFileEntry);
-			}
-			_logger.info("gettingValues*****" + gettingValues);
-		} else {
-			_logger.info("intmMonthlyReports is null");
-		}
-		resourceRequest.setAttribute("gettingValues", gettingValues);
+		resourceRequest.setAttribute("searchByYearResult", intmMonthlyReports);
 		try {
 			resourceRequest.getPortletContext().getRequestDispatcher("/searchByYears.jsp").include(resourceRequest,
 					resourceResponse);
