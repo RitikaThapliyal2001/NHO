@@ -12,7 +12,7 @@ export const logo = "http://nho.giksindia.com/documents/d/guest/nho-png";
 
 export const mapOptions = {
 	zoom: 3,
-	center:  {lat: 14, lng: 81},
+	center:  {lat: -4, lng: 81},
 	minZoom: 2,
 	restriction: {
 	latLngBounds: {
@@ -86,4 +86,60 @@ export function getColor(a){
 	else if(a <= 3500000) a = "pink";
 	else a = "red";
 	return a;
+}
+
+export const decodeHtml = (html) => {
+	const txt = document.createElement("textarea");
+	txt.innerHTML = html;
+	return txt.value;
+  };
+
+  /*-------------------
+---------------------
+create a global variable that will point to the tooltip in the DOM
+---------------------
+--------------------*/
+var tipObj = null;
+//offset along x and y in px
+var offset = {
+	x: 20,
+	y: 20
+};
+
+export function injectTooltip(event, data) {
+	if (!tipObj && event) {
+		//create the tooltip object
+
+		tipObj = document.createElement("div");
+		tipObj.style.position = 'fixed';
+		tipObj.style.background = "white";
+		tipObj.style.borderRadius = "5px";
+		tipObj.style.padding = "5px";
+		tipObj.style.fontFamily = "Arial,Helvetica";
+		tipObj.style.textAlign = "left";
+		tipObj.innerHTML = data;
+		//position it
+
+		tipObj.style.top = event.domEvent.clientY + window.scrollY + offset.y + "px";
+		tipObj.style.left = event.domEvent.clientX + window.scrollX + offset.x + "px";
+		//add it to the body
+		document.body.appendChild(tipObj);
+	}
+}
+
+export function moveTooltip(event) {
+	if (tipObj && event) {
+		//position it
+
+		tipObj.style.top = event.domEvent.clientY + window.scrollY + offset.y + "px";
+		tipObj.style.left = event.domEvent.clientX + window.scrollX + offset.x + "px";
+	}
+}
+
+export function deleteTooltip(event) {
+	if (tipObj) {
+		//delete the tooltip if it exists in the DOM
+		document.body.removeChild(tipObj);
+		tipObj = null;
+	}
 }

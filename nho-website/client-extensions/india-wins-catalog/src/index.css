@@ -33,91 +33,68 @@ body {
   background-color: #001C46;
   position: relative;
   transition: all ease-in-out 300ms;
+  overflow: hidden;
 }
 
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper ul.nav li.nav-item a.nav-link{
-  font-size: 13px;
-  font-weight: 500;
-  color: white;
-  border-radius: 0 0 5px 5px;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper ul.nav li.nav-item a.nav-link.active{
-  background-color: #FEA802;
-  color: #2e2e2e;
-  font-weight: 700;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper{
-  margin:20px;
-  padding-bottom: 0;
-  max-height: 90vh;
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper{
+  padding-bottom: 40;
+  max-height: 85vh;
   overflow-y: auto;
 }
 
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper::-webkit-scrollbar, .india-wins-wrapper .warning-control::-webkit-scrollbar, .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper::-webkit-scrollbar{
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper table thead{
+  background-color: #FEA802;
+  position: sticky;
+  top: 0;
+}
+
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper table thead th{
+  font-size: 13px;
+  text-transform: uppercase;
+  padding: 3px 5px;
+  text-align: center;
+  white-space: nowrap;
+}
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper table tbody td{
+  font-size: 12px;
+  padding: 3px;
+  text-align: center;
+  border: 1px solid white;
+}
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper table tbody td.chart-link:hover{
+  color: #FEA802;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper::-webkit-scrollbar, .india-wins-wrapper .warning-control::-webkit-scrollbar, .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper::-webkit-scrollbar{
   width: 10px;
+  height: 10px;
 }
 
 /* Customize webkit to scrollbar */
 /* Track */
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper::-webkit-scrollbar-track, .india-wins-wrapper .warning-control::-webkit-scrollbar-track, .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper::-webkit-scrollbar-track{
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper::-webkit-scrollbar-track, .india-wins-wrapper .warning-control::-webkit-scrollbar-track, .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper::-webkit-scrollbar-track{
   box-shadow: inset 0 0 15px gainsboro; 
   border-radius: 10px;
 }
  
 /* Handle */
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper::-webkit-scrollbar-thumb, .india-wins-wrapper .warning-control::-webkit-scrollbar-thumb, .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper::-webkit-scrollbar-thumb{
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper::-webkit-scrollbar-thumb, .india-wins-wrapper .warning-control::-webkit-scrollbar-thumb, .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper::-webkit-scrollbar-thumb{
   background: #7D7D7D; 
   border-radius: 10px;
 }
 
 /* Handle on hover */
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper::-webkit-scrollbar-thumb:hover, .india-wins-wrapper .warning-control::-webkit-scrollbar-thumb:hover, .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper::-webkit-scrollbar-thumb:hover{
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .table-data-wrapper::-webkit-scrollbar-thumb:hover, .india-wins-wrapper .warning-control::-webkit-scrollbar-thumb:hover, .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper::-webkit-scrollbar-thumb:hover{
   background: #7D7D7D; 
 }
 
 /* End Customization webkit to scrollbar */
 
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper .warning-title{
+.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .warning-title{
   text-transform: uppercase;
   font-size: 24px;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper .common-details{
-  display: flex;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper .common-details p:first-child{
-  flex: 0 0 40%;
-  font-size: 13px;
-  margin-bottom: 5px;
-  font-weight: 700;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper .common-details p:last-child{
-  flex: 0 0 60%;
-  font-size: 13px;
-  font-weight:  lighter;
-  margin-bottom: 5px;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper .message-wrapper .message-heading{
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper .message-wrapper .message-content{
-  font-size: 12px;
-  font-weight: normal;
-  padding: 0px 5px;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper .tab-content .tab-pane .warning-info-wrapper .chart-title{
-  color: #FEA802;
-  font-size: 15px;
-  font-weight: 500;
-  margin-bottom: 15px;
 }
 
 .india-wins-wrapper .google-map-info-area .map-area .toggle-info-aside-btn{
@@ -136,7 +113,7 @@ body {
 }
 
 .india-wins-wrapper .google-map-info-area .map-area .toggle-info-aside-btn.open-btn{
-    right: -30px;
+    left: 0;
     z-index: 1;
     border-radius: 0 50% 50% 0;
 }
@@ -175,9 +152,15 @@ body {
 
 .india-wins-wrapper .aside-wrapper .logo-wrapper{
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 10px 0px;
+  justify-content: space-between;
+  padding: 5px 0px;
+  gap: 10px;
+}
+
+.india-wins-wrapper .aside-wrapper .logo-wrapper .children{
+  display: flex;
+  align-items: center;
   gap: 10px;
 }
 
@@ -187,7 +170,7 @@ body {
 
 .india-wins-wrapper .aside-wrapper .logo-wrapper h1{
   color: #002E72;
-  font-size: 16px;
+  font-size: 12px;
   text-transform: uppercase;
   margin: 0;
 }
@@ -228,7 +211,8 @@ body {
 
 .india-wins-wrapper .aside-wrapper .refresh-btn{
   background-color: #002E72;
-  padding: 8px 30px;
+  padding: 8px 15px;
+  font-size: 13px;
   color: white;
   font-weight: 500;
   margin: auto;
@@ -262,6 +246,7 @@ body {
     font-size: 18px;
     color: white;
     text-decoration: underline;
+    white-space: nowrap;
 }
 
 .map-warning-idicators-wrapper .indicator-wrapper{
@@ -269,6 +254,7 @@ body {
     display: flex;
     justify-content: space-around;
     padding: 10px 20px;
+    align-items: center;
     border-radius: 20px;
 }
 
@@ -288,54 +274,308 @@ body {
   display: block;
 }
 
-.india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper .misc-warnings-wrapper{
-  background-color: #001C46;
-  color: white;
+.india-wins-wrapper header{
+  display: none;
+  height: 60px;
+}
+
+/* Page Loading */
+/* common */
+.india-wins-loader {
+  font-size: 70px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
   text-align: center;
-  padding: 10px 0px;
+  color: #001C46;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 999;
+}
+.india-wins-loader span {
+  display: inline-block;
+  margin: 0 -0.02em;
 }
 
-.india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper .misc-warnings-wrapper h2{
-  font-size: 24px;
-  font-weight: 500;
-  padding: 10px 0px;
+/* code #2 */
+.india-wins-loader span {
+  animation: loading02 1.2s infinite alternate;
+}
+.india-wins-loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.india-wins-loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.india-wins-loader span:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.india-wins-loader span:nth-child(5) {
+  animation-delay: 0.8s;
+}
+.india-wins-loader span:nth-child(6) {
+  animation-delay: 1s;
+}
+.india-wins-loader span:nth-child(7) {
+  animation-delay: 1.2s;
+}
+.india-wins-loader span:nth-child(8) {
+  animation-delay: 1.4s;
+}
+.india-wins-loader span:nth-child(9) {
+  animation-delay: 1.6s;
+}
+.india-wins-loader span:nth-child(10) {
+  animation-delay: 1.8s;
+}
+.india-wins-loader span:nth-child(11) {
+  animation-delay: 2s;
+}
+.india-wins-loader span:nth-child(12) {
+  animation-delay: 2.2s;
+}
+.india-wins-loader span:nth-child(13) {
+  animation-delay: 2.4s;
+}
+.india-wins-loader span:nth-child(14) {
+  animation-delay: 2.6s;
+}
+.india-wins-loader span:nth-child(15) {
+  animation-delay: 2.8s;
+}
+.india-wins-loader span:nth-child(16) {
+  animation-delay: 3.0s;
+}
+.india-wins-loader span:nth-child(17) {
+  animation-delay: 3.2s;
 }
 
-.india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper .misc-warnings-wrapper table{
-  border: 0;
-  width: 100%;
+@keyframes loading02 {
+  0% {
+    filter: blur(0);
+    opacity: 1;
+  }
+  100% {
+    filter: blur(5px);
+    opacity: 0.2;
+  }
 }
 
-.india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper .misc-warnings-wrapper table thead{
+/* Media screen 1024 to 1280 px */
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .india-wins-wrapper .warning-control{
+    flex: 0 0 20%;
+  }
+  .india-wins-wrapper .google-map-info-area{
+    flex: 0 0 80%;
+  }
+  .india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper{
+    flex: 0 0 35%;
+  }
+  .india-wins-wrapper .google-map-info-area.toggle-info .map-area .info-aside-wrapper{
+    margin-left: -35%;
+  }
+  .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper{
+    flex: 0 0 65%;
+  }
+  .map-warning-idicators-wrapper .heading {
+    font-size: 16px;
+  }
+}
+
+
+/* Media screen max to 1024 px */
+
+@media (max-width: 1024px){
+  .india-wins-md-wrapper.india-wins-wrapper .warning-control{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 99;
+        background-color: #00000094;
+        min-height: 100vh;
+        padding: 0 !important;
+        display: block;
+  }
+  .india-wins-wrapper .warning-control{
+    display: none;
+  }
+  .india-wins-wrapper .google-map-info-area{
+    flex: 0 0 100%;
+  }
+
+  .india-wins-md-wrapper.india-wins-wrapper .aside-wrapper{
+    min-height: 100vh;
+    width: 30%;
+    background: white;
+    padding: 0px 15px;
+  }
+
+  .india-wins-wrapper{
+    display: block;
+  }
+
+  .india-wins-wrapper header .logo-wrapper h1{
+    color: #002E72;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .india-wins-wrapper header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 20px;
+    gap: 20px;
+  }
+
+  .india-wins-wrapper header .logo-wrapper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 0px;
+    gap: 10px;
+  }
+  .india-wins-wrapper .google-map-info-area .map-area{
+    display: block;
+  }
+  .india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper{
+    max-height: none;
+  }
+  .india-wins-wrapper svg path{
+    fill: #001C46;
+  }
+  .india-wins-wrapper .google-map-info-area.toggle-info .map-area .info-aside-wrapper{
+    margin: auto;
+    display: none;
+  }
+  .india-wins-wrapper .google-map-info-area .map-area .info-aside-wrapper{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+  }
+}
+
+/* Media screen max to 1024 px */
+
+@media (min-width: 100px) and (max-width: 392px) {
+  .india-wins-md-wrapper.india-wins-wrapper .aside-wrapper{
+    width: 80%;
+  }
+}
+
+@media (min-width: 392px) and (max-width: 576px){
+  .india-wins-md-wrapper.india-wins-wrapper .aside-wrapper{
+    width: 65%;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 768px){
+  .india-wins-md-wrapper.india-wins-wrapper .aside-wrapper{
+    width: 50%;
+  }
+  .india-wins-loader{
+    font-size: 48px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px){
+  .india-wins-md-wrapper.india-wins-wrapper .aside-wrapper{
+    width: 40%;
+  }
+  .india-wins-loader{
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 576px){
+  .india-wins-loader{
+    font-size: 28px;
+  }
+  .map-warning-idicators-wrapper .heading,.map-warning-idicators-wrapper .indicator-wrapper .indicator-heading{
+    font-size: 10px;
+  }
+  .map-warning-idicators-wrapper .indicator-wrapper span{
+    line-height: 0;
+  }
+}
+
+/* Extra css for online catelogue */
+
+button{
+  cursor: pointer;
+}
+
+.india-wins-primary-btn{
   background-color: #FEA802;
-  font-size: 16px;
-  font-weight: 500;
-  border-color: #FEA802;
-  border-right-color: white;
-  border-bottom: 0;
-}
-
-.india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper .misc-warnings-wrapper table thead th{
-  padding: 5px 50px;
-  font-size: 16px;
+  color: white;
   font-weight: 500;
 }
 
-.india-wins-wrapper .google-map-info-area .map-area .custom-google-map-wrapper .misc-warnings-wrapper table tbody td{
-  padding: 5px;
-  font-size: 13px;
-}
-
-
-/* Online catalogue CSS */
-
-.search-form-wrapper{
-  padding: 0px 15px;
-}
-
-.search-form-wrapper label, .search-form-wrapper select, .search-form-wrapper input{
-  font-size: 12px;
-  font-weight: 400;
+.india-wins-secondary-btn{
+  background-color: white;
   color: #002E72;
-  margin-bottom: 0px;
+  font-weight: 500;
+  box-shadow: 0 0 5px #002E72;
+}
+
+.india-wins-tertiary-btn{
+  background-color: green;
+  color: white;
+  font-weight: 500;
+}
+
+
+.india-wins-primary-btn:hover, .india-wins-tertiary-btn:hover{
+  color: white;
+}
+.india-wins-secondary-btn:hover{
+  color: #002E72;
+}
+
+.india-wins-wrapper input, .india-wins-wrapper select, .india-wins-wrapper label{
+  font-size: 12px;
+  height: auto!important;
+  margin-bottom: 3px;
+}
+
+/* Modal styling */
+.chart-info-modal .modal-header{
+  background-color: #FEA802;
+}
+.chart-info-modal .modal-header .modal-title{
+  color: white;
+  font-size: 15px;
+}
+
+.chart-info-modal .modal-header button{
+  color: white;
+  opacity: 1;
+}
+.chart-info-modal .modal-body .chart-modal-details{
+  display: flex;
+  font-size: 13px;
+  font-weight: 400;
+}
+.chart-info-modal .modal-body .chart-modal-details span:first-child{
+  flex: 0 0 50%;
+}
+
+.india-wins-wrapper .aside-wrapper .logo-wrapper .children .back-to-home{
+    font-size: 28px;
+    color: #001C46;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
