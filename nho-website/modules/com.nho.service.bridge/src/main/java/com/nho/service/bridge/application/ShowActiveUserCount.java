@@ -1,4 +1,5 @@
-package com.nho.ga4.service.util;
+package com.nho.service.bridge.application;
+
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.gson.JsonArray;

@@ -1,7 +1,0 @@
-Bundle-Name: com.nho.google.analytics.web
-Bundle-SymbolicName: com.nho.google.analytics.web
-Bundle-Version: 1.0.0
-Export-Package: com.nho.google.analytics.web.constants
-
-
-Import-Package: *;'resolution:'=optional

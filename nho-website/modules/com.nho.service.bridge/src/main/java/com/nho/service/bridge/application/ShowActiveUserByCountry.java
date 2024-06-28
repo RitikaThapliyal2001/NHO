@@ -1,4 +1,5 @@
-package com.nho.ga4.service.util;
+package com.nho.service.bridge.application;
+
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.gson.JsonArray;
@@ -19,7 +20,7 @@ import org.apache.http.client.methods.HttpPost;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.HttpClients;
 
-public class GA4ServiceUtil {
+public class ShowActiveUserByCountry {
     private static final String SERVICE_ACCOUNT_JSON_PATH = "D:\\GoogleAnalyticsJsonFile\\genuine-axe-385204-9b38615f4838.json";
     private static final String PROPERTY_ID = "207535275";
 
