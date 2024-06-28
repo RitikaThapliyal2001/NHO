@@ -224,7 +224,6 @@ margin-top:3rem;
                         });
                 }
                 function showSearchByYearSearchResults(){
-                	debugger;
                     var year = $("#year").val();
                         $
                         .ajax({
