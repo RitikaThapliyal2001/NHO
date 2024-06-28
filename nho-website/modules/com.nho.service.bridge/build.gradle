@@ -10,4 +10,5 @@ dependencies {
 	compileOnly group: 'com.mashape.unirest', name: 'unirest-java', version: '1.3.1'
 	compile group: 'javax.mail', name: 'javax.mail-api', version: '1.6.0'
 	compile project(":modules:com.nho.service:com.nho.service-api")
+	compileInclude group: 'com.google.auth', name: 'google-auth-library-oauth2-http', version: '0.25.2'
 }

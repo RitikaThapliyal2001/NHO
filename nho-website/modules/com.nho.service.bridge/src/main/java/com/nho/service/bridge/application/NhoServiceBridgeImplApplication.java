@@ -14,6 +14,8 @@ import javax.ws.rs.core.Application;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.JsonObject;
+import com.liferay.adaptive.media.exception.AMRuntimeException.IOException;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
@@ -376,6 +378,42 @@ public class NhoServiceBridgeImplApplication extends Application {
 		}
 		return null;
 	}
-
+	
+	@GET
+    @Path("/ga4/activeUsers")
+    @Produces("application/json")
+    public String getActiveUsers() {
+        JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+        try {
+            int activeUsers = ShowActiveUserCount.fetchActiveUsers();
+            responseJson.put("activeUsers", activeUsers);
+        } catch (IOException e) {
+            _logger.error("Error fetching active users from GA4", e);
+            responseJson.put("error", "Error fetching active users from GA4: " + e.getMessage());
+        } catch (java.io.IOException e) {
+			e.printStackTrace();
+		}
+        return responseJson.toString();
+    }
+	
+    @GET
+    @Path("/ga4/activeUsersByCountry")
+    @Produces("application/json")
+	public String getActiveUsersByCountry() {
+        JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+        try {
+            JsonObject result = null;
+			try {
+				result = ShowActiveUserByCountry.fetchActiveUsersByCountry();
+			} catch (java.io.IOException e) {
+				e.printStackTrace();
+			}
+            responseJson.put("activeUsersByCountry", result);
+        } catch (IOException e) {
+            _logger.error("Error fetching active users by country from GA4", e);
+            responseJson.put("error", "Error fetching active users by country from GA4: " + e.getMessage());
+        }
+        return responseJson.toString();
+    }
 	Log _logger = LogFactoryUtil.getLog(NhoServiceBridgeImplApplication.class.getName());
 }
