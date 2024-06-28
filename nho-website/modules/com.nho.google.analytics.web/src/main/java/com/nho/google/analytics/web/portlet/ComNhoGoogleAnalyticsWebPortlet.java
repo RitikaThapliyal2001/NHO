@@ -1,6 +1,7 @@
 package com.nho.google.analytics.web.portlet;
 
 import com.nho.ga4.service.util.GA4ServiceUtil;
+import com.nho.ga4.service.util.ShowActiveUserCount;
 import com.nho.google.analytics.web.constants.ComNhoGoogleAnalyticsWebPortletKeys;
 
 import java.io.PrintWriter;
@@ -65,5 +66,15 @@ public class ComNhoGoogleAnalyticsWebPortlet extends MVCPortlet {
 
         renderRequest.setAttribute("analyticsData", data);
         super.doView(renderRequest, renderResponse);
+        
+        int activeUsers = 0;
+        try {
+            activeUsers = ShowActiveUserCount.fetchActiveUsers();
+            System.out.println("activeUsers*******"+activeUsers);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        renderRequest.setAttribute("analyticsData", data);
     }
-}
+    }
