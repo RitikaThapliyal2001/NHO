@@ -1,0 +1,587 @@
+<%@ include file="/init.jsp" %>
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Responsive.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+<style>
+.card-heading{
+padding:15px;
+
+}
+.count-data{
+	display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+   border-bottom: 1px solid;
+}
+.count-data p{
+	font-size: 12px;
+    font-weight: 800;
+}
+#semichartdiv{
+ width: 100%;
+  max-width:100%;
+  height: 300px;
+}
+#chartdiv, #sidechartdiv{
+  width: 100%;
+  max-width:100%;
+  height: 250px;
+}
+#piechartdiv, #legendpiechartdiv {
+  width: 100%;
+  max-width:100%;
+  height: 300px;
+}
+</style>
+
+<div class="row">
+	<div class="col-md-7">	
+	<div class="card">
+		<div class="card-heading">
+			<h5>Google Analytics Overview</h5>
+		</div>
+		<div class="count-data">
+			<div class="text-center">
+			<h3>34,67</h3>
+			<p>PAGEVIEWS</p>
+			</div>
+			<div class="text-center">
+			<h3>455,67</h3>
+			<p>SESSIONS</p>
+			</div>
+			<div class="text-center">
+			<h3>344,67</h3>
+			<p>USERS</p>
+			</div>
+		</div>
+		<div id="chartdiv"></div>
+	</div>
+	<div class="card">
+		<div class="card-heading">
+			<h5>Google Analytics Data</h5>
+		</div>
+		<div id="semichartdiv"></div>
+	</div>
+	<div class="card">
+		<div class="card-heading">
+			<h5>Google Analytics Demographics</h5>
+		</div>
+		<div id="legendpiechartdiv"></div>
+	</div>
+	</div>
+	<div class="col-md-5">	
+	<div class="card">
+		<div class="card-heading">
+			<h5>Google Analytics Mobile Overview</h5>
+		</div>
+		<div id="piechartdiv"></div>
+	</div>
+	
+	<div class="card">
+		<div class="card-heading">
+			<h5>Google Analytics Demographics</h5>
+		</div>
+		<div id="sidechartdiv"></div>
+	</div>
+	</div>
+
+</div>
+
+<script>
+am5.ready(function() {
+
+// Create root element
+// https://www.amcharts.com/docs/v5/getting-started/#Root_element
+var root = am5.Root.new("chartdiv");
+
+const myTheme = am5.Theme.new(root);
+
+myTheme.rule("AxisLabel", ["minor"]).setAll({
+  dy:1
+});
+
+myTheme.rule("AxisLabel").setAll({
+  fontSize:"0.9em"
+});
+
+
+// Set themes
+// https://www.amcharts.com/docs/v5/concepts/themes/
+root.setThemes([
+  am5themes_Animated.new(root),
+  myTheme,
+  am5themes_Responsive.new(root)
+]);
+
+
+// Create chart
+// https://www.amcharts.com/docs/v5/charts/xy-chart/
+var chart = root.container.children.push(am5xy.XYChart.new(root, {
+  wheelX: "panX",
+  wheelY: "zoomX",
+  pinchZoomX: true,
+  paddingLeft: 0
+}));
+
+
+// Add cursor
+// https://www.amcharts.com/docs/v5/charts/xy-chart/cursor/
+var cursor = chart.set("cursor", am5xy.XYCursor.new(root, {
+  behavior: "none"
+}));
+cursor.lineY.set("visible", false);
+
+
+// Generate random data
+var date = new Date();
+date.setHours(0, 0, 0, 0);
+var value = 100;
+
+function generateData() {
+  value = Math.round((Math.random() * 10 - 5) + value);
+  am5.time.add(date, "day", 1);
+  return {
+    date: date.getTime(),
+    value: value
+  };
+}
+
+function generateDatas(count) {
+  var data = [];
+  for (var i = 0; i < count; ++i) {
+    data.push(generateData());
+  }
+  return data;
+}
+
+
+// Create axes
+// https://www.amcharts.com/docs/v5/charts/xy-chart/axes/
+var xAxis = chart.xAxes.push(am5xy.DateAxis.new(root, {
+  maxDeviation: 0.2,
+  baseInterval: {
+    timeUnit: "day",
+    count: 1
+  },
+  renderer: am5xy.AxisRendererX.new(root, {
+    minorGridEnabled: true,
+    minorLabelsEnabled: true
+  }),
+  tooltip: am5.Tooltip.new(root, {})
+}));
+
+xAxis.set("minorDateFormats", {
+  "day":"dd",
+  "month":"MMM"
+});
+
+var yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, {
+  renderer: am5xy.AxisRendererY.new(root, {
+    pan: "zoom"
+  })
+}));
+
+
+// Add series
+// https://www.amcharts.com/docs/v5/charts/xy-chart/series/
+var series = chart.series.push(am5xy.LineSeries.new(root, {
+  name: "Series",
+  xAxis: xAxis,
+  yAxis: yAxis,
+  valueYField: "value",
+  valueXField: "date",
+  tooltip: am5.Tooltip.new(root, {
+    labelText: "{valueY}"
+  })
+}));
+
+series.bullets.push(function() {
+  var graphics = am5.Circle.new(root, {
+    radius: 4,
+    interactive: true,
+    cursorOverStyle: "ns-resize",
+    stroke: series.get("stroke"),
+    fill: am5.color(0xffffff)
+  });
+
+  return am5.Bullet.new(root, {
+    sprite: graphics
+  });
+});
+
+// Add scrollbar
+// https://www.amcharts.com/docs/v5/charts/xy-chart/scrollbars/
+chart.set("scrollbarX", am5.Scrollbar.new(root, {
+  orientation: "horizontal"
+}));
+
+// manipulating with mouse code
+var isDown = false;
+
+// register down
+chart.plotContainer.events.on("pointerdown", function() {
+  isDown = true;
+})
+// register up
+chart.plotContainer.events.on("globalpointerup", function() {
+  isDown = false;
+})
+
+chart.plotContainer.events.on("globalpointermove", function(e) {
+  // if pointer is down
+  if (isDown) {
+    // get tooltip data item 
+    var tooltipDataItem = series.get("tooltipDataItem");
+    if (tooltipDataItem) {
+      if (e.originalEvent) {
+
+        var position = yAxis.coordinateToPosition(chart.plotContainer.toLocal(e.point).y);
+        var value = yAxis.positionToValue(position);
+        // need to set bot working and original value
+        tooltipDataItem.set("valueY", value);
+        tooltipDataItem.set("valueYWorking", value);
+      }
+    }
+  }
+})
+
+chart.plotContainer.children.push(am5.Label.new(root, {
+  x: am5.p100,
+  centerX: am5.p100,
+  text: "Click and move mouse anywhere on plot area to change the graph"
+}))
+
+// Set data
+var data = generateDatas(40);
+series.data.setAll(data);
+
+
+// Make stuff animate on load
+// https://www.amcharts.com/docs/v5/concepts/animations/
+series.appear(1000);
+chart.appear(1000, 100);
+
+}); // end am5.ready()
+
+
+
+
+am5.ready(function() {
+
+	// Create root element
+	// https://www.amcharts.com/docs/v5/getting-started/#Root_element
+	var root = am5.Root.new("piechartdiv");
+
+	// Set themes
+	// https://www.amcharts.com/docs/v5/concepts/themes/
+	root.setThemes([
+	  am5themes_Animated.new(root)
+	]);
+
+	// Create chart
+	// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/
+	var chart = root.container.children.push(
+	  am5percent.PieChart.new(root, {
+	    endAngle: 270
+	  })
+	);
+
+	// Create series
+	// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Series
+	var series = chart.series.push(
+	  am5percent.PieSeries.new(root, {
+	    valueField: "value",
+	    categoryField: "category",
+	    endAngle: 270
+	  })
+	);
+
+	series.states.create("hidden", {
+	  endAngle: -90
+	});
+
+	// Set data
+	// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Setting_data
+	series.data.setAll([{
+	  category: "Lithuania",
+	  value: 501.9
+	}, {
+	  category: "Czechia",
+	  value: 301.9
+	}, {
+	  category: "Ireland",
+	  value: 201.1
+	}, {
+	  category: "Germany",
+	  value: 165.8
+	}, {
+	  category: "Australia",
+	  value: 139.9
+	}, {
+	  category: "Austria",
+	  value: 128.3
+	}, {
+	  category: "UK",
+	  value: 99
+	}]);
+
+	series.appear(1000, 100);
+
+	}); // end am5.ready()
+	
+	
+	
+	
+	
+	am5.ready(function() {
+
+		// Create root element
+		// https://www.amcharts.com/docs/v5/getting-started/#Root_element
+		var root = am5.Root.new("legendpiechartdiv");
+
+
+		// Set themes
+		// https://www.amcharts.com/docs/v5/concepts/themes/
+		root.setThemes([
+		  am5themes_Animated.new(root)
+		]);
+
+
+		// Create chart
+		// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/
+		var chart = root.container.children.push(am5percent.PieChart.new(root, {
+		  layout: root.verticalLayout
+		}));
+
+
+		// Create series
+		// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Series
+		var series = chart.series.push(am5percent.PieSeries.new(root, {
+		  valueField: "value",
+		  categoryField: "category"
+		}));
+
+
+		// Set data
+		// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Setting_data
+		series.data.setAll([
+		  { value: 10, category: "One" },
+		  { value: 9, category: "Two" },
+		  { value: 6, category: "Three" },
+		  { value: 5, category: "Four" },
+		  { value: 4, category: "Five" },
+		  { value: 3, category: "Six" },
+		  { value: 1, category: "Seven" },
+		]);
+
+
+		// Create legend
+		// https://www.amcharts.com/docs/v5/charts/percent-charts/legend-percent-series/
+		var legend = chart.children.push(am5.Legend.new(root, {
+		  centerX: am5.percent(50),
+		  x: am5.percent(50),
+		  marginTop: 15,
+		  marginBottom: 15
+		}));
+
+		legend.data.setAll(series.dataItems);
+
+
+		// Play initial series animation
+		// https://www.amcharts.com/docs/v5/concepts/animations/#Animation_of_series
+		series.appear(1000, 100);
+
+		}); // end am5.ready()
+	
+	
+	//side chart
+	
+	
+	am5.ready(function() {
+
+
+// Create root element
+// https://www.amcharts.com/docs/v5/getting-started/#Root_element
+var root = am5.Root.new("sidechartdiv");
+
+
+// Set themes
+// https://www.amcharts.com/docs/v5/concepts/themes/
+root.setThemes([
+  am5themes_Animated.new(root)
+]);
+
+
+// Create chart
+// https://www.amcharts.com/docs/v5/charts/xy-chart/
+var chart = root.container.children.push(am5xy.XYChart.new(root, {
+  panX: true,
+  panY: false,
+  wheelX: "panX",
+  wheelY: "zoomX",
+  pinchZoomX:true
+}));
+
+
+// Add cursor
+// https://www.amcharts.com/docs/v5/charts/xy-chart/cursor/
+var cursor = chart.set("cursor", am5xy.XYCursor.new(root, {
+  behavior: "none"
+}));
+cursor.lineY.set("visible", false);
+
+// Generate random data
+var date = new Date();
+date.setHours(0, 0, 0, 0);
+var value = 1;
+
+function generateData() {
+  value = Math.round((Math.random() * 10 - 5) + value);
+  if (date.getDay() == 5) {
+    am5.time.add(date, "day", 3);
+  } else {
+    am5.time.add(date, "day", 1);
+  }
+
+  return {
+    date: date.getTime(),
+    value: value
+  };
+}
+
+function generateDatas(count) {
+  var data = [];
+  for (var i = 0; i < count; ++i) {
+    data.push(generateData());
+  }
+  return data;
+}
+
+
+// Create axes
+// https://www.amcharts.com/docs/v5/charts/xy-chart/axes/
+// https://www.amcharts.com/docs/v5/charts/xy-chart/axes/category-date-axis/
+var xRenderer = am5xy.AxisRendererX.new(root, {});
+xRenderer.labels.template.set("minPosition", 0.01);
+xRenderer.labels.template.set("maxPosition", 0.99);
+
+var xAxis = chart.xAxes.push(
+  am5xy.CategoryDateAxis.new(root, {
+    categoryField: "date",
+    baseInterval: {
+      timeUnit: "day",
+      count: 1
+    },
+    renderer: xRenderer,
+    tooltip: am5.Tooltip.new(root, {})
+  })
+);
+
+var yAxis = chart.yAxes.push(
+  am5xy.ValueAxis.new(root, {
+    renderer: am5xy.AxisRendererY.new(root, {})
+  })
+);
+
+
+// Add series
+// https://www.amcharts.com/docs/v5/charts/xy-chart/series/
+var series = chart.series.push(am5xy.LineSeries.new(root, {
+  name: "Series",
+  xAxis: xAxis,
+  yAxis: yAxis,
+  valueYField: "value",
+  categoryXField: "date"
+}));
+
+var tooltip = series.set("tooltip", am5.Tooltip.new(root, {}));
+tooltip.label.set("text", "{valueY}");
+
+// Add scrollbar
+// https://www.amcharts.com/docs/v5/charts/xy-chart/scrollbars/
+chart.set("scrollbarX", am5.Scrollbar.new(root, {
+  orientation: "horizontal"
+}));
+
+
+// Set data
+var data = generateDatas(200);
+series.data.setAll(data);
+xAxis.data.setAll(data);
+
+
+// Make stuff animate on load
+// https://www.amcharts.com/docs/v5/concepts/animations/
+series.appear(1000);
+chart.appear(1000, 100);
+
+}); // end am5.ready()
+
+// semicircle
+
+am5.ready(function() {
+
+// Create root element
+// https://www.amcharts.com/docs/v5/getting-started/#Root_element
+var root = am5.Root.new("semichartdiv");
+
+// Set themes
+// https://www.amcharts.com/docs/v5/concepts/themes/
+root.setThemes([
+  am5themes_Animated.new(root)
+]);
+
+// Create chart
+// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/
+// start and end angle must be set both for chart and series
+var chart = root.container.children.push(am5percent.PieChart.new(root, {
+  startAngle: 180,
+  endAngle: 360,
+  layout: root.verticalLayout,
+  innerRadius: am5.percent(50)
+}));
+
+// Create series
+// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Series
+// start and end angle must be set both for chart and series
+var series = chart.series.push(am5percent.PieSeries.new(root, {
+  startAngle: 180,
+  endAngle: 360,
+  valueField: "value",
+  categoryField: "category",
+  alignLabels: false
+}));
+
+series.states.create("hidden", {
+  startAngle: 180,
+  endAngle: 180
+});
+
+series.slices.template.setAll({
+  cornerRadius: 5
+});
+
+series.ticks.template.setAll({
+  forceHidden: true
+});
+
+// Set data
+// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Setting_data
+series.data.setAll([
+  { value: 10, category: "One" },
+  { value: 9, category: "Two" },
+  { value: 6, category: "Three" },
+  { value: 5, category: "Four" },
+  { value: 4, category: "Five" },
+  { value: 3, category: "Six" },
+  { value: 1, category: "Seven" }
+]);
+
+series.appear(1000, 100);
+
+}); // end am5.ready()
+	
+</script>
