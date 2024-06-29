@@ -13,9 +13,9 @@ List<IntmMonthlyReport> searchByYearResult = (List<IntmMonthlyReport>) request.g
 	class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
 	<thead>
 		<tr>
-			<th><span class="inline-item"></span></th>
-			<th><span class="inline-item"></span></th>
-			<th><span class="inline-item"></span></th>
+			<th><span class="inline-item">Year</span></th>
+			<th><span class="inline-item">Document</span></th>
+			<th><span class="inline-item">Tracing</span></th>
 		</tr>
 	</thead>
 	<tbody>

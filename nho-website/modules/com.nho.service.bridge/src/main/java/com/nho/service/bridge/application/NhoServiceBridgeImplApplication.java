@@ -1,22 +1,8 @@
 package com.nho.service.bridge.application;
 
-import java.text.SimpleDateFormat;
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
-
-import javax.ws.rs.GET;
-import javax.ws.rs.Path;
-import javax.ws.rs.PathParam;
-import javax.ws.rs.Produces;
-import javax.ws.rs.QueryParam;
-import javax.ws.rs.core.Application;
-
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.JsonObject;
 import com.liferay.adaptive.media.exception.AMRuntimeException.IOException;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -27,8 +13,27 @@ import com.liferay.portal.kernel.util.Validator;
 import com.mashape.unirest.http.HttpResponse;
 import com.mashape.unirest.http.Unirest;
 import com.mashape.unirest.http.exceptions.UnirestException;
-import com.nho.service.model.*;
-import com.nho.service.service.*;
+import com.nho.service.model.IndiaWinsNavarea;
+import com.nho.service.model.IndiaWinsNavtex;
+import com.nho.service.model.IndiaWinsTAndPNotices;
+import com.nho.service.model.OcChart;
+import com.nho.service.model.OcEnc;
+import com.nho.service.service.IndiaWinsNavareaLocalServiceUtil;
+import com.nho.service.service.IndiaWinsNavtexLocalServiceUtil;
+import com.nho.service.service.IndiaWinsTAndPNoticesLocalServiceUtil;
+import com.nho.service.service.OcChartLocalServiceUtil;
+import com.nho.service.service.OcEncLocalServiceUtil;
+
+import java.text.SimpleDateFormat;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+
+import javax.ws.rs.GET;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.Application;
+
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
 
@@ -405,6 +410,7 @@ public class NhoServiceBridgeImplApplication extends Application {
             JsonObject result = null;
 			try {
 				result = ShowActiveUserByCountry.fetchActiveUsersByCountry();
+				_logger.info("result of active user by country *******"+result);
 			} catch (java.io.IOException e) {
 				e.printStackTrace();
 			}
@@ -415,5 +421,49 @@ public class NhoServiceBridgeImplApplication extends Application {
         }
         return responseJson.toString();
     }
+    
+    @GET
+    @Path("/ga4/activeUsersByGender")
+    @Produces("application/json")
+	public String getActiveUsersByGender() {
+        JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+        try {
+            JsonObject result = null;
+			try {
+				result = ShowActiveUserByGender.fetchActiveUsersByGender();
+				_logger.info("result of active user by gender*******"+result);
+			} catch (java.io.IOException e) {
+				e.printStackTrace();
+			}
+            responseJson.put("activeUsersByGender", result);
+        } catch (IOException e) {
+            _logger.error("Error fetching active users by Gender from GA4", e);
+            responseJson.put("error", "Error fetching active users by Gender from GA4: " + e.getMessage());
+        }
+        return responseJson.toString();
+    }
+    
+    @GET
+    @Path("/ga4/activeUsersByAge")
+    @Produces("application/json")
+	public String getActiveUsersByAge() {
+        JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+        try {
+            JsonObject result = null;
+			try {
+				result = ShowActiveUserByAge.fetchActiveUsersByAge();
+				_logger.info("result of active user by age *******"+result);
+			} catch (java.io.IOException e) {
+				e.printStackTrace();
+			}
+            responseJson.put("activeUsersByAge", result);
+        } catch (IOException e) {
+            _logger.error("Error fetching active users by Age from GA4", e);
+            responseJson.put("error", "Error fetching active users by Age from GA4: " + e.getMessage());
+        }
+        return responseJson.toString();
+    }
+    
+    
 	Log _logger = LogFactoryUtil.getLog(NhoServiceBridgeImplApplication.class.getName());
 }
