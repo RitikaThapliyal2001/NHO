@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.ga.analytics.web
+Bundle-SymbolicName: com.nho.ga.analytics.web
+Bundle-Version: 1.0.0
+Export-Package: com.nho.ga.analytics.web.constants
