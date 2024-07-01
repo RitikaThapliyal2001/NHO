@@ -40,13 +40,8 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
 /**
  * @author yogeshchandra
  */
-@Component(
-		property = {
-				JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/nho-headless",
-				JaxrsWhiteboardConstants.JAX_RS_NAME + "=NHO.Headless.Services"
-		},
-		service = Application.class
-)
+@Component(property = { JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/nho-headless",
+		JaxrsWhiteboardConstants.JAX_RS_NAME + "=NHO.Headless.Services" }, service = Application.class)
 public class NhoServiceBridgeImplApplication extends Application {
 
 	public Set<Object> getSingletons() {
@@ -73,21 +68,20 @@ public class NhoServiceBridgeImplApplication extends Application {
 			JSONObject navTPNoticesJson = JSONFactoryUtil.createJSONObject();
 			JSONObject navOCChartJson = JSONFactoryUtil.createJSONObject();
 			JSONObject navENCCartJson = JSONFactoryUtil.createJSONObject();
-			navTexJson.put("NavTex",getNAVTexData());
-			navAreaJson.put("NavArea",getNAVAreaData());
-			navTPNoticesJson.put("NAVTP",getTPNoticesData());
-			navOCChartJson.put("OCCharts",getOCChartData());
-			navENCCartJson.put("ENCCharts",getENCChartData());
+			navTexJson.put("NavTex", getNAVTexData());
+			navAreaJson.put("NavArea", getNAVAreaData());
+			navTPNoticesJson.put("NAVTP", getTPNoticesData());
+			navOCChartJson.put("OCCharts", getOCChartData());
+			navENCCartJson.put("ENCCharts", getENCChartData());
 			combinedJsonArray.put(navTexJson);
 			combinedJsonArray.put(navAreaJson);
 			combinedJsonArray.put(navTPNoticesJson);
 			combinedJsonArray.put(navOCChartJson);
 			combinedJsonArray.put(navENCCartJson);
 
-		}
-		catch(JSONException e){
-			errorJsonObject.put("statusCode",404);
-			errorJsonObject.put("message",e.getMessage());
+		} catch (JSONException e) {
+			errorJsonObject.put("statusCode", 404);
+			errorJsonObject.put("message", e.getMessage());
 			combinedJsonArray.put(errorJsonObject);
 			e.printStackTrace();
 		} catch (JsonProcessingException e) {
@@ -107,15 +101,14 @@ public class NhoServiceBridgeImplApplication extends Application {
 			authToken = "Bearer " + authToken;
 			JSONObject navOCChartJson = JSONFactoryUtil.createJSONObject();
 			JSONObject navENCCartJson = JSONFactoryUtil.createJSONObject();
-			navOCChartJson.put("OCCharts",getOCChartData());
-			navENCCartJson.put("ENCCharts",getENCChartData());
+			navOCChartJson.put("OCCharts", getOCChartData());
+			navENCCartJson.put("ENCCharts", getENCChartData());
 			combinedJsonArray.put(navOCChartJson);
 			combinedJsonArray.put(navENCCartJson);
 
-		}
-		catch(JSONException e){
-			errorJsonObject.put("statusCode",404);
-			errorJsonObject.put("message",e.getMessage());
+		} catch (JSONException e) {
+			errorJsonObject.put("statusCode", 404);
+			errorJsonObject.put("message", e.getMessage());
 			combinedJsonArray.put(errorJsonObject);
 			e.printStackTrace();
 		} catch (JsonProcessingException e) {
@@ -123,248 +116,209 @@ public class NhoServiceBridgeImplApplication extends Application {
 		}
 		return combinedJsonArray.toString();
 	}
+
 	private JSONArray getNAVTexData() throws JsonProcessingException, JSONException {
 		List<IndiaWinsNavtex> indiaWinsNavtexes = IndiaWinsNavtexLocalServiceUtil.getIndiaWinNavtex("Active");
 		JSONArray navTexJsonArray = JSONFactoryUtil.createJSONArray();
-		for(IndiaWinsNavtex  indiaWinsNavtex: indiaWinsNavtexes){
+		for (IndiaWinsNavtex indiaWinsNavtex : indiaWinsNavtexes) {
 
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-			jsonObject.put("feature",indiaWinsNavtex.getFeature());
-			jsonObject.put("radius",indiaWinsNavtex.getRadius());
-			jsonObject.put("types",indiaWinsNavtex.getTypeOfNavTex());
-			jsonObject.put("date",indiaWinsNavtex.getDateOfCreation());
+			jsonObject.put("feature", indiaWinsNavtex.getFeature());
+			jsonObject.put("radius", indiaWinsNavtex.getRadius());
+			jsonObject.put("types", indiaWinsNavtex.getTypeOfNavTex());
+			jsonObject.put("date", indiaWinsNavtex.getDateOfCreation());
 //			jsonObject.put("dtg",indiaWinsNavtex.getDtg());
-			jsonObject.put("b_char",indiaWinsNavtex.getBChar());
-			jsonObject.put("identifier",indiaWinsNavtex.getIdentifier());
+			jsonObject.put("b_char", indiaWinsNavtex.getBChar());
+			jsonObject.put("identifier", indiaWinsNavtex.getIdentifier());
 //			jsonObject.put("general_area",indiaWinsNavtex.getGeneralArea());
-			jsonObject.put("station",indiaWinsNavtex.getStation());
-			jsonObject.put("coordinates",indiaWinsNavtex.getCoordinates());
-			jsonObject.put("place",indiaWinsNavtex.getPlace());
-			jsonObject.put("charts",indiaWinsNavtex.getCharts());
-			jsonObject.put("message",indiaWinsNavtex.getMessage());
-			jsonObject.put("status",indiaWinsNavtex.getStatusofNavtex());
+			jsonObject.put("station", indiaWinsNavtex.getStation());
+			jsonObject.put("coordinates", indiaWinsNavtex.getCoordinates());
+			jsonObject.put("place", indiaWinsNavtex.getPlace());
+			jsonObject.put("charts", indiaWinsNavtex.getCharts());
+			jsonObject.put("message", indiaWinsNavtex.getMessage());
+			jsonObject.put("status", indiaWinsNavtex.getStatusofNavtex());
 			navTexJsonArray.put(jsonObject);
 		}
 		return navTexJsonArray;
 	}
 
 	private JSONArray getNAVAreaData() throws JsonProcessingException, JSONException {
-		List<IndiaWinsNavarea>  indiaWinsNavareas = IndiaWinsNavareaLocalServiceUtil.getIndiaWinNavarea("Active");
+		List<IndiaWinsNavarea> indiaWinsNavareas = IndiaWinsNavareaLocalServiceUtil.getIndiaWinNavarea("Active");
 		JSONArray navAreaJsonArray = JSONFactoryUtil.createJSONArray();
-		for(IndiaWinsNavarea  indiaWinsNavarea: indiaWinsNavareas){
+		for (IndiaWinsNavarea indiaWinsNavarea : indiaWinsNavareas) {
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-			jsonObject.put("feature",indiaWinsNavarea.getFeature());
-			jsonObject.put("radius",indiaWinsNavarea.getRadius());
-			jsonObject.put("types",indiaWinsNavarea.getNavAreaType());
-			jsonObject.put("date",indiaWinsNavarea.getDateOfCreation());
-			jsonObject.put("dtg",indiaWinsNavarea.getDtg());
-			jsonObject.put("identifier",indiaWinsNavarea.getIdentifier());
-			jsonObject.put("general_area",indiaWinsNavarea.getGeneralArea());
-			jsonObject.put("coordinates",indiaWinsNavarea.getCoordinates());
-			jsonObject.put("place",indiaWinsNavarea.getPlace());
-			jsonObject.put("charts",indiaWinsNavarea.getCharts());
-			jsonObject.put("message",indiaWinsNavarea.getMessage());
-			jsonObject.put("status",indiaWinsNavarea.getStatusOfNavarea());
+			jsonObject.put("feature", indiaWinsNavarea.getFeature());
+			jsonObject.put("radius", indiaWinsNavarea.getRadius());
+			jsonObject.put("types", indiaWinsNavarea.getNavAreaType());
+			jsonObject.put("date", indiaWinsNavarea.getDateOfCreation());
+			jsonObject.put("dtg", indiaWinsNavarea.getDtg());
+			jsonObject.put("identifier", indiaWinsNavarea.getIdentifier());
+			jsonObject.put("general_area", indiaWinsNavarea.getGeneralArea());
+			jsonObject.put("coordinates", indiaWinsNavarea.getCoordinates());
+			jsonObject.put("place", indiaWinsNavarea.getPlace());
+			jsonObject.put("charts", indiaWinsNavarea.getCharts());
+			jsonObject.put("message", indiaWinsNavarea.getMessage());
+			jsonObject.put("status", indiaWinsNavarea.getStatusOfNavarea());
 			navAreaJsonArray.put(jsonObject);
 		}
 		return navAreaJsonArray;
 	}
 
 	private JSONArray getTPNoticesData() throws JsonProcessingException, JSONException {
-		List<IndiaWinsTAndPNotices> indiaWinsTAndPNotices = IndiaWinsTAndPNoticesLocalServiceUtil.getTandPNotices("Active");
+		List<IndiaWinsTAndPNotices> indiaWinsTAndPNotices = IndiaWinsTAndPNoticesLocalServiceUtil
+				.getTandPNotices("Active");
 		JSONArray tpJsonArray = JSONFactoryUtil.createJSONArray();
-		for(IndiaWinsTAndPNotices  indiaWinsTAndPNotice: indiaWinsTAndPNotices){
+		for (IndiaWinsTAndPNotices indiaWinsTAndPNotice : indiaWinsTAndPNotices) {
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-			jsonObject.put("feature",indiaWinsTAndPNotice.getFeature());
-			jsonObject.put("radius",indiaWinsTAndPNotice.getRadius());
-			jsonObject.put("source",indiaWinsTAndPNotice.getSource());
-			jsonObject.put("date",indiaWinsTAndPNotice.getDateOfCreation());
-			jsonObject.put("identifier",indiaWinsTAndPNotice.getIdentifier());
-			jsonObject.put("coordinates",indiaWinsTAndPNotice.getCoordinates());
-			jsonObject.put("place",indiaWinsTAndPNotice.getPlace());
-			jsonObject.put("notice",indiaWinsTAndPNotice.getNotice());
-			jsonObject.put("charts",indiaWinsTAndPNotice.getCharts());
-			jsonObject.put("message",indiaWinsTAndPNotice.getMessage());
-			jsonObject.put("status",indiaWinsTAndPNotice.getStatusOfTAndPNotice());
+			jsonObject.put("feature", indiaWinsTAndPNotice.getFeature());
+			jsonObject.put("radius", indiaWinsTAndPNotice.getRadius());
+			jsonObject.put("source", indiaWinsTAndPNotice.getSource());
+			jsonObject.put("date", indiaWinsTAndPNotice.getDateOfCreation());
+			jsonObject.put("identifier", indiaWinsTAndPNotice.getIdentifier());
+			jsonObject.put("coordinates", indiaWinsTAndPNotice.getCoordinates());
+			jsonObject.put("place", indiaWinsTAndPNotice.getPlace());
+			jsonObject.put("notice", indiaWinsTAndPNotice.getNotice());
+			jsonObject.put("charts", indiaWinsTAndPNotice.getCharts());
+			jsonObject.put("message", indiaWinsTAndPNotice.getMessage());
+			jsonObject.put("status", indiaWinsTAndPNotice.getStatusOfTAndPNotice());
 			tpJsonArray.put(jsonObject);
 		}
 		return tpJsonArray;
 	}
 
 	private JSONArray getOCChartData() throws JsonProcessingException, JSONException {
-		List<OcChart> ocCharts = OcChartLocalServiceUtil.getOcCharts(-1,-1);
+		List<OcChart> ocCharts = OcChartLocalServiceUtil.getOcCharts(-1, -1);
 		JSONArray ocCharsJsonArray = JSONFactoryUtil.createJSONArray();
-		for(OcChart  ocChart: ocCharts){
+		for (OcChart ocChart : ocCharts) {
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-			jsonObject.put("id",ocChart.getOcChartId());
-			jsonObject.put("chartNo",ocChart.getChartNo());
-			jsonObject.put("intValue" ,ocChart.getIntValue());
-			jsonObject.put("folio",ocChart.getFolio());
-			jsonObject.put("name" ,ocChart.getName());
-			jsonObject.put("category" ,ocChart.getCategory());
-			jsonObject.put("generalArea" ,ocChart.getGeneralArea());
-			if(Validator.isNotNull(ocChart.getDpub())){
+			jsonObject.put("id", ocChart.getOcChartId());
+			jsonObject.put("chartNo", ocChart.getChartNo());
+			jsonObject.put("intValue", ocChart.getIntValue());
+			jsonObject.put("folio", ocChart.getFolio());
+			jsonObject.put("name", ocChart.getName());
+			jsonObject.put("category", ocChart.getCategory());
+			jsonObject.put("generalArea", ocChart.getGeneralArea());
+			if (Validator.isNotNull(ocChart.getDpub())) {
 				jsonObject.put("Dpub", new SimpleDateFormat("yyyy-MM-dd").format(ocChart.getDpub()));
-			}else{
+			} else {
 				jsonObject.put("Dpub", "");
 			}
-			jsonObject.put("reprint" ,ocChart.getReprint());
-			jsonObject.put("edition",ocChart.getEdition());
-			jsonObject.put("scale" ,ocChart.getScale());
-			jsonObject.put("enc" ,ocChart.getEnc());
-			jsonObject.put("latTo" ,ocChart.getLatTo());
-			jsonObject.put("longTo" ,ocChart.getLongTo());
-			jsonObject.put("latFrom" ,ocChart.getLatFrom());
-			jsonObject.put("longFrom" ,ocChart.getLongFrom());
-			jsonObject.put("status" ,ocChart.getStatus());
+			jsonObject.put("reprint", ocChart.getReprint());
+			jsonObject.put("edition", ocChart.getEdition());
+			jsonObject.put("scale", ocChart.getScale());
+			jsonObject.put("enc", ocChart.getEnc());
+			jsonObject.put("latTo", ocChart.getLatTo());
+			jsonObject.put("longTo", ocChart.getLongTo());
+			jsonObject.put("latFrom", ocChart.getLatFrom());
+			jsonObject.put("longFrom", ocChart.getLongFrom());
+			jsonObject.put("status", ocChart.getStatus());
 			ocCharsJsonArray.put(jsonObject);
 		}
 		return ocCharsJsonArray;
 	}
 
 	private JSONArray getENCChartData() throws JsonProcessingException, JSONException {
-		List<OcEnc> ocENcCharts = OcEncLocalServiceUtil.getOcEncs(-1,-1);
+		List<OcEnc> ocENcCharts = OcEncLocalServiceUtil.getOcEncs(-1, -1);
 		JSONArray ocEncChartsJsonArray = JSONFactoryUtil.createJSONArray();
-		for(OcEnc  ocEnc: ocENcCharts){
+		for (OcEnc ocEnc : ocENcCharts) {
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-			jsonObject.put("id",ocEnc.getOcEncId());
-			jsonObject.put("category",ocEnc.getCategory());
-			jsonObject.put("EncNum" ,ocEnc.getEncNum());
-			jsonObject.put("chartNum" ,ocEnc.getChartNum());
-			jsonObject.put("name" ,ocEnc.getName());
-			jsonObject.put("scale" ,ocEnc.getScale());
-			if(Validator.isNotNull(ocEnc.getDpub())){
+			jsonObject.put("id", ocEnc.getOcEncId());
+			jsonObject.put("category", ocEnc.getCategory());
+			jsonObject.put("EncNum", ocEnc.getEncNum());
+			jsonObject.put("chartNum", ocEnc.getChartNum());
+			jsonObject.put("name", ocEnc.getName());
+			jsonObject.put("scale", ocEnc.getScale());
+			if (Validator.isNotNull(ocEnc.getDpub())) {
 				jsonObject.put("Dpub", new SimpleDateFormat("yyyy-MM-dd").format(ocEnc.getDpub()));
-			}else{
+			} else {
 				jsonObject.put("Dpub", "");
 			}
-			jsonObject.put("ENC" ,ocEnc.getEnc());
-			jsonObject.put("LongFrom" ,ocEnc.getLongFrom());
-			jsonObject.put("LatFrom" ,ocEnc.getLatFrom());
-			jsonObject.put("LatTo" ,ocEnc.getLatTo());
-			jsonObject.put("LongTo" ,ocEnc.getLongTo());
-			jsonObject.put("status" ,ocEnc.getStatus());
+			jsonObject.put("ENC", ocEnc.getEnc());
+			jsonObject.put("LongFrom", ocEnc.getLongFrom());
+			jsonObject.put("LatFrom", ocEnc.getLatFrom());
+			jsonObject.put("LatTo", ocEnc.getLatTo());
+			jsonObject.put("LongTo", ocEnc.getLongTo());
+			jsonObject.put("status", ocEnc.getStatus());
 			ocEncChartsJsonArray.put(jsonObject);
 		}
 		return ocEncChartsJsonArray;
 	}
-/*
-	private JSONArray getNAVTexData(String authToken) throws JSONException {
-
-		Unirest.setTimeouts(0, 0);
-		HttpResponse<String> response;
-		try {
-			response = Unirest
-					.get("http://nho.giksindia.com/o/c/indiawinsnavtexes/")
-					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
-					.asString();
-			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
-			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
-			if(jsonResObject.has("items")){
-				 JsonResItems = jsonResObject.getJSONArray("items");
-			}
-			return JsonResItems;
-		} catch (UnirestException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-		return null;
-	}
-
-	private JSONArray getNAVAreaData(String authToken) throws JSONException {
-		Unirest.setTimeouts(0, 0);
-		HttpResponse<String> response;
-		try {
-			response = Unirest
-					.get("http://nho.giksindia.com/o/c/indiawinsnavareas/")
-					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
-					.asString();
-			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
-			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
-			if(jsonResObject.has("items")){
-				 JsonResItems = jsonResObject.getJSONArray("items");
-			}
-			return JsonResItems;
-		} catch (UnirestException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-		return null;
-	}
-
-	private JSONArray getTPNoticesData(String authToken) throws JSONException {
-
-		Unirest.setTimeouts(0, 0);
-		HttpResponse<String> response;
-		try {
-			response = Unirest
-					.get("http://nho.giksindia.com/o/c/indiawinstpnoticeses/")
-					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
-					.asString();
-			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
-			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
-			if(jsonResObject.has("items")){
-				JsonResItems = jsonResObject.getJSONArray("items");
-			}
-			return JsonResItems;
-		} catch (UnirestException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-		return null;
-	}
-
-	private JSONArray getOCChartData(String authToken) throws JSONException {
-
-		Unirest.setTimeouts(0, 0);
-		HttpResponse<String> response;
-		try {
-			response = Unirest
-					.get("http://nho.giksindia.com/o/c/occharts/")
-					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
-					.asString();
-			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
-			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
-			if(jsonResObject.has("items")){
-				 JsonResItems = jsonResObject.getJSONArray("items");
-			}
-			return JsonResItems;
-		} catch (UnirestException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-		return null;
-	}
-
-
-	private JSONArray getENCChartData(String authToken) throws JSONException {
-
-		Unirest.setTimeouts(0, 0);
-		HttpResponse<String> response;
-		try {
-			response = Unirest
-					.get("http://nho.giksindia.com/o/c/ocencs/")
-					.header("Authorization", authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
-					.asString();
-			JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
-			JSONObject jsonResObject = JSONFactoryUtil.createJSONObject(response.getBody().toString());
-			if(jsonResObject.has("items")){
-				 JsonResItems = jsonResObject.getJSONArray("items");
-			}
-			return JsonResItems;
-		} catch (UnirestException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-		return null;
-	}*/
-
-
+	/*
+	 * private JSONArray getNAVTexData(String authToken) throws JSONException {
+	 * 
+	 * Unirest.setTimeouts(0, 0); HttpResponse<String> response; try { response =
+	 * Unirest .get("http://nho.giksindia.com/o/c/indiawinsnavtexes/")
+	 * .header("Authorization", authToken).header("Cookie",
+	 * "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F") .asString(); JSONArray
+	 * JsonResItems = JSONFactoryUtil.createJSONArray(); JSONObject jsonResObject =
+	 * JSONFactoryUtil.createJSONObject(response.getBody().toString());
+	 * if(jsonResObject.has("items")){ JsonResItems =
+	 * jsonResObject.getJSONArray("items"); } return JsonResItems; } catch
+	 * (UnirestException e) { // TODO Auto-generated catch block
+	 * e.printStackTrace(); }
+	 * 
+	 * return null; }
+	 * 
+	 * private JSONArray getNAVAreaData(String authToken) throws JSONException {
+	 * Unirest.setTimeouts(0, 0); HttpResponse<String> response; try { response =
+	 * Unirest .get("http://nho.giksindia.com/o/c/indiawinsnavareas/")
+	 * .header("Authorization", authToken).header("Cookie",
+	 * "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F") .asString(); JSONArray
+	 * JsonResItems = JSONFactoryUtil.createJSONArray(); JSONObject jsonResObject =
+	 * JSONFactoryUtil.createJSONObject(response.getBody().toString());
+	 * if(jsonResObject.has("items")){ JsonResItems =
+	 * jsonResObject.getJSONArray("items"); } return JsonResItems; } catch
+	 * (UnirestException e) { // TODO Auto-generated catch block
+	 * e.printStackTrace(); }
+	 * 
+	 * return null; }
+	 * 
+	 * private JSONArray getTPNoticesData(String authToken) throws JSONException {
+	 * 
+	 * Unirest.setTimeouts(0, 0); HttpResponse<String> response; try { response =
+	 * Unirest .get("http://nho.giksindia.com/o/c/indiawinstpnoticeses/")
+	 * .header("Authorization", authToken).header("Cookie",
+	 * "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F") .asString(); JSONArray
+	 * JsonResItems = JSONFactoryUtil.createJSONArray(); JSONObject jsonResObject =
+	 * JSONFactoryUtil.createJSONObject(response.getBody().toString());
+	 * if(jsonResObject.has("items")){ JsonResItems =
+	 * jsonResObject.getJSONArray("items"); } return JsonResItems; } catch
+	 * (UnirestException e) { // TODO Auto-generated catch block
+	 * e.printStackTrace(); }
+	 * 
+	 * return null; }
+	 * 
+	 * private JSONArray getOCChartData(String authToken) throws JSONException {
+	 * 
+	 * Unirest.setTimeouts(0, 0); HttpResponse<String> response; try { response =
+	 * Unirest .get("http://nho.giksindia.com/o/c/occharts/")
+	 * .header("Authorization", authToken).header("Cookie",
+	 * "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F") .asString(); JSONArray
+	 * JsonResItems = JSONFactoryUtil.createJSONArray(); JSONObject jsonResObject =
+	 * JSONFactoryUtil.createJSONObject(response.getBody().toString());
+	 * if(jsonResObject.has("items")){ JsonResItems =
+	 * jsonResObject.getJSONArray("items"); } return JsonResItems; } catch
+	 * (UnirestException e) { // TODO Auto-generated catch block
+	 * e.printStackTrace(); }
+	 * 
+	 * return null; }
+	 * 
+	 * 
+	 * private JSONArray getENCChartData(String authToken) throws JSONException {
+	 * 
+	 * Unirest.setTimeouts(0, 0); HttpResponse<String> response; try { response =
+	 * Unirest .get("http://nho.giksindia.com/o/c/ocencs/") .header("Authorization",
+	 * authToken).header("Cookie", "JSESSIONID=9C0644D63C39173B7CDF464F38143E2F")
+	 * .asString(); JSONArray JsonResItems = JSONFactoryUtil.createJSONArray();
+	 * JSONObject jsonResObject =
+	 * JSONFactoryUtil.createJSONObject(response.getBody().toString());
+	 * if(jsonResObject.has("items")){ JsonResItems =
+	 * jsonResObject.getJSONArray("items"); } return JsonResItems; } catch
+	 * (UnirestException e) { // TODO Auto-generated catch block
+	 * e.printStackTrace(); }
+	 * 
+	 * return null; }
+	 */
 
 	private String getAuthenticationToken() throws JSONException {
 		Unirest.setTimeouts(0, 0);
@@ -375,7 +329,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 					.field("client_secret", "secret-cbec6aa7-d95c-a9f7-748d-3a0e6289e8b")
 					.field("grant_type", "client_credentials").asString();
 			JSONObject jsonObject = JSONFactoryUtil.createJSONObject(response.getBody());
-			_logger.debug("Access token"+jsonObject.getString("access_token"));
+			_logger.debug("Access token" + jsonObject.getString("access_token"));
 			return jsonObject.getString("access_token");
 		} catch (UnirestException | JSONException e) {
 			// TODO Auto-generated catch block
@@ -383,87 +337,116 @@ public class NhoServiceBridgeImplApplication extends Application {
 		}
 		return null;
 	}
-	
+
 	@GET
-    @Path("/ga4/activeUsers")
-    @Produces("application/json")
-    public String getActiveUsers() {
-        JSONObject responseJson = JSONFactoryUtil.createJSONObject();
-        try {
-            int activeUsers = ShowActiveUserCount.fetchActiveUsers();
-            responseJson.put("activeUsers", activeUsers);
-        } catch (IOException e) {
-            _logger.error("Error fetching active users from GA4", e);
-            responseJson.put("error", "Error fetching active users from GA4: " + e.getMessage());
-        } catch (java.io.IOException e) {
+	@Path("/ga4/activeUsers")
+	@Produces("application/json")
+	public String getActiveUsers() {
+		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+		try {
+			int activeUsers = ShowActiveUserCount.fetchActiveUsers();
+			responseJson.put("activeUsers", activeUsers);
+		} catch (IOException e) {
+			_logger.error("Error fetching active users from GA4", e);
+			responseJson.put("error", "Error fetching active users from GA4: " + e.getMessage());
+		} catch (java.io.IOException e) {
 			e.printStackTrace();
 		}
-        return responseJson.toString();
-    }
-	
-    @GET
-    @Path("/ga4/activeUsersByCountry")
-    @Produces("application/json")
+		return responseJson.toString();
+	}
+
+	@GET
+	@Path("/ga4/activeUsersByCountry")
+	@Produces("application/json")
 	public String getActiveUsersByCountry() {
-        JSONObject responseJson = JSONFactoryUtil.createJSONObject();
-        try {
-            JsonObject result = null;
+		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+		try {
+			JsonObject result = null;
 			try {
 				result = ShowActiveUserByCountry.fetchActiveUsersByCountry();
-				_logger.info("result of active user by country *******"+result);
+				_logger.info("result of active user by country *******" + result);
 			} catch (java.io.IOException e) {
 				e.printStackTrace();
 			}
-            responseJson.put("activeUsersByCountry", result);
-        } catch (IOException e) {
-            _logger.error("Error fetching active users by country from GA4", e);
-            responseJson.put("error", "Error fetching active users by country from GA4: " + e.getMessage());
-        }
-        return responseJson.toString();
-    }
-    
-    @GET
-    @Path("/ga4/activeUsersByGender")
-    @Produces("application/json")
+			responseJson.put("activeUsersByCountry", result);
+		} catch (IOException e) {
+			_logger.error("Error fetching active users by country from GA4", e);
+			responseJson.put("error", "Error fetching active users by country from GA4: " + e.getMessage());
+		}
+		return responseJson.toString();
+	}
+
+	@GET
+	@Path("/ga4/activeUsersByGender")
+	@Produces("application/json")
 	public String getActiveUsersByGender() {
-        JSONObject responseJson = JSONFactoryUtil.createJSONObject();
-        try {
-            JsonObject result = null;
+		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+		try {
+			JsonObject result = null;
 			try {
 				result = ShowActiveUserByGender.fetchActiveUsersByGender();
-				_logger.info("result of active user by gender*******"+result);
+				_logger.info("result of active user by gender*******" + result);
 			} catch (java.io.IOException e) {
 				e.printStackTrace();
 			}
-            responseJson.put("activeUsersByGender", result);
-        } catch (IOException e) {
-            _logger.error("Error fetching active users by Gender from GA4", e);
-            responseJson.put("error", "Error fetching active users by Gender from GA4: " + e.getMessage());
-        }
-        return responseJson.toString();
-    }
-    
-    @GET
-    @Path("/ga4/activeUsersByAge")
-    @Produces("application/json")
+			responseJson.put("activeUsersByGender", result);
+		} catch (IOException e) {
+			_logger.error("Error fetching active users by Gender from GA4", e);
+			responseJson.put("error", "Error fetching active users by Gender from GA4: " + e.getMessage());
+		}
+		return responseJson.toString();
+	}
+
+	@GET
+	@Path("/ga4/activeUsersByAge")
+	@Produces("application/json")
 	public String getActiveUsersByAge() {
-        JSONObject responseJson = JSONFactoryUtil.createJSONObject();
-        try {
-            JsonObject result = null;
+		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+		try {
+			JsonObject result = null;
 			try {
 				result = ShowActiveUserByAge.fetchActiveUsersByAge();
-				_logger.info("result of active user by age *******"+result);
+				_logger.info("result of active user by age *******" + result);
 			} catch (java.io.IOException e) {
 				e.printStackTrace();
 			}
-            responseJson.put("activeUsersByAge", result);
-        } catch (IOException e) {
-            _logger.error("Error fetching active users by Age from GA4", e);
-            responseJson.put("error", "Error fetching active users by Age from GA4: " + e.getMessage());
-        }
-        return responseJson.toString();
-    }
-    
-    
+			responseJson.put("activeUsersByAge", result);
+		} catch (IOException e) {
+			_logger.error("Error fetching active users by Age from GA4", e);
+			responseJson.put("error", "Error fetching active users by Age from GA4: " + e.getMessage());
+		}
+		return responseJson.toString();
+	}
+
+	@GET
+	@Path("/ga4/pageviewsCount")
+	@Produces("application/json")
+	public String getPageviewUsers() {
+		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+		try {
+			int pageviewsCount = ShowPageviewsCount.fetchPageViewCount();
+			responseJson.put("pageviewsCount", pageviewsCount);
+		} catch (IOException e) {
+			_logger.error("Error fetching active users from GA4", e);
+			responseJson.put("error", "Error fetching page view count from GA4: " + e.getMessage());
+		}
+		return responseJson.toString();
+	}
+
+	@GET
+	@Path("/ga4/sessionsCount")
+	@Produces("application/json")
+	public String getSessionCount() {
+		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+		try {
+			int sessionsCount = ShowSessionsCount.fetchSessionCount();
+			responseJson.put("sessionsCount", sessionsCount);
+		} catch (IOException e) {
+			_logger.error("Error fetching active users from GA4", e);
+			responseJson.put("error", "Error fetching sessions count from GA4: " + e.getMessage());
+		}
+		return responseJson.toString();
+	}
+
 	Log _logger = LogFactoryUtil.getLog(NhoServiceBridgeImplApplication.class.getName());
 }
