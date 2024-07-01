@@ -22,19 +22,11 @@ import org.apache.http.impl.client.HttpClients;
 
 public class ShowActiveUserByGender {
 
-	 private static final String SERVICE_ACCOUNT_JSON_PATH = "D:\\GoogleAnalyticsJsonFile\\genuine-axe-385204-9b38615f4838.json";
 	    private static final String PROPERTY_ID = "207535275";
 
 	    public static JsonObject fetchActiveUsersByGender() throws IOException {
 	        // Load service account credentials
-	        GoogleCredentials credentials = null;
-	        try (InputStream is = new FileInputStream(SERVICE_ACCOUNT_JSON_PATH)) {
-	            credentials = ServiceAccountCredentials.fromStream(is);
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	            throw new IOException("Error loading service account credentials");
-	        }
-	        
+	        GoogleCredentials credentials = GoogleCredentialManagerUtil.getCredential();
 	        // Build HTTP request
 	        HttpPost request = null;
 	        String url = "https://analyticsdata.googleapis.com/v1beta/properties/" + PROPERTY_ID + ":runReport";
@@ -132,16 +124,6 @@ public class ShowActiveUserByGender {
 
 	        return payload.toString();
 	    }
-	    
 
-	    public static void main(String[] args) {
-	        try {
-	            JsonObject result = fetchActiveUsersByGender();
-	            System.out.println("Response from GA4 API: " + result);
-	            // Process and display specific gender-related data from 'result' if needed
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	        }
-	    }
 
 	}

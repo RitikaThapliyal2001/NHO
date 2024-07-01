@@ -21,18 +21,11 @@ import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.HttpClients;
 
 public class ShowActiveUserCount {
-	 private static final String SERVICE_ACCOUNT_JSON_PATH = "D:\\GoogleAnalyticsJsonFile\\genuine-axe-385204-9b38615f4838.json";
 	    private static final String PROPERTY_ID = "207535275";
 
 	    public static int fetchActiveUsers() throws IOException {
 	        // Load service account credentials
-	        GoogleCredentials credentials = null;
-	        try (InputStream is = new FileInputStream(SERVICE_ACCOUNT_JSON_PATH)) {
-	            credentials = ServiceAccountCredentials.fromStream(is);
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	            throw new IOException("Error loading service account credentials");
-	        }
+	        GoogleCredentials credentials = GoogleCredentialManagerUtil.getCredential();
 
 	        // Build HTTP request
 	        HttpPost request = null;
@@ -136,14 +129,5 @@ public class ShowActiveUserCount {
 	            }
 	        }
 	        return 0;
-	    }
-
-	    public static void main(String[] args) {
-	        try {
-	            int activeUsers = fetchActiveUsers();
-	            System.out.println("Total Active Users: " + activeUsers);
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	        }
 	    }
 	}

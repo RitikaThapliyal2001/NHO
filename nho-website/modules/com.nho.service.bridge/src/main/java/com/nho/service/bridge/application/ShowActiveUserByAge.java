@@ -23,17 +23,10 @@ import org.apache.http.impl.client.HttpClients;
 import org.osgi.service.component.annotations.Reference;
 
 public class ShowActiveUserByAge {
-	private static final String SERVICE_ACCOUNT_JSON_PATH = "D:\\GoogleAnalyticsJsonFile\\genuine-axe-385204-9b38615f4838.json";
 	 private static final String PROPERTY_ID = "207535275";
 	 public static JsonObject fetchActiveUsersByAge() throws IOException {
 	        // Load service account credentials
-	        GoogleCredentials credentials = null;
-	        try (InputStream is = new FileInputStream(SERVICE_ACCOUNT_JSON_PATH)) {
-	            credentials = ServiceAccountCredentials.fromStream(is);
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	            throw new IOException("Error loading service account credentials");
-	        }
+	        GoogleCredentials credentials = GoogleCredentialManagerUtil.getCredential();
 	        
 	        // Build HTTP request
 	        HttpPost request = null;
@@ -132,17 +125,4 @@ public class ShowActiveUserByAge {
 
 	        return payload.toString();
 	    }
-
-
-	    public static void main(String[] args) {
-	        try {
-	            JsonObject result = fetchActiveUsersByAge();
-	            System.out.println("Response from GA4 API: " + result);
-	            // Process and display specific age-related data from 'result' if needed
-	        } catch (IOException e) {
-	            e.printStackTrace();
-	        }
-	    }
-	    @Reference
-	    private DLAppService _dlAppService;
 	}

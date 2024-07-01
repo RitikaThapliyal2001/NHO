@@ -21,18 +21,11 @@ import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.HttpClients;
 
 public class ShowActiveUserByCountry {
-    private static final String SERVICE_ACCOUNT_JSON_PATH = "D:\\GoogleAnalyticsJsonFile\\genuine-axe-385204-9b38615f4838.json";
     private static final String PROPERTY_ID = "207535275";
 
     public static JsonObject fetchActiveUsersByCountry() throws IOException {
         // Load service account credentials
-        GoogleCredentials credentials = null;
-        try (InputStream is = new FileInputStream(SERVICE_ACCOUNT_JSON_PATH)) {
-            credentials = ServiceAccountCredentials.fromStream(is);
-        } catch (IOException e) {
-            e.printStackTrace();
-            throw new IOException("Error loading service account credentials");
-        }
+        GoogleCredentials credentials = GoogleCredentialManagerUtil.getCredential();
         
         // Build HTTP request
         HttpPost request = null;
@@ -130,15 +123,5 @@ public class ShowActiveUserByCountry {
         payload.add("dimensions", dimensionsArray);
 
         return payload.toString();
-    }
-
-
-    public static void main(String[] args) {
-        try {
-            JsonObject result = fetchActiveUsersByCountry();
-            System.out.println("Response from GA4 API: " + result);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 }
