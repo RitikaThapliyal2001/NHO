@@ -109,12 +109,29 @@ public class ShowPageviewsCount {
 	        dateRangesArray.add(dateRangeObject);
 	        payload.add("dateRanges", dateRangesArray);
 
-	        // Define the metrics to retrieve (pageViews)
+	        // Define the metrics to retrieve (eventCount)
 	        JsonArray metricsArray = new JsonArray();
 	        JsonObject metricsObject = new JsonObject();
-	        metricsObject.addProperty("name", "pageviews");
+	        metricsObject.addProperty("name", "eventCount");
 	        metricsArray.add(metricsObject);
 	        payload.add("metrics", metricsArray);
+
+	        // Add dimension and dimension filter for eventName
+	        JsonArray dimensionsArray = new JsonArray();
+	        JsonObject dimensionObject = new JsonObject();
+	        dimensionObject.addProperty("name", "eventName");
+	        dimensionsArray.add(dimensionObject);
+	        payload.add("dimensions", dimensionsArray);
+
+	        JsonObject dimensionFilterObject = new JsonObject();
+	        dimensionFilterObject.addProperty("fieldName", "eventName");
+	        JsonObject stringFilterObject = new JsonObject();
+	        stringFilterObject.addProperty("value", "page_view");
+	        dimensionFilterObject.add("stringFilter", stringFilterObject);
+
+	        JsonObject filterExpressionObject = new JsonObject();
+	        filterExpressionObject.add("filter", dimensionFilterObject);
+	        payload.add("dimensionFilter", filterExpressionObject);
 
 	        return payload.toString();
 	    }

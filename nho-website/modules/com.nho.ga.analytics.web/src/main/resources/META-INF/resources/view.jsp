@@ -45,15 +45,15 @@ padding:15px;
 		</div>
 		<div class="count-data">
 			<div class="text-center">
-			<h3>34,67</h3>
-			<p>PAGEVIEWS</p>
+			<h3 id="pageviewsCount">34,67</h3>
+			<p> PAGEVIEWS</p>
 			</div>
 			<div class="text-center">
-			<h3>455,67</h3>
+			<h3 id="sessionsCount">455,67</h3>
 			<p>SESSIONS</p>
 			</div>
 			<div class="text-center">
-			<h3>344,67</h3>
+			<h3 id="activeUsers">344,67</h3>
 			<p>USERS</p>
 			</div>
 		</div>
@@ -75,7 +75,7 @@ padding:15px;
 	<div class="col-md-5">	
 	<div class="card">
 		<div class="card-heading">
-			<h5>Google Analytics Mobile Overview</h5>
+			<h5>Google Analytics Active user count by Country</h5>
 		</div>
 		<div id="piechartdiv"></div>
 	</div>
@@ -269,69 +269,80 @@ chart.appear(1000, 100);
 
 
 
-am5.ready(function() {
+/* fetch activeUsersByCountry */
+am5.ready(function(username, password) {
+	 const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry';
+	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+  fetch(apiEndpoint, {
+    headers: {
+      'Authorization': authHeader
+    }
+  })
+  .then(response => {
+    if (!response.ok) {
+      return response.text().then(text => {
+        throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+      });
+    }
+    return response.json();
+  })
+  .then(data => {
+    let activeUsersByCountry = data.activeUsersByCountry;
+    if (typeof activeUsersByCountry === 'string') {
+      activeUsersByCountry = JSON.parse(activeUsersByCountry);
+    }
 
-	// Create root element
-	// https://www.amcharts.com/docs/v5/getting-started/#Root_element
-	var root = am5.Root.new("piechartdiv");
+    if (!activeUsersByCountry.rows) {
+      throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountry));
+    }
 
-	// Set themes
-	// https://www.amcharts.com/docs/v5/concepts/themes/
-	root.setThemes([
-	  am5themes_Animated.new(root)
-	]);
+    const dataArray = activeUsersByCountry.rows.map(row => ({
+      country: row.dimensionValues[0].value,
+      activeUsers: parseInt(row.metricValues[0].value)
+    }));
 
-	// Create chart
-	// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/
-	var chart = root.container.children.push(
-	  am5percent.PieChart.new(root, {
-	    endAngle: 270
-	  })
-	);
+    console.log(dataArray);
 
-	// Create series
-	// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Series
-	var series = chart.series.push(
-	  am5percent.PieSeries.new(root, {
-	    valueField: "value",
-	    categoryField: "category",
-	    endAngle: 270
-	  })
-	);
+    // Create root element
+    var root = am5.Root.new("piechartdiv");
 
-	series.states.create("hidden", {
-	  endAngle: -90
-	});
+    // Set themes
+    root.setThemes([
+      am5themes_Animated.new(root)
+    ]);
 
-	// Set data
-	// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Setting_data
-	series.data.setAll([{
-	  category: "Lithuania",
-	  value: 501.9
-	}, {
-	  category: "Czechia",
-	  value: 301.9
-	}, {
-	  category: "Ireland",
-	  value: 201.1
-	}, {
-	  category: "Germany",
-	  value: 165.8
-	}, {
-	  category: "Australia",
-	  value: 139.9
-	}, {
-	  category: "Austria",
-	  value: 128.3
-	}, {
-	  category: "UK",
-	  value: 99
-	}]);
+    // Create chart
+    var chart = root.container.children.push(
+      am5percent.PieChart.new(root, {
+        endAngle: 270
+      })
+    );
 
-	series.appear(1000, 100);
+    // Create series
+    var series = chart.series.push(
+      am5percent.PieSeries.new(root, {
+        valueField: "activeUsers",
+        categoryField: "country",
+        endAngle: 270
+      })
+    );
 
-	}); // end am5.ready()
-	
+    series.states.create("hidden", {
+      endAngle: -90
+    });
+
+    // Set data
+    series.data.setAll(dataArray);
+
+    series.appear(1000, 100);
+  })
+  .catch(error => {
+    console.error('Error fetching active users by country:', error);
+  });
+}); // end am5.ready()
+
+
+
 	
 	
 	
@@ -583,5 +594,89 @@ series.data.setAll([
 series.appear(1000, 100);
 
 }); // end am5.ready()
-	
+$(document).ready(function() {
+	fetchActiveUsers();
+	fetchSessionsCount();
+	fetchPageviewsCount(); 
+});
+
+function fetchActiveUsers(username, password) {
+	 const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsers';
+	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  fetch(apiEndpoint, {
+	    headers: {
+	      'Authorization': authHeader
+	    }
+	  })
+	  .then(response => {
+	    if (!response.ok) {
+	      return response.text().then(text => {
+	        throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+	      });
+	    }
+	    return response.json();
+	  })
+	  .then(data => {
+	    const activeUsers = data.activeUsers;
+	    document.getElementById('activeUsers').textContent = activeUsers;
+	  })
+	  .catch(error => {
+	    console.error('Error fetching active users count:', error);
+	    document.getElementById('activeUsers').textContent = 'Error fetching data';
+	  });
+}
+
+function fetchSessionsCount(username, password) {
+	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/sessionsCount';
+	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  fetch(apiEndpoint, {
+	    headers: {
+	      'Authorization': authHeader
+	    }
+	  })
+	  .then(response => {
+	    if (!response.ok) {
+	      return response.text().then(text => {
+	        throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+	      });
+	    }
+	    return response.json();
+	  })
+	  .then(data => {
+	    const sessionsCount = data.sessionsCount;
+	    document.getElementById('sessionsCount').textContent = sessionsCount;
+	  })
+	  .catch(error => {
+	    console.error('Error fetching session count:', error);
+	    document.getElementById('sessionsCount').textContent = 'Error fetching data';
+	  });
+}
+
+
+function fetchPageviewsCount(username, password) {
+	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/pageviewsCount';
+	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+
+	  fetch(apiEndpoint, {
+	    headers: {
+	      'Authorization': authHeader
+	    }
+	  })
+	  .then(response => {
+	    if (!response.ok) {
+	      return response.text().then(text => {
+	        throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+	      });
+	    }
+	    return response.json();
+	  })
+	  .then(data => {
+	    const pageviewsCount = data.pageviewsCount;
+	    document.getElementById('pageviewsCount').textContent = pageviewsCount;
+	  })
+	  .catch(error => {
+	    console.error('Error fetching pageviews count:', error);
+	    document.getElementById('pageviewsCount').textContent = 'Error fetching data';
+	  });
+	}
 </script>
