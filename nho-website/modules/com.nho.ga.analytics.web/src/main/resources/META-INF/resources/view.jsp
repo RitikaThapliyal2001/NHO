@@ -61,13 +61,13 @@ padding:15px;
 	</div>
 	<div class="card">
 		<div class="card-heading">
-			<h5>Google Analytics Data</h5>
+			<h5>Active User By City</h5>
 		</div>
 		<div id="semichartdiv"></div>
 	</div>
 	<div class="card">
 		<div class="card-heading">
-			<h5>Google Analytics Demographics</h5>
+			<h5>Active User In Last 30 Minutes by Country</h5>
 		</div>
 		<div id="legendpiechartdiv"></div>
 	</div>
@@ -75,7 +75,7 @@ padding:15px;
 	<div class="col-md-5">	
 	<div class="card">
 		<div class="card-heading">
-			<h5>Google Analytics Active user count by Country</h5>
+			<h5>Active user count by Country</h5>
 		</div>
 		<div id="piechartdiv"></div>
 	</div>
@@ -341,13 +341,40 @@ am5.ready(function(username, password) {
   });
 }); // end am5.ready()
 
-
-
-	
-	
-	
-	
+/*Active User In Last 30 Minutes by Country  */	
 	am5.ready(function() {
+		
+		const apiEndpoint = 'http://localhost:8082/o/nho-headless/ga4/activeUsersByCountryLast30Minutes';
+		 const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
+	 fetch(apiEndpoint, {
+	   headers: {
+		 'Authorization': authHeader
+	   }
+	 })
+	 .then(response => {
+	   if (!response.ok) {
+		 return response.text().then(text => {
+		   throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+		 });
+	   }
+	   return response.json();
+	 })
+	 .then(data => {
+	   let activeUsersByCountryLast30Minutes = data.activeUsersByCountryLast30Minutes;
+	   if (typeof activeUsersByCountryLast30Minutes === 'string') {
+		   activeUsersByCountryLast30Minutes = JSON.parse(activeUsersByCountryLast30Minutes);
+	   }
+
+	   if (!activeUsersByCountryLast30Minutes.rows) {
+		 throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountryLast30Minutes));
+	   }
+
+	   const dataArray = activeUsersByCountryLast30Minutes.rows.map(row => ({
+		 country: row.dimensionValues[0].value,
+		 activeUsers: parseInt(row.metricValues[0].value)
+	   }));
+
+	   console.log(dataArray);
 
 		// Create root element
 		// https://www.amcharts.com/docs/v5/getting-started/#Root_element
@@ -371,22 +398,14 @@ am5.ready(function(username, password) {
 		// Create series
 		// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Series
 		var series = chart.series.push(am5percent.PieSeries.new(root, {
-		  valueField: "value",
-		  categoryField: "category"
+		  valueField: "activeUsers",
+		  categoryField: "country"
 		}));
 
 
 		// Set data
 		// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Setting_data
-		series.data.setAll([
-		  { value: 10, category: "One" },
-		  { value: 9, category: "Two" },
-		  { value: 6, category: "Three" },
-		  { value: 5, category: "Four" },
-		  { value: 4, category: "Five" },
-		  { value: 3, category: "Six" },
-		  { value: 1, category: "Seven" },
-		]);
+		 series.data.setAll(dataArray);
 
 
 		// Create legend
@@ -405,7 +424,11 @@ am5.ready(function(username, password) {
 		// https://www.amcharts.com/docs/v5/concepts/animations/#Animation_of_series
 		series.appear(1000, 100);
 
-		}); // end am5.ready()
+	 })
+	 .catch(error => {
+	   console.error('Error fetching active users by CountryLast30Minutes:', error);
+	 });
+	}); // end am5.ready()
 	
 	
 	//side chart
@@ -532,68 +555,107 @@ chart.appear(1000, 100);
 }); // end am5.ready()
 
 // semicircle
-
+/*get count by city   */
 am5.ready(function() {
+	const apiEndpoint = 'http://localhost:8082/o/nho-headless/ga4/activeUsersByCity';
+	const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 
-// Create root element
-// https://www.amcharts.com/docs/v5/getting-started/#Root_element
-var root = am5.Root.new("semichartdiv");
+	fetch(apiEndpoint, {
+		headers: {
+			'Authorization': authHeader
+		}
+	})
+	.then(response => {
+		if (!response.ok) {
+			return response.text().then(text => {
+				throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+			});
+		}
+		return response.json();
+	})
+	.then(data => {
+		let activeUsersByCity = data.activeUsersByCity;
+		if (typeof activeUsersByCity === 'string') {
+			activeUsersByCity = JSON.parse(activeUsersByCity);
+		}
 
-// Set themes
-// https://www.amcharts.com/docs/v5/concepts/themes/
-root.setThemes([
-  am5themes_Animated.new(root)
-]);
+		if (!activeUsersByCity.rows) {
+			throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCity));
+		}
 
-// Create chart
-// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/
-// start and end angle must be set both for chart and series
-var chart = root.container.children.push(am5percent.PieChart.new(root, {
-  startAngle: 180,
-  endAngle: 360,
-  layout: root.verticalLayout,
-  innerRadius: am5.percent(50)
-}));
+		const dataArray = activeUsersByCity.rows.map(row => ({
+			city: row.dimensionValues[0].value,
+			activeUsers: parseInt(row.metricValues[0].value)
+		}));
 
-// Create series
-// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Series
-// start and end angle must be set both for chart and series
-var series = chart.series.push(am5percent.PieSeries.new(root, {
-  startAngle: 180,
-  endAngle: 360,
-  valueField: "value",
-  categoryField: "category",
-  alignLabels: false
-}));
+		console.log(dataArray);
 
-series.states.create("hidden", {
-  startAngle: 180,
-  endAngle: 180
+		var root = am5.Root.new("semichartdiv");
+
+		// Set themes
+		root.setThemes([
+			am5themes_Animated.new(root)
+		]);
+
+		// Create chart
+		var chart = root.container.children.push(am5percent.PieChart.new(root, {
+			startAngle: 180,
+			endAngle: 360,
+			layout: root.verticalLayout,
+			innerRadius: am5.percent(50)
+		}));
+
+		// Create series
+		var series = chart.series.push(am5percent.PieSeries.new(root, {
+			startAngle: 180,
+			endAngle: 360,
+			valueField: "activeUsers",
+			categoryField: "city",
+			alignLabels: false
+		}));
+
+		series.states.create("hidden", {
+			startAngle: 180,
+			endAngle: 180
+		});
+
+		series.slices.template.setAll({
+			cornerRadius: 5,
+			tooltipText: "{category}: {value}"
+		});
+
+		series.labels.template.setAll({
+			textType: "circular",
+			radius: 10,
+			inside: true
+		});
+
+		series.ticks.template.setAll({
+			forceHidden: true
+		});
+
+		// Set data
+		series.data.setAll(dataArray);
+
+		series.appear(1000, 100);
+
+		// Add a legend
+		var legend = chart.children.push(am5.Legend.new(root, {
+			centerX: am5.p50,
+			x: am5.p50,
+			y: am5.percent(95),
+			verticalLayout: new am5.VerticalLayout({
+				inside: true
+			})
+		}));
+
+		legend.data.setAll(series.dataItems);
+	})
+	.catch(error => {
+		console.error('Error fetching active users by city:', error);
+	});
 });
 
-series.slices.template.setAll({
-  cornerRadius: 5
-});
-
-series.ticks.template.setAll({
-  forceHidden: true
-});
-
-// Set data
-// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Setting_data
-series.data.setAll([
-  { value: 10, category: "One" },
-  { value: 9, category: "Two" },
-  { value: 6, category: "Three" },
-  { value: 5, category: "Four" },
-  { value: 4, category: "Five" },
-  { value: 3, category: "Six" },
-  { value: 1, category: "Seven" }
-]);
-
-series.appear(1000, 100);
-
-}); // end am5.ready()
 $(document).ready(function() {
 	fetchActiveUsers();
 	fetchSessionsCount();

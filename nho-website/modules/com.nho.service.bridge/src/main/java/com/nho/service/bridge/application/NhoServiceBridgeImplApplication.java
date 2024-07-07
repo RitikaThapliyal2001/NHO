@@ -1,6 +1,8 @@
 package com.nho.service.bridge.application;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.liferay.adaptive.media.exception.AMRuntimeException.IOException;
 import com.liferay.portal.kernel.json.JSONArray;
@@ -355,47 +357,49 @@ public class NhoServiceBridgeImplApplication extends Application {
 		return responseJson.toString();
 	}
 
-	@GET
-	@Path("/ga4/activeUsersByCountry")
-	@Produces("application/json")
-	public String getActiveUsersByCountry() {
-		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
-		try {
-			JsonObject result = null;
+		@GET
+		@Path("/ga4/activeUsersByCountry")
+		@Produces("application/json")
+		public String getActiveUsersByCountry() {
+			JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 			try {
-				result = ShowActiveUserByCountry.fetchActiveUsersByCountry();
-				_logger.info("result of active user by country *******" + result);
-			} catch (java.io.IOException e) {
-				e.printStackTrace();
+				JsonObject result = null;
+				try {
+					result = ShowActiveUserByCountry.fetchActiveUsersByCountry();
+					_logger.info("result of active user by country *******" + result);
+				} catch (java.io.IOException e) {
+					e.printStackTrace();
+				}
+				responseJson.put("activeUsersByCountry", result);
+			} catch (IOException e) {
+				_logger.error("Error fetching active users by country from GA4", e);
+				responseJson.put("error", "Error fetching active users by country from GA4: " + e.getMessage());
 			}
-			responseJson.put("activeUsersByCountry", result);
-		} catch (IOException e) {
-			_logger.error("Error fetching active users by country from GA4", e);
-			responseJson.put("error", "Error fetching active users by country from GA4: " + e.getMessage());
+			return responseJson.toString();
 		}
-		return responseJson.toString();
-	}
 
-	@GET
-	@Path("/ga4/activeUsersByGender")
-	@Produces("application/json")
-	public String getActiveUsersByGender() {
-		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
-		try {
-			JsonObject result = null;
+		@GET
+		@Path("/ga4/activeUsersByGender")
+		@Produces("application/json")
+		public String getActiveUsersByGender() {
+			JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 			try {
+				JsonObject result = null;
+				try {
 				result = ShowActiveUserByGender.fetchActiveUsersByGender();
-				_logger.info("result of active user by gender*******" + result);
-			} catch (java.io.IOException e) {
-				e.printStackTrace();
+					_logger.info("result of active user by gender *******" + result);
+				} catch (java.io.IOException e) {
+					e.printStackTrace();
+				}
+				responseJson.put("activeUsersByCountry", result);
+			} catch (IOException e) {
+				_logger.error("Error fetching active users by gender from GA4", e);
+				responseJson.put("error", "Error fetching active users by gender from GA4: " + e.getMessage());
 			}
-			responseJson.put("activeUsersByGender", result);
-		} catch (IOException e) {
-			_logger.error("Error fetching active users by Gender from GA4", e);
-			responseJson.put("error", "Error fetching active users by Gender from GA4: " + e.getMessage());
+			return responseJson.toString();
 		}
-		return responseJson.toString();
-	}
+
+
 
 	@GET
 	@Path("/ga4/activeUsersByAge")
@@ -444,6 +448,48 @@ public class NhoServiceBridgeImplApplication extends Application {
 		} catch (IOException e) {
 			_logger.error("Error fetching active users from GA4", e);
 			responseJson.put("error", "Error fetching sessions count from GA4: " + e.getMessage());
+		}
+		return responseJson.toString();
+	}
+	
+	@GET
+	@Path("/ga4/activeUsersByCity")
+	@Produces("application/json")
+	public String getActiveUsersByCity() {
+		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+		try {
+			JsonObject result = null;
+			try {
+				result = ShowActiveUserByCity.fetchActiveUsersByCity();
+				_logger.info("result of active user by City *******" + result);
+			} catch (java.io.IOException e) {
+				e.printStackTrace();
+			}
+			responseJson.put("activeUsersByCity", result);
+		} catch (IOException e) {
+			_logger.error("Error fetching active users by city from GA4", e);
+			responseJson.put("error", "Error fetching active users by city from GA4: " + e.getMessage());
+		}
+		return responseJson.toString();
+	}
+	
+	@GET
+	@Path("/ga4/activeUsersByCountryLast30Minutes")
+	@Produces("application/json")
+	public String getActiveUsersByCountryLast30Minutes() {
+		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+		try {
+			JsonObject result = null;
+			try {
+				result = ShowActiveUserByCountryLast30Minutes.fetchActiveUsersByCountryLast30Minutes();
+				_logger.info("result of active user by CountryLast30Minutes *******" + result);
+			} catch (java.io.IOException e) {
+				e.printStackTrace();
+			}
+			responseJson.put("activeUsersByCountryLast30Minutes", result);
+		} catch (IOException e) {
+			_logger.error("Error fetching active users by city from GA4", e);
+			responseJson.put("error", "Error fetching active users by CountryLast30Minutes from GA4: " + e.getMessage());
 		}
 		return responseJson.toString();
 	}

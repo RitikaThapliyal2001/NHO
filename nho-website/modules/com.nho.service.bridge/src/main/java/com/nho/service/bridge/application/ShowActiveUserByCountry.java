@@ -118,6 +118,8 @@ public class ShowActiveUserByCountry {
         dimensionsObject.addProperty("name", "country");
         dimensionsArray.add(dimensionsObject);
         payload.add("dimensions", dimensionsArray);
+        System.out.println("payload******"+payload);
+        
 
         return payload.toString();
     }

@@ -119,7 +119,7 @@ public class ShowActiveUserByAge {
 	        // Define the dimensions to group by (age)
 	        JsonArray dimensionsArray = new JsonArray();
 	        JsonObject dimensionsObject = new JsonObject();
-	        dimensionsObject.addProperty("name", "age");
+	        dimensionsObject.addProperty("name", "userAgeBracket");
 	        dimensionsArray.add(dimensionsObject);
 	        payload.add("dimensions", dimensionsArray);
 
