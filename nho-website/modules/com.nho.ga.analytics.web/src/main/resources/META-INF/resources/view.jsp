@@ -344,8 +344,8 @@ am5.ready(function(username, password) {
 /*Active User In Last 30 Minutes by Country  */	
 	am5.ready(function() {
 		
-		const apiEndpoint = 'http://localhost:8082/o/nho-headless/ga4/activeUsersByCountryLast30Minutes';
-		 const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
+		const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes';
+		 const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 	 fetch(apiEndpoint, {
 	   headers: {
 		 'Authorization': authHeader
@@ -557,8 +557,8 @@ chart.appear(1000, 100);
 // semicircle
 /*get count by city   */
 am5.ready(function() {
-	const apiEndpoint = 'http://localhost:8082/o/nho-headless/ga4/activeUsersByCity';
-	const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
+	const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity';
+	const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
 	fetch(apiEndpoint, {
 		headers: {
