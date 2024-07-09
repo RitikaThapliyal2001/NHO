@@ -249,6 +249,13 @@ public class IntmSingleNoticeLocalServiceWrapper
 			getIndexableActionableDynamicQuery();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IntmSingleNotice>
+		getIntmData_byChartNum(String chartNum) {
+
+		return _intmSingleNoticeLocalService.getIntmData_byChartNum(chartNum);
+	}
+
 	/**
 	 * Returns the intm single notice with the primary key.
 	 *

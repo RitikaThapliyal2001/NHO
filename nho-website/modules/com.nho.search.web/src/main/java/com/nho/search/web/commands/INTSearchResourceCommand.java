@@ -1,4 +1,5 @@
 package com.nho.search.web.commands;
+
 import com.liferay.document.library.kernel.model.DLFileEntryTable;
 import com.liferay.document.library.kernel.model.DLFolder;
 import com.liferay.document.library.kernel.service.DLAppLocalServiceUtil;
@@ -18,6 +19,7 @@ import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.nho.search.web.constants.SearchPortletKeys;
+import com.nho.service.model.IntmSingleNotice;
 import com.nho.service.service.IntmSingleNoticeLocalServiceUtil;
 
 import java.util.ArrayList;
@@ -33,68 +35,83 @@ import org.osgi.service.component.annotations.Component;
 
 @Component(immediate = true, property = { "javax.portlet.name=" + SearchPortletKeys.SEARCH,
 
-        "mvc.command.name=/show/IntNo/searchResults/" }, service = MVCResourceCommand.class)
-public class INTSearchResourceCommand implements MVCResourceCommand{
-    Log _logger = LogFactoryUtil.getLog(INTSearchResourceCommand.class);
-    @Override
-    public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws PortletException {
-        try {
-        	ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
-            String intNumber = ParamUtil.getString(resourceRequest,"intNumber");
-            JSONArray jsonArray = IntmSingleNoticeLocalServiceUtil.getSearchResultsByIntNumber(intNumber);
-            _logger.info("Search Results =========="+jsonArray.toString());
-        	Map<String, List<String>> groupedByYear = new HashMap<>();
-            ArrayList<String> gettingValues = new ArrayList<String>();
-        	for (int i = 0; i < jsonArray.length(); i++) {
-				try {
-				JSONObject value = jsonArray.getJSONObject(i);
-				String noticeNum = value.getString("noticeNum");
-				String year = value.getString("year");
-				String fileEntryId = value.getString("fileEntryId");
-				DLFolder dlFolder =null;
-				String fileEntry=null;
-				String pdfFileUrl ="";
-				try {
-				dlFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), 87553,year);
-				DSLQuery dslQuery = DSLQueryFactoryUtil.select(DLFileEntryTable.INSTANCE.fileEntryId).from(DLFileEntryTable.INSTANCE).where(DLFileEntryTable.INSTANCE.fileName.eq(fileEntryId).and(DLFileEntryTable.INSTANCE.folderId.eq(dlFolder.getFolderId())));
-					List<Long> dlFileEntryIds  = DLFileEntryLocalServiceUtil.dslQuery(dslQuery);
-					try{
-						FileEntry pdffileEntry = DLAppLocalServiceUtil.getFileEntry(dlFileEntryIds.size()>0?dlFileEntryIds.get(0):0);
-						pdfFileUrl = DLURLHelperUtil.getPreviewURL(pdffileEntry, pdffileEntry.getFileVersion(), themeDisplay,
-								StringPool.BLANK, false, true);
-					}catch(Exception e){
-						_logger.info("error for DLFILE URL******"+e.getMessage());
-					}
-				}catch (Exception e) {
-					_logger.info("error for dlFolder******"+e.getMessage());
-				}
-				String noticeEntry = "<a href=\"" + pdfFileUrl +"\" target='_blank'>" + noticeNum + "</a>";
-				groupedByYear.computeIfAbsent(year, k -> new ArrayList<>()).add(noticeEntry);
-				_logger.info("groupedByYear****" + groupedByYear);
-				}catch (Exception e) {
-					_logger.info("error******"+e.getMessage());
-				}
-			}
+		"mvc.command.name=/show/IntNo/searchResults/" }, service = MVCResourceCommand.class)
+public class INTSearchResourceCommand implements MVCResourceCommand {
+	Log _logger = LogFactoryUtil.getLog(INTSearchResourceCommand.class);
+
+	@Override
+	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
+			throws PortletException {
+		try {
+			ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
+			String intNumber = ParamUtil.getString(resourceRequest, "intNumber");
+			List<IntmSingleNotice> intmSingleNotices = null;
 			try {
-			for (Map.Entry<String, List<String>> entry : groupedByYear.entrySet()) {
-				String year = entry.getKey();
-				List<String> noticesList = entry.getValue();
-				String noticeNumAndFileEntries = String.join(", ", noticesList);
-				gettingValues.add(year);
-				gettingValues.add(noticeNumAndFileEntries);
-				_logger.info("year*********" + year);
-				_logger.info("noticeNumAndFileEntries*********" + noticeNumAndFileEntries);
-				_logger.info("groupedByYear*********" + groupedByYear);
-				
-			}}catch (Exception e) {
+				intmSingleNotices = IntmSingleNoticeLocalServiceUtil.getIntmData_byChartNum(intNumber);
+			} catch (Exception e) {
 			}
-			resourceRequest.setAttribute("searchResults", groupedByYear);
-			resourceRequest.setAttribute("intNumber", intNumber);
-            resourceRequest.getPortletContext().getRequestDispatcher("/searchByInt.jsp").include(resourceRequest, resourceResponse);
-            }catch(Exception e){
-            _logger.info(e.getMessage());
-        }
-        return false;
-    }
+			if (intmSingleNotices != null) {
+				JSONArray jsonArray = IntmSingleNoticeLocalServiceUtil.getSearchResultsByIntNumber(intNumber);
+				_logger.info("Search Results ==========" + jsonArray.toString());
+				Map<String, List<String>> groupedByYear = new HashMap<>();
+				ArrayList<String> gettingValues = new ArrayList<String>();
+				for (int i = 0; i < jsonArray.length(); i++) {
+					try {
+						JSONObject value = jsonArray.getJSONObject(i);
+						String noticeNum = value.getString("noticeNum");
+						String year = value.getString("year");
+						String fileEntryId = value.getString("fileEntryId");
+						DLFolder dlFolder = null;
+						String fileEntry = null;
+						String pdfFileUrl = "";
+						try {
+							dlFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), 87553, year);
+							DSLQuery dslQuery = DSLQueryFactoryUtil.select(DLFileEntryTable.INSTANCE.fileEntryId)
+									.from(DLFileEntryTable.INSTANCE)
+									.where(DLFileEntryTable.INSTANCE.fileName.eq(fileEntryId)
+											.and(DLFileEntryTable.INSTANCE.folderId.eq(dlFolder.getFolderId())));
+							List<Long> dlFileEntryIds = DLFileEntryLocalServiceUtil.dslQuery(dslQuery);
+							try {
+								FileEntry pdffileEntry = DLAppLocalServiceUtil
+										.getFileEntry(dlFileEntryIds.size() > 0 ? dlFileEntryIds.get(0) : 0);
+								pdfFileUrl = DLURLHelperUtil.getPreviewURL(pdffileEntry, pdffileEntry.getFileVersion(),
+										themeDisplay, StringPool.BLANK, false, true);
+							} catch (Exception e) {
+								_logger.info("error for DLFILE URL******" + e.getMessage());
+							}
+						} catch (Exception e) {
+							_logger.info("error for dlFolder******" + e.getMessage());
+						}
+						String noticeEntry = "<a href=\"" + pdfFileUrl + "\" target='_blank'>" + noticeNum + "</a>";
+						groupedByYear.computeIfAbsent(year, k -> new ArrayList<>()).add(noticeEntry);
+						_logger.info("groupedByYear****" + groupedByYear);
+					} catch (Exception e) {
+						_logger.info("error******" + e.getMessage());
+					}
+				}
+				try {
+					for (Map.Entry<String, List<String>> entry : groupedByYear.entrySet()) {
+						String year = entry.getKey();
+						List<String> noticesList = entry.getValue();
+						String noticeNumAndFileEntries = String.join(", ", noticesList);
+						gettingValues.add(year);
+						gettingValues.add(noticeNumAndFileEntries);
+						_logger.info("year*********" + year);
+						_logger.info("noticeNumAndFileEntries*********" + noticeNumAndFileEntries);
+						_logger.info("groupedByYear*********" + groupedByYear);
+
+					}
+				} catch (Exception e) {
+				}
+				resourceRequest.setAttribute("searchResults", groupedByYear);
+				resourceRequest.setAttribute("intNumber", intNumber);
+				resourceRequest.getPortletContext().getRequestDispatcher("/searchByInt.jsp").include(resourceRequest,
+						resourceResponse);
+			}
+		} catch (Exception e) {
+			_logger.info(e.getMessage());
+		}
+		return false;
+	}
 
 }

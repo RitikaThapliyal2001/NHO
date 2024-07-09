@@ -223,6 +223,12 @@ public class IntmSingleNoticeLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static List<IntmSingleNotice> getIntmData_byChartNum(
+		String chartNum) {
+
+		return getService().getIntmData_byChartNum(chartNum);
+	}
+
 	/**
 	 * Returns the intm single notice with the primary key.
 	 *

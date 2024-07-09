@@ -111,6 +111,9 @@
 		<finder name="getIntSingleNoticeData_byStatus" return-type="Collection">
 			<finder-column name="status"></finder-column>
 		</finder>
+		<finder name="getIntmData_byChartNum" return-type="Collection">
+			<finder-column name="noticeNum"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IntmMonthlyReport" local-service="true"
 			table="nho_Intm_monthly_report">
