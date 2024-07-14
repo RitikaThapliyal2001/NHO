@@ -19,7 +19,7 @@ import org.apache.http.impl.client.HttpClients;
 public class ShowActiveUserByCountryLast30Minutes {
     private static final String PROPERTY_ID = "207535275";
 
-    public static JsonObject fetchActiveUsersByCountryLast30Minutes() throws IOException {
+    public static JsonObject fetchActiveUsersByCountryLast30Minutes(String startDate, String endDate) throws IOException {
         // Load service account credentials
         GoogleCredentials credentials = GoogleCredentialManagerUtil.getCredential();
 
@@ -28,7 +28,7 @@ public class ShowActiveUserByCountryLast30Minutes {
         HttpClient client = HttpClients.createDefault();
 
         // Build request payload
-        String payload = buildPayload();
+        String payload = buildPayload(startDate,endDate);
         StringEntity entity = new StringEntity(payload, StandardCharsets.UTF_8);
         request.setEntity(entity);
         request.setHeader("Content-Type", "application/json");
@@ -74,7 +74,7 @@ public class ShowActiveUserByCountryLast30Minutes {
         return null;
     }
 
-    private static String buildPayload() {
+    private static String buildPayload(String startDate, String endDate) {
         JsonObject payload = new JsonObject();
 
         // Define the metrics to retrieve (activeUsers)

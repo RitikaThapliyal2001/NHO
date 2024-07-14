@@ -40,6 +40,16 @@ padding:15px;
 <div class="row">
 	<div class="col-md-7">	
 	<div class="card">
+	<div class="form-group mt-2">
+		<p for="start-date">Start Date</p>
+		<input type="date" class="form-control" id="start-date"
+			placeholder="DD-MM-YYYY"/>
+	</div>
+	<div class="form-group mt-2">
+		<p for="end-date">End Date</p>
+		<input type="date"id="end-date"
+			placeholder="DD-MM-YYYY" onchange="getStartDateAndEndDate()"/>
+	</div>
 		<div class="card-heading">
 			<h5>Google Analytics Overview</h5>
 		</div>
@@ -266,13 +276,101 @@ chart.appear(1000, 100);
 
 }); // end am5.ready()
 
-
-
-
 /* fetch activeUsersByCountry */
-am5.ready(function(username, password) {
-	 const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry';
+function getStartDateAndEndDate(){
+	getCountOfActiveUserByCountry();
+	getCountOfActiveUserByCity();
+	getActiveUsersByCountryLast30Minutes();
+	fetchActiveUsers();
+	fetchSessionsCount();
+	fetchPageviewsCount(); 
+}
+function getCountOfActiveUserByCountry() {
+	  const startDate = $("#start-date").val();
+	  const endDate = $("#end-date").val();
+	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+
+	  fetch(apiEndpoint, {
+	    headers: {
+	      'Authorization': authHeader
+	    }
+	  })
+	  .then(response => {
+	    if (!response.ok) {
+	      return response.text().then(text => {
+	        throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+	      });
+	    }
+	    return response.json();
+	  })
+	  .then(data => {
+	    let activeUsersByCountry = data.activeUsersByCountry;
+	    if (typeof activeUsersByCountry === 'string') {
+	      activeUsersByCountry = JSON.parse(activeUsersByCountry);
+	    }
+
+	    if (!activeUsersByCountry.rows) {
+	      throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountry));
+	    }
+
+	    // Map data and sort by activeUsers in descending order
+	    const dataArray = activeUsersByCountry.rows.map(row => ({
+	      country: row.dimensionValues[0].value,
+	      activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
+	    })).sort((a, b) => b.activeUsers - a.activeUsers);
+
+	    // Take top 10 entries or less if there are fewer than 10
+	    const top10Data = dataArray.slice(0, 10);
+
+	    console.log(top10Data);
+
+	    // Create root element
+	    var root = am5.Root.new("piechartdiv");
+
+	    // Set themes
+	    root.setThemes([
+	      am5themes_Animated.new(root)
+	    ]);
+
+	    // Create chart
+	    var chart = root.container.children.push(
+	      am5percent.PieChart.new(root, {
+	        endAngle: 270
+	      })
+	    );
+
+	    // Create series
+	    var series = chart.series.push(
+	      am5percent.PieSeries.new(root, {
+	        valueField: "activeUsers",
+	        categoryField: "country",
+	        endAngle: 270
+	      })
+	    );
+
+	    series.states.create("hidden", {
+	      endAngle: -90
+	    });
+
+	    // Set data to top 10 entries
+	    series.data.setAll(top10Data);
+
+	    series.appear(1000, 100);
+	  })
+	  .catch(error => {
+	    console.error('Error fetching active users by country:', error);
+	  });
+	}
+
+
+/*Active User In Last 30 Minutes by Country  */	
+function getActiveUsersByCountryLast30Minutes() {
+  const startDate = $("#start-date").val();
+  const endDate = $("#end-date").val();
+  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
+  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+
   fetch(apiEndpoint, {
     headers: {
       'Authorization': authHeader
@@ -287,24 +385,28 @@ am5.ready(function(username, password) {
     return response.json();
   })
   .then(data => {
-    let activeUsersByCountry = data.activeUsersByCountry;
-    if (typeof activeUsersByCountry === 'string') {
-      activeUsersByCountry = JSON.parse(activeUsersByCountry);
+    let activeUsersByCountryLast30Minutes = data.activeUsersByCountryLast30Minutes;
+    if (typeof activeUsersByCountryLast30Minutes === 'string') {
+      activeUsersByCountryLast30Minutes = JSON.parse(activeUsersByCountryLast30Minutes);
     }
 
-    if (!activeUsersByCountry.rows) {
-      throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountry));
+    if (!activeUsersByCountryLast30Minutes.rows) {
+      throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountryLast30Minutes));
     }
 
-    const dataArray = activeUsersByCountry.rows.map(row => ({
+    // Map data and sort by activeUsers in descending order
+    const dataArray = activeUsersByCountryLast30Minutes.rows.map(row => ({
       country: row.dimensionValues[0].value,
-      activeUsers: parseInt(row.metricValues[0].value)
-    }));
+      activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
+    })).sort((a, b) => b.activeUsers - a.activeUsers);
 
-    console.log(dataArray);
+    // Take top 10 entries or less if there are fewer than 10
+    const top10Data = dataArray.slice(0, 10);
+
+    console.log(top10Data);
 
     // Create root element
-    var root = am5.Root.new("piechartdiv");
+    var root = am5.Root.new("legendpiechartdiv");
 
     // Set themes
     root.setThemes([
@@ -312,125 +414,36 @@ am5.ready(function(username, password) {
     ]);
 
     // Create chart
-    var chart = root.container.children.push(
-      am5percent.PieChart.new(root, {
-        endAngle: 270
-      })
-    );
+    var chart = root.container.children.push(am5percent.PieChart.new(root, {
+      layout: root.verticalLayout
+    }));
 
     // Create series
-    var series = chart.series.push(
-      am5percent.PieSeries.new(root, {
-        valueField: "activeUsers",
-        categoryField: "country",
-        endAngle: 270
-      })
-    );
+    var series = chart.series.push(am5percent.PieSeries.new(root, {
+      valueField: "activeUsers",
+      categoryField: "country"
+    }));
 
-    series.states.create("hidden", {
-      endAngle: -90
-    });
+    // Set data to top 10 entries
+    series.data.setAll(top10Data);
 
-    // Set data
-    series.data.setAll(dataArray);
+    // Create legend
+    var legend = chart.children.push(am5.Legend.new(root, {
+      centerX: am5.percent(50),
+      x: am5.percent(50),
+      marginTop: 15,
+      marginBottom: 15
+    }));
 
+    legend.data.setAll(series.dataItems);
+
+    // Play initial series animation
     series.appear(1000, 100);
   })
   .catch(error => {
-    console.error('Error fetching active users by country:', error);
+    console.error('Error fetching active users by CountryLast30Minutes:', error);
   });
-}); // end am5.ready()
-
-/*Active User In Last 30 Minutes by Country  */	
-	am5.ready(function() {
-		
-		const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes';
-		 const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
-	 fetch(apiEndpoint, {
-	   headers: {
-		 'Authorization': authHeader
-	   }
-	 })
-	 .then(response => {
-	   if (!response.ok) {
-		 return response.text().then(text => {
-		   throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
-		 });
-	   }
-	   return response.json();
-	 })
-	 .then(data => {
-	   let activeUsersByCountryLast30Minutes = data.activeUsersByCountryLast30Minutes;
-	   if (typeof activeUsersByCountryLast30Minutes === 'string') {
-		   activeUsersByCountryLast30Minutes = JSON.parse(activeUsersByCountryLast30Minutes);
-	   }
-
-	   if (!activeUsersByCountryLast30Minutes.rows) {
-		 throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountryLast30Minutes));
-	   }
-
-	   const dataArray = activeUsersByCountryLast30Minutes.rows.map(row => ({
-		 country: row.dimensionValues[0].value,
-		 activeUsers: parseInt(row.metricValues[0].value)
-	   }));
-
-	   console.log(dataArray);
-
-		// Create root element
-		// https://www.amcharts.com/docs/v5/getting-started/#Root_element
-		var root = am5.Root.new("legendpiechartdiv");
-
-
-		// Set themes
-		// https://www.amcharts.com/docs/v5/concepts/themes/
-		root.setThemes([
-		  am5themes_Animated.new(root)
-		]);
-
-
-		// Create chart
-		// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/
-		var chart = root.container.children.push(am5percent.PieChart.new(root, {
-		  layout: root.verticalLayout
-		}));
-
-
-		// Create series
-		// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Series
-		var series = chart.series.push(am5percent.PieSeries.new(root, {
-		  valueField: "activeUsers",
-		  categoryField: "country"
-		}));
-
-
-		// Set data
-		// https://www.amcharts.com/docs/v5/charts/percent-charts/pie-chart/#Setting_data
-		 series.data.setAll(dataArray);
-
-
-		// Create legend
-		// https://www.amcharts.com/docs/v5/charts/percent-charts/legend-percent-series/
-		var legend = chart.children.push(am5.Legend.new(root, {
-		  centerX: am5.percent(50),
-		  x: am5.percent(50),
-		  marginTop: 15,
-		  marginBottom: 15
-		}));
-
-		legend.data.setAll(series.dataItems);
-
-
-		// Play initial series animation
-		// https://www.amcharts.com/docs/v5/concepts/animations/#Animation_of_series
-		series.appear(1000, 100);
-
-	 })
-	 .catch(error => {
-	   console.error('Error fetching active users by CountryLast30Minutes:', error);
-	 });
-	}); // end am5.ready()
-	
-	
+}
 	//side chart
 	
 	
@@ -556,114 +569,117 @@ chart.appear(1000, 100);
 
 // semicircle
 /*get count by city   */
-am5.ready(function() {
-	const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity';
-	const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+function getCountOfActiveUserByCity() {
+  const startDate = $("#start-date").val();
+  const endDate = $("#end-date").val();
+  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
+  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
-	fetch(apiEndpoint, {
-		headers: {
-			'Authorization': authHeader
-		}
-	})
-	.then(response => {
-		if (!response.ok) {
-			return response.text().then(text => {
-				throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
-			});
-		}
-		return response.json();
-	})
-	.then(data => {
-		let activeUsersByCity = data.activeUsersByCity;
-		if (typeof activeUsersByCity === 'string') {
-			activeUsersByCity = JSON.parse(activeUsersByCity);
-		}
+  fetch(apiEndpoint, {
+    headers: {
+      'Authorization': authHeader
+    }
+  })
+  .then(response => {
+    if (!response.ok) {
+      return response.text().then(text => {
+        throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+      });
+    }
+    return response.json();
+  })
+  .then(data => {
+    let activeUsersByCity = data.activeUsersByCity;
+    if (typeof activeUsersByCity === 'string') {
+      activeUsersByCity = JSON.parse(activeUsersByCity);
+    }
 
-		if (!activeUsersByCity.rows) {
-			throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCity));
-		}
+    if (!activeUsersByCity.rows) {
+      throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCity));
+    }
 
-		const dataArray = activeUsersByCity.rows.map(row => ({
-			city: row.dimensionValues[0].value,
-			activeUsers: parseInt(row.metricValues[0].value)
-		}));
+    // Map data and sort by activeUsers in descending order
+    const dataArray = activeUsersByCity.rows.map(row => ({
+      city: row.dimensionValues[0].value,
+      activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
+    })).sort((a, b) => b.activeUsers - a.activeUsers);
 
-		console.log(dataArray);
+    // Take top 10 entries or less if there are fewer than 10
+    const top10Data = dataArray.slice(0, 10);
 
-		var root = am5.Root.new("semichartdiv");
+    console.log(top10Data);
 
-		// Set themes
-		root.setThemes([
-			am5themes_Animated.new(root)
-		]);
+    var root = am5.Root.new("semichartdiv");
 
-		// Create chart
-		var chart = root.container.children.push(am5percent.PieChart.new(root, {
-			startAngle: 180,
-			endAngle: 360,
-			layout: root.verticalLayout,
-			innerRadius: am5.percent(50)
-		}));
+    // Set themes
+    root.setThemes([
+      am5themes_Animated.new(root)
+    ]);
 
-		// Create series
-		var series = chart.series.push(am5percent.PieSeries.new(root, {
-			startAngle: 180,
-			endAngle: 360,
-			valueField: "activeUsers",
-			categoryField: "city",
-			alignLabels: false
-		}));
+    // Create chart
+    var chart = root.container.children.push(am5percent.PieChart.new(root, {
+      startAngle: 180,
+      endAngle: 360,
+      layout: root.verticalLayout,
+      innerRadius: am5.percent(50)
+    }));
 
-		series.states.create("hidden", {
-			startAngle: 180,
-			endAngle: 180
-		});
+    // Create series
+    var series = chart.series.push(am5percent.PieSeries.new(root, {
+      startAngle: 180,
+      endAngle: 360,
+      valueField: "activeUsers",
+      categoryField: "city",
+      alignLabels: false
+    }));
 
-		series.slices.template.setAll({
-			cornerRadius: 5,
-			tooltipText: "{category}: {value}"
-		});
+    series.states.create("hidden", {
+      startAngle: 180,
+      endAngle: 180
+    });
 
-		series.labels.template.setAll({
-			textType: "circular",
-			radius: 10,
-			inside: true
-		});
+    series.slices.template.setAll({
+      cornerRadius: 5,
+      tooltipText: "{category}: {value}"
+    });
 
-		series.ticks.template.setAll({
-			forceHidden: true
-		});
+    series.labels.template.setAll({
+      textType: "circular",
+      radius: 10,
+      inside: true
+    });
 
-		// Set data
-		series.data.setAll(dataArray);
+    series.ticks.template.setAll({
+      forceHidden: true
+    });
 
-		series.appear(1000, 100);
+    // Set data to top 10 entries
+    series.data.setAll(top10Data);
 
-		// Add a legend
-		var legend = chart.children.push(am5.Legend.new(root, {
-			centerX: am5.p50,
-			x: am5.p50,
-			y: am5.percent(95),
-			verticalLayout: new am5.VerticalLayout({
-				inside: true
-			})
-		}));
+    series.appear(1000, 100);
 
-		legend.data.setAll(series.dataItems);
-	})
-	.catch(error => {
-		console.error('Error fetching active users by city:', error);
-	});
-});
+    // Add a legend
+    var legend = chart.children.push(am5.Legend.new(root, {
+      centerX: am5.p50,
+      x: am5.p50,
+      y: am5.percent(95),
+      verticalLayout: new am5.VerticalLayout({
+        inside: true
+      })
+    }));
 
-$(document).ready(function() {
-	fetchActiveUsers();
-	fetchSessionsCount();
-	fetchPageviewsCount(); 
-});
+    legend.data.setAll(series.dataItems);
+  })
+  .catch(error => {
+    console.error('Error fetching active users by city:', error);
+  });
+}
 
-function fetchActiveUsers(username, password) {
-	 const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsers';
+
+function fetchActiveUsers() {
+	  const startDate = $("#start-date").val();
+	  const endDate = $("#end-date").val();
+	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsers?'+'startDate='+startDate+'&endDate='+endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -688,8 +704,10 @@ function fetchActiveUsers(username, password) {
 	  });
 }
 
-function fetchSessionsCount(username, password) {
-	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/sessionsCount';
+function fetchSessionsCount() {
+	  const startDate = $("#start-date").val();
+	  const endDate = $("#end-date").val();
+	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/sessionsCount?'+'startDate='+startDate+'&endDate='+endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -715,8 +733,10 @@ function fetchSessionsCount(username, password) {
 }
 
 
-function fetchPageviewsCount(username, password) {
-	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/pageviewsCount';
+function fetchPageviewsCount() {
+	  const startDate = $("#start-date").val();
+	  const endDate = $("#end-date").val();
+	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/pageviewsCount?'+'startDate='+startDate+'&endDate='+endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
 	  fetch(apiEndpoint, {
