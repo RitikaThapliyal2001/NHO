@@ -1,8 +1,6 @@
 package com.nho.service.bridge.application;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.liferay.adaptive.media.exception.AMRuntimeException.IOException;
 import com.liferay.portal.kernel.json.JSONArray;
@@ -34,6 +32,7 @@ import java.util.Set;
 import javax.ws.rs.GET;
 import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
+import javax.ws.rs.QueryParam;
 import javax.ws.rs.core.Application;
 
 import org.osgi.service.component.annotations.Component;
@@ -343,10 +342,11 @@ public class NhoServiceBridgeImplApplication extends Application {
 	@GET
 	@Path("/ga4/activeUsers")
 	@Produces("application/json")
-	public String getActiveUsers() {
+	public String getActiveUsers(@QueryParam("startDate") String startDate,
+            @QueryParam("endDate") String endDate) {
 		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 		try {
-			int activeUsers = ShowActiveUserCount.fetchActiveUsers();
+			int activeUsers = ShowActiveUserCount.fetchActiveUsers(startDate,endDate);
 			responseJson.put("activeUsers", activeUsers);
 		} catch (IOException e) {
 			_logger.error("Error fetching active users from GA4", e);
@@ -357,36 +357,42 @@ public class NhoServiceBridgeImplApplication extends Application {
 		return responseJson.toString();
 	}
 
-		@GET
-		@Path("/ga4/activeUsersByCountry")
-		@Produces("application/json")
-		public String getActiveUsersByCountry() {
-			JSONObject responseJson = JSONFactoryUtil.createJSONObject();
-			try {
-				JsonObject result = null;
-				try {
-					result = ShowActiveUserByCountry.fetchActiveUsersByCountry();
-					_logger.info("result of active user by country *******" + result);
-				} catch (java.io.IOException e) {
-					e.printStackTrace();
-				}
-				responseJson.put("activeUsersByCountry", result);
-			} catch (IOException e) {
-				_logger.error("Error fetching active users by country from GA4", e);
-				responseJson.put("error", "Error fetching active users by country from GA4: " + e.getMessage());
-			}
-			return responseJson.toString();
-		}
+	@GET
+	@Path("/ga4/activeUsersByCountry")
+	@Produces("application/json")
+	public String getActiveUsersByCountry(@QueryParam("startDate") String startDate,
+	                                      @QueryParam("endDate") String endDate) {
+		_logger.info("start date in country in serviceBuilder***" + startDate+"end date in country in serviceBuilder****"+endDate);
+	    JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+	    try {
+	        JsonObject result = null;
+	        try {
+	            result = ShowActiveUserByCountry.fetchActiveUsersByCountry(startDate, endDate);
+	        } catch (java.io.IOException e) {
+	            // TODO Auto-generated catch block
+	            e.printStackTrace();
+	        }
+	        _logger.info("Result of active users by country: " + result);
+	        responseJson.put("activeUsersByCountry", result);
+	    } catch (IOException e) {
+	        _logger.error("Error fetching active users by country from GA4", e);
+	        responseJson.put("error", "Error fetching active users by country from GA4: " + e.getMessage());
+	    }
+	    return responseJson.toString();
+	}
+
 
 		@GET
 		@Path("/ga4/activeUsersByGender")
 		@Produces("application/json")
-		public String getActiveUsersByGender() {
+		public String getActiveUsersByGender(@QueryParam("startDate") String startDate,
+                @QueryParam("endDate") String endDate) {
+	_logger.info("start date in gender in serviceBuilder***" + startDate+"end date in gender in serviceBuilder****"+endDate);
 			JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 			try {
 				JsonObject result = null;
 				try {
-				result = ShowActiveUserByGender.fetchActiveUsersByGender();
+				result = ShowActiveUserByGender.fetchActiveUsersByGender(startDate, endDate);
 					_logger.info("result of active user by gender *******" + result);
 				} catch (java.io.IOException e) {
 					e.printStackTrace();
@@ -404,12 +410,14 @@ public class NhoServiceBridgeImplApplication extends Application {
 	@GET
 	@Path("/ga4/activeUsersByAge")
 	@Produces("application/json")
-	public String getActiveUsersByAge() {
+	public String getActiveUsersByAge(@QueryParam("startDate") String startDate,
+            @QueryParam("endDate") String endDate) {
+	_logger.info("start date in age in serviceBuilder***" + startDate+"end date in age in serviceBuilder****"+endDate);
 		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 		try {
 			JsonObject result = null;
 			try {
-				result = ShowActiveUserByAge.fetchActiveUsersByAge();
+				result = ShowActiveUserByAge.fetchActiveUsersByAge(startDate, endDate);
 				_logger.info("result of active user by age *******" + result);
 			} catch (java.io.IOException e) {
 				e.printStackTrace();
@@ -425,10 +433,12 @@ public class NhoServiceBridgeImplApplication extends Application {
 	@GET
 	@Path("/ga4/pageviewsCount")
 	@Produces("application/json")
-	public String getPageviewUsers() {
+	public String getPageviewUsers(@QueryParam("startDate") String startDate,
+            @QueryParam("endDate") String endDate) {
+  _logger.info("start date in pageviewsCount in serviceBuilder***" + startDate+"end date in pageviewsCount in serviceBuilder****"+endDate);
 		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 		try {
-			int pageviewsCount = ShowPageviewsCount.fetchPageViewCount();
+			int pageviewsCount = ShowPageviewsCount.fetchPageViewCount(startDate, endDate);
 			responseJson.put("pageviewsCount", pageviewsCount);
 		} catch (IOException e) {
 			_logger.error("Error fetching active users from GA4", e);
@@ -440,10 +450,12 @@ public class NhoServiceBridgeImplApplication extends Application {
 	@GET
 	@Path("/ga4/sessionsCount")
 	@Produces("application/json")
-	public String getSessionCount() {
+	public String getSessionCount(@QueryParam("startDate") String startDate,
+            @QueryParam("endDate") String endDate) {
+_logger.info("start date in sessions in serviceBuilder***" + startDate+"end date in sessions in serviceBuilder****"+endDate);
 		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 		try {
-			int sessionsCount = ShowSessionsCount.fetchSessionCount();
+			int sessionsCount = ShowSessionsCount.fetchSessionCount(startDate, endDate);
 			responseJson.put("sessionsCount", sessionsCount);
 		} catch (IOException e) {
 			_logger.error("Error fetching active users from GA4", e);
@@ -455,12 +467,14 @@ public class NhoServiceBridgeImplApplication extends Application {
 	@GET
 	@Path("/ga4/activeUsersByCity")
 	@Produces("application/json")
-	public String getActiveUsersByCity() {
+	public String getActiveUsersByCity(@QueryParam("startDate") String startDate,
+            @QueryParam("endDate") String endDate) {
+	_logger.info("start date in sessions in City***" + startDate+"end date in sessions in City****"+endDate);
 		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 		try {
 			JsonObject result = null;
 			try {
-				result = ShowActiveUserByCity.fetchActiveUsersByCity();
+				result = ShowActiveUserByCity.fetchActiveUsersByCity(startDate,endDate);
 				_logger.info("result of active user by City *******" + result);
 			} catch (java.io.IOException e) {
 				e.printStackTrace();
@@ -476,12 +490,14 @@ public class NhoServiceBridgeImplApplication extends Application {
 	@GET
 	@Path("/ga4/activeUsersByCountryLast30Minutes")
 	@Produces("application/json")
-	public String getActiveUsersByCountryLast30Minutes() {
+	public String getActiveUsersByCountryLast30Minutes(@QueryParam("startDate") String startDate,
+            @QueryParam("endDate") String endDate) {
+  _logger.info("start date in CountryLast30Minutes in City***" + startDate+"end date in CountryLast30Minutes in City****"+endDate);
 		JSONObject responseJson = JSONFactoryUtil.createJSONObject();
 		try {
 			JsonObject result = null;
 			try {
-				result = ShowActiveUserByCountryLast30Minutes.fetchActiveUsersByCountryLast30Minutes();
+				result = ShowActiveUserByCountryLast30Minutes.fetchActiveUsersByCountryLast30Minutes(startDate, endDate);
 				_logger.info("result of active user by CountryLast30Minutes *******" + result);
 			} catch (java.io.IOException e) {
 				e.printStackTrace();

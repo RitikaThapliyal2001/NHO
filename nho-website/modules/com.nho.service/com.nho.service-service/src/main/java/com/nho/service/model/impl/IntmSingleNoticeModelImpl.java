@@ -117,14 +117,20 @@ public class IntmSingleNoticeModelImpl
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long STATUS_COLUMN_BITMASK = 1L;
+	public static final long NOTICENUM_COLUMN_BITMASK = 1L;
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long STATUS_COLUMN_BITMASK = 2L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long INTMSINGLENOTICEID_COLUMN_BITMASK = 2L;
+	public static final long INTMSINGLENOTICEID_COLUMN_BITMASK = 4L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -559,6 +565,15 @@ public class IntmSingleNoticeModelImpl
 		}
 
 		_noticeNum = noticeNum;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public String getOriginalNoticeNum() {
+		return getColumnOriginalValue("noticeNum");
 	}
 
 	@JSON

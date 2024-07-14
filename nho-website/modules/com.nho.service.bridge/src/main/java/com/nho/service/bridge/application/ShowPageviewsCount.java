@@ -19,7 +19,7 @@ import org.apache.http.impl.client.HttpClients;
 
 public class ShowPageviewsCount {
 	 private static final String PROPERTY_ID = "207535275";
-	    public static int fetchPageViewCount() throws IOException {
+	    public static int fetchPageViewCount(String startDate, String endDate) throws IOException {
 	        // Load service account credentials
 	        GoogleCredentials credentials = null;
 			try {
@@ -33,7 +33,7 @@ public class ShowPageviewsCount {
 	        HttpPost request = new HttpPost(url);
 
 	        // Build request payload
-	        String payload = buildPayload();
+	        String payload = buildPayload(startDate,endDate);
 	        StringEntity entity = new StringEntity(payload, StandardCharsets.UTF_8);
 	        request.setEntity(entity);
 	        request.setHeader("Content-Type", "application/json");
@@ -98,7 +98,7 @@ public class ShowPageviewsCount {
 	        return 0;
 	    }
 
-	    private static String buildPayload() {
+	    private static String buildPayload(String startDate, String endDate) {
 	        JsonObject payload = new JsonObject();
 
 	        // Define the date range for the report

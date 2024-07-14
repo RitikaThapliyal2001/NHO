@@ -24,7 +24,7 @@ import org.osgi.service.component.annotations.Reference;
 
 public class ShowActiveUserByAge {
 	 private static final String PROPERTY_ID = "207535275";
-	 public static JsonObject fetchActiveUsersByAge() throws IOException {
+	 public static JsonObject fetchActiveUsersByAge(String startDate, String endDate) throws IOException {
 	        // Load service account credentials
 	        GoogleCredentials credentials = GoogleCredentialManagerUtil.getCredential();
 	        
@@ -39,7 +39,7 @@ public class ShowActiveUserByAge {
 	        }
 
 	        // Build request payload
-	        String payload = buildPayload();
+	        String payload = buildPayload(startDate,endDate);
 	        StringEntity entity = new StringEntity(payload, StandardCharsets.UTF_8);
 	        request.setEntity(entity);
 	        request.setHeader("Content-Type", "application/json");
@@ -98,7 +98,7 @@ public class ShowActiveUserByAge {
 	        return null;
 	    }
 
-	    private static String buildPayload() {
+	    private static String buildPayload(String startDate, String endDate) {
 	        JsonObject payload = new JsonObject();
 
 	        // Define the date range for the report

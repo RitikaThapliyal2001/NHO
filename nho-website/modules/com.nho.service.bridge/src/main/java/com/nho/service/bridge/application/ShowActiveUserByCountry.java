@@ -20,7 +20,7 @@ import org.apache.http.impl.client.HttpClients;
 public class ShowActiveUserByCountry {
     private static final String PROPERTY_ID = "207535275";
 
-    public static JsonObject fetchActiveUsersByCountry() throws IOException {
+    public static JsonObject fetchActiveUsersByCountry(String startDate, String endDate) throws IOException {
         // Load service account credentials
         GoogleCredentials credentials = GoogleCredentialManagerUtil.getCredential();
         
@@ -35,7 +35,7 @@ public class ShowActiveUserByCountry {
         }
 
         // Build request payload
-        String payload = buildPayload();
+        String payload = buildPayload(startDate,endDate);
         StringEntity entity = new StringEntity(payload, StandardCharsets.UTF_8);
         request.setEntity(entity);
         request.setHeader("Content-Type", "application/json");
@@ -94,14 +94,15 @@ public class ShowActiveUserByCountry {
         return null;
     }
 
-    private static String buildPayload() {
+    private static String buildPayload(String startDate, String endDate) {
+    	System.out.println("startDate*********"+startDate);
+    	System.out.println("endDate*********"+endDate);
         JsonObject payload = new JsonObject();
-
         // Define the date range for the report
         JsonArray dateRangesArray = new JsonArray();
         JsonObject dateRangeObject = new JsonObject();
-        dateRangeObject.addProperty("startDate", "7daysAgo");
-        dateRangeObject.addProperty("endDate", "today");
+        dateRangeObject.addProperty("startDate", startDate);
+        dateRangeObject.addProperty("endDate",endDate);
         dateRangesArray.add(dateRangeObject);
         payload.add("dateRanges", dateRangesArray);
 

@@ -13,6 +13,8 @@ create index IX_31AB7BCA on nho_Intm_chart_iInt (status[$COLUMN_LENGTH:75$]);
 create index IX_833AF0A9 on nho_Intm_monthly_report (status[$COLUMN_LENGTH:75$]);
 create index IX_24BA09FD on nho_Intm_monthly_report (userId);
 
+create index IX_B66FAD3A on nho_Intm_single_notice (chartNum[$COLUMN_LENGTH:75$]);
+create index IX_2759FC00 on nho_Intm_single_notice (noticeNum[$COLUMN_LENGTH:75$]);
 create index IX_B9C4C3E4 on nho_Intm_single_notice (status[$COLUMN_LENGTH:75$]);
 
 create index IX_CA149408 on nho_india_wins_t_and_p_notice (charts[$COLUMN_LENGTH:500$], indiaWinsTAndPNoticesId);

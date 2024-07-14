@@ -201,6 +201,9 @@ public interface IntmSingleNoticeLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IntmSingleNotice> getIntmData_byChartNum(String chartNum);
+
 	/**
 	 * Returns the intm single notice with the primary key.
 	 *

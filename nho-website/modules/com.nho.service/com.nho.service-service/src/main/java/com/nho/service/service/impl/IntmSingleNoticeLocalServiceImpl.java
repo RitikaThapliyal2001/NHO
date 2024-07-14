@@ -156,5 +156,8 @@ public class IntmSingleNoticeLocalServiceImpl extends IntmSingleNoticeLocalServi
 		return Arrays.toString(resArray);
 		
 	}
-
+//finder	
+	public List<IntmSingleNotice> getIntmData_byChartNum(String chartNum) {
+		return intmSingleNoticePersistence.findBygetIntmData_byChartNum(chartNum);
+	}
 }
