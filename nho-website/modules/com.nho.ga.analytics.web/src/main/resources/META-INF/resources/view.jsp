@@ -81,6 +81,63 @@ padding:15px;
 		</div>
 		<div id="legendpiechartdiv"></div>
 	</div>
+		<div class="card">
+			<div class="card-heading">
+			</div>
+			<div id="newdiv">
+				<table id="data-table" class="table table-striped">
+					<thead>
+						<tr>
+							<th>Serail Number</th>
+							<th>City</th>
+							<th>Active User</th>
+							<!-- Add more columns as needed -->
+						</tr>
+					</thead>
+					<tbody>
+						<!-- Data rows will be inserted here dynamically -->
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-heading">
+			</div>
+			<div id="newdiv">
+				<table id="data-table-in-country" class="table table-striped">
+					<thead>
+						<tr>
+							<th>Serail Number</th>
+							<th>Country</th>
+							<th>Active User</th>
+							<!-- Add more columns as needed -->
+						</tr>
+					</thead>
+					<tbody>
+						<!-- Data rows will be inserted here dynamically -->
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-heading">
+			</div>
+			<div id="newdiv">
+				<table id="data-table-in-country-last-30-min" class="table table-striped">
+					<thead>
+						<tr>
+							<th>Serail Number</th>
+							<th>Country</th>
+							<th>Active User in last 30 minutes</th>
+							<!-- Add more columns as needed -->
+						</tr>
+					</thead>
+					<tbody>
+						<!-- Data rows will be inserted here dynamically -->
+					</tbody>
+				</table>
+			</div>
+		</div>
 	</div>
 	<div class="col-md-5">	
 	<div class="card">
@@ -99,8 +156,17 @@ padding:15px;
 	</div>
 
 </div>
-
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
+<script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
 <script>
+$(document).ready(function() {
+    $('#data-table').DataTable();
+    $('#data-table-in-country').DataTable();
+    $('#data-table-in-country-last-30-min').DataTable();
+    
+});
+
 am5.ready(function() {
 
 // Create root element
@@ -284,6 +350,9 @@ function getStartDateAndEndDate(){
 	fetchActiveUsers();
 	fetchSessionsCount();
 	fetchPageviewsCount(); 
+	activeUserByCitydPopulateIntoTable();
+	activeUserByCountryPopulateIntoTable();
+	activeUserOfCountryLast30MinPopulateIntoTable();
 }
 function getCountOfActiveUserByCountry() {
 	  const startDate = $("#start-date").val();
@@ -761,4 +830,202 @@ function fetchPageviewsCount() {
 	    document.getElementById('pageviewsCount').textContent = 'Error fetching data';
 	  });
 	}
+/*fetch data of API's in Tabular form*/	
+	/*fetch Data of Active User by city */
+function activeUserByCitydPopulateIntoTable() {
+    const startDate = document.getElementById('start-date').value;
+    const endDate = document.getElementById('end-date').value;
+    const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+
+    fetch(apiEndpoint, {
+        headers: {
+            'Authorization': authHeader
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.text().then(text => {
+                throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+            });
+        }
+        return response.json();
+    })
+    .then(data => {
+        let activeUsersByCity = data.activeUsersByCity;
+        if (typeof activeUsersByCity === 'string') {
+            activeUsersByCity = JSON.parse(activeUsersByCity);
+        }
+
+        if (!activeUsersByCity.rows) {
+            throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCity));
+        }
+
+        // Map data and sort by activeUsers in descending order
+        const dataArray = activeUsersByCity.rows.map((row, index) => ({
+            serialNo: index + 1,
+            city: row.dimensionValues[0].value,
+            activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
+        })).sort((a, b) => b.activeUsers - a.activeUsers);
+
+        // Populate the table with the fetched data
+        const tableBody = document.querySelector('#data-table tbody');
+        tableBody.innerHTML = ''; // Clear any existing rows
+
+        dataArray.forEach(item => {
+            const row = document.createElement('tr');
+
+            const serialNoCell = document.createElement('td');
+            serialNoCell.textContent = item.serialNo;
+            row.appendChild(serialNoCell);
+
+            const cityCell = document.createElement('td');
+            cityCell.textContent = item.city;
+            row.appendChild(cityCell);
+
+            const activeUsersCell = document.createElement('td');
+            activeUsersCell.textContent = item.activeUsers;
+            row.appendChild(activeUsersCell);
+
+            // Add more columns as needed
+
+            tableBody.appendChild(row);
+        });
+    })
+    .catch(error => {
+        console.error('Error fetching active users by city:', error);
+    });
+}
+
+/*fetch Data of Active User by country */
+function activeUserByCountryPopulateIntoTable() {
+    const startDate = document.getElementById('start-date').value;
+    const endDate = document.getElementById('end-date').value;
+    const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+
+    fetch(apiEndpoint, {
+        headers: {
+            'Authorization': authHeader
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.text().then(text => {
+                throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+            });
+        }
+        return response.json();
+    })
+    .then(data => {
+        let activeUsersByCountry = data.activeUsersByCountry;
+        if (typeof activeUsersByCountry === 'string') {
+            activeUsersByCountry = JSON.parse(activeUsersByCountry);
+        }
+
+        if (!activeUsersByCountry.rows) {
+            throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountry));
+        }
+
+        // Map data and sort by activeUsers in descending order
+        const dataArray = activeUsersByCountry.rows.map((row, index) => ({
+            serialNo: index + 1,
+            country: row.dimensionValues[0].value,
+            activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
+        })).sort((a, b) => b.activeUsers - a.activeUsers);
+
+        // Populate the table with the fetched data
+        const tableBody = document.querySelector('#data-table-in-country tbody');
+        tableBody.innerHTML = ''; // Clear any existing rows
+
+        dataArray.forEach(item => {
+            const row = document.createElement('tr');
+
+            const serialNoCell = document.createElement('td');
+            serialNoCell.textContent = item.serialNo;
+            row.appendChild(serialNoCell);
+
+            const countryCell = document.createElement('td');
+            countryCell.textContent = item.country;
+            row.appendChild(countryCell);
+
+            const activeUsersCell = document.createElement('td');
+            activeUsersCell.textContent = item.activeUsers;
+            row.appendChild(activeUsersCell);
+
+            // Add more columns as needed
+
+            tableBody.appendChild(row);
+        });
+    })
+    .catch(error => {
+        console.error('Error fetching active users by country:', error);
+    });
+}
+
+/*fetch Data of Active User by last 30 min */
+function activeUserOfCountryLast30MinPopulateIntoTable() {
+    const startDate = document.getElementById('start-date').value;
+    const endDate = document.getElementById('end-date').value;
+    const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+
+    fetch(apiEndpoint, {
+        headers: {
+            'Authorization': authHeader
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.text().then(text => {
+                throw new Error(`Network response was not ok: ${response.status} - ${response.statusText} - ${text}`);
+            });
+        }
+        return response.json();
+    })
+    .then(data => {
+        let activeUsersByCountryLast30Minutes = data.activeUsersByCountryLast30Minutes;
+        if (typeof activeUsersByCountryLast30Minutes === 'string') {
+            activeUsersByCountryLast30Minutes = JSON.parse(activeUsersByCountryLast30Minutes);
+        }
+
+        if (!activeUsersByCountryLast30Minutes.rows) {
+            throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountryLast30Minutes));
+        }
+
+        // Map data and sort by activeUsers in descending order
+        const dataArray = activeUsersByCountryLast30Minutes.rows.map((row, index) => ({
+            serialNo: index + 1,
+            country: row.dimensionValues[0].value,
+            activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
+        })).sort((a, b) => b.activeUsers - a.activeUsers);
+
+        // Populate the table with the fetched data
+        const tableBody = document.querySelector('#data-table-in-country-last-30-min tbody');
+        tableBody.innerHTML = ''; // Clear any existing rows
+
+        dataArray.forEach(item => {
+            const row = document.createElement('tr');
+
+            const serialNoCell = document.createElement('td');
+            serialNoCell.textContent = item.serialNo;
+            row.appendChild(serialNoCell);
+
+            const countryCell = document.createElement('td');
+            countryCell.textContent = item.country;
+            row.appendChild(countryCell);
+
+            const activeUsersCell = document.createElement('td');
+            activeUsersCell.textContent = item.activeUsers;
+            row.appendChild(activeUsersCell);
+
+            // Add more columns as needed
+
+            tableBody.appendChild(row);
+        });
+    })
+    .catch(error => {
+        console.error('Error fetching active users CountryLast30Minutes:', error);
+    });
+}
 </script>
