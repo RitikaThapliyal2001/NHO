@@ -509,6 +509,29 @@ _logger.info("start date in sessions in serviceBuilder***" + startDate+"end date
 		}
 		return responseJson.toString();
 	}
+	
+	
+	@GET
+	@Path("/ga4/fetchPageViewCountOfPerDay")
+	@Produces("application/json")
+	public String fetchPageViewCountOfPerDay(@QueryParam("startDate") String startDate,
+	                                         @QueryParam("endDate") String endDate) {
+	    _logger.info("Start date: " + startDate + ", End date: " + endDate);
+
+	    JSONObject responseJson = JSONFactoryUtil.createJSONObject();
+
+	    try {
+	        JsonObject result = ShowPageviewCountOfPerDay.fetchPageViewCountOfPerDay(startDate, endDate);
+	        _logger.info("Result of page view count of per day: " + result);
+
+	        // Directly return the JsonObject as a JSON string
+	        return result.toString();
+	    } catch (IOException e) {
+	        _logger.error("Error fetching page view count of per day from GA4", e);
+	        responseJson.put("error", "Error fetching page view count of per day from GA4: " + e.getMessage());
+	        return responseJson.toString();
+	    }
+	}
 
 	Log _logger = LogFactoryUtil.getLog(NhoServiceBridgeImplApplication.class.getName());
 }
