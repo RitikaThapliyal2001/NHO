@@ -4,6 +4,7 @@
 <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
 <script src="https://cdn.amcharts.com/lib/5/themes/Responsive.js"></script>
 <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
 .card-heading{
 padding:15px;
@@ -35,39 +36,71 @@ padding:15px;
   max-width:100%;
   height: 300px;
 }
-</style>
+.date-section{
+display:flex;
+gap:20px;
+justify-content: space-between;
+align-items:center;
+}
+.date-section .date-fields{
+display:flex;
+gap:10px;
+align-items:center;
+}
 
+
+#cardRow, #tableRow {
+            display: none;
+        }
+        #cardRow{
+            display: block; /* Initially visible */
+        }
+</style>
 <div class="row">
+<div class="col-12">
+	<div class="date-section mb-2">
+		<div class="date-fields">
+			<div class="form-group mb-0">
+				<label for="start-date">Start Date</label>
+				<input type="date" class="form-control" id="start-date"
+					placeholder="DD-MM-YYYY"/>
+			</div>
+			<div class="form-group mb-0">
+				<label for="end-date">End Date</label>
+				<input type="date"id="end-date"
+					placeholder="DD-MM-YYYY" onchange="getStartDateAndEndDate()"/>
+			</div>
+			</div>
+	<div class="button-section">
+			<button class="btn btn-primary" onclick="toggleDivs()" id="viewBtn"><i class="fa-solid fa-table"></i></button>
+			
+			</div>
+		
+		</div>
+</div>
+</div>
+<div id="cardRow">
+<div class="row" >
 	<div class="col-md-7">	
 	<div class="card">
-	<div class="form-group mt-2">
-		<p for="start-date">Start Date</p>
-		<input type="date" class="form-control" id="start-date"
-			placeholder="DD-MM-YYYY"/>
-	</div>
-	<div class="form-group mt-2">
-		<p for="end-date">End Date</p>
-		<input type="date"id="end-date"
-			placeholder="DD-MM-YYYY" onchange="getStartDateAndEndDate()"/>
-	</div>
-		<div class="card-heading">
-			<h5>Google Analytics Overview</h5>
-		</div>
-		<div class="count-data">
-			<div class="text-center">
-			<h3 id="pageviewsCount">34,67</h3>
-			<p> PAGEVIEWS</p>
+			<div class="card-heading">
+				<h5>Google Analytics Overview</h5>
 			</div>
-			<div class="text-center">
-			<h3 id="sessionsCount">455,67</h3>
-			<p>SESSIONS</p>
+			<div class="count-data">
+				<div class="text-center">
+				<h3 id="pageviewsCount">34,67</h3>
+				<p> PAGEVIEWS</p>
+				</div>
+				<div class="text-center">
+				<h3 id="sessionsCount">455,67</h3>
+				<p>SESSIONS</p>
+				</div>
+				<div class="text-center">
+				<h3 id="activeUsers">344,67</h3>
+				<p>USERS</p>
+				</div>
 			</div>
-			<div class="text-center">
-			<h3 id="activeUsers">344,67</h3>
-			<p>USERS</p>
-			</div>
-		</div>
-		<div id="chartdiv"></div>
+			<div id="chartdiv"></div>
 	</div>
 	<div class="card">
 		<div class="card-heading">
@@ -81,7 +114,29 @@ padding:15px;
 		</div>
 		<div id="legendpiechartdiv"></div>
 	</div>
-		<div class="card">
+
+	</div>
+	<div class="col-md-5">	
+	<div class="card">
+		<div class="card-heading">
+			<h5>Active user count by Country</h5>
+		</div>
+		<div id="piechartdiv"></div>
+	</div>
+	
+	<div class="card">
+		<div class="card-heading">
+			<h5>Google Analytics Demographics</h5>
+		</div>
+		<div id="sidechartdiv"></div>
+	</div>
+	</div>
+</div>
+</div>
+<div id="tableRow">
+<div class="row" >
+<div class="col-12">
+				<div class="card">
 			<div class="card-heading">
 			</div>
 			<div id="newdiv">
@@ -100,6 +155,8 @@ padding:15px;
 				</table>
 			</div>
 		</div>
+		</div>
+		<div class="col-12">
 		<div class="card">
 			<div class="card-heading">
 			</div>
@@ -119,6 +176,8 @@ padding:15px;
 				</table>
 			</div>
 		</div>
+		</div>
+		<div class="col-12">
 		<div class="card">
 			<div class="card-heading">
 			</div>
@@ -139,22 +198,7 @@ padding:15px;
 			</div>
 		</div>
 	</div>
-	<div class="col-md-5">	
-	<div class="card">
-		<div class="card-heading">
-			<h5>Active user count by Country</h5>
-		</div>
-		<div id="piechartdiv"></div>
-	</div>
-	
-	<div class="card">
-		<div class="card-heading">
-			<h5>Google Analytics Demographics</h5>
-		</div>
-		<div id="sidechartdiv"></div>
-	</div>
-	</div>
-
+</div>
 </div>
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
 <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
@@ -1028,4 +1072,29 @@ function activeUserOfCountryLast30MinPopulateIntoTable() {
         console.error('Error fetching active users CountryLast30Minutes:', error);
     });
 }
+
+
+
+function toggleDivs() {
+    var card = document.getElementById('cardRow');
+    var table = document.getElementById('tableRow');
+    var button = document.getElementById('viewBtn');
+    var icon = button.querySelector('i');
+
+    if (card.style.display === 'block') {
+    	card.style.display = 'none';
+    	table.style.display = 'block';
+    	icon.className = 'fa-solid fa-id-card';
+    } else {
+    	card.style.display = 'block';
+    	table.style.display = 'none';
+    	icon.className = 'fa-solid fa-table';
+    }
+    
+}
+
+
+
+
+
 </script>
