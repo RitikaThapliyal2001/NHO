@@ -6,7 +6,16 @@
 <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
-.card-heading{
+.card{
+ box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+ padding:15px;
+}
+.card table.dataTable {
+    width: 100% !important;
+    margin: 0 auto;
+    border-spacing: 0;
+}
+.card-heading{ 
 padding:15px;
 
 }
@@ -47,6 +56,10 @@ display:flex;
 gap:10px;
 align-items:center;
 }
+.date-section .date-fields input{
+height: 1.3rem;
+    width: 130px;
+}
 
 
 #cardRow, #tableRow {
@@ -61,12 +74,12 @@ align-items:center;
 	<div class="date-section mb-2">
 		<div class="date-fields">
 			<div class="form-group mb-0">
-				<label for="start-date">Start Date</label>
+				<label for="start-date" class="mb-0">Start Date</label>
 				<input type="date" class="form-control" id="start-date"
 					placeholder="DD-MM-YYYY"/>
 			</div>
 			<div class="form-group mb-0">
-				<label for="end-date">End Date</label>
+				<label for="end-date" class="mb-0">End Date</label>
 				<input type="date"id="end-date"
 					placeholder="DD-MM-YYYY" onchange="getStartDateAndEndDate()"/>
 			</div>
@@ -136,6 +149,7 @@ align-items:center;
 <div id="tableRow">
 <div class="row" >
 <div class="col-12">
+
 				<div class="card">
 			<div class="card-heading">
 			</div>
@@ -401,8 +415,8 @@ function getStartDateAndEndDate(){
 function getCountOfActiveUserByCountry() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'test');
 
 	  fetch(apiEndpoint, {
 	    headers: {
