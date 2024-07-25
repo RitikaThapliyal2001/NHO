@@ -97,8 +97,6 @@ for(IndiaWinsNavtex navtexData:dataOfNavtexs ){
      }
 }
 
-
-
 List<IndiaWinsNavarea> dataOfNavarea=null;
 IndiaWinsNavarea fetchValuesOfNavarea=null;
 ArrayList<IndiaWinsNavarea> convertIntoArrayListOfNavarea =new ArrayList<IndiaWinsNavarea>();

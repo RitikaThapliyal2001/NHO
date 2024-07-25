@@ -21,6 +21,24 @@ for(IndiaWinsNavarea navareaData :convertIntoArrayListOfNavarea){
 			<div id="chart_detail-table">
 				<div class="row clearfix"></div>
 				<div class="row clearfix">
+				    <div class="col-sm-3">
+				 		<label for="dtg">Feature</label>
+						<div class="form-group form-float">
+							<input id="" name="" type="text" style="width: 100%"
+								value="<%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getFeature())?navareaData.getFeature():""%>"
+								size="50" class="code" placeholder="" fdprocessedid="ch9x5w"
+								readonly>
+						</div>
+					</div>
+					<div class="col-sm-3">
+				 		<label for="dtg">Type</label>
+						<div class="form-group form-float">
+							<input id="" name="" type="text" style="width: 100%"
+								value="<%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getNavAreaType())?navareaData.getNavAreaType():""%>"
+								size="50" class="code" placeholder="" fdprocessedid="ch9x5w"
+								readonly>
+						</div>
+					</div>
 					<div class="col-sm-3">
 						<label for="date">Date</label>
 						<div class="form-group form-float">
@@ -51,7 +69,7 @@ for(IndiaWinsNavarea navareaData :convertIntoArrayListOfNavarea){
 						<label for="dtg">General Area</label>
 						<div class="form-group form-float">
 							<input id="" name="" type="text" style="width: 100%"
-								value="<%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getGeneralArea())?navareaData.getGeneralArea():"" %>"
+								value="<%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getGeneralArea())?navareaData.getGeneralArea():""%>"
 								size="50" class="code" placeholder="" fdprocessedid="ch9x5w"
 								readonly>
 						</div>
@@ -62,18 +80,23 @@ for(IndiaWinsNavarea navareaData :convertIntoArrayListOfNavarea){
 						<label for="date">Place</label>
 						<div class="form-group form-float">
 							<input id="" name="" type="text" style="width: 100%"
-								value="<%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getPlace())?navareaData.getPlace():"" %>"
+								value="<%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getPlace())?navareaData.getPlace():""%>"
 								class="code" readonly>
 						</div>
 					</div>
 					<div class="col-sm-3">
-						<label for="dtg">Message</label>
+						<label for="date">Charts</label>
 						<div class="form-group form-float">
-							<input id="chart_Coordinates" name="chart_Coordinates"
-								type="text" style="width: 100%"
-								value="<%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getMessage())?navareaData.getMessage():"" %>"
-								size="50" class="code" placeholder="" fdprocessedid="ch9x5w"
-								readonly>
+							<input id="" name="" type="text" style="width: 100%"
+								value="<%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getCharts())?navareaData.getCharts():""%>"
+								class="code" readonly>
+						</div>
+					</div>
+					<div class="col-md-12">
+						<div class="form-group">
+							<label for="message">Message</label>
+							 <div id="message"><%=Validator.isNotNull(navareaData)&&Validator.isNotNull(navareaData.getMessage())?navareaData.getMessage():""%> </div>
+							
 						</div>
 					</div>
 				</div>
@@ -82,4 +105,4 @@ for(IndiaWinsNavarea navareaData :convertIntoArrayListOfNavarea){
 	</div>
 </div>
 <%}}catch(Exception e){
-    	}%>
+ }%>

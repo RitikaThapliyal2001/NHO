@@ -162,10 +162,8 @@
             });
         }
         function getOcChartDetail(ocChartId) {
-            var qrURL="<%=showQRCodeUrl.toString()%>"+"&<portlet:namespace/>ocChartId="+<%=ocChartId%>;
+            var qrURL="<%=showQRCodeUrl.toString()%>"+"&<portlet:namespace/>ocChartId="+ocChartId;
             window.open(qrURL);
-
     	}
-        
      </script>
 </div>
