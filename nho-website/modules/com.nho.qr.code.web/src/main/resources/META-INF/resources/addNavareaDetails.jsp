@@ -14,6 +14,7 @@ label {
 <% 
 try{
 for(IndiaWinsNavarea navareaData :convertIntoArrayListOfNavarea){
+	System.out.println("charts Details in Navarea Details************"+navareaData.getCharts());
 %>
 <div class="chart detail">
 	<div id="chart_detail_box" class="postbox ">

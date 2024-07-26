@@ -25,4 +25,10 @@ public class OcEncLocalServiceImpl extends OcEncLocalServiceBaseImpl {
 	public OcEnc getOcEncData_byChartNum(String chartNum) throws NoSuchOcEncException {
 		return ocEncPersistence.findBygetOcEncData_byChartNum(chartNum);
 	}
+	public OcEnc getOcEncData_byChartNumAndId(String chartNum,long ocEncId) throws NoSuchOcEncException {
+		return ocEncPersistence.findBygetOcEncData_byChartNumAndId(chartNum, ocEncId);
+	}
+	public List<OcEnc> getOcEnc_byChartNum(String chartNum){
+		return ocEncPersistence.findBygetOcEnc_byChartNum(chartNum);
+	}
 }
