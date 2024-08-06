@@ -209,7 +209,14 @@ public interface OcEncLocalService
 	public OcEnc getOcEnc(long ocEncId) throws PortalException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<OcEnc> getOcEnc_byChartNum(String chartNum);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public OcEnc getOcEncData_byChartNum(String chartNum)
+		throws NoSuchOcEncException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public OcEnc getOcEncData_byChartNumAndId(String chartNum, long ocEncId)
 		throws NoSuchOcEncException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)

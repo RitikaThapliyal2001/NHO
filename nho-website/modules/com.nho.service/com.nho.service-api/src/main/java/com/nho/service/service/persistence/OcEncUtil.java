@@ -335,6 +335,248 @@ public class OcEncUtil {
 	}
 
 	/**
+	 * Returns the oc enc where chartNum = &#63; and ocEncId = &#63; or throws a <code>NoSuchOcEncException</code> if it could not be found.
+	 *
+	 * @param chartNum the chart num
+	 * @param ocEncId the oc enc ID
+	 * @return the matching oc enc
+	 * @throws NoSuchOcEncException if a matching oc enc could not be found
+	 */
+	public static OcEnc findBygetOcEncData_byChartNumAndId(
+			String chartNum, long ocEncId)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return getPersistence().findBygetOcEncData_byChartNumAndId(
+			chartNum, ocEncId);
+	}
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; and ocEncId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param ocEncId the oc enc ID
+	 * @return the matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public static OcEnc fetchBygetOcEncData_byChartNumAndId(
+		String chartNum, long ocEncId) {
+
+		return getPersistence().fetchBygetOcEncData_byChartNumAndId(
+			chartNum, ocEncId);
+	}
+
+	/**
+	 * Returns the oc enc where chartNum = &#63; and ocEncId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chartNum the chart num
+	 * @param ocEncId the oc enc ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public static OcEnc fetchBygetOcEncData_byChartNumAndId(
+		String chartNum, long ocEncId, boolean useFinderCache) {
+
+		return getPersistence().fetchBygetOcEncData_byChartNumAndId(
+			chartNum, ocEncId, useFinderCache);
+	}
+
+	/**
+	 * Removes the oc enc where chartNum = &#63; and ocEncId = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 * @param ocEncId the oc enc ID
+	 * @return the oc enc that was removed
+	 */
+	public static OcEnc removeBygetOcEncData_byChartNumAndId(
+			String chartNum, long ocEncId)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return getPersistence().removeBygetOcEncData_byChartNumAndId(
+			chartNum, ocEncId);
+	}
+
+	/**
+	 * Returns the number of oc encs where chartNum = &#63; and ocEncId = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @param ocEncId the oc enc ID
+	 * @return the number of matching oc encs
+	 */
+	public static int countBygetOcEncData_byChartNumAndId(
+		String chartNum, long ocEncId) {
+
+		return getPersistence().countBygetOcEncData_byChartNumAndId(
+			chartNum, ocEncId);
+	}
+
+	/**
+	 * Returns all the oc encs where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @return the matching oc encs
+	 */
+	public static List<OcEnc> findBygetOcEnc_byChartNum(String chartNum) {
+		return getPersistence().findBygetOcEnc_byChartNum(chartNum);
+	}
+
+	/**
+	 * Returns a range of all the oc encs where chartNum = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcEncModelImpl</code>.
+	 * </p>
+	 *
+	 * @param chartNum the chart num
+	 * @param start the lower bound of the range of oc encs
+	 * @param end the upper bound of the range of oc encs (not inclusive)
+	 * @return the range of matching oc encs
+	 */
+	public static List<OcEnc> findBygetOcEnc_byChartNum(
+		String chartNum, int start, int end) {
+
+		return getPersistence().findBygetOcEnc_byChartNum(chartNum, start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the oc encs where chartNum = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcEncModelImpl</code>.
+	 * </p>
+	 *
+	 * @param chartNum the chart num
+	 * @param start the lower bound of the range of oc encs
+	 * @param end the upper bound of the range of oc encs (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching oc encs
+	 */
+	public static List<OcEnc> findBygetOcEnc_byChartNum(
+		String chartNum, int start, int end,
+		OrderByComparator<OcEnc> orderByComparator) {
+
+		return getPersistence().findBygetOcEnc_byChartNum(
+			chartNum, start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the oc encs where chartNum = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OcEncModelImpl</code>.
+	 * </p>
+	 *
+	 * @param chartNum the chart num
+	 * @param start the lower bound of the range of oc encs
+	 * @param end the upper bound of the range of oc encs (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching oc encs
+	 */
+	public static List<OcEnc> findBygetOcEnc_byChartNum(
+		String chartNum, int start, int end,
+		OrderByComparator<OcEnc> orderByComparator, boolean useFinderCache) {
+
+		return getPersistence().findBygetOcEnc_byChartNum(
+			chartNum, start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Returns the first oc enc in the ordered set where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching oc enc
+	 * @throws NoSuchOcEncException if a matching oc enc could not be found
+	 */
+	public static OcEnc findBygetOcEnc_byChartNum_First(
+			String chartNum, OrderByComparator<OcEnc> orderByComparator)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return getPersistence().findBygetOcEnc_byChartNum_First(
+			chartNum, orderByComparator);
+	}
+
+	/**
+	 * Returns the first oc enc in the ordered set where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public static OcEnc fetchBygetOcEnc_byChartNum_First(
+		String chartNum, OrderByComparator<OcEnc> orderByComparator) {
+
+		return getPersistence().fetchBygetOcEnc_byChartNum_First(
+			chartNum, orderByComparator);
+	}
+
+	/**
+	 * Returns the last oc enc in the ordered set where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching oc enc
+	 * @throws NoSuchOcEncException if a matching oc enc could not be found
+	 */
+	public static OcEnc findBygetOcEnc_byChartNum_Last(
+			String chartNum, OrderByComparator<OcEnc> orderByComparator)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return getPersistence().findBygetOcEnc_byChartNum_Last(
+			chartNum, orderByComparator);
+	}
+
+	/**
+	 * Returns the last oc enc in the ordered set where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching oc enc, or <code>null</code> if a matching oc enc could not be found
+	 */
+	public static OcEnc fetchBygetOcEnc_byChartNum_Last(
+		String chartNum, OrderByComparator<OcEnc> orderByComparator) {
+
+		return getPersistence().fetchBygetOcEnc_byChartNum_Last(
+			chartNum, orderByComparator);
+	}
+
+	/**
+	 * Returns the oc encs before and after the current oc enc in the ordered set where chartNum = &#63;.
+	 *
+	 * @param ocEncId the primary key of the current oc enc
+	 * @param chartNum the chart num
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next oc enc
+	 * @throws NoSuchOcEncException if a oc enc with the primary key could not be found
+	 */
+	public static OcEnc[] findBygetOcEnc_byChartNum_PrevAndNext(
+			long ocEncId, String chartNum,
+			OrderByComparator<OcEnc> orderByComparator)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return getPersistence().findBygetOcEnc_byChartNum_PrevAndNext(
+			ocEncId, chartNum, orderByComparator);
+	}
+
+	/**
+	 * Removes all the oc encs where chartNum = &#63; from the database.
+	 *
+	 * @param chartNum the chart num
+	 */
+	public static void removeBygetOcEnc_byChartNum(String chartNum) {
+		getPersistence().removeBygetOcEnc_byChartNum(chartNum);
+	}
+
+	/**
+	 * Returns the number of oc encs where chartNum = &#63;.
+	 *
+	 * @param chartNum the chart num
+	 * @return the number of matching oc encs
+	 */
+	public static int countBygetOcEnc_byChartNum(String chartNum) {
+		return getPersistence().countBygetOcEnc_byChartNum(chartNum);
+	}
+
+	/**
 	 * Caches the oc enc in the entity cache if it is enabled.
 	 *
 	 * @param ocEnc the oc enc

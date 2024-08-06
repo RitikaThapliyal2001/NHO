@@ -20,21 +20,33 @@ label {
                 </div>
                 <div class="row clearfix">
                     <div class="col-sm-3">
+                        <label for="date">Chart Number</label>
+                        <div class="form-group form-float">
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data.getChartNo())&&Validator.isNotNull(data.getChartNo())?data.getChartNo():"" %>" class="code" readonly>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <label for="date">INT</label>
+                        <div class="form-group form-float">
+                            <input id="chartName" name="chartName" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntValue())?data.getIntValue():"" %>" class="code" readonly>
+                        </div>
+                    </div>
+                     <div class="col-sm-3">
+                        <label for="date">Folio</label>
+                        <div class="form-group form-float">
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getFolio())?data.getFolio():"" %>" class="code" readonly>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
                         <label for="date">Chart Name</label>
                         <div class="form-group form-float">
                             <input id="chartName" name="chartName" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getName())?data.getName():"" %>" class="code" readonly>
                         </div>
                     </div>
-                    <div class="col-sm-3">
-                        <label for="dtg">Chart Scale</label>
+                      <div class="col-sm-3">
+                        <label for="date">Category</label>
                         <div class="form-group form-float">
-                            <input id="chartScale" name="chartScale" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getScale())?data.getScale():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <label for="dtg">INT No</label>
-                        <div class="form-group form-float">
-                            <input id="itnNum" name="itnNum" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntValue())?data.getIntValue():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getCategory())?data.getCategory():"" %>" class="code" readonly>
                         </div>
                     </div>
                     <div class="col-sm-3">
@@ -43,25 +55,58 @@ label {
                             <input id="generalArea" name="generalArea" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getGeneralArea())?data.getGeneralArea():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
                         </div>
                     </div>
-                </div>
-                 <div class="row clearfix">
                     <div class="col-sm-3">
-                        <label for="date">Year of Publication</label>
+                        <label for="dtg">Date of publication</label>
                         <div class="form-group form-float">
-                            <input id="yearOfPub" name="yearOfPub" type="text" style="width: 100%" value="" class="code" readonly>
+                            <input id="generalArea" name="generalArea" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getDpub())?new SimpleDateFormat("yyyy-MM-dd").format(data.getDpub()):"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
                         </div>
                     </div>
                     <div class="col-sm-3">
                         <label for="dtg">Reprint</label>
                         <div class="form-group form-float">
-                            <input id="reprint" name="reprint" type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getReprint())?data.getReprint():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getReprint())?data.getReprint():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
                         </div>
-                        
+                    </div>
+                     <div class="col-sm-3">
+                        <label for="dtg">Edition</label>
+                        <div class="form-group form-float">
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getEdition())?data.getEdition():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                        </div>
+                    </div>
+                     <div class="col-sm-3">
+                        <label for="dtg">Scale</label>
+                        <div class="form-group form-float">
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getScale())?data.getScale():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                        </div>
                     </div>
                     <div class="col-sm-3">
-                        <label for="dtg">Chart Coordinates</label>
+                        <label for="dtg">ENC</label>
                         <div class="form-group form-float">
-                            <input id="chart_Coordinates" name="chart_Coordinates" type="text" style="width: 100%" value="" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getEnc())?data.getEnc():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <label for="dtg">Lat From</label>
+                        <div class="form-group form-float">
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getLatFrom())?data.getLatFrom():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <label for="dtg">Long From</label>
+                        <div class="form-group form-float">
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getLongFrom())?data.getLongFrom():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <label for="dtg">Lat To</label>
+                        <div class="form-group form-float">
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getLatTo())?data.getLatTo():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
+                        </div>
+                    </div>
+                      <div class="col-sm-3">
+                        <label for="dtg">Long To</label>
+                        <div class="form-group form-float">
+                            <input type="text" style="width: 100%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getLongTo())?data.getLongTo():"" %>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w" readonly>
                         </div>
                     </div>
                 </div>

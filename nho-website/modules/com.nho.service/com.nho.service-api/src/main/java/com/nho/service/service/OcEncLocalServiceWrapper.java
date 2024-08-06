@@ -246,10 +246,26 @@ public class OcEncLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.nho.service.model.OcEnc> getOcEnc_byChartNum(
+		String chartNum) {
+
+		return _ocEncLocalService.getOcEnc_byChartNum(chartNum);
+	}
+
+	@Override
 	public com.nho.service.model.OcEnc getOcEncData_byChartNum(String chartNum)
 		throws com.nho.service.exception.NoSuchOcEncException {
 
 		return _ocEncLocalService.getOcEncData_byChartNum(chartNum);
+	}
+
+	@Override
+	public com.nho.service.model.OcEnc getOcEncData_byChartNumAndId(
+			String chartNum, long ocEncId)
+		throws com.nho.service.exception.NoSuchOcEncException {
+
+		return _ocEncLocalService.getOcEncData_byChartNumAndId(
+			chartNum, ocEncId);
 	}
 
 	@Override

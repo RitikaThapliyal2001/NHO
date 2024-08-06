@@ -28,5 +28,5 @@ create index IX_A729D27A on nho_nautical_publication (status[$COLUMN_LENGTH:75$]
 
 create index IX_97E29929 on nho_oc_chart (status[$COLUMN_LENGTH:75$]);
 
-create index IX_300D67FB on nho_oc_enc (chartNum[$COLUMN_LENGTH:75$]);
+create index IX_1320D776 on nho_oc_enc (chartNum[$COLUMN_LENGTH:75$], ocEncId);
 create index IX_9D643AE5 on nho_oc_enc (status[$COLUMN_LENGTH:75$]);

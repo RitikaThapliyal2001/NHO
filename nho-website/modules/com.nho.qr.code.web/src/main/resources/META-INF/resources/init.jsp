@@ -38,14 +38,20 @@ data=OcChartLocalServiceUtil.getOcChart(primaryKey);
 }catch(Exception e){
 	e.printStackTrace();
 }
-String chartnum= data.getChartNo();
+String chartNum= data.getChartNo();
+System.out.println("chartNum*****"+chartNum);
 
-OcEnc dataOfOcEnc=null;
+List<OcEnc> dataOfOcEnc=null;
+OcEnc dataForFetchValueInOcEnc=null;
+ArrayList<OcEnc> dataOfArayListInOcEnc =new ArrayList<OcEnc>();
 try{
-dataOfOcEnc=OcEncLocalServiceUtil.getOcEncData_byChartNum(chartnum);
-}catch(Exception e){
+	dataOfOcEnc=OcEncLocalServiceUtil.getOcEnc_byChartNum(chartNum);
+	System.out.println("dataOfOcEnc****"+dataOfOcEnc);
+	}catch(Exception e){
 	e.printStackTrace();
 }
+System.out.println("dataForFetchValueInOcEnc****"+dataForFetchValueInOcEnc);
+dataOfArayListInOcEnc.add(dataForFetchValueInOcEnc);
 
 List<IndiaWinsTAndPNotices> dataOfPandTnotices=null;
 IndiaWinsTAndPNotices dataForFetchValues=null;
@@ -66,13 +72,10 @@ for(IndiaWinsTAndPNotices PandT:dataOfPandTnotices ){
     		 dataForFetchValues=IndiaWinsTAndPNoticesLocalServiceUtil.getTandPData_byChartNumAndId(arrayList,PandT.getIndiaWinsTAndPNoticesId());
     		 dataOfArayList.add(dataForFetchValues);
     		 }catch(Exception e){
-    			 e.printStackTrace();
     		 }
     	 }
      }
 }
-
-
 List<IndiaWinsNavtex> dataOfNavtexs=null;
 IndiaWinsNavtex fetchValuesOfNavtex=null;
 ArrayList<IndiaWinsNavtex> convertIntoArrayListOfNavtex =new ArrayList<IndiaWinsNavtex>();
@@ -91,7 +94,6 @@ for(IndiaWinsNavtex navtexData:dataOfNavtexs ){
     			fetchValuesOfNavtex=IndiaWinsNavtexLocalServiceUtil.getNavtexData_byChartNumAndId(arrayListInNavtex, navtexData.getIndiaWinsNavtexId());
     			convertIntoArrayListOfNavtex.add(fetchValuesOfNavtex);
     		 }catch(Exception e){
-    			 e.printStackTrace();
     		 }
     	 }
      }

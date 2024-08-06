@@ -1,3 +1,5 @@
+<%@page import="java.util.HashMap"%>
+<%@page import="java.util.Map"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
@@ -8,32 +10,41 @@
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsNavAreaDataUrl" id="/india/wins/nav/area/data"></portlet:resourceURL>
 <%
-IndiaWinsNavarea data=null;
-String cleanStringInNavtex="";
-if(Validator.isNotNull(request.getAttribute("data"))){
-	data=(IndiaWinsNavarea)request.getAttribute("data");
-	System.out.println("Charts data******"+data.getCharts());
-	String ChartsDataInNavtes=data.getCharts();
-	 cleanStringInNavtex = ChartsDataInNavtes.replace("[", "").replace("]", "");
-	System.out.println("cleanStringInNavtex******"+cleanStringInNavtex);
-	String numberWithoutQuotesInNavarea = cleanStringInNavtex.replace("\"", "");
-	System.out.println("numberWithoutQuotesInNavarea******"+numberWithoutQuotesInNavarea);
-	List<OcChart> occharts=null;
-	try{
-		occharts=OcChartLocalServiceUtil.getOcCharts(-1, -1);
-		for(OcChart occhart:occharts){
-			long ocChartId=occhart.getOcChartId();
-			System.out.println("occhart***"+occhart.getOcChartId());
-			if(numberWithoutQuotesInNavarea.contains(String.valueOf(ocChartId))){
-				System.out.println("*******inside if ******");
-				occhart.getName();
-				System.out.println("occhart.getName()"+occhart.getName());
-			}
-		}
-	}catch(Exception e){
-	}
-	
-} %>
+//Assuming necessary imports and class declarations are already in place
+IndiaWinsNavarea data = null;
+String cleanStringInNavtex = "";
+List<OcChart> occharts =null;
+Map<Long, String> ocChartMap = new HashMap<>();
+
+if (Validator.isNotNull(request.getAttribute("data"))) {
+ data = (IndiaWinsNavarea) request.getAttribute("data");
+ System.out.println("Charts data******" + data.getCharts());
+ 
+ String chartsDataInNavtex = data.getCharts();
+ cleanStringInNavtex = chartsDataInNavtex.replace("[", "").replace("]", "");
+ System.out.println("cleanStringInNavtex******" + cleanStringInNavtex);
+ 
+ String numberWithoutQuotesInNavarea = cleanStringInNavtex.replace("\"", "");
+ System.out.println("numberWithoutQuotesInNavarea******" + numberWithoutQuotesInNavarea);
+ 
+ try {
+     occharts = OcChartLocalServiceUtil.getOcCharts(-1, -1);
+     
+     for (OcChart occhart : occharts) {
+         long ocChartId = occhart.getOcChartId();
+         System.out.println("occhart***" + occhart.getOcChartId());
+         
+         if (numberWithoutQuotesInNavarea.contains(String.valueOf(ocChartId))) {
+             System.out.println("*******inside if ******");
+             ocChartMap.put(ocChartId, occhart.getName());
+             System.out.println("occhart.getName() " + occhart.getName());
+         }
+     }
+ } catch (Exception e) {
+     e.printStackTrace();
+ }
+}
+%>
 <style>
 .indiaWinsNavareaDataform .form-group .input-group.latlonginput input{
  width:100%;
@@ -198,10 +209,7 @@ align-items: center;
                     </div>
                     </div>
                      <div class="col-md-12 input_fields_wrap" id="inputrow">
-                    
                     </div>
-                   
-                   
                 </div>
 
                     <div class="row clearfix">
@@ -213,29 +221,45 @@ align-items: center;
                         </div>
                     </div>
 
-						<div class="col-sm-6">
-							<div class="form-group">
-								<p class="tab-form-main-heading">Charts*</p>
-								<div class="select-wrapper position-relative">
-								 <select id="charts-data-in-navarea" name="charts-data-in-navarea" class="form-control selectpicker" multiple>
-								<option value="">Please Select</option>
-                     <%
-                    List<OcChart> ocChartDatas =null;
-                    try{
-                    	ocChartDatas=OcChartLocalServiceUtil.getOcCharts(-1, -1);
-                        for(OcChart dataOfChart:ocChartDatas){%>
-                                <option value="<%=dataOfChart.getOcChartId()%>"><%=dataOfChart.getOcChartId()%> -- <%=dataOfChart.getName() %></option>
-                     <%
-                     }
-                    }catch(Exception e){
-                    }%>
-                                </select>
-                                <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please Select Charts</p>
-								</div>
+					<div class="col-sm-6">
+						<div class="form-group">
+							<p class="tab-form-main-heading">Charts*</p>
+							<div class="select-wrapper position-relative">
+								<select id="charts-data-in-navarea"
+									name="charts-data-in-navarea" class="form-control selectpicker"
+									multiple>
+									<%
+										for (Map.Entry<Long, String> entry : ocChartMap.entrySet()) {
+											if(entry!=null){
+											System.out.println(entry.getKey() + " -- " + entry.getValue());
+									%>
+									<option value="<%=entry.getKey() + " -- " + entry.getValue()%>"
+										selected><%=entry.getKey() + " -- " + entry.getValue()%></option>
+									<%
+										}}
+									%>
+									<%
+										List<OcChart> ocChartDatas = null;
+										try {
+											ocChartDatas = OcChartLocalServiceUtil.getOcCharts(-1, -1);
+											for (OcChart dataOfChart : ocChartDatas) {
+									%>
+									<option value="<%=dataOfChart.getOcChartId()%>"><%=dataOfChart.getOcChartId()%>
+										--
+										<%=dataOfChart.getName()%></option>
+									<%
+										}
+										} catch (Exception e) {
+										}
+									%>
+								</select>
+								<p class="tab-form-sub-heading fieldAlert hide"
+									id="chartsValidation" style="color: red;">Please Select
+									Charts</p>
 							</div>
 						</div>
-				
-                </div>
+					</div>
+				</div>
                 <div class="row clearfix">
                         <div class="col-sm-12">
                         <div class="form-group form-float">

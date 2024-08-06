@@ -40,6 +40,13 @@
 		<finder name="getOcEncData_byChartNum" return-type="OcEnc">
 			<finder-column name="chartNum"></finder-column>
 		</finder>
+		<finder name="getOcEncData_byChartNumAndId" return-type="OcEnc">
+			<finder-column name="chartNum"></finder-column>
+			<finder-column name="ocEncId"></finder-column>
+		</finder>
+		<finder name="getOcEnc_byChartNum" return-type="Collection">
+			<finder-column name="chartNum"></finder-column>
+		</finder>
 	</entity>
 	<entity name="IntmChartInt" local-service="true"
 			table="nho_Intm_chart_iInt">
