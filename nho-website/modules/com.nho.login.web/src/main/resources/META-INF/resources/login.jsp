@@ -6,6 +6,8 @@
 
 --%>
 
+<%@page import="com.liferay.portal.kernel.util.JavaConstants"%>
+<%@page import="javax.portlet.PortletRequest"%>
 <style>
 .nho-sign-in label{
 display:none;
@@ -59,6 +61,14 @@ align-items: center;
 
 <%@ include file="/init.jsp" %>
 <%@page import="com.liferay.captcha.util.CaptchaUtil"%>
+<%
+PortletRequest portletRequest = (PortletRequest)request.getAttribute(JavaConstants.JAVAX_PORTLET_REQUEST);
+
+%>
+
+<liferay-ui:error exception="<%= CaptchaConfigurationException.class %>" message="a-captcha-error-occurred-please-contact-an-administrator" />
+<liferay-ui:error exception="<%= CaptchaException.class %>" message="captcha-verification-failed" />
+<liferay-ui:error exception="<%= CaptchaTextException.class %>" message="text-verification-failed" />
 <c:choose>
 	<c:when test="<%= themeDisplay.isSignedIn() %>">
 
@@ -268,10 +278,9 @@ align-items: center;
 						<aui:input checked="<%= rememberMe %>" name="rememberMe" type="checkbox" />
 					</c:if>
 				</aui:fieldset>
-                   <div>
-                       <img src="<%= themeDisplay.getURLPortal() %>/o/captcha-servlet" alt="CAPTCHA" />
-                   </div>
-                   <aui:input name="captchaText" type="text" label="captcha" />
+				
+				<!--Captcha Field  -->
+				<liferay-captcha:captcha />
 				<aui:button-row>
 					<aui:button type="submit" value="LOGIN"  />
 				</aui:button-row>
