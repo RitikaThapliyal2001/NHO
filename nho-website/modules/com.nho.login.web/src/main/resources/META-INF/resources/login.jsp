@@ -9,6 +9,9 @@
 <%@page import="com.liferay.portal.kernel.util.JavaConstants"%>
 <%@page import="javax.portlet.PortletRequest"%>
 <style>
+.taglib-captcha{
+padding-left:50px;
+}
 .nho-sign-in label{
 display:none;
 }
