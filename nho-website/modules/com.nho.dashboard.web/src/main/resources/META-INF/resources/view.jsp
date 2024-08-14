@@ -15,11 +15,18 @@
 <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
 
 <style>
+.data-card{
+hight:190px;
+}
 #chartdiv, #piechartdiv, #columnchartdiv {
   width: 100%;
   height: 500px;
 }
 
+ #piechartdiv{
+  width: 100%;
+  height: 400px;
+}
 .dashboard-cards .chart-card{
   background-color: #E8F1FF;
 }
@@ -121,18 +128,18 @@
  			</div>
  		  </div>
  		</div>
-		<div class="row">
+		<!-- <div class="row">
 			<div class="col-md-12">
 				<div class="card chart-card">
-					<div id="piechartdiv"></div>
+					<div id="columnchartdiv"></div>
 				</div>
 			</div>
-		</div>
+		</div> -->
 		<div class="row">
-			<div class="col-md-5">
+			<div class="col-md-4">
 			<div class="row">
 			<div class="col-md-6">
-			<div class="card chart-card p-4 align-items-center justify-content-center d-flex">
+			<div class="card chart-card data-card p-2 align-items-center justify-content-center d-flex">
 				<div class="text-center">
 				<span class="">
 				<svg width="46" height="45" viewBox="0 0 46 45" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -154,7 +161,7 @@
 			</div>
 			</div>
 			<div class="col-md-6">
-			<div class="card chart-card  p-4 align-items-center justify-content-center d-flex">
+			<div class="card chart-card data-card p-2 align-items-center justify-content-center d-flex">
 				<div class="text-center">
 				<span class="">
 				<svg width="46" height="45" viewBox="0 0 46 45" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -175,7 +182,7 @@
 			</div>
 			</div>
 			<div class="col-md-6">
-			<div class="card chart-card  p-4 align-items-center justify-content-center d-flex">
+			<div class="card chart-card  p-2 data-card align-items-center justify-content-center d-flex">
 				<div class="text-center">
 				<span class="">
 				<svg width="44" height="52" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -189,7 +196,7 @@
 			</div>
 			</div>
 			<div class="col-md-6">
-			<div class="card chart-card  p-4 align-items-center justify-content-center d-flex">
+			<div class="card chart-card  p-2 data-card align-items-center justify-content-center d-flex">
 				<div class="text-center">
 				<span class="">
 				<svg width="44" height="52" viewBox="0 0 44 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -205,11 +212,12 @@
 			</div>
 				
 			</div>
-			<div class="col-md-7">
+			<div class="col-md-8">
 				<div class="card chart-card">
-					<div id="columnchartdiv"></div>
+					<div id="piechartdiv"></div>
 				</div>
 			</div>
+			
 		</div>
  	  </div>
 
