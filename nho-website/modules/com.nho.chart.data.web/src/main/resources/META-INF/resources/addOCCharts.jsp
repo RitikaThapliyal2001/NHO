@@ -65,7 +65,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
             	</div>
             	<div class="col-md-6">
             	<label for="Scale">Scale</label>
-            	<input id="Scale" name="Scale" type="number"  value="<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getChartNo())?ocChart.getChartNo():""%>" size="50" class="code" placeholder="Scale" fdprocessedid="dq7jwn">
+            	<input id="Scale" name="Scale" type="number"  value="<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getScale())?ocChart.getScale():""%>" size="50" class="code" placeholder="Scale" fdprocessedid="dq7jwn">
             	<p class="tab-form-sub-heading fieldAlert hide" id="scaleValidation" style="color: red;">Please Enter Scale</p>
             	</div>
             	<div class="col-md-6">
@@ -74,7 +74,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
             	</div>
             	<div class="col-md-6">
             	<label for="LatFrom">LatFrom*</label>
-            	 <input id="LatFrom" name="LatFrom" type="number"  value="<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getLatTo())?ocChart.getLatTo():""%>" size="50" class="code" placeholder="LatFrom" fdprocessedid="hwtdcf">
+            	 <input id="LatFrom" name="LatFrom" type="number"  value="<%=Validator.isNotNull(ocChart)&&Validator.isNotNull(ocChart.getLatFrom())?ocChart.getLatFrom():""%>" size="50" class="code" placeholder="LatFrom" fdprocessedid="hwtdcf">
             	<p class="tab-form-sub-heading fieldAlert hide" id="latFromValidation" style="color: red;">Please Enter Lat From</p>
             	</div>
             	<div class="col-md-6">
