@@ -1,19 +1,15 @@
 package com.nho.chart.data.web.commands;
 
-import com.ctc.wstx.sw.EncodingXmlWriter;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
-import com.liferay.portal.kernel.util.ParamUtil;
 import com.nho.chart.data.web.constants.ChartDataPortletKeys;
-import com.nho.service.service.OcChartLocalServiceUtil;
-import org.osgi.service.component.annotations.Component;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
-import java.rmi.server.ExportException;
+
+import org.osgi.service.component.annotations.Component;
 
 @Component(immediate = true, property = { "javax.portlet.name=" + ChartDataPortletKeys.CHARTDATA,
 

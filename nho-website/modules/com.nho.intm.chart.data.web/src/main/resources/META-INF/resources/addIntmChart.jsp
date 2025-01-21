@@ -39,7 +39,6 @@ if(Validator.isNotNull(request.getAttribute("data"))){
 
 				<div class="row">
 					<div class="col-6">
-
 						<label for="chartr_no">Chart No*</label> <input id="chart_no"
 							name="chart_no" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getChartNum())?data.getChartNum():""%>" size="50"
 							class="code" placeholder="Chart No" fdprocessedid="4neohg"><input

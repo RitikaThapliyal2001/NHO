@@ -49,7 +49,6 @@ public class IntmMonthlyDocumentResourceCommand implements MVCResourceCommand {
 		_log.info("File upload started-----------------------");
 		long intmMonthlyReportId = ParamUtil.getLong(resourceRequest, "intmMonthlyReportId");
 		IntmMonthlyReport intmMonthlyReportData = null;
-		String fileId = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "fileID"));
 		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 		String fileID = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "fileID"));
 		String folderName = ParamUtil.getString(resourceRequest, "folderName");

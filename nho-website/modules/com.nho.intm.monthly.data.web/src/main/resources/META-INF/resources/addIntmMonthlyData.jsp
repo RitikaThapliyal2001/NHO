@@ -1,14 +1,47 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.liferay.document.library.util.DLURLHelperUtil"%>
+<%@page import="com.liferay.portal.kernel.repository.model.FileEntry"%>
+<%@page import="com.liferay.document.library.kernel.service.DLAppLocalServiceUtil"%>
+<%@page import="java.util.List"%>
+<%@page import="com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil"%>
+<%@page import="com.liferay.document.library.kernel.service.DLFileEntryLocalService"%>
+<%@page import="com.liferay.document.library.kernel.model.DLFileEntry"%>
+<%@page import="com.liferay.document.library.kernel.model.DLFolderConstants"%>
+<%@page import="com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil"%>
+<%@page import="com.liferay.document.library.kernel.service.DLFolderLocalService"%>
+<%@page import="com.liferay.document.library.kernel.model.DLFolder"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <%@page import="com.nho.service.model.IntmMonthlyReport"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var="intmMothlyDataUrl" id="/intm/monthly/data"></portlet:resourceURL>
 <portlet:resourceURL var="uplaodDocumentInIntmMonthUrl" id="/upload/document/in/intm/month"></portlet:resourceURL>
-
 <%
 IntmMonthlyReport data=null;
+DLFolder supportingDocumentFolder = null;
+DLFolder supportingSubDocumentFolder = null;
+List<DLFileEntry> attachedFileEntry=null;
+FileEntry documentFileEntry=null;
+String documentFileUrl="";
+String documentName="";
 if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(IntmMonthlyReport)request.getAttribute("data");
-} %>
+} 
+if(Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())){
+	try{
+	supportingDocumentFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(),DLFolderConstants.DEFAULT_PARENT_FOLDER_ID, "Intm Monthly Supported Documents");
+	supportingSubDocumentFolder= DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), supportingDocumentFolder.getFolderId(),String.valueOf(data.getIntmMonthlyReportId()));
+	attachedFileEntry = DLFileEntryLocalServiceUtil.getFileEntries(themeDisplay.getScopeGroupId(),supportingSubDocumentFolder.getFolderId());
+}catch(Exception e){
+}
+if(attachedFileEntry != null) {
+	for (DLFileEntry uploadedFile : attachedFileEntry) {
+		documentFileEntry=DLAppLocalServiceUtil.getFileEntry(uploadedFile.getFileEntryId());
+		documentName=documentFileEntry.getFileName();
+		documentFileUrl=DLURLHelperUtil.getDownloadURL(documentFileEntry,documentFileEntry.getFileVersion(), themeDisplay, StringPool.BLANK, false, true);
+	}
+ } 
+}
+%>
 <style>
     .nho-btn-group{
     gap:10px;        
@@ -48,12 +81,23 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                                 <label for="bimonth_file">File Upload</label>
                                 <input id="file_upload_bimonth" name="<portlet:namespace/>file_upload_bimonth" type="file" value="" class="code" placeholder="File Upload" multiple="">
                             </div>
+                            <% if (Validator.isNotNull(documentName) && Validator.isNotNull(data.getIntmMonthlyReportId())){%>
+    <!-- Display document name -->
+    <span class="attach-detailed-overview">
+        <%= documentName %>
+        <!-- Create the download link -->
+        <a href="<%= documentFileUrl %>" download="<%= documentName %>" class="download-link">Download</a>
+    </span>
+<% } else { %>
+    <span class="attach-detailed-overview"></span>
+<% } %>
+
                             <div class="col-md-6">
-                                <div class="d-flex align-items-center h-100 nho-btn-group">
+                            <div class="d-flex align-items-center h-100 nho-btn-group">
                                 	<%
 						if (data == null) {
 					           %>
-                                  <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Save</button>
+                            <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Save</button>
 						<%}
 						if (data != null) {
 					    %>
@@ -61,8 +105,7 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                             <button type="button" class="btn btn-primary sub" id="intmMonthlyDataCancle">
 							Cancel
 						    </button>
-						    <%}
-%>
+						    <%}%>
                             </div>
                             </div>
                         </div>
@@ -99,7 +142,6 @@ function intmMonthlyData(intmMonthlyReportId){
 		   "<portlet:namespace/>intmMonthlyReportId": intmMonthlyReportId,
 	   },
 	   success: function (data) {
-		   debugger;
 		   var result = data.APP_DATA;
 	    	var intmMonthlyReportId = result["intmMonthlyReportId"];
 	       $(".add-new-button").removeClass("hide");
@@ -131,7 +173,6 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmMonthlyReportId){
         }
     });
 }
-
 $("#intmMonthlyDataCancle").click(function () {
 	window.location.reload();
 });

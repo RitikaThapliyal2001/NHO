@@ -1,3 +1,12 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.liferay.document.library.util.DLURLHelperUtil"%>
+<%@page import="com.liferay.document.library.kernel.service.DLAppLocalServiceUtil"%>
+<%@page import="com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil"%>
+<%@page import="com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil"%>
+<%@page import="com.liferay.document.library.kernel.model.DLFolderConstants"%>
+<%@page import="com.liferay.portal.kernel.repository.model.FileEntry"%>
+<%@page import="com.liferay.document.library.kernel.model.DLFileEntry"%>
+<%@page import="com.liferay.document.library.kernel.model.DLFolder"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <%@page import="com.nho.service.model.IntmSingleNotice"%>
 <%@page import="com.nho.service.service.IntmMonthlyReportLocalServiceUtil"%>
@@ -6,8 +15,6 @@
 
 <portlet:resourceURL var="getEditionByYearUrl" id="/edition/year"></portlet:resourceURL>
 <portlet:resourceURL var="intmSignleNoticeDataUrl" id="/intm/single/notice"></portlet:resourceURL>
-<%@page import="com.nho.service.service.INTMChartsLocalServiceUtil"%>
-<%@page import="java.util.List"%>
 <portlet:resourceURL var="uplaodDocumentInIntmSingleNoticeUrl" id="/upload/doc/in/intm/single/notice"></portlet:resourceURL>
 <%
 IntmSingleNotice data=null;
@@ -15,7 +22,29 @@ String selectedEdition ="";
 if(Validator.isNotNull(request.getAttribute("data"))){
 	data=(IntmSingleNotice)request.getAttribute("data");
 	selectedEdition = data.getEdition();
-} %>
+}
+DLFolder supportingDocumentFolder = null;
+DLFolder supportingSubDocumentFolder = null;
+List<DLFileEntry> attachedFileEntry=null;
+FileEntry documentFileEntry=null;
+String documentFileUrl="";
+String documentName="";
+if(Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())){
+	try{
+	supportingDocumentFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(),DLFolderConstants.DEFAULT_PARENT_FOLDER_ID, "Intm Sigle Notice Supported Documents");
+	supportingSubDocumentFolder= DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), supportingDocumentFolder.getFolderId(),String.valueOf(data.getIntmSingleNoticeId()));
+	attachedFileEntry = DLFileEntryLocalServiceUtil.getFileEntries(themeDisplay.getScopeGroupId(),supportingSubDocumentFolder.getFolderId());
+}catch(Exception e){
+}
+if(attachedFileEntry != null) {
+	for (DLFileEntry uploadedFile : attachedFileEntry) {
+		documentFileEntry=DLAppLocalServiceUtil.getFileEntry(uploadedFile.getFileEntryId());
+		documentName=documentFileEntry.getFileName();
+		documentFileUrl=DLURLHelperUtil.getDownloadURL(documentFileEntry,documentFileEntry.getFileVersion(), themeDisplay, StringPool.BLANK, false, true);
+	}
+ } 
+}
+%>
 <style>
     .nho-btn-group{
     gap:10px;        
@@ -64,25 +93,33 @@ if(Validator.isNotNull(request.getAttribute("data"))){
                         <label for="notice_file">Upload Notice:</label>
                         <input name="<portlet:namespace/>notice_file" type="file" id="notice_file" accept="application/pdf"  multiple="">
                     </div>
-                    
-                      <div class="col-md-6">
-					<div class="d-flex align-items-center h-100 nho-btn-group">
-					 <%if(data==null){ %>
-					<button type="button" id="submit"  class="btn btn-primary sub" onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
-						Save
-					</button>
-					<%}if(data!=null){ %>
-					<button type="button" id="submit"  class="btn btn-primary sub" onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
-						Update
-					</button>
-			        <button type="button" class="btn btn-primary sub" id="intmSingleNoticeDataCancle">
-					 Cancel
-				    </button>
-				    <%} %>
-				</div>
-				 </div>
-                </div>
-              
+                     <%if (Validator.isNotNull(documentName) && Validator.isNotNull(data.getIntmSingleNoticeId())){%>
+                     <!-- Display document name -->
+                     <span class="attach-detailed-overview">
+                     <%= documentName %>
+                     <!-- Create the download link -->
+                     <a href="<%= documentFileUrl %>" download="<%= documentName %>" class="download-link">Download</a>
+                  </span>
+				<% } else { %>
+				    <span class="attach-detailed-overview"></span>
+				<% } %>
+            <div class="col-md-6">
+			 <div class="d-flex align-items-center h-100 nho-btn-group">
+				 <%if(data==null){ %>
+				<button type="button" id="submit"  class="btn btn-primary sub" onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
+					Save
+				</button>
+				<%}if(data!=null){ %>
+				<button type="button" id="submit"  class="btn btn-primary sub" onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
+					Update
+				</button>
+		        <button type="button" class="btn btn-primary sub" id="intmSingleNoticeDataCancle">
+				 Cancel
+			    </button>
+			    <%} %>
+			</div>
+			</div>
+            </div>
             </form>
         </div>
     </div>
@@ -175,6 +212,7 @@ function uplaodDocumentInIntmMonth(fileID,folderName,intmSingleNoticeId){
     });
 }
         function getEditionByYear(){
+        	debugger;
         	var yearSel = $("#bi_year").val();
         	console.log("yearSel-------------"+yearSel);
             $

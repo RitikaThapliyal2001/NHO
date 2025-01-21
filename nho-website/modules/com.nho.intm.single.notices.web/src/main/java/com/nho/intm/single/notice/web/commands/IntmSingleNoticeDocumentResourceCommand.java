@@ -114,7 +114,6 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 			IntmSingleNoticeLocalServiceUtil.updateIntmSingleNotice(intmsigleNotice);
 		}
 		_log.info("File upload end-----------------------");
-		// TODO Auto-generated method stub
 		return false;
 	}
 

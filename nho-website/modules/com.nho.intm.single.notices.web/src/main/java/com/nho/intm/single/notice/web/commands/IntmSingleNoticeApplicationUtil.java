@@ -19,30 +19,13 @@ public class IntmSingleNoticeApplicationUtil {
 
 	public synchronized static DLFolder createSubFolder(long userId, long groupId, String folderName,
 			String folderDesc,long primaryKey) {
-		DLFolder dlFolder = null;
-		long repositoryId = groupId;
+		DLFolder rootFolder = null;
 		try {
-			ServiceContext serviceContext = new ServiceContext();
-			DLFolder rootFolder = createFolder(userId, groupId, primaryKey);
-			try {
-				dlFolder = DLFolderLocalServiceUtil.getFolder(repositoryId, rootFolder.getFolderId(), String.valueOf(primaryKey));
-			} catch (Exception e) {
-				_log.error("No folder exist with name " + userId);
-			}
-			if (Validator.isNull(dlFolder)) {
-				dlFolder = DLFolderLocalServiceUtil.addFolder(folderDesc+CounterLocalServiceUtil.increment(), userId, groupId, repositoryId, false,
-						rootFolder.getFolderId(), String.valueOf(primaryKey), ROOT_FOLDER_DESCRIPTION, false,
-						serviceContext);
-			}
-		} catch (PortalException e1) {
-			e1.printStackTrace();
-		} catch (SystemException e1) {
-			e1.printStackTrace();
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
+			 rootFolder = createFolder(userId, groupId, primaryKey);
+		}catch (Exception e) {
 			e.printStackTrace();
 		}
-		return dlFolder;
+		return rootFolder;
 	}
 
 	private static DLFolder createFolder(long userId, long groupId,long primaryKey) {
@@ -68,7 +51,6 @@ public class IntmSingleNoticeApplicationUtil {
 		} catch (SystemException e1) {
 			e1.printStackTrace();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return dlFolder;
