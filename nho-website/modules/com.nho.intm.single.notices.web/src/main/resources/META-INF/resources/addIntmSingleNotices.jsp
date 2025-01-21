@@ -46,83 +46,190 @@ if(attachedFileEntry != null) {
 }
 %>
 <style>
-    .nho-btn-group{
-    gap:10px;        
-    }
+.postbox-intm-single-notices-form {
+    padding: 30px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.postbox-intm-single-notices-form .hndle.heading-color {
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #002e72;
+}
+
+.postbox-intm-single-notices-form .intm-label {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #002e72;
+    margin-bottom: 5px;
+}
+
+.postbox-intm-single-notices-form .form-control,
+.postbox-intm-single-notices-form .form-select {
+    padding: 4px;
+    font-size: 1rem;
+    border: 1px solid #002e72;
+    border-radius: 5px;
+    width: 100%;
+    background:none;
+    height:40px;
+    
+}
+
+.postbox-intm-single-notices-form .intm-checkbox {
+    width: 20px;
+    height: 20px;
+}
+
+.postbox-intm-single-notices-form .intm-alert {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.postbox-intm-single-notices-form .intm-btn {
+    padding: 10px 25px;
+    font-size: 1rem;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.postbox-intm-single-notices-form .intm-btn-primary {
+    background-color: #002e72;
+    color: white;
+    border: none;
+}
+
+.postbox-intm-single-notices-form .intm-btn-primary:hover {
+    background-color: #0041a8;
+}
+
+.postbox-intm-single-notices-form .intm-btn-secondary {
+    background-color: white;
+    color: #002e72;
+    border: 1px solid #002e72;
+}
+
+.postbox-intm-single-notices-form .intm-btn-secondary:hover {
+    background-color: #f1f1f1;
+}
+
+.postbox-intm-single-notices-form .intm-file-details {
+    font-size: 1rem;
+    color: #333;
+}
+
+.postbox-intm-single-notices-form .intm-download-link {
+    color: #0041a8;
+    text-decoration: none;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.postbox-intm-single-notices-form .form-check-input {
+    margin-left: 10px;
+}
+
+.postbox-intm-single-notices-form .old_notice_num input {
+    width: 100%;
+}
+
+.postbox-intm-single-notices-form .row {
+    margin-bottom: 20px;
+}
+
+.postbox-intm-single-notices-form .col-md-4 {
+    margin-bottom: 20px;
+}
+.btn-outer-here{
+ display:flex;
+ justify-content:center;
+}
+
+
 </style>
-    <div id="intm_notice_form_meta_box" class="postbox-intm-single-notices-form">
-        <h2 class="hndle heading-color py-3">Intm Single Notice</h2>
-        <div class="inside">
-            <form id="intmSingleNoticesForm" class="intm-single-notices-form">
-                <div class="row">
+<div id="intm_notice_form_meta_box" class="postbox-intm-single-notices-form">
+    <h2 class="hndle heading-color py-3">Intm Single Notice</h2>
+    <div class="inside">
+        <form id="intmSingleNoticesForm" class="intm-single-notices-form">
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="bi_year" class="intm-label">Year*</label>
+                    <select name="bi_year" id="bi_year" class="form-select intm-input" onchange="getEditionByYear()" required>
+                        <option>Choose Year</option>
+                        <%
+                        List<String> distinctyears = IntmMonthlyReportLocalServiceUtil.getDistinctYears();
+                        for(String year : distinctyears){%>
+                            <option value="<%=year%>" <%=data!=null &&data.getYear().equals(year)?"selected":""%>><%=year%></option>
+                        <%}%>
+                    </select>
+                    <p class="intm-alert fieldAlert hide" id="yearValidation">Please Enter Notice NO.</p>
+                </div>
+                <div class="col-md-4">
+                    <label for="bimonth_id" class="intm-label">Edition*</label>
+                    <select name="bimonth_id" id="bimonth_id" class="form-select intm-input"></select>
+                    <p class="intm-alert fieldAlert hide" id="editionValidation">Please Enter Notice NO.</p>
+                </div>
+                <div class="col-md-4 d-flex flex-column">
+                    <label for="pnt" class="intm-label me-2">P & T</label>
+                    <input type="checkbox" name="pnt" id="pnt" class="form-check-input intm-checkbox" value="pnt">
+                </div>
+                <div class="col-md-4">
+                    <label for="notice_no" class="intm-label">Notice No:</label>
+                    <input name="notice_no" type="text" id="notice_no" class="form-control intm-input" 
+                           value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNoticeNum())?data.getNoticeNum():"" %>">
+                    <p class="intm-alert fieldAlert hide" id="noticeNoValidation">Please Enter Notice NO.</p>
+                </div>
+                
+                <div class="col-md-4 old_notice_num hide">
+                    <label for="old_notice_num" class="intm-label">Please enter Old Notice Details</label>
+                    <input type="text" id="old_notice_num" class="form-control intm-input" value="">
+                </div>
+                <div class="col-md-4">
+                    <label for="chart_no" class="intm-label">Chart No.:</label>
+                    <input type="text" id="chart_no" class="form-control intm-input" 
+                           value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getChartNum())?data.getChartNum():"" %>">
+                    <p class="intm-alert fieldAlert hide" id="chartNoValidation">Please Enter Chart No.</p>
+                </div>
+                <div class="col-md-4">
+                    <label for="notice_file" class="intm-label">Upload Notice:</label>
+                    <input name="<portlet:namespace/>notice_file" type="file" id="notice_file" 
+                           class="form-control intm-input" accept="application/pdf" multiple="">
+                </div>
+                <% if (Validator.isNotNull(documentName) && Validator.isNotNull(data.getIntmSingleNoticeId())) { %>
                     <div class="col-md-4">
-                        <label for="bi_year">Year*</label>
-                        <select name="bi_year" id="bi_year" onchange="getEditionByYear()" required>
-                            <option>Choose Year</option>
-                            <%
-                            List<String> distinctyears = IntmMonthlyReportLocalServiceUtil.getDistinctYears();
-                            for(String year : distinctyears){%>
-                                <option value="<%=year%>" <%=data!=null &&data.getYear().equals(year)?"selected":""%>><%=year%></option>
-                            <%}%>
-                        </select>
-                        <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Enter Notice NO.</p>
+                        <span class="intm-file-details">
+                            <%= documentName %>
+                            <a href="<%= documentFileUrl %>" download="<%= documentName %>" class="intm-download-link">Download</a>
+                        </span>
                     </div>
-                    <div class="col-md-4">
-                        <label for="bimonth_id">Edition*</label>
-                        <select name="bimonth_id" id="bimonth_id">
-                        </select>
-                        <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Enter Notice NO.</p>
-                    </div>
-                    <div class="col-md-4">
-                        <label for="notice_no">Notice No:</label>
-                        <input name="notice_no" type="text" id="notice_no" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getNoticeNum())?data.getNoticeNum():"" %>">
-                         <p class="tab-form-sub-heading fieldAlert hide" id="noticeNoValidation" style="color: red;">Please Enter Notice NO.</p>
-                        <label for="P_&_T">P & T</label>
-                        <input type="checkbox" name="pnt" id="pnt" value="pnt">
-                    </div>
-                    <div class="col-md-6 old_notice_num hide">
-                        <label>Please enter Old Notice Details</label>
-                         <input type="text" id="old_notice_num" value="">
-                    </div>
-                    <div class="col-md-6">
-                        <label for="chart_no">Chart No.:</label>
-                        <input type="text" id="chart_no" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getChartNum())?data.getChartNum():"" %>">
-                       <p class="tab-form-sub-heading fieldAlert hide" id="chartNoValidation" style="color: red;">Please Enter Chart No.</p>
-                    </div>
-                    <div class="col-md-6">
-                        <label for="notice_file">Upload Notice:</label>
-                        <input name="<portlet:namespace/>notice_file" type="file" id="notice_file" accept="application/pdf"  multiple="">
-                    </div>
-                     <%if (Validator.isNotNull(documentName) && Validator.isNotNull(data.getIntmSingleNoticeId())){%>
-                     <!-- Display document name -->
-                     <span class="attach-detailed-overview">
-                     <%= documentName %>
-                     <!-- Create the download link -->
-                     <a href="<%= documentFileUrl %>" download="<%= documentName %>" class="download-link">Download</a>
-                  </span>
-				<% } else { %>
-				    <span class="attach-detailed-overview"></span>
-				<% } %>
-            <div class="col-md-6">
-			 <div class="d-flex align-items-center h-100 nho-btn-group">
-				 <%if(data==null){ %>
-				<button type="button" id="submit"  class="btn btn-primary sub" onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
-					Save
-				</button>
-				<%}if(data!=null){ %>
-				<button type="button" id="submit"  class="btn btn-primary sub" onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
-					Update
-				</button>
-		        <button type="button" class="btn btn-primary sub" id="intmSingleNoticeDataCancle">
-				 Cancel
-			    </button>
-			    <%} %>
-			</div>
-			</div>
+                <% } %>
             </div>
-            </form>
-        </div>
+            <div class="btn-outer-here">
+                    <button type="button" id="submit" class="btn intm-btn intm-btn-primary" 
+                            onClick="intmSignleNoticeData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmSingleNoticeId())?data.getIntmSingleNoticeId():""%>');" name="submit">
+                        <% if (data == null) { %> Save <% } else { %> Update <% } %>
+                    </button>
+                    <% if (data != null) { %>
+                        <button type="button" class="btn intm-btn intm-btn-secondary" id="intmSingleNoticeDataCancle">
+                            Cancel
+                        </button>
+                    <% } %>
+                </div>
+        </form>
     </div>
+</div>
+
+
 
 <script>
 /* for fetch the value from jQuery for backend code by ritika thapliyal*/

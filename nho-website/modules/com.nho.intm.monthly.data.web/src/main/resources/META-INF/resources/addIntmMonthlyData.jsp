@@ -43,74 +43,165 @@ if(attachedFileEntry != null) {
 }
 %>
 <style>
-    .nho-btn-group{
-    gap:10px;        
-    }
-</style>
-  <div class="INTM-Monthly-Data postbox">
-                <h2 class="hndle heading-color py-3">INTM Monthly Data</h2>
-                <div class="inside">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label for="bi_year">Year*</label>
-                                <select name="bi_year" id="bi_year" required="">
-                                <option value="" hidden="">Select Year</option>
-                                    <option value="2024"<%=data!=null &&data.getYear().equals("2024")?"selected":""%>>2024</option>
-                                    <option value="2023"<%=data!=null &&data.getYear().equals("2023")?"selected":""%>>2023</option>
-                                    <option value="2022"<%=data!=null &&data.getYear().equals("2022")?"selected":""%>>2022</option>
-                                    <option value="2021"<%=data!=null &&data.getYear().equals("2021")?"selected":""%>>2021</option>
-                                    <option value="2020"<%=data!=null &&data.getYear().equals("2020")?"selected":""%>>2020</option>
-                                    <option value="2019"<%=data!=null &&data.getYear().equals("2019")?"selected":""%>>2019</option>
-                                </select>
-                                <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation" style="color: red;">Please Select Year</p>  
-                            </div>
-                            <div class="col-md-6">
-                                <label for="edition">Edition*</label>
-                                <select name="edition" id="edition">
-                                <option value="" hidden="">Select Edition</option>
-                                    <option value="1"<%=data!=null &&data.getEdition().equals("1")?"selected":""%>>1</option>
-                                    <option value="2"<%=data!=null &&data.getEdition().equals("2")?"selected":""%>>2</option>
-                                    <option value="3"<%=data!=null &&data.getEdition().equals("3")?"selected":""%>>3</option>
-                                    <option value="4"<%=data!=null &&data.getEdition().equals("4")?"selected":""%>>4</option>
-                                    <option value="5"<%=data!=null &&data.getEdition().equals("5")?"selected":""%>>5</option>
-                                    <option value="6"<%=data!=null &&data.getEdition().equals("6")?"selected":""%>>6</option>
-                                </select>
-                                <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation" style="color: red;">Please Select Edition</p>  
-                            </div>
-                            <div class="col-md-6">
-                                <label for="bimonth_file">File Upload</label>
-                                <input id="file_upload_bimonth" name="<portlet:namespace/>file_upload_bimonth" type="file" value="" class="code" placeholder="File Upload" multiple="">
-                            </div>
-                            <% if (Validator.isNotNull(documentName) && Validator.isNotNull(data.getIntmMonthlyReportId())){%>
-    <!-- Display document name -->
-    <span class="attach-detailed-overview">
-        <%= documentName %>
-        <!-- Create the download link -->
-        <a href="<%= documentFileUrl %>" download="<%= documentName %>" class="download-link">Download</a>
-    </span>
-<% } else { %>
-    <span class="attach-detailed-overview"></span>
-<% } %>
+.INTM-Monthly-Data {
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
 
-                            <div class="col-md-6">
-                            <div class="d-flex align-items-center h-100 nho-btn-group">
-                                	<%
-						if (data == null) {
-					           %>
-                            <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Save</button>
-						<%}
-						if (data != null) {
-					    %>
-                         <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntmMonthlyReportId())?data.getIntmMonthlyReportId():""%>');" name="submit">Update</button>
-                            <button type="button" class="btn btn-primary sub" id="intmMonthlyDataCancle">
-							Cancel
-						    </button>
-						    <%}%>
-                            </div>
-                            </div>
-                        </div>
-                </div>
-  </div>
+.INTM-Monthly-Data .hndle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #002e72;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.INTM-Monthly-Data label {
+    font-weight: bold;
+    color: #002e72;
+    font-size: 0.95rem;
+}
+
+.INTM-Monthly-Data select,
+.INTM-Monthly-Data input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 5px;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background:none;
+    margin-top: 5px;
+    height:40px;
+}
+
+.INTM-Monthly-Data select:focus,
+.INTM-Monthly-Data input[type="file"]:focus {
+    outline: none;
+    border-color: #0056b3;
+}
+
+.INTM-Monthly-Data .fieldAlert {
+    font-size: 0.9rem;
+    color: red;
+    margin-top: 5px;
+    display: none;
+}
+
+.attach-detailed-overview {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.attach-detailed-overview .download-link {
+    color: #0056b3;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.nho-btn-group {
+    display: flex;
+    justify-content:center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.nho-btn-group .btn {
+    padding: 8px 20px;
+    font-size: 1rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.nho-btn-group .btn-primary {
+    background-color: #0056b3;
+    color: #fff;
+    border: none;
+}
+
+.nho-btn-group .btn-primary:hover {
+    background-color: #0041a8;
+}
+
+.nho-btn-group .btn-primary.sub {
+    background-color: #fff;
+    color: #0056b3;
+    border: 1px solid #0056b3;
+}
+
+.nho-btn-group .btn-primary.sub:hover {
+    background-color: #f1f1f1;
+}
+</style>
+
+<div class="INTM-Monthly-Data postbox">
+    <h2 class="hndle heading-color py-3">INTM Monthly Data</h2>
+    <div class="inside">
+        <div class="row">
+            <div class="col-md-4">
+                <label for="bi_year">Year*</label>
+                <select name="bi_year" id="bi_year" required="">
+                    <option value="" hidden="">Select Year</option>
+                    <option value="2024" <%= data != null && data.getYear().equals("2024") ? "selected" : "" %>>2024</option>
+                    <option value="2023" <%= data != null && data.getYear().equals("2023") ? "selected" : "" %>>2023</option>
+                    <option value="2022" <%= data != null && data.getYear().equals("2022") ? "selected" : "" %>>2022</option>
+                    <option value="2021" <%= data != null && data.getYear().equals("2021") ? "selected" : "" %>>2021</option>
+                    <option value="2020" <%= data != null && data.getYear().equals("2020") ? "selected" : "" %>>2020</option>
+                    <option value="2019" <%= data != null && data.getYear().equals("2019") ? "selected" : "" %>>2019</option>
+                </select>
+                <p class="tab-form-sub-heading fieldAlert hide" id="yearValidation">Please Select Year</p>
+            </div>
+            <div class="col-md-4">
+                <label for="edition">Edition*</label>
+                <select name="edition" id="edition">
+                    <option value="" hidden="">Select Edition</option>
+                    <option value="1" <%= data != null && data.getEdition().equals("1") ? "selected" : "" %>>1</option>
+                    <option value="2" <%= data != null && data.getEdition().equals("2") ? "selected" : "" %>>2</option>
+                    <option value="3" <%= data != null && data.getEdition().equals("3") ? "selected" : "" %>>3</option>
+                    <option value="4" <%= data != null && data.getEdition().equals("4") ? "selected" : "" %>>4</option>
+                    <option value="5" <%= data != null && data.getEdition().equals("5") ? "selected" : "" %>>5</option>
+                    <option value="6" <%= data != null && data.getEdition().equals("6") ? "selected" : "" %>>6</option>
+                </select>
+                <p class="tab-form-sub-heading fieldAlert hide" id="editionValidation">Please Select Edition</p>
+            </div>
+            <div class="col-md-4">
+                <label for="bimonth_file">File Upload</label>
+                <input id="file_upload_bimonth" name="<portlet:namespace/>file_upload_bimonth" type="file" value="" class="form-control" placeholder="File Upload" multiple="">
+            </div>
+            <% if (Validator.isNotNull(documentName) && Validator.isNotNull(data.getIntmMonthlyReportId())) { %>
+            <div class="col-md-4">
+                <span class="attach-detailed-overview">
+                    <%= documentName %>
+                    <a href="<%= documentFileUrl %>" download="<%= documentName %>" class="download-link">Download</a>
+                </span>
+            </div>
+            <% } else { %>
+            <div class="col-md-4">
+                <span class="attach-detailed-overview"></span>
+            </div>
+            <% } %>
+        </div>
+        <div class="nho-btn-group">
+            <%
+            if (data == null) {
+            %>
+            <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%= Validator.isNotNull(data) && Validator.isNotNull(data.getIntmMonthlyReportId()) ? data.getIntmMonthlyReportId() : "" %>');" name="submit">Save</button>
+            <% }
+            if (data != null) {
+            %>
+            <button type="submit" value="Save" id="submit" class="btn btn-primary" onClick="intmMonthlyData('<%= Validator.isNotNull(data) && Validator.isNotNull(data.getIntmMonthlyReportId()) ? data.getIntmMonthlyReportId() : "" %>');" name="submit">Update</button>
+            <button type="button" class="btn btn-primary sub" id="intmMonthlyDataCancle">Cancel</button>
+            <% } %>
+        </div>
+    </div>
+</div>
+
 <script>
 /* for fetch the value from jQuery for backend code by ritika thapliyal*/
 function intmMonthlyData(intmMonthlyReportId){
