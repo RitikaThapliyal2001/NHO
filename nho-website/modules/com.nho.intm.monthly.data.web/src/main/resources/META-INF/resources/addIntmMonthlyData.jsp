@@ -138,6 +138,53 @@ if(attachedFileEntry != null) {
 .nho-btn-group .btn-primary.sub:hover {
     background-color: #f1f1f1;
 }
+/* File Details Styling */
+.intm-file-details {
+    background-color: #f4f6f9;
+    padding: 15px;
+    border: 1px solid #002e72;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+/* File Name Styling */
+.intm-file-name {
+    font-weight: bold;
+    font-size: 16px;
+    color: #002e72; /* Theme color for the file name */
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    flex: 1;
+}
+
+/* Download Button Styling */
+.intm-download-btn {
+    background-color: #002e72; /* Theme color */
+    color: #fff;
+    text-decoration: none;
+    padding:8px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /
+}
+
+.intm-download-btn:hover {
+    background-color: #001a4d; 
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); 
+    color:#fff;
+}
 </style>
 
 <div class="INTM-Monthly-Data postbox">
@@ -176,10 +223,11 @@ if(attachedFileEntry != null) {
             </div>
             <% if (Validator.isNotNull(documentName) && Validator.isNotNull(data.getIntmMonthlyReportId())) { %>
             <div class="col-md-4">
-                <span class="attach-detailed-overview">
-                    <%= documentName %>
-                    <a href="<%= documentFileUrl %>" download="<%= documentName %>" class="download-link">Download</a>
-                </span>
+                <label for="intm-file-name" class="intm-label">Uploaded Document</label>
+                <div class="intm-file-details">
+                    <span class="attach-detailed-overview"><%= documentName %></span>
+                    <a href="<%= documentFileUrl %>" download="<%= documentName %>" class="intm-download-btn download-link">Download</a>
+                </div>
             </div>
             <% } else { %>
             <div class="col-md-4">
