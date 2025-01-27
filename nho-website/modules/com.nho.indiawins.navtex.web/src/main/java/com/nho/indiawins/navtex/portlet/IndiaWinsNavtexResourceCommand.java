@@ -11,10 +11,10 @@ import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.nho.indiawins.navtex.constants.IndiaWinsNavtexPortletKeys;
-import com.nho.indiawins.navtex.constants.IndiaWinsNavtexWorkflowConstants;
 import com.nho.service.model.IndiaWinsNavtex;
 import com.nho.service.service.IndiaWinsNavtexLocalServiceUtil;
 
+import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -36,6 +36,8 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		_log.info("IndiaWins NavTex Resource Command Startred");
+		JSONObject jsonFeed = JSONFactoryUtil.createJSONObject();
+		JSONObject jsonOBJ = JSONFactoryUtil.createJSONObject();
 		String feature = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "feature"));
 		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
 		String navtexType = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "navtexType"));
@@ -120,6 +122,13 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		navTexData.setStatusofNavtex(status);
 		navTexData.setCoordinates(jsoArray.toString());
 		IndiaWinsNavtexLocalServiceUtil.updateIndiaWinsNavtex(navTexData);
+		jsonOBJ.put("primaryKey", navTexData.getIndiaWinsNavtexId());
+		jsonFeed.put("APP_DATA", jsonOBJ);
+		resourceResponse.setContentType("application/json");
+		try {
+			resourceResponse.getWriter().write(jsonFeed.toString());
+		} catch (IOException e) {
+		}
 		_log.info("IndiaWins NavTex Resource Command ended with the updated values");
 		return false;
 	}

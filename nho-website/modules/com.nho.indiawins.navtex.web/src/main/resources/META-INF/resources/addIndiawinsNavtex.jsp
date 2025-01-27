@@ -1,3 +1,4 @@
+<%@page import="com.nho.service.model.IndiaWinsNavtexAdd"%>
 <%@page import="com.nho.service.model.IndiaWinsNavtex"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <%@page import="java.text.SimpleDateFormat"%>
@@ -7,13 +8,25 @@
 <%@page import="java.util.List"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsNavTexDataUrl" id="/india/wins/nav/tex/data"></portlet:resourceURL>
+<portlet:resourceURL var ="addindiawinsNavtexDataUrl" id="/add/indiawins/navtex/data"></portlet:resourceURL>
+<portlet:resourceURL var ="addNavtexDataCounterUrl" id="/add/navtex/data/counter"></portlet:resourceURL>
+
 <%
 IndiaWinsNavtex dataOfIndiawinsNavtex=null;
+List<IndiaWinsNavtexAdd> dataOfIndiawinsNavtexAdd=null;
+int navtexCounter=1;
 String feature="";
 if(Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtex"))){
 	dataOfIndiawinsNavtex=(IndiaWinsNavtex)request.getAttribute("dataOfIndiawinsNavtex");
 	feature =dataOfIndiawinsNavtex.getFeature();
 	System.out.println("feature********"+feature);
+}
+if (Validator.isNotNull(request.getAttribute("dataOfIndiawinsNavtexAdd"))) {
+	dataOfIndiawinsNavtexAdd  = (List<IndiaWinsNavtexAdd>) request.getAttribute("dataOfIndiawinsNavtexAdd");
+	System.out.println("dataOfIndiawinsNavtexAdd is ------------------"+dataOfIndiawinsNavtexAdd);
+}
+if(Validator.isNotNull(request.getAttribute("indiawinsCounter"))){
+	navtexCounter  =(int)request.getAttribute("indiawinsCounter");
 }
 %>
 <style>
@@ -29,6 +42,8 @@ margin-bottom:0;
     }
 </style>
     <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
+    <input id="indiawinsNavtexCounter" type="hidden" name="indiawinsNavtexCounter" value="1">
+    <input id="primaryKey" type="hidden" name="primaryKey" value="">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
             <div id="navarea-from-table">
@@ -116,13 +131,28 @@ margin-bottom:0;
                         </div>
                     </div>
                 </div>
+                <%if(Validator.isNotNull(dataOfIndiawinsNavtexAdd)){
+                	 String navUpdateCount = "";
+                     int maxCounter = 0; 
+                for (IndiaWinsNavtexAdd navtexAdd : dataOfIndiawinsNavtexAdd) {
+                	String counter = navtexAdd.getCounter();
+                    try {
+                        int currentCounter = Integer.parseInt(counter);
+                        if (currentCounter > maxCounter) {
+                            maxCounter = currentCounter; // Update maxCounter if current counter is greater
+                        }
+                    } catch (NumberFormatException e) {
+                        e.printStackTrace(); // Handle parsing exception
+                    }
+                
+                %>
                 <div class="row clearfix" id="coordinates">
                     <div class="col-sm-5">
                         <div class="form-group form-float">
                             <label for="latitude" style="display: block;">Latitude</label>
                             <div class="input-group latlonginput">
-                                <input name="lat_degree[]" type="number" id="latitute" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
-                                <input name="lat_minute[]" type="text" id="latitude-minute" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
+                                <input name="lat_degree[]" type="number" id="latitute<%=navtexCounter%>" value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLatitude())?navtexAdd.getLatitude():""%>" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
+                                <input name="lat_minute[]" type="text" id="latitude-minute<%=navtexCounter%>" value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLatitudeMinute())?navtexAdd.getLatitudeMinute():""%>" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
                                 
                             </div>
                         </div>
@@ -131,15 +161,55 @@ margin-bottom:0;
                         <div class="form-group form-float longitudeTab">
                             <label for="longitude" style="display: block;">Longitude</label>
                             <div class="input-group latlonginput">
-                                <input name="lng_degree[]" type="number" class="w-30" id="longitude" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
-                                <input name="lng_minute[]" type="text" class="w-30" id="longitude-minute" required="" placeholder="Minute" fdprocessedid="zz791" required>
+                                <input name="lng_degree[]" type="number" class="w-30" id="longitude<%=navtexCounter%>"  value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLongitude())?navtexAdd.getLongitude():""%>" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
+                                <input name="lng_minute[]" type="text" class="w-30" id="longitude-minute<%=navtexCounter%>"  value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLongitudeMinute())?navtexAdd.getLongitudeMinute():""%>" required="" placeholder="Minute" fdprocessedid="zz791" required>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <%
+                    navtexCounter =navtexCounter+1;
+                }
+                %>
+                <input id="indiawinsNavtexCounterInUpdate" type="hidden" name="indiawinsNavtexCounterInUpdate" value="<%=maxCounter%>">
+                <div class="col-md-2">
+                    <div class="d-flex justify-content-end align-items-center h-100 mt-">
+                    <a class="btn btn-primary mb-3" onclick="addInputFields();addNavtexDataCounter();" id="addMoreButton">Add more
+                    <span class="input-group-addon">
+                                    <span class="add_content_file" ><i class="fas fa-plus"></i></span>
+                                </span>
+                            </a>
+                    </div>
+                </div>
+                <div class="col-md-12 input_fields_wrap" id="inputrow">
+                </div>
+                    <%
+                }else{%>
+                </div>
+                   <div class="row clearfix" id="coordinates">
+                    <div class="col-sm-5">
+                        <div class="form-group form-float">
+                            <label for="latitude" style="display: block;">Latitude</label>
+                            <div class="input-group latlonginput">
+                                <input name="lat_degree[]" type="number" id="latitute<%=navtexCounter%>" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
+                                <input name="lat_minute[]" type="text" id="latitude-minute<%=navtexCounter%>" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="form-group form-float longitudeTab">
+                            <label for="longitude" style="display: block;">Longitude</label>
+                            <div class="input-group latlonginput">
+                                <input name="lng_degree[]" type="number" class="w-30" id="longitude<%=navtexCounter%>" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
+                                <input name="lng_minute[]" type="text" class="w-30" id="longitude-minute<%=navtexCounter%>" required="" placeholder="Minute" fdprocessedid="zz791" required>
                                 
                             </div>
                         </div>
                     </div>
                     <div class="col-md-2">
                     <div class="d-flex justify-content-end align-items-center h-100 mt-">
-                    <a class="btn btn-primary mb-3" onclick="addInputFields()" id="addMoreButton">Add more
+                    <a class="btn btn-primary mb-3" onclick="addInputFields();addNavtexDataCounter();" id="addMoreButton">Add more
                     <span class="input-group-addon">
                                     <span class="add_content_file" ><i class="fas fa-plus"></i></span>
                                 </span>
@@ -147,10 +217,11 @@ margin-bottom:0;
                     </div>
                     </div>
                     <div class="col-md-12 input_fields_wrap" id="inputrow">
-                    
                     </div>
+                    <%
+                    navtexCounter =navtexCounter+1;
+                }%>
                 </div>
-
                     <div class="row clearfix">
                     <div class="col-sm-6">
                         <label for="place">Place*</label>
@@ -205,14 +276,14 @@ margin-bottom:0;
             </div>
         </div>
     </div>
-    <%if(dataOfIndiawinsNavtex==null){ %>
-     <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
-     <%}if(dataOfIndiawinsNavtex!=null){ %>
-      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
+    <%if(dataOfIndiawinsNavtex==null){%>
+     <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>','submit');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
+     <%}if(dataOfIndiawinsNavtex!=null){%>
+      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>','update');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
       <button type="button" class="btn btn-primary sub" id="navtexDataCancle">
 							Cancel
-						</button>
-	<%} %>
+	  </button>
+	<%}%>
    </div>
 
      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -229,7 +300,8 @@ margin-bottom:0;
     });
         
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
-	function indiaWinsNavTexData(indiaWinsNavtexId) {
+ async function indiaWinsNavTexData(indiaWinsNavtexId,applicationType) {
+	 debugger;
 		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
     	coditionForLoop=counterInIndiaWinsNavTexForAdd*4;
 		feature = $("input[name='feature']:checked").val();
@@ -336,69 +408,18 @@ margin-bottom:0;
 						"<portlet:namespace/>indiaWinsNavtexId": indiaWinsNavtexId,
 					},
 					success : function(data) {
-						   $(".add-new-button").removeClass("hide");
-						   $(".INTM-Monthly-Data").addClass("hide");
-						   $(".table-nowrap").removeClass("hide");
-						   window.location.reload();
+						debugger;
+					var result = data.APP_DATA;
+					$("#primaryKey").val(result["primaryKey"]);
+					var primaryKey=$("#primaryKey").val();
+				   $(".add-new-button").removeClass("hide");
+				   $(".INTM-Monthly-Data").addClass("hide");
+				   $(".table-nowrap").removeClass("hide");
+				   addindiawinsNavtexData(primaryKey,applicationType);
+				   window.location.reload();
 					},
 				});
 	}}
-    
-    let counterForNavtex = 1; // To keep track of the number of added input fields
-    function addInputFields() {
-       counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
-       counterInIndiaWinsNavTexForAdd++;
-       $("#numberOfNavTexForAdd").val(counterInIndiaWinsNavTexForAdd);
-       const row = document.createElement("div");
-       row.setAttribute("class", "input-row row mt-3"); // Ensure the row uses Bootstrap's row class and adds some margin-top
-
-       // Create two col-6 containers
-       const col1 = document.createElement("div");
-       col1.setAttribute("class", "col-5");
-
-       const col2 = document.createElement("div");
-       col2.setAttribute("class", "col-5");
-       
-       const col3 = document.createElement("div");
-       col3.setAttribute("class", "col-2");
-       const placeholders = ["Degree", "Minute", "Degree", "Minute"];
-
-        // Create four input fields with unique IDs
-        for (let i = 0; i < 4; i++) {
-            const input = document.createElement("input");
-            const inputId = "inputField_" + (counterForNavtex + i);
-            input.setAttribute("type", "text");
-            input.setAttribute("id", inputId);
-            input.setAttribute("class", "input-field");
-            input.setAttribute("placeholder", placeholders[i]);
-            if (i < 2) {
-                col1.appendChild(input);
-            } else {
-                col2.appendChild(input);
-            }
-           
-        }
-        const removeButton = document.createElement("button");
-        removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
- 	    var removeIcon =document.createElement('i');
- 	    removeIcon.classList.add('fas','fa-times');
-        removeButton.appendChild(removeIcon);
-        removeButton.onclick = function() {
-        inputrow.removeChild(row); // Remove the row when the remove button is clicked
-        };
-        col3.appendChild(removeButton);
-        // Append columns to the row
-        row.appendChild(col1);
-        row.appendChild(col2);
-
-        // Append the remove button to the row
-        row.appendChild(col3);
-
-        // Append the row to the container
-        document.getElementById('inputrow').appendChild(row);
-        counterForNavtex = counterForNavtex + 4; // Increment the counter for next set of input fields
-    }
-    
     //editor
     ClassicEditor
     .create( document.querySelector( '#message' ) )
@@ -431,11 +452,177 @@ margin-bottom:0;
         $("#coordinates").removeClass("hide");
     }
 });
-
-  
-     
-            
+             
  $("#navtexDataCancle").click(function () {
  	window.location.reload();
  });
+ 
+ 
+function addNavtexDataCounter(){
+	var indiawinsCounter = $("#indiawinsNavtexCounter").val();
+	 $.ajax({
+		    type: "POST",
+		    url: "${addNavtexDataCounterUrl}",
+		    data: {
+					"<portlet:namespace/>indiawinsCounter": indiawinsCounter,
+            },
+		    success: function (data) {
+		    	/* $("#crop-box").append(data);*/
+		    	indiawinsCounter++;
+		    	$("#indiawinsNavtexCounter").val(indiawinsCounter);
+		    },
+		    error: function (data) {},
+		  });
+}
+ 
+ /*save data of multile add longitude and latitude  */
+ function addindiawinsNavtexData(primaryKey,applicationType) {
+	 debugger;
+	    var indiawinsCounter ="";
+	    if(applicationType=='submit'){
+	    	indiawinsCounter=$("#indiawinsNavtexCounter").val();
+	    }else if(applicationType=='update'){
+	    	indiawinsCounter=$("#indiawinsNavtexCounterInUpdate").val();
+	    }
+	    var indiawinsNavtexCounterInUpdate = $("#indiawinsNavtexCounterInUpdate").val();
+	    for (var i = 1; i <=indiawinsCounter; i++) {
+	        var latitute = $("#latitute"+i).val(); 
+	        var latitudeMinute = $("#latitude-minute"+i).val(); 
+	        var longitude = $("#longitude"+i).val(); 
+	        var longitudeMinute = $("#longitude-minute"+i).val();
+	    $.ajax({
+	        type: "POST",
+	        url: "${addindiawinsNavtexDataUrl}",  // Replace with actual URL
+	        data: {
+	            "<portlet:namespace/>latitute": latitute,
+	            "<portlet:namespace/>latitudeMinute": latitudeMinute,
+	            "<portlet:namespace/>longitude": longitude,
+	            "<portlet:namespace/>longitudeMinute": longitudeMinute,
+	            "<portlet:namespace/>indiawinsCounter": i,
+	            "<portlet:namespace/>primaryKey": primaryKey,
+	            "<portlet:namespace/>applicationType": applicationType,
+	        },
+	        async: false, 
+	        success: function(response) {
+	        },
+	        error: function(error) {
+	        }
+	    });
+	}}
+ 
+ /*function to add multile rows in latitude and longitude   */
+ let counterForNavtex = 2; // Start the counter from 2
+
+ function addInputFields() {
+     let iwCounter = counterForNavtex; // Use the main counter for the row ID
+     
+     // Increment the counter by 1 for each new row
+     counterForNavtex++;
+
+     const row = document.createElement("div");
+     row.setAttribute("class", "input-row row mt-3");
+     row.setAttribute("id", "latLonCordinates" + iwCounter); // Dynamically set the ID for the row
+
+     // Create two col-5 containers
+     const col1 = document.createElement("div");
+     col1.setAttribute("class", "col-5");
+
+     const col2 = document.createElement("div");
+     col2.setAttribute("class", "col-5");
+
+     const col3 = document.createElement("div");
+     col3.setAttribute("class", "col-2");
+
+     const placeholders = ["Degree", "Minute", "Degree", "Minute"];
+
+     // Create four input fields with unique IDs based on the main counter
+     for (let i = 0; i < 4; i++) {
+         let iwId = '';
+         if (i == 0) {
+             iwId = 'latitute';
+         } else if (i == 1) {
+             iwId = 'latitude-minute';
+         } else if (i == 2) {
+             iwId = 'longitude';
+         } else if (i == 3) {
+             iwId = 'longitude-minute';
+         }
+
+         const inputId = iwId + iwCounter; // Use the main counter for the input ID
+         const input = document.createElement("input");
+
+         input.setAttribute("type", "text");
+         input.setAttribute("id", inputId);
+         input.setAttribute("class", "input-field");
+         input.setAttribute("placeholder", placeholders[i]);
+
+         if (i < 2) {
+             col1.appendChild(input);
+         } else {
+             col2.appendChild(input);
+         }
+     }
+
+     // Create remove button
+     const removeButton = document.createElement("button");
+     removeButton.classList.add('btn', 'btn-primary', 'ml-3', 'removebtn');
+     var removeIcon = document.createElement('i');
+     removeIcon.classList.add('fas', 'fa-times');
+     removeButton.appendChild(removeIcon);
+     removeButton.onclick = function() {
+         removeRow(row); // Remove the row when the remove button is clicked
+     };
+     col3.appendChild(removeButton);
+
+     // Append columns to the row
+     row.appendChild(col1);
+     row.appendChild(col2);
+
+     // Append the remove button to the row
+     row.appendChild(col3);
+
+     // Append the row to the container
+     document.getElementById('inputrow').appendChild(row);
+ }
+
+ function removeRow(row) {
+	    // Find all input elements inside the row
+	    const inputs = row.querySelectorAll('input');
+
+	    // Clear the IDs of the input fields
+	    inputs.forEach(input => {
+	        input.removeAttribute('id'); // Remove the 'id' attribute
+	    });
+
+	    // Remove the row from the DOM
+	    row.remove();
+
+	    // After removal, update the IDs of all remaining rows
+	    updateRowIds();
+	}
+
+
+ function updateRowIds() {
+	 indiawinsNavtexCounter=$("#indiawinsNavtexCounter").val();
+	 $("#indiawinsNavtexCounter").val(indiawinsNavtexCounter-1);
+     const rows = document.querySelectorAll('.input-row');
+
+     // Loop through each row and renumber the IDs to be sequential
+     rows.forEach((row, index) => {
+         const newRowId = "latLonCordinates" + (index + 2); // Start from 2 instead of 1
+         row.setAttribute("id", newRowId);
+
+         // Loop through the input fields in this row and update their IDs
+         const inputs = row.querySelectorAll('input');
+         inputs.forEach(input => {
+             const currentId = input.getAttribute('id');
+             const newId = currentId.replace(/\d+$/, (index + 2)); // Replace the last digit with the new index
+             input.setAttribute('id', newId);
+         });
+     });
+
+     // Update the global counter after removal, ensuring it's aligned with the number of rows
+     const totalRows = rows.length;
+     counterForNavtex = totalRows + 2; // Adjust the global counter to start from 2 and match the total rows
+ }
 </script>
