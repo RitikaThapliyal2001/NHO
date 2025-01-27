@@ -295,9 +295,6 @@
 
 	<entity name="IndiaWinsNavtexAdd" local-service="true"
 			table="nho_india_wins_navtex_Add">
-
-
-
 		<!-- PK fields -->
 
 		<column name="indiaWinsNavtexAddId" primary="true"
@@ -325,6 +322,13 @@
 		<column name="longitudeAndLongitudeMinute" type="String"></column>
 		<column name="counter" type="String"></column>
 		<column name="indiaWinsNavtexId" type="long"></column>
+		
+		<finder name="getlatitude_longitude" return-type="Collection">
+			<finder-column name="indiaWinsNavtexId"></finder-column>
+		</finder>
+		<finder name="removeLat_long_By_primary_key" return-type="IndiaWinsNavtexAdd">
+			<finder-column name="indiaWinsNavtexId"></finder-column>
+		</finder>
 	</entity>
 
 	<entity name="IndiaWinsNavarea" local-service="true"

@@ -294,6 +294,14 @@ public class IndiaWinsNavtexAddLocalServiceWrapper
 		return _indiaWinsNavtexAddLocalService.getIndiaWinsNavtexAddsCount();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IndiaWinsNavtexAdd>
+		getlatitude_longitude(long indiaWinsNavtexId) {
+
+		return _indiaWinsNavtexAddLocalService.getlatitude_longitude(
+			indiaWinsNavtexId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -313,6 +321,31 @@ public class IndiaWinsNavtexAddLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _indiaWinsNavtexAddLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	@Override
+	public void removeAllByIndiaWinsNavtexId(long indiaWinsNavtexId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexAddException {
+
+		_indiaWinsNavtexAddLocalService.removeAllByIndiaWinsNavtexId(
+			indiaWinsNavtexId);
+	}
+
+	@Override
+	public com.nho.service.model.IndiaWinsNavtexAdd removeLatitude_longitude(
+			long indiaWinsNavtexId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexAddException {
+
+		return _indiaWinsNavtexAddLocalService.removeLatitude_longitude(
+			indiaWinsNavtexId);
+	}
+
+	@Override
+	public void removeMultipleLatitude_longitude(
+		java.util.List<Long> indiaWinsNavtexIds) {
+
+		_indiaWinsNavtexAddLocalService.removeMultipleLatitude_longitude(
+			indiaWinsNavtexIds);
 	}
 
 	/**

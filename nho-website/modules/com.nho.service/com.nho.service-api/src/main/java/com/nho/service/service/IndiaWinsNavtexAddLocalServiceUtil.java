@@ -263,6 +263,12 @@ public class IndiaWinsNavtexAddLocalServiceUtil {
 		return getService().getIndiaWinsNavtexAddsCount();
 	}
 
+	public static List<IndiaWinsNavtexAdd> getlatitude_longitude(
+		long indiaWinsNavtexId) {
+
+		return getService().getlatitude_longitude(indiaWinsNavtexId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -279,6 +285,25 @@ public class IndiaWinsNavtexAddLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	public static void removeAllByIndiaWinsNavtexId(long indiaWinsNavtexId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexAddException {
+
+		getService().removeAllByIndiaWinsNavtexId(indiaWinsNavtexId);
+	}
+
+	public static IndiaWinsNavtexAdd removeLatitude_longitude(
+			long indiaWinsNavtexId)
+		throws com.nho.service.exception.NoSuchIndiaWinsNavtexAddException {
+
+		return getService().removeLatitude_longitude(indiaWinsNavtexId);
+	}
+
+	public static void removeMultipleLatitude_longitude(
+		List<Long> indiaWinsNavtexIds) {
+
+		getService().removeMultipleLatitude_longitude(indiaWinsNavtexIds);
 	}
 
 	/**

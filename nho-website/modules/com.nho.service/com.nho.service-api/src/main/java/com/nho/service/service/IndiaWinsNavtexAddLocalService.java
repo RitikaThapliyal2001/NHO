@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
+import com.nho.service.exception.NoSuchIndiaWinsNavtexAddException;
 import com.nho.service.model.IndiaWinsNavtexAdd;
 
 import java.io.Serializable;
@@ -236,6 +237,10 @@ public interface IndiaWinsNavtexAddLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getIndiaWinsNavtexAddsCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiaWinsNavtexAdd> getlatitude_longitude(
+		long indiaWinsNavtexId);
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -250,6 +255,14 @@ public interface IndiaWinsNavtexAddLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	public void removeAllByIndiaWinsNavtexId(long indiaWinsNavtexId)
+		throws NoSuchIndiaWinsNavtexAddException;
+
+	public IndiaWinsNavtexAdd removeLatitude_longitude(long indiaWinsNavtexId)
+		throws NoSuchIndiaWinsNavtexAddException;
+
+	public void removeMultipleLatitude_longitude(List<Long> indiaWinsNavtexIds);
 
 	/**
 	 * Updates the india wins navtex add in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

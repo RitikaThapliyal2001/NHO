@@ -6,7 +6,11 @@ import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.nho.indiawins.navtex.constants.IndiaWinsNavtexPortletKeys;
 import com.nho.service.model.IndiaWinsNavtex;
+import com.nho.service.model.IndiaWinsNavtexAdd;
+import com.nho.service.service.IndiaWinsNavtexAddLocalServiceUtil;
 import com.nho.service.service.IndiaWinsNavtexLocalServiceUtil;
+
+import java.util.List;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -25,12 +29,20 @@ public class EditFormDataInIndiawinsNavtexResourceCommand implements MVCResource
 			throws PortletException {
 		long indiaWinsNavtexId = ParamUtil.getLong(resourceRequest, "indiaWinsNavtexId");
 		IndiaWinsNavtex dataOfIndiawinsNavtex = null;
+		List<IndiaWinsNavtexAdd> dataOfIndiawinsNavtexAdd=null; 
 		try {
 			dataOfIndiawinsNavtex = IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtex(indiaWinsNavtexId);
 		} catch (Exception e) {
 			_logger.info(e.getMessage());
 		}
+		try {
+			dataOfIndiawinsNavtexAdd=IndiaWinsNavtexAddLocalServiceUtil.getlatitude_longitude(indiaWinsNavtexId);
+		}catch (Exception e) {
+			e.printStackTrace();
+		}
 		resourceRequest.setAttribute("dataOfIndiawinsNavtex", dataOfIndiawinsNavtex);
+		 resourceRequest.setAttribute("dataOfIndiawinsNavtexAdd",dataOfIndiawinsNavtexAdd);
+		
 		try {
 			resourceRequest.getPortletContext().getRequestDispatcher("/addIndiawinsNavtex.jsp").include(resourceRequest,
 					resourceResponse);

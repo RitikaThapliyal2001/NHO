@@ -17,6 +17,8 @@ create index IX_B66FAD3A on nho_Intm_single_notice (chartNum[$COLUMN_LENGTH:75$]
 create index IX_2759FC00 on nho_Intm_single_notice (noticeNum[$COLUMN_LENGTH:75$]);
 create index IX_B9C4C3E4 on nho_Intm_single_notice (status[$COLUMN_LENGTH:75$]);
 
+create index IX_D7AB6EF1 on nho_india_wins_navtex_Add (indiaWinsNavtexId, counter[$COLUMN_LENGTH:75$]);
+
 create index IX_CA149408 on nho_india_wins_t_and_p_notice (charts[$COLUMN_LENGTH:500$], indiaWinsTAndPNoticesId);
 create index IX_529E21DC on nho_india_wins_t_and_p_notice (status[$COLUMN_LENGTH:75$]);
 create index IX_AC53DFF6 on nho_india_wins_t_and_p_notice (statusOfTAndPNotice[$COLUMN_LENGTH:75$]);
