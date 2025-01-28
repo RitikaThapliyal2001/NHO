@@ -1,4 +1,4 @@
-
+<portlet:resourceURL var ="abridgedHydrographicNoteDataUrl" id="/abridged/hydrographic/Note/Data"></portlet:resourceURL>
     <style>
         .hydrographic-form-container {
             max-width: 1366px;
@@ -65,8 +65,8 @@
 
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <label for="enc-affected" class="form-label">Edition no </label>
-                    <input type="text" id="enc-affected" name="enc-affected" class="form-control" placeholder="Enter Edition Number" required>
+                    <label for="edition-num" class="form-label">Edition no </label>
+                    <input type="text" id="edition-num" name="edition-num" class="form-control" placeholder="Enter Edition Number" required>
                 </div>
                 <div class="col-md-6">
                     <label for="enc-affected" class="form-label">ENC Affected</label>
@@ -77,7 +77,7 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="luh" class="form-label">Latest update held:</label>
-                    <input type="luh" id="date-time" name="date-time" class="form-control" required>
+                    <input type="luh" id="latest-update-held" name="latest-update-held" class="form-control" required>
                 </div>
                 <div class="col-md-6">
                     <label for="date-time" class="form-label">Date/Time of Observation</label>
@@ -134,10 +134,50 @@
                     <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter phone number">
                 </div>
             </div>
-
             <div class="btn-outer-side">
-                <button type="submit" class="btn">Submit</button>
+                <button type="submit" class="btn" onClick='abridgedHydrographicNoteData();'>Submit</button>
             </div>
         </form>
     </div>
-
+<script>
+function abridgedHydrographicNoteData(){
+	debugger;
+	generalLocality = $("#general-locality").val();
+	chartAffected = $("#chart-affected").val();
+	editionNumber = $("#edition-num").val();
+	EncAffected = $("#enc-affected").val();
+	latestUpdateHeld = $("#latest-update-held").val();
+	dateTimeOfObservation = $("#date-time").val();
+	detailsOfChanges = $("#details").val();
+	positionOfDangerLatitude = $("#latitude").val();
+	positionOfDangerLongitude = $("#longitude").val();
+	datum  = $("#datum").val();
+	nameAndAddress = $("#name-ship").val();
+	faxNum = $("#fax").val();
+	email = $("#email").val();
+	phoneNumber = $("#phone").val();
+	$.ajax({
+		type : "POST",
+		url : "${abridgedHydrographicNoteDataUrl}",
+		data : {
+			"<portlet:namespace/>generalLocality" : generalLocality,
+			"<portlet:namespace/>chartAffected" : chartAffected,
+			"<portlet:namespace/>editionNumber" : editionNumber,
+			"<portlet:namespace/>EncAffected" : EncAffected,
+			"<portlet:namespace/>latestUpdateHeld" : latestUpdateHeld,
+			"<portlet:namespace/>dateTimeOfObservation" : dateTimeOfObservation,
+			"<portlet:namespace/>detailsOfChanges" : detailsOfChanges,
+			"<portlet:namespace/>positionOfDangerLatitude" : positionOfDangerLatitude,
+			"<portlet:namespace/>positionOfDangerLongitude" : positionOfDangerLongitude,
+			"<portlet:namespace/>datum" : datum,
+			"<portlet:namespace/>nameAndAddress" : nameAndAddress,
+			"<portlet:namespace/>faxNum" : faxNum,
+			"<portlet:namespace/>email" : email,
+			"<portlet:namespace/>phoneNumber" : phoneNumber,
+		},
+		success : function(data) {
+			window.location.reload();
+		},
+	});
+}
+</script>

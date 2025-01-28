@@ -24,7 +24,9 @@ import com.nho.service.service.persistence.INTMChartsPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexPersistence;
+import com.nho.service.service.persistence.IndiaWinsTAndPNoticeAddPersistence;
 import com.nho.service.service.persistence.IndiaWinsTAndPNoticesPersistence;
+import com.nho.service.service.persistence.IndiawinsNavareaAddPersistence;
 import com.nho.service.service.persistence.IntmChartIntPersistence;
 import com.nho.service.service.persistence.IntmMonthlyReportPersistence;
 import com.nho.service.service.persistence.IntmSingleNoticeFinder;
@@ -123,6 +125,9 @@ public abstract class IndiaWinsNavtexServiceBaseImpl
 	protected IndiaWinsNavareaPersistence indiaWinsNavareaPersistence;
 
 	@Reference
+	protected IndiawinsNavareaAddPersistence indiawinsNavareaAddPersistence;
+
+	@Reference
 	protected com.nho.service.service.IndiaWinsNavtexLocalService
 		indiaWinsNavtexLocalService;
 
@@ -133,6 +138,10 @@ public abstract class IndiaWinsNavtexServiceBaseImpl
 
 	@Reference
 	protected IndiaWinsNavtexAddPersistence indiaWinsNavtexAddPersistence;
+
+	@Reference
+	protected IndiaWinsTAndPNoticeAddPersistence
+		indiaWinsTAndPNoticeAddPersistence;
 
 	@Reference
 	protected IndiaWinsTAndPNoticesPersistence indiaWinsTAndPNoticesPersistence;

@@ -1,3 +1,7 @@
+create index IX_7A4027AC on nbp_india_wins_navarea_add (indiaWinsNavareaId);
+
+create index IX_1A66143F on nbp_india_wins_t_and_p_add (indiaWinsTAndPNoticesId);
+
 create index IX_ACA5365A on nho_India_wins_navarea (charts[$COLUMN_LENGTH:5000$], indiaWinsNavareaId);
 create index IX_431090E6 on nho_India_wins_navarea (status[$COLUMN_LENGTH:75$]);
 create index IX_B21CA3F7 on nho_India_wins_navarea (statusOfNavarea[$COLUMN_LENGTH:75$]);

@@ -479,4 +479,67 @@
 			<finder-column name="intmChartIntId"></finder-column>
 		</finder>
 	</entity>
+	
+		<entity name="IndiawinsNavareaAdd" local-service="true"
+		table="nbp_india_wins_navarea_add">
+
+		<!-- PK fields -->
+
+		<column name="indiawinsNavareaAddId" primary="true"
+			type="long">
+		</column>
+
+		<!-- Group instance -->
+
+		<column name="groupId" type="long"></column>
+
+		<!-- Audit fields -->
+		<column name="companyId" type="long"></column>
+		<column name="userId" type="long"></column>
+		<column name="userName" type="String"></column>
+		<column name="createDate" type="Date"></column>
+		<column name="modifiedDate" type="Date"></column>
+		<!-- other fields -->
+		<column name="latitude" type="String"></column>
+		<column name="latitudeMinute" type="String"></column>
+		<column name="longitude" type="String"></column>
+		<column name="longitudeMinute" type="String"></column>
+		<column name="counter" type="String"></column>
+		<column name="indiaWinsNavareaId" type="long"></column>
+		
+		<finder name="getlatitude_longitude" return-type="Collection">
+			<finder-column name="indiaWinsNavareaId"></finder-column>
+		</finder>
+	</entity>
+		<entity name="IndiaWinsTAndPNoticeAdd" local-service="true"
+			table="nbp_india_wins_t_and_p_add">
+
+			<!-- PK fields -->
+
+			<column name="indiaWinsTAndPNoticeAddId" primary="true"
+				type="long">
+			</column>
+
+			<!-- Group instance -->
+
+		<column name="groupId" type="long"></column>
+
+			<!-- Audit fields -->
+		<column name="companyId" type="long"></column>
+		<column name="userId" type="long"></column>
+		<column name="userName" type="String"></column>
+		<column name="createDate" type="Date"></column>
+		<column name="modifiedDate" type="Date"></column>
+			<!-- other fields -->
+		<column name="latitude" type="String"></column>
+		<column name="latitudeMinute" type="String"></column>
+		<column name="longitude" type="String"></column>
+		<column name="longitudeMinute" type="String"></column>
+		<column name="counter" type="String"></column>
+		<column name="indiaWinsTAndPNoticesId" type="long"></column>
+		
+		<finder name="getlatitude_longitude" return-type="Collection">
+			<finder-column name="indiaWinsTAndPNoticesId"></finder-column>
+		</finder>
+	</entity>
 </service-builder>

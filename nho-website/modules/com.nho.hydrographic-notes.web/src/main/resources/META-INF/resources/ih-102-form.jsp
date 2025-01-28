@@ -1,4 +1,4 @@
-
+<portlet:resourceURL var ="hydrographicNoteIhDataUrl" id="/hydrographic/Note/Ih/Data"></portlet:resourceURL>
     <style>
         .ih102-form-container {
             max-width: 1366px;
@@ -86,30 +86,30 @@
             </div>
 
             <div class="row mb-3">
-                <div class="col-md-6">
-                    <label for="observationDate" class="form-label">Observation Date & Time (UTC/IST)</label>
-                    <input type="text" id="observationDate" class="form-control" placeholder="Enter observation date and time">
+              <div class="col-md-6">
+                    <label for="date-time" class="form-label">Date/Time of Observation</label>
+                    <input type="datetime-local" id="date-time" name="date-time" class="form-control" required>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Object of Changes Observed</label>
                     <div class="form-check">
-                        <input type="checkbox" id="bathymetry" class="form-check-input">
+                        <input type="checkbox" id="bathymetry" class="form-check-input" value="Bathymetry" name="objectOfChanges">
                         <label for="bathymetry" class="form-check-label">Bathymetry</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="navDangers" class="form-check-input">
+                        <input type="checkbox" id="navDangers" class="form-check-input" value="Nav. Dangers"  name="objectOfChanges">
                         <label for="navDangers" class="form-check-label">Nav. Dangers</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="navAids" class="form-check-input">
+                        <input type="checkbox" id="navAids" class="form-check-input" value="Nav. Aids" name="objectOfChanges">
                         <label for="navAids" class="form-check-label">Nav. Aids</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="designatedAreas" class="form-check-input">
+                        <input type="checkbox" id="designatedAreas" class="form-check-input" value="Designated Areas" name="objectOfChanges">
                         <label for="designatedAreas" class="form-check-label">Designated Areas</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="others" class="form-check-input">
+                        <input type="checkbox" id="others" class="form-check-input" value="Others" name="objectOfChanges">
                         <label for="others" class="form-check-label">Others</label>
                     </div>
                 </div>
@@ -131,34 +131,34 @@
                 <div class="col-md-6">
                     <label for="positionMethod" class="form-label">Position Method</label>
                     <div class="form-check">
-                        <input type="checkbox" id="dgps" class="form-check-input">
+                        <input type="checkbox" id="dgps" value="DGPS" class="form-check-input" name="positionMethod">
                         <label for="dgps" class="form-check-label">DGPS</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="gps" class="form-check-input">
+                        <input type="checkbox" id="gps" class="form-check-input" value="GPS" name="positionMethod">
                         <label for="gps" class="form-check-label">GPS</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="radar" class="form-check-input">
+                        <input type="checkbox" id="radar" class="form-check-input" value="Radar" name="positionMethod">
                         <label for="radar" class="form-check-label">Radar</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="positionOthers" class="form-check-input">
+                        <input type="checkbox" id="positionOthers" class="form-check-input" value="Others" name="positionMethod">
                         <label for="positionOthers" class="form-check-label">Others</label>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <label for="datumUsed" class="form-label">Datum Used</label>
                     <div class="form-check">
-                        <input type="checkbox" id="wgs84" class="form-check-input">
+                        <input type="checkbox" id="wgs84" class="form-check-input" value="WGS84" name="datumUsed">
                         <label for="wgs84" class="form-check-label">WGS84</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="everest" class="form-check-input">
+                        <input type="checkbox" id="everest" class="form-check-input" value="Everest" name="datumUsed">
                         <label for="everest" class="form-check-label">Everest</label>
                     </div>
                     <div class="form-check">
-                        <input type="checkbox" id="datumOthers" class="form-check-input">
+                        <input type="checkbox" id="datumOthers" class="form-check-input" value="Others" name="datumUsed">
                         <label for="datumOthers" class="form-check-label">Others</label>
                     </div>
                 </div>
@@ -186,10 +186,10 @@
             </div>
             
             <div class="row mb-3">
-                <div class="col-md-6">
+               <!--  <div class="col-md-6">
                     <label for="encsAffected" class="form-label">ENCs Affected</label>
                     <input type="text" id="encsAffected" class="form-control" placeholder="Enter affected ENCs">
-                </div>
+                </div> -->
                 <div class="col-md-6">
                     <label for="latestUpdate" class="form-label">Latest Update Disk Held</label>
                     <input type="text" id="latestUpdate" class="form-control" placeholder="Enter latest update details">
@@ -238,7 +238,79 @@
             </div>
 
             <div class="text-center">
-                <button type="submit" class="btn">Submit</button>
+                <button type="submit" class="btn" onClick='hydrographicNoteIhData();'>Submit</button>
             </div>
         </form>
     </div>
+<script>
+function hydrographicNoteIhData(){
+	date = $("#date").val();
+	refNumber = $("#refNumber").val();
+	nameOfShip = $("#shipName").val();
+	address = $("#address").val();
+	TelFaxEmailAddress = $("#tel").val();
+	observationDataAndTime = $("#date-time").val();
+	var objectOfChanges= new Array();
+	$("input:checkbox[name=objectOfChanges]:checked").each(function(){
+		objectOfChanges.push($(this).val());
+	});
+	var objectOfChangesObserved = objectOfChanges.toString();
+	geographicalPositionLatitude=$("#latitude").val();
+	geographicalPositionLongitude = $("#longitude").val();
+	
+	var positionMethodData= new Array();
+	$("input:checkbox[name=positionMethod]:checked").each(function(){
+		positionMethodData.push($(this).val());
+	});
+	var positionMethod = positionMethodData.toString();
+	
+	var datumUsedData= new Array();
+	$("input:checkbox[name=datumUsed]:checked").each(function(){
+		datumUsedData.push($(this).val());
+	});
+	var datumUsed = datumUsedData.toString();
+	
+	ChartsAffected = $("#chartsAffected").val();
+	encsAffected = $("#encAffected").val();
+	latestEditionOfIndian  = $("#latestNotices").val();
+	tracingPlotPhotograph = $("#tracingPlot").val();
+	latestUpdateDiskHeld = $("#latestUpdate").val();
+	publicationAffectedEdition = $("#publicationAffected").val();
+	pageNum = $("#pageOrLightNo").val();
+	publicationAffected = $("#publicationsAffected").val();
+	detailsOfDocuments= $("#documentsAttached").val();
+	details= $("#details").val();
+	limitationsReporting= $("#limitations").val();
+	$.ajax({
+		type : "POST",
+		url : "${hydrographicNoteIhDataUrl}",
+		data : {
+			"<portlet:namespace/>date" : date,
+			"<portlet:namespace/>refNumber" : refNumber,
+			"<portlet:namespace/>nameOfShip" : nameOfShip,
+			"<portlet:namespace/>address" : address,
+			"<portlet:namespace/>TelFaxEmailAddress" : TelFaxEmailAddress,
+			"<portlet:namespace/>observationDataAndTime" : observationDataAndTime,
+			"<portlet:namespace/>objectOfChangesObserved" : objectOfChangesObserved,
+			"<portlet:namespace/>geographicalPositionLatitude" : geographicalPositionLatitude,
+			"<portlet:namespace/>geographicalPositionLongitude" : geographicalPositionLongitude,
+			"<portlet:namespace/>positionMethod" : positionMethod,
+			"<portlet:namespace/>datumUsed" : datumUsed,
+			"<portlet:namespace/>ChartsAffected" : ChartsAffected,
+			"<portlet:namespace/>encsAffected" : encsAffected,
+			"<portlet:namespace/>latestEditionOfIndian" : latestEditionOfIndian,
+			"<portlet:namespace/>tracingPlotPhotograph" : tracingPlotPhotograph,
+			"<portlet:namespace/>latestUpdateDiskHeld" : latestUpdateDiskHeld,
+			"<portlet:namespace/>publicationAffectedEdition" : publicationAffectedEdition,
+			"<portlet:namespace/>pageNum" : pageNum,
+			"<portlet:namespace/>publicationAffected" : publicationAffected,
+			"<portlet:namespace/>detailsOfDocuments" : detailsOfDocuments,
+			"<portlet:namespace/>details" : details,
+			"<portlet:namespace/>limitationsReporting" : limitationsReporting,
+		},
+		success : function(data) {
+			window.location.reload();
+		},
+	});
+}
+</script>
