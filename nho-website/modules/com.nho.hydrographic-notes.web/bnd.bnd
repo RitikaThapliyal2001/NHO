@@ -1,0 +1,4 @@
+Bundle-Name: com.nho.hydrographic-notes.web
+Bundle-SymbolicName: com.nho.hydrographic.notes.web
+Bundle-Version: 1.0.0
+Export-Package: com.nho.hydrographic.notes.web.constants
