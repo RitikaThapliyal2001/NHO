@@ -481,7 +481,7 @@
 	</entity>
 	
 		<entity name="IndiawinsNavareaAdd" local-service="true"
-		table="nbp_india_wins_navarea_add">
+		table="nho_india_wins_navarea_add">
 
 		<!-- PK fields -->
 
@@ -512,7 +512,7 @@
 		</finder>
 	</entity>
 		<entity name="IndiaWinsTAndPNoticeAdd" local-service="true"
-			table="nbp_india_wins_t_and_p_add">
+			table="nho_india_wins_t_and_p_add">
 
 			<!-- PK fields -->
 
@@ -542,4 +542,186 @@
 			<finder-column name="indiaWinsTAndPNoticesId"></finder-column>
 		</finder>
 	</entity>
+		<entity name="AbridgedHydrographicNote" local-service="true"
+			table="nho_abridged_hydro_note">
+
+			<!-- PK fields -->
+		<column name="abridgedHydrographicNoteId" primary="true"
+			type="long">
+		</column>
+
+		     <!-- Group instance -->
+		<column name="groupId" type="long"></column>
+
+			<!-- Audit fields -->
+		<column name="companyId" type="long"></column>
+		<column name="userId" type="long"></column>
+		<column name="userName" type="String"></column>
+		<column name="createDate" type="Date"></column>
+		<column name="modifiedDate" type="Date"></column>
+				<!-- other fields -->
+		<column name="generalLocality" type="String"></column>
+		<column name="chartAffected" type="String"></column>
+		<column name="editionNumber" type="String"></column>
+		<column name="EncAffected" type="String"></column>
+		<column name="latestUpdateHeld" type="String"></column>
+		<column name="dateTimeOfObservation" type="String"></column>
+		<column name="detailsOfChanges" type="String"></column>
+		<column name="positionOfDangerLatitude" type="String"></column>
+		<column name="positionOfDangerLongitude" type="String"></column>
+		<column name="datum" type="String"></column>
+		<column name="nameAndAddress" type="String"></column>
+		<column name="faxNum" type="String"></column>
+		<column name="email" type="String"></column>
+		<column name="phoneNumber" type="String"></column>
+		</entity>
+		<entity name="HydrographicNoteIh" local-service="true"
+			table="nho_hydrographic_note_ih">
+
+			<!-- PK fields -->
+
+			<column name="hydrographicNoteIhId" primary="true"
+				type="long">
+			</column>
+
+			<!-- Group instance -->
+
+			<column name="groupId" type="long"></column>
+
+			<!-- Audit fields -->
+		<column name="companyId" type="long"></column>
+		<column name="userId" type="long"></column>
+		<column name="userName" type="String"></column>
+		<column name="createDate" type="Date"></column>
+		<column name="modifiedDate" type="Date"></column>
+			
+			<!-- other fields -->
+		<column name="date" type="String"></column>
+		<column name="refNumber" type="String"></column>
+		<column name="nameOfShip" type="String"></column>
+		<column name="address" type="String"></column>
+		<column name="telFaxEmailAddress" type="String"></column>
+		<column name="observationDataAndTime" type="String"></column>
+		<column name="objectOfChangesObserved" type="String"></column>
+		<column name="geographicalPositionLatitude" type="String"></column>
+		<column name="geographicalPositionLongitude" type="String"></column>
+		<column name="positionMethod" type="String"></column>
+		<column name="datumUsed" type="String"></column>
+		<column name="chartsAffected" type="String"></column>
+		<column name="encsAffected" type="String"></column>
+		<column name="latestEditionOfIndian" type="String"></column>
+		<column name="tracingPlotPhotograph" type="String"></column>
+		<column name="latestUpdateDiskHeld" type="String"></column>
+		<column name="publicationAffectedEdition" type="String"></column>
+		<column name="pageNum" type="String"></column>
+		<column name="publicationAffected" type="String"></column>
+		<column name="detailsOfDocuments" type="String"></column>
+		<column name="details" type="String"></column>
+		<column name="limitationsReporting" type="String"></column>
+		
+			
+		</entity>
+		<entity name="HydrographicNoteForPort" local-service="true"
+			table="nho_hydrographic_note_for_port">
+
+			<!-- PK fields -->
+
+			<column name="hydrographicNoteForPortId" primary="true"
+				type="long">
+			</column>
+
+			<!-- Group instance -->
+
+			<column name="groupId" type="long"></column>
+
+			<!-- Audit fields -->
+			<column name="companyId" type="long"></column>
+			<column name="userId" type="long"></column>
+			<column name="userName" type="String"></column>
+			<column name="createDate" type="Date"></column>
+			<column name="modifiedDate" type="Date"></column>
+			
+			<!-- Other fields -->
+			<column name="date" type="String"></column>
+			<column name="referenceNumber" type="String"></column>
+			<column name="nameOfShip" type="String"></column>
+			<column name="address" type="String"></column>
+			<column name="telFaxEmail" type="String"></column>
+			<column name="nameOfPort" type="String"></column>
+			<column name="location" type="String"></column>
+			<column name="latitude" type="String"></column>
+			<column name="longitude" type="String"></column>
+			<column name="principalActivitiesAndTrade" type="String"></column>
+			<column name="copyOfPort" type="String"></column>
+			<column name="numberOfship" type="String"></column>
+			<column name="maxSizeOfDraught" type="String"></column>
+			<column name="typePurpose" type="String"></column>
+			<column name="minimumDepthAtAnchorage" type="String"></column>
+			<column name="shelterAfforded" type="String"></column>
+			<column name="holdingGround" type="String"></column>
+			<column name="recommendedPilotage" type="String"></column>
+			<column name="authorityForRequest" type="String"></column>
+			<column name="embarkationPosition" type="String"></column>
+			<column name="regulations" type="String"></column>
+			<column name="documentToBeProvided" type="String"></column>
+			<column name="recommendedPilotagApproache" type="String"></column>
+			<column name="informationOnVtms" type="String"></column>
+			<column name="entryAndBerthing" type="String"></column>
+			<column name="tides" type="String"></column>
+			<column name="tidalStream" type="String"></column>
+			<column name="windSpeed" type="String"></column>
+			<column name="navigationalAids" type="String"></column>
+			<column name="localRegulation" type="String"></column>
+			<column name="numberAvailable" type="String"></column>
+			<column name="maximumHp" type="String"></column>
+			<column name="requestingAuthority" type="String"></column>
+			<column name="availabilityTiming" type="String"></column>
+			<column name="hiringCharges" type="String"></column>
+			<column name="typeAndNumberOfBerths" type="String"></column>
+			<column name="length" type="String"></column>
+			<column name="depthAlongside" type="String"></column>
+			<column name="facilitiesAvailable" type="String"></column>
+			<column name="procedureForRequesting" type="String"></column>
+			<column name="containers" type="String"></column>
+			<column name="lightersAndRoRo" type="String"></column>
+			<column name="briefDetailsOfMax" type="String"></column>
+			<column name="containerHandling" type="String"></column>
+			<column name="verticalClearance" type="String"></column>
+			<column name="hullMachinery" type="String"></column>
+			<column name="shipAndBoat" type="String"></column>
+			<column name="dockingOrSlipway" type="String"></column>
+			<column name="hardsAndRamps" type="String"></column>
+			<column name="diversDivingAssistance" type="String"></column>
+			<column name="radioFaxTelephone" type="String"></column>
+			<column name="medical" type="String"></column>
+			<column name="quarantine" type="String"></column>
+			<column name="consul" type="String"></column>
+			<column name="shipChandlery" type="String"></column>
+			<column name="compassAdjustment" type="String"></column>
+			<column name="tankCleaning" type="String"></column>
+			<column name="hullPainting" type="String"></column>
+			<column name="policeAmbulance" type="String"></column>
+			<column name="navWarning" type="String"></column>
+			<column name="garbageDisposal" type="String"></column>
+			<column name="helicopterLanding" type="String"></column>
+			<column name="salvageLifeboat" type="String"></column>
+			<column name="fuel" type="String"></column>
+			<column name="freshWater" type="String"></column>
+			<column name="provisions" type="String"></column>
+			<column name="chartAgents" type="String"></column>
+			<column name="roadRailAndAirServices" type="String"></column>
+			<column name="nearestAirport" type="String"></column>
+			<column name="portRadioAndInformation" type="String"></column>
+			<column name="designationAddress" type="String"></column>
+			<column name="securityOfPorts" type="String"></column>
+			<column name="customAndImmigration" type="String"></column>
+			<column name="informationAndFacilities" type="String"></column>
+			<column name="yachtClubs" type="String"></column>
+			<column name="shortLeaveDetails" type="String"></column>
+			<column name="informationKiosk" type="String"></column>
+			<column name="foreignExchangeFirms" type="String"></column>
+			<column name="placesOfInterest" type="String"></column>
+			<column name="anyOtherInformation" type="String"></column>
+			
+		</entity>
 </service-builder>

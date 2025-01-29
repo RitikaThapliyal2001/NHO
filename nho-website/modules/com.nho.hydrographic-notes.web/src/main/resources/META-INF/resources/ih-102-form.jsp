@@ -52,7 +52,7 @@
         }
     </style>
     <div class="container ih102-form-container">
-        <form>
+        <form method="post">
             <h1>HYDROGRAPHIC NOTE IH.102</h1>
             <p>For Forwarding Information for Indian Charts, ENCs and Publications and Reporting of ENC Related Issues</p>
 
@@ -248,7 +248,7 @@ function hydrographicNoteIhData(){
 	refNumber = $("#refNumber").val();
 	nameOfShip = $("#shipName").val();
 	address = $("#address").val();
-	TelFaxEmailAddress = $("#tel").val();
+	telFaxEmailAddress = $("#tel").val();
 	observationDataAndTime = $("#date-time").val();
 	var objectOfChanges= new Array();
 	$("input:checkbox[name=objectOfChanges]:checked").each(function(){
@@ -257,20 +257,17 @@ function hydrographicNoteIhData(){
 	var objectOfChangesObserved = objectOfChanges.toString();
 	geographicalPositionLatitude=$("#latitude").val();
 	geographicalPositionLongitude = $("#longitude").val();
-	
 	var positionMethodData= new Array();
 	$("input:checkbox[name=positionMethod]:checked").each(function(){
 		positionMethodData.push($(this).val());
 	});
 	var positionMethod = positionMethodData.toString();
-	
 	var datumUsedData= new Array();
 	$("input:checkbox[name=datumUsed]:checked").each(function(){
 		datumUsedData.push($(this).val());
 	});
 	var datumUsed = datumUsedData.toString();
-	
-	ChartsAffected = $("#chartsAffected").val();
+	chartsAffected = $("#chartsAffected").val();
 	encsAffected = $("#encAffected").val();
 	latestEditionOfIndian  = $("#latestNotices").val();
 	tracingPlotPhotograph = $("#tracingPlot").val();
@@ -289,14 +286,14 @@ function hydrographicNoteIhData(){
 			"<portlet:namespace/>refNumber" : refNumber,
 			"<portlet:namespace/>nameOfShip" : nameOfShip,
 			"<portlet:namespace/>address" : address,
-			"<portlet:namespace/>TelFaxEmailAddress" : TelFaxEmailAddress,
+			"<portlet:namespace/>telFaxEmailAddress" : telFaxEmailAddress,
 			"<portlet:namespace/>observationDataAndTime" : observationDataAndTime,
 			"<portlet:namespace/>objectOfChangesObserved" : objectOfChangesObserved,
 			"<portlet:namespace/>geographicalPositionLatitude" : geographicalPositionLatitude,
 			"<portlet:namespace/>geographicalPositionLongitude" : geographicalPositionLongitude,
 			"<portlet:namespace/>positionMethod" : positionMethod,
 			"<portlet:namespace/>datumUsed" : datumUsed,
-			"<portlet:namespace/>ChartsAffected" : ChartsAffected,
+			"<portlet:namespace/>chartsAffected" : chartsAffected,
 			"<portlet:namespace/>encsAffected" : encsAffected,
 			"<portlet:namespace/>latestEditionOfIndian" : latestEditionOfIndian,
 			"<portlet:namespace/>tracingPlotPhotograph" : tracingPlotPhotograph,

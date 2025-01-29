@@ -1,11 +1,15 @@
 package com.nho.hydrographic.notes.web.portlet;
 
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.Validator;
 import com.nho.hydrographic.notes.web.constants.ComNhoHydrographicNotesWebPortletKeys;
+import com.nho.service.model.HydrographicNoteIh;
+import com.nho.service.service.HydrographicNoteIhLocalServiceUtil;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -27,14 +31,14 @@ public class HydrographicNoteIhDataResourceCommand implements MVCResourceCommand
 		String date = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "date"));
 		String refNumber = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "refNumber"));
 		String address = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "address"));
-		String TelFaxEmailAddress = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "TelFaxEmailAddress"));
+		String telFaxEmailAddress = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "telFaxEmailAddress"));
 		String observationDataAndTime = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "observationDataAndTime"));
 		String objectOfChangesObserved = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "objectOfChangesObserved"));
 		String geographicalPositionLatitude = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "geographicalPositionLatitude"));
 		String geographicalPositionLongitude = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "geographicalPositionLongitude"));
 		String positionMethod = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "positionMethod"));
 		String datumUsed = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "datumUsed"));
-		String ChartsAffected = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "ChartsAffected"));
+		String chartsAffected = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "chartsAffected"));
 		String encsAffected = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "encsAffected"));
 		String latestEditionOfIndian = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latestEditionOfIndian"));
 		String tracingPlotPhotograph = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "tracingPlotPhotograph"));
@@ -46,20 +50,32 @@ public class HydrographicNoteIhDataResourceCommand implements MVCResourceCommand
 		String details = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "details"));
 		String limitationsReporting = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "limitationsReporting"));
 		
-		_log.info("date----------------------------"+date);
-		_log.info("refNumber----------------------------"+refNumber);
-		_log.info("objectOfChangesObserved----------------------------"+objectOfChangesObserved);
-		_log.info("publicationAffected----------------------------"+publicationAffected);
-		_log.info("publicationAffectedEdition------------------positionMethod---------"+date);
-		_log.info("positionMethod----------------------------"+date);
-		_log.info("datumUsed----------------------------"+datumUsed);
-		
-		
-		
-		
-		
-		
-		
+		HydrographicNoteIh hydrographicNoteIhData=null;
+		if(Validator.isNull(hydrographicNoteIhData)) {
+			hydrographicNoteIhData=HydrographicNoteIhLocalServiceUtil.createHydrographicNoteIh(CounterLocalServiceUtil.increment());
+		}
+		hydrographicNoteIhData.setDate(date);
+		hydrographicNoteIhData.setRefNumber(refNumber);
+		hydrographicNoteIhData.setAddress(address);
+		hydrographicNoteIhData.setTelFaxEmailAddress(telFaxEmailAddress);
+		hydrographicNoteIhData.setObservationDataAndTime(observationDataAndTime);
+		hydrographicNoteIhData.setObjectOfChangesObserved(objectOfChangesObserved);
+		hydrographicNoteIhData.setGeographicalPositionLatitude(geographicalPositionLatitude);
+		hydrographicNoteIhData.setGeographicalPositionLongitude(geographicalPositionLongitude);
+		hydrographicNoteIhData.setPositionMethod(positionMethod);
+		hydrographicNoteIhData.setDatumUsed(datumUsed);
+		hydrographicNoteIhData.setChartsAffected(chartsAffected);
+		hydrographicNoteIhData.setEncsAffected(encsAffected);
+		hydrographicNoteIhData.setLatestEditionOfIndian(latestEditionOfIndian);
+		hydrographicNoteIhData.setTracingPlotPhotograph(tracingPlotPhotograph);
+		hydrographicNoteIhData.setLatestUpdateDiskHeld(latestUpdateDiskHeld);
+		hydrographicNoteIhData.setPublicationAffectedEdition(publicationAffectedEdition);
+		hydrographicNoteIhData.setPageNum(pageNum);
+		hydrographicNoteIhData.setPublicationAffected(publicationAffected);
+		hydrographicNoteIhData.setDetailsOfDocuments(detailsOfDocuments);
+		hydrographicNoteIhData.setDetails(details);
+		hydrographicNoteIhData.setLimitationsReporting(limitationsReporting);
+		HydrographicNoteIhLocalServiceUtil.updateHydrographicNoteIh(hydrographicNoteIhData);
 		return false;
 	}
 

@@ -1,4 +1,4 @@
-
+<portlet:resourceURL var ="hydrographicNoteforPortDataUrl" id="/hydrographic/Note/for/port"></portlet:resourceURL>
     <style>
         .port-info-form-container {
             max-width: 1366px;
@@ -55,7 +55,7 @@
         }
     </style>
     <div class="container port-info-form-container">
-        <form class="port-info-form">
+        <form class="port-info-form" method="post">
             <h1>Hydrographic Note for Port Information</h1>
             <p>(To accompany Form IH.102)</p>
 
@@ -97,15 +97,15 @@
              <div class="row mb-3">
                 <div class="col-md-4">
                     <label for="ref-no" class="form-label">Location</label>
-                    <input type="text" id="location" name="ref-no" class="form-control" placeholder="Enter reference number" required>
+                    <input type="text" id="location-name-of-port" name="location" class="form-control" placeholder="Enter reference number" required>
                 </div>
                  <div class="col-md-4">
                      <label for="ref-no" class="form-label">Latitude</label>
-                     <input type="text" id="latitude" name="ref-no" class="form-control" placeholder="Enter reference number" required>
+                     <input type="text" id="latitude" name="latitude" class="form-control" placeholder="Enter reference number" required>
                  </div>
                  <div class="col-md-4">
                     <label for="ref-no" class="form-label">Longitude</label>
-                    <input type="text" id="longitude" name="ref-no" class="form-control" placeholder="Enter reference number" required>
+                    <input type="text" id="longitude" name="longitude" class="form-control" placeholder="Enter reference number" required>
                 </div>
              </div>
 
@@ -559,22 +559,22 @@
                 </div>
             </div>
             <div class="btn-outer-side">
-                <button type="submit" class="btn">Submit</button>
+                <button type="submit" class="btn" onClick='hydrographicNoteforPortData()'>Submit</button>
             </div>
         </form>
     </div>
-    <script>
-/* function hydrographicNoteforPortData(){
+<script>
+ function hydrographicNoteforPortData(){
 	date = $("#date").val();
 	referenceNumber = $("#ref-no").val();
 	nameOfShip = $("#ship-name").val();
 	address = $("#address").val();
-	TelFaxEmail= $("#tel-fax-email").val();
+	telFaxEmail= $("#tel-fax-email").val();
 	nameOfPort = $("#port-name").val();
-	location=$("#location").val();
-	location=$("#latitude").val();
-	location=$("#longitude").val();
-	PrincipalActivitiesAndTrade = $("#principal-activities").val();
+	locationNameOfPort = $("#location-name-of-port").val();
+	latitude=$("#latitude").val();
+	longitude=$("#longitude").val();
+	principalActivitiesAndTrade = $("#principal-activities").val();
 	copyOfPort = $("#copyOfport").val();
 	numberOfship = $("#ships-tonnage").val();
 	maxSizeOfDraught = $("#max-draught").val();
@@ -588,39 +588,151 @@
 	regulations= $("#regulations").val();
 	documentToBeProvided= $("#do-position").val();
 	recommendedPilotagApproache= $("#rrg").val();
-	documentToBeProvided= $("#do-position").val();
-	documentToBeProvided= $("#do-position").val();
-	documentToBeProvided= $("#do-position").val();
+	informationOnVtms= $("#information-on-vtms").val();
+	entryAndBerthing= $("#entry-berthing-info").val();
+	tides= $("#tides-height").val();
+	tidalStream= $("#tidal-stream-info").val();
+	windSpeed= $("#wind-speed-direction").val();
+	navigationalAids= $("#navigational-aids").val();
+	localRegulation = $("#local-regulation").val();
+	numberAvailable= $("#number-tugs-type").val();
+	maximumHp= $("#max-hp-bollard").val();
+	requestingAuthority= $("#requesting-authority").val();
+	availabilityTiming= $("#availability-communication").val();
+	hiringCharges= $("#hiring-charges-tugs").val();
+	typeAndNumberOfBerths= $("#type-number-berths").val();
+	length= $("#length-berths").val();
+	depthAlongside= $("#depth-alongside").val();
+	facilitiesAvailable= $("#facilities-available").val();
+	procedureForRequesting= $("#berth-request-procedure").val(); 
+	containers= $("#containers").val(); 
+	lightersAndRoRo= $("#lighters-ro-ro").val(); 
+	briefDetailsOfMax= $("#cranes-lifting-capacity").val(); 
+	containerHandling= $("#container-handling-facilities").val(); 
+	verticalClearance= $("#vertical-clearance").val(); 
+	hullMachinery= $("#hull-machinery-underwater").val(); 
+	shipAndBoat= $("#ship-boat-yards").val(); 
+	dockingOrSlipway= $("#docking-slipway-facilities").val(); 
+	hardsAndRamps= $("#hards-ramps").val(); 
+	diversDivingAssistance= $("#divers-diving-assistance").val(); 
+	radioFaxTelephone = $("#radio-fax-phone-internet").val(); 
+	medical= $("#medical").val(); 
+	quarantine= $("#quarantine").val(); 
+	consul= $("#consul").val(); 
+	shipChandlery= $("#ship-chandlery-stevedores").val(); 
+	compassAdjustment= $("#compass-adjustment").val();
+	tankCleaning= $("#tank-cleaning").val();
+	hullPainting= $("#hull-painting").val();
+	policeAmbulance = $("#police-ambulance-firefighting").val();
+	navWarning = $("#nav-warning-weather").val();
+	garbageDisposal = $("#garbage-disposal").val();
+	helicopterLanding = $("#helicopter-landing").val();
+	salvageLifeboat= $("#salvage-lifeboat").val();
+	fuel = $("#fuel-type-quantities").val();
+	freshWater  = $("#fresh-water-delivery").val();
+	provisions = $("#provisions").val();
+ 	chartAgents = $("#chart-agents").val();
+ 	roadRailAndAirServices = $("#road-rail-air-services").val();
+ 	nearestAirport = $("#nearest-airport").val();
+ 	portRadioAndInformation = $("#port-radio-info-service").val();
+ 	designationAddress = $("#port-authority-details").val();
+ 	securityOfPorts = $("#port-security-isps").val();
+ 	customAndImmigration = $("#custom-immigration-regulations").val();
+ 	informationAndFacilities = $("#small-craft-yachts").val();
+ 	yachtClubs = $("#yacht-clubs-berths").val();
+ 	shortLeaveDetails = $("#short-leave").val();
+ 	informationKiosk = $("#information-kiosk").val();
+ 	foreignExchangeFirms  = $("#foreign-exchange-banks").val();
+ 	placesOfInterest  = $("#places-of-interest").val();
+ 	anyOtherInformation  = $("#additional-details").val();
 	$.ajax({
 		type : "POST",
 		url : "${hydrographicNoteforPortDataUrl}",
 		data : {
 			"<portlet:namespace/>date" : date,
-			"<portlet:namespace/>refNumber" : refNumber,
+			"<portlet:namespace/>referenceNumber" : referenceNumber,
 			"<portlet:namespace/>nameOfShip" : nameOfShip,
 			"<portlet:namespace/>address" : address,
-			"<portlet:namespace/>TelFaxEmailAddress" : TelFaxEmailAddress,
-			"<portlet:namespace/>observationDataAndTime" : observationDataAndTime,
-			"<portlet:namespace/>objectOfChangesObserved" : objectOfChangesObserved,
-			"<portlet:namespace/>geographicalPositionLatitude" : geographicalPositionLatitude,
-			"<portlet:namespace/>geographicalPositionLongitude" : geographicalPositionLongitude,
-			"<portlet:namespace/>positionMethod" : positionMethod,
-			"<portlet:namespace/>datumUsed" : datumUsed,
-			"<portlet:namespace/>ChartsAffected" : ChartsAffected,
-			"<portlet:namespace/>encsAffected" : encsAffected,
-			"<portlet:namespace/>latestEditionOfIndian" : latestEditionOfIndian,
-			"<portlet:namespace/>tracingPlotPhotograph" : tracingPlotPhotograph,
-			"<portlet:namespace/>latestUpdateDiskHeld" : latestUpdateDiskHeld,
-			"<portlet:namespace/>publicationAffectedEdition" : publicationAffectedEdition,
-			"<portlet:namespace/>pageNum" : pageNum,
-			"<portlet:namespace/>publicationAffected" : publicationAffected,
-			"<portlet:namespace/>detailsOfDocuments" : detailsOfDocuments,
-			"<portlet:namespace/>details" : details,
-			"<portlet:namespace/>limitationsReporting" : limitationsReporting,
+			"<portlet:namespace/>telFaxEmail" : telFaxEmail,
+			"<portlet:namespace/>nameOfPort" : nameOfPort,
+			"<portlet:namespace/>locationNameOfPort" : locationNameOfPort,
+			"<portlet:namespace/>latitude" : latitude,
+			"<portlet:namespace/>longitude" : longitude,
+			"<portlet:namespace/>principalActivitiesAndTrade" : principalActivitiesAndTrade,
+			"<portlet:namespace/>copyOfPort" : copyOfPort,
+			"<portlet:namespace/>numberOfship" : numberOfship,
+			"<portlet:namespace/>maxSizeOfDraught" : maxSizeOfDraught,
+			"<portlet:namespace/>typePurpose" : typePurpose,
+			"<portlet:namespace/>minimumDepthAtAnchorage" : minimumDepthAtAnchorage,
+			"<portlet:namespace/>shelterAfforded" : shelterAfforded,
+			"<portlet:namespace/>holdingGround" : holdingGround,
+			"<portlet:namespace/>recommendedPilotage" : recommendedPilotage,
+			"<portlet:namespace/>authorityForRequest" : authorityForRequest,
+			"<portlet:namespace/>embarkationPosition" : embarkationPosition,
+			"<portlet:namespace/>regulations" : regulations,
+			"<portlet:namespace/>documentToBeProvided" : documentToBeProvided,
+			"<portlet:namespace/>recommendedPilotagApproache" : recommendedPilotagApproache,
+			"<portlet:namespace/>informationOnVtms" : informationOnVtms,
+			"<portlet:namespace/>entryAndBerthing" : entryAndBerthing,
+			"<portlet:namespace/>tides" : tides,
+			"<portlet:namespace/>tidalStream" : tidalStream,
+			"<portlet:namespace/>windSpeed" : windSpeed,
+			"<portlet:namespace/>navigationalAids" : navigationalAids,
+			"<portlet:namespace/>localRegulation" : localRegulation,
+			"<portlet:namespace/>numberAvailable" : numberAvailable,
+			"<portlet:namespace/>maximumHp" : maximumHp,
+			"<portlet:namespace/>requestingAuthority" : requestingAuthority,
+			"<portlet:namespace/>availabilityTiming" : availabilityTiming,
+			"<portlet:namespace/>hiringCharges" : hiringCharges,
+			"<portlet:namespace/>typeAndNumberOfBerths" : typeAndNumberOfBerths,
+			"<portlet:namespace/>length" : length,
+			"<portlet:namespace/>depthAlongside" : depthAlongside,
+			"<portlet:namespace/>facilitiesAvailable" : facilitiesAvailable,
+			"<portlet:namespace/>procedureForRequesting" : procedureForRequesting,
+			"<portlet:namespace/>containers" : containers,
+			"<portlet:namespace/>lightersAndRoRo" : lightersAndRoRo,
+			"<portlet:namespace/>briefDetailsOfMax" : briefDetailsOfMax,
+			"<portlet:namespace/>containerHandling" : containerHandling,
+			"<portlet:namespace/>verticalClearance" : verticalClearance,
+			"<portlet:namespace/>hullMachinery" : hullMachinery,
+			"<portlet:namespace/>shipAndBoat" :shipAndBoat,
+			"<portlet:namespace/>dockingOrSlipway" : dockingOrSlipway,
+			"<portlet:namespace/>hardsAndRamps" : hardsAndRamps,
+			"<portlet:namespace/>diversDivingAssistance" : diversDivingAssistance,
+			"<portlet:namespace/>radioFaxTelephone" : radioFaxTelephone,
+			"<portlet:namespace/>medical" : medical,
+			"<portlet:namespace/>quarantine" : quarantine,
+			"<portlet:namespace/>consul" : consul,
+			"<portlet:namespace/>shipChandlery" : shipChandlery,
+			"<portlet:namespace/>compassAdjustment" : compassAdjustment,
+			"<portlet:namespace/>tankCleaning" : tankCleaning,
+			"<portlet:namespace/>hullPainting" : hullPainting,
+			"<portlet:namespace/>policeAmbulance" : policeAmbulance,
+			"<portlet:namespace/>navWarning" : navWarning,
+			"<portlet:namespace/>garbageDisposal" : garbageDisposal,
+			"<portlet:namespace/>helicopterLanding" : helicopterLanding,
+			"<portlet:namespace/>salvageLifeboat" : salvageLifeboat,
+			"<portlet:namespace/>fuel" : fuel,
+			"<portlet:namespace/>freshWater" : freshWater,
+			"<portlet:namespace/>provisions" : provisions,
+			"<portlet:namespace/>chartAgents" : chartAgents,
+			"<portlet:namespace/>roadRailAndAirServices" : roadRailAndAirServices,
+			"<portlet:namespace/>nearestAirport": nearestAirport,
+			"<portlet:namespace/>portRadioAndInformation" : portRadioAndInformation,
+			"<portlet:namespace/>designationAddress" : designationAddress,
+			"<portlet:namespace/>securityOfPorts" : securityOfPorts,
+			"<portlet:namespace/>customAndImmigration" : customAndImmigration,
+			"<portlet:namespace/>informationAndFacilities" : informationAndFacilities,
+			"<portlet:namespace/>yachtClubs" : yachtClubs,
+			"<portlet:namespace/>shortLeaveDetails" : shortLeaveDetails,
+			"<portlet:namespace/>informationKiosk" : informationKiosk,
+			"<portlet:namespace/>foreignExchangeFirms" : foreignExchangeFirms,
+			"<portlet:namespace/>placesOfInterest" : placesOfInterest,
+			"<portlet:namespace/>anyOtherInformation" : anyOtherInformation,
 		},
 		success : function(data) {
 			window.location.reload();
 		},
 	});
 }
- */</script>
+</script>

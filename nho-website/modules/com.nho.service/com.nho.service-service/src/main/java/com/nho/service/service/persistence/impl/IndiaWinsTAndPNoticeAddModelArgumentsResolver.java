@@ -27,7 +27,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(
 	property = {
 		"class.name=com.nho.service.model.impl.IndiaWinsTAndPNoticeAddImpl",
-		"table.name=nbp_india_wins_t_and_p_add"
+		"table.name=nho_india_wins_t_and_p_add"
 	},
 	service = ArgumentsResolver.class
 )

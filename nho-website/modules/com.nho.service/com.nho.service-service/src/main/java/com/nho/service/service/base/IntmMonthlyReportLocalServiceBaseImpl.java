@@ -35,6 +35,9 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.nho.service.model.IntmMonthlyReport;
 import com.nho.service.service.IntmMonthlyReportLocalService;
 import com.nho.service.service.IntmMonthlyReportLocalServiceUtil;
+import com.nho.service.service.persistence.AbridgedHydrographicNotePersistence;
+import com.nho.service.service.persistence.HydrographicNoteForPortPersistence;
+import com.nho.service.service.persistence.HydrographicNoteIhPersistence;
 import com.nho.service.service.persistence.INTMChartsPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
@@ -463,6 +466,17 @@ public abstract class IntmMonthlyReportLocalServiceBaseImpl
 			throw new SystemException(exception);
 		}
 	}
+
+	@Reference
+	protected AbridgedHydrographicNotePersistence
+		abridgedHydrographicNotePersistence;
+
+	@Reference
+	protected HydrographicNoteForPortPersistence
+		hydrographicNoteForPortPersistence;
+
+	@Reference
+	protected HydrographicNoteIhPersistence hydrographicNoteIhPersistence;
 
 	@Reference
 	protected IndiaWinsNavareaPersistence indiaWinsNavareaPersistence;

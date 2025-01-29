@@ -48,7 +48,7 @@
         }
     </style>
     <div class="container hydrographic-form-container">
-        <form class="hydrographic-form">
+        <form class="hydrographic-form" method="post">
             <h1>Abridged Hydrographic Note</h1>
             <p>(For Reporting Navigational Dangers/ Changes observed at Sea by Mariners)</p>
 
@@ -145,7 +145,7 @@ function abridgedHydrographicNoteData(){
 	generalLocality = $("#general-locality").val();
 	chartAffected = $("#chart-affected").val();
 	editionNumber = $("#edition-num").val();
-	EncAffected = $("#enc-affected").val();
+	encAffected = $("#enc-affected").val();
 	latestUpdateHeld = $("#latest-update-held").val();
 	dateTimeOfObservation = $("#date-time").val();
 	detailsOfChanges = $("#details").val();
@@ -163,7 +163,7 @@ function abridgedHydrographicNoteData(){
 			"<portlet:namespace/>generalLocality" : generalLocality,
 			"<portlet:namespace/>chartAffected" : chartAffected,
 			"<portlet:namespace/>editionNumber" : editionNumber,
-			"<portlet:namespace/>EncAffected" : EncAffected,
+			"<portlet:namespace/>encAffected" : encAffected,
 			"<portlet:namespace/>latestUpdateHeld" : latestUpdateHeld,
 			"<portlet:namespace/>dateTimeOfObservation" : dateTimeOfObservation,
 			"<portlet:namespace/>detailsOfChanges" : detailsOfChanges,

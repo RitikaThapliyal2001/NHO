@@ -12,7 +12,7 @@ import com.liferay.portal.kernel.util.Accessor;
 import org.osgi.annotation.versioning.ProviderType;
 
 /**
- * The extended model interface for the IndiawinsNavareaAdd service. Represents a row in the &quot;nbp_india_wins_navarea_add&quot; database table, with each column mapped to a property of this class.
+ * The extended model interface for the IndiawinsNavareaAdd service. Represents a row in the &quot;nho_india_wins_navarea_add&quot; database table, with each column mapped to a property of this class.
  *
  * @author Brian Wing Shun Chan
  * @see IndiawinsNavareaAddModel
