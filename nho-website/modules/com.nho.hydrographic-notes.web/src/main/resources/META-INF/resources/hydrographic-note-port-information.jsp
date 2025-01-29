@@ -97,15 +97,15 @@
              <div class="row mb-3">
                 <div class="col-md-4">
                     <label for="ref-no" class="form-label">Location</label>
-                    <input type="text" id="" name="ref-no" class="form-control" placeholder="Enter reference number" required>
+                    <input type="text" id="location" name="ref-no" class="form-control" placeholder="Enter reference number" required>
                 </div>
                  <div class="col-md-4">
                      <label for="ref-no" class="form-label">Latitude</label>
-                     <input type="text" id="" name="ref-no" class="form-control" placeholder="Enter reference number" required>
+                     <input type="text" id="latitude" name="ref-no" class="form-control" placeholder="Enter reference number" required>
                  </div>
                  <div class="col-md-4">
                     <label for="ref-no" class="form-label">Longitude</label>
-                    <input type="text" id="" name="ref-no" class="form-control" placeholder="Enter reference number" required>
+                    <input type="text" id="longitude" name="ref-no" class="form-control" placeholder="Enter reference number" required>
                 </div>
              </div>
 
@@ -118,7 +118,7 @@
                 </div>
                 <div class="col-md-6">
                     <label for="max-draught" class="form-label">Copy of Port handbook (if available) </label>
-                    <input type="text" id="max-draught" name="max-draught" class="form-control" placeholder="Enter details" required>
+                    <input type="text" id="copyOfport" class="form-control" placeholder="Enter details" required>
                 </div>
             </div>
             <div class="row mb-3">
@@ -157,7 +157,7 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="recomm-afforded" class="form-label">Recommended pilotage to the anchorage</label>
-                    <input type="text" id="" name="shelter-afforded" class="form-control" placeholder="Enter details" required>
+                    <input type="text" id="recommendedPilotage" name="shelter-afforded" class="form-control" placeholder="Enter details" required>
                 </div>
             </div>
 
@@ -189,8 +189,8 @@
                     <input type="text" id="rrg" name="regulations" class="form-control" rows="3" placeholder="Enter regulations" required></textarea>
                 </div>
                 <div class="col-md-6">
-                    <label for="do-position" class="form-label">Information on VTMS</label>
-                    <input type="text" id="do-position" name="embarkation-position" class="form-control" placeholder="Enter position" required>
+                    <label for="information-on-vtms" class="form-label">Information on VTMS</label>
+                    <input type="text" id="information-on-vtms" name="information-on-vtms" class="form-control" placeholder="Enter position" required>
                 </div>
             </div>
 
@@ -563,3 +563,64 @@
             </div>
         </form>
     </div>
+    <script>
+/* function hydrographicNoteforPortData(){
+	date = $("#date").val();
+	referenceNumber = $("#ref-no").val();
+	nameOfShip = $("#ship-name").val();
+	address = $("#address").val();
+	TelFaxEmail= $("#tel-fax-email").val();
+	nameOfPort = $("#port-name").val();
+	location=$("#location").val();
+	location=$("#latitude").val();
+	location=$("#longitude").val();
+	PrincipalActivitiesAndTrade = $("#principal-activities").val();
+	copyOfPort = $("#copyOfport").val();
+	numberOfship = $("#ships-tonnage").val();
+	maxSizeOfDraught = $("#max-draught").val();
+	typePurpose  = $("#type-purpose").val();
+	minimumDepthAtAnchorage = $("#min-depth").val();
+	shelterAfforded = $("#shelter-afforded").val();
+	holdingGround = $("#holding-ground").val();
+	recommendedPilotage = $("#recommendedPilotage").val();
+	authorityForRequest = $("#authority-request").val();
+	embarkationPosition= $("#embarkation-position").val();
+	regulations= $("#regulations").val();
+	documentToBeProvided= $("#do-position").val();
+	recommendedPilotagApproache= $("#rrg").val();
+	documentToBeProvided= $("#do-position").val();
+	documentToBeProvided= $("#do-position").val();
+	documentToBeProvided= $("#do-position").val();
+	$.ajax({
+		type : "POST",
+		url : "${hydrographicNoteforPortDataUrl}",
+		data : {
+			"<portlet:namespace/>date" : date,
+			"<portlet:namespace/>refNumber" : refNumber,
+			"<portlet:namespace/>nameOfShip" : nameOfShip,
+			"<portlet:namespace/>address" : address,
+			"<portlet:namespace/>TelFaxEmailAddress" : TelFaxEmailAddress,
+			"<portlet:namespace/>observationDataAndTime" : observationDataAndTime,
+			"<portlet:namespace/>objectOfChangesObserved" : objectOfChangesObserved,
+			"<portlet:namespace/>geographicalPositionLatitude" : geographicalPositionLatitude,
+			"<portlet:namespace/>geographicalPositionLongitude" : geographicalPositionLongitude,
+			"<portlet:namespace/>positionMethod" : positionMethod,
+			"<portlet:namespace/>datumUsed" : datumUsed,
+			"<portlet:namespace/>ChartsAffected" : ChartsAffected,
+			"<portlet:namespace/>encsAffected" : encsAffected,
+			"<portlet:namespace/>latestEditionOfIndian" : latestEditionOfIndian,
+			"<portlet:namespace/>tracingPlotPhotograph" : tracingPlotPhotograph,
+			"<portlet:namespace/>latestUpdateDiskHeld" : latestUpdateDiskHeld,
+			"<portlet:namespace/>publicationAffectedEdition" : publicationAffectedEdition,
+			"<portlet:namespace/>pageNum" : pageNum,
+			"<portlet:namespace/>publicationAffected" : publicationAffected,
+			"<portlet:namespace/>detailsOfDocuments" : detailsOfDocuments,
+			"<portlet:namespace/>details" : details,
+			"<portlet:namespace/>limitationsReporting" : limitationsReporting,
+		},
+		success : function(data) {
+			window.location.reload();
+		},
+	});
+}
+ */</script>

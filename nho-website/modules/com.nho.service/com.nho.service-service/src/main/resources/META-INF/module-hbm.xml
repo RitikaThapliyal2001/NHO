@@ -3,8 +3,10 @@
 
 <hibernate-mapping auto-import="false" default-lazy="false">
 	<import class="com.nho.service.model.IndiaWinsNavarea" />
+	<import class="com.nho.service.model.IndiawinsNavareaAdd" />
 	<import class="com.nho.service.model.IndiaWinsNavtex" />
 	<import class="com.nho.service.model.IndiaWinsNavtexAdd" />
+	<import class="com.nho.service.model.IndiaWinsTAndPNoticeAdd" />
 	<import class="com.nho.service.model.IndiaWinsTAndPNotices" />
 	<import class="com.nho.service.model.IntmChartInt" />
 	<import class="com.nho.service.model.INTMCharts" />
@@ -41,6 +43,23 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="statusOfNavarea" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="status" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="coordinates" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+	</class>
+	<class name="com.nho.service.model.impl.IndiawinsNavareaAddImpl" table="nbp_india_wins_navarea_add">
+		<id access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="indiawinsNavareaAddId" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="groupId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="companyId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="userId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="userName" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="createDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="modifiedDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="latitude" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="latitudeMinute" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="longitude" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="longitudeMinute" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="counter" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="indiaWinsNavareaId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 	</class>
 	<class name="com.nho.service.model.impl.IndiaWinsNavtexImpl" table="nho_India_wins_navtex">
 		<id access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="indiaWinsNavtexId" type="long">
@@ -90,6 +109,23 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="longitudeAndLongitudeMinute" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="counter" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="indiaWinsNavtexId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+	</class>
+	<class name="com.nho.service.model.impl.IndiaWinsTAndPNoticeAddImpl" table="nbp_india_wins_t_and_p_add">
+		<id access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="indiaWinsTAndPNoticeAddId" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="groupId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="companyId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="userId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="userName" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="createDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="modifiedDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="latitude" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="latitudeMinute" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="longitude" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="longitudeMinute" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="counter" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="indiaWinsTAndPNoticesId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 	</class>
 	<class name="com.nho.service.model.impl.IndiaWinsTAndPNoticesImpl" table="nho_india_wins_t_and_p_notice">
 		<id access="com.liferay.portal.dao.orm.hibernate.MethodPropertyAccessor" name="indiaWinsTAndPNoticesId" type="long">

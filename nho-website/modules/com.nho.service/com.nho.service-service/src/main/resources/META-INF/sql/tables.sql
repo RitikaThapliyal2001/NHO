@@ -1,3 +1,35 @@
+create table nbp_india_wins_navarea_add (
+	indiawinsNavareaAddId LONG not null primary key,
+	groupId LONG,
+	companyId LONG,
+	userId LONG,
+	userName VARCHAR(75) null,
+	createDate DATE null,
+	modifiedDate DATE null,
+	latitude VARCHAR(75) null,
+	latitudeMinute VARCHAR(75) null,
+	longitude VARCHAR(75) null,
+	longitudeMinute VARCHAR(75) null,
+	counter VARCHAR(75) null,
+	indiaWinsNavareaId LONG
+);
+
+create table nbp_india_wins_t_and_p_add (
+	indiaWinsTAndPNoticeAddId LONG not null primary key,
+	groupId LONG,
+	companyId LONG,
+	userId LONG,
+	userName VARCHAR(75) null,
+	createDate DATE null,
+	modifiedDate DATE null,
+	latitude VARCHAR(75) null,
+	latitudeMinute VARCHAR(75) null,
+	longitude VARCHAR(75) null,
+	longitudeMinute VARCHAR(75) null,
+	counter VARCHAR(75) null,
+	indiaWinsTAndPNoticesId LONG
+);
+
 create table nho_India_wins_navarea (
 	indiaWinsNavareaId LONG not null primary key,
 	groupId LONG,
