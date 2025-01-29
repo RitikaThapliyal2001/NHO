@@ -13,7 +13,7 @@ import java.sql.Types;
 import java.util.Date;
 
 /**
- * The table class for the &quot;nbp_india_wins_navarea_add&quot; database table.
+ * The table class for the &quot;nho_india_wins_navarea_add&quot; database table.
  *
  * @author Brian Wing Shun Chan
  * @see IndiawinsNavareaAdd
@@ -67,7 +67,7 @@ public class IndiawinsNavareaAddTable
 			Column.FLAG_DEFAULT);
 
 	private IndiawinsNavareaAddTable() {
-		super("nbp_india_wins_navarea_add", IndiawinsNavareaAddTable::new);
+		super("nho_india_wins_navarea_add", IndiawinsNavareaAddTable::new);
 	}
 
 }

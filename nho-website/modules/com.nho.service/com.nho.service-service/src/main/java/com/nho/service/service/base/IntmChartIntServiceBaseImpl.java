@@ -20,6 +20,9 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.nho.service.model.IntmChartInt;
 import com.nho.service.service.IntmChartIntService;
 import com.nho.service.service.IntmChartIntServiceUtil;
+import com.nho.service.service.persistence.AbridgedHydrographicNotePersistence;
+import com.nho.service.service.persistence.HydrographicNoteForPortPersistence;
+import com.nho.service.service.persistence.HydrographicNoteIhPersistence;
 import com.nho.service.service.persistence.INTMChartsPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavareaPersistence;
 import com.nho.service.service.persistence.IndiaWinsNavtexAddPersistence;
@@ -120,6 +123,17 @@ public abstract class IntmChartIntServiceBaseImpl
 			throw new SystemException(exception);
 		}
 	}
+
+	@Reference
+	protected AbridgedHydrographicNotePersistence
+		abridgedHydrographicNotePersistence;
+
+	@Reference
+	protected HydrographicNoteForPortPersistence
+		hydrographicNoteForPortPersistence;
+
+	@Reference
+	protected HydrographicNoteIhPersistence hydrographicNoteIhPersistence;
 
 	@Reference
 	protected IndiaWinsNavareaPersistence indiaWinsNavareaPersistence;

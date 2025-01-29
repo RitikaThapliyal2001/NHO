@@ -1,11 +1,15 @@
 package com.nho.hydrographic.notes.web.portlet;
 
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.Validator;
 import com.nho.hydrographic.notes.web.constants.ComNhoHydrographicNotesWebPortletKeys;
+import com.nho.service.model.AbridgedHydrographicNote;
+import com.nho.service.service.AbridgedHydrographicNoteLocalServiceUtil;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -25,7 +29,7 @@ public class AbridgedHydrographicNoteDataResourceCommand implements MVCResourceC
 		String generalLocality = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "generalLocality"));
 		String chartAffected = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "chartAffected"));
 		String editionNumber = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "editionNumber"));
-		String EncAffected = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "EncAffected"));
+		String encAffected = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "encAffected"));
 		String latestUpdateHeld = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latestUpdateHeld"));
 		String dateTimeOfObservation = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "dateTimeOfObservation"));
 		String detailsOfChanges = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "detailsOfChanges"));
@@ -37,11 +41,25 @@ public class AbridgedHydrographicNoteDataResourceCommand implements MVCResourceC
 		String email = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "email"));
 		String phoneNumber = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "phoneNumber"));
 		
-		
-		_log.info("generalLocality---------"+generalLocality);
-		_log.info("chartAffected---------"+chartAffected);
-		_log.info("datum---------"+datum);
+		AbridgedHydrographicNote hydrographicNotedata=null;
+		if(Validator.isNull(hydrographicNotedata)){
+		   hydrographicNotedata = AbridgedHydrographicNoteLocalServiceUtil.createAbridgedHydrographicNote(CounterLocalServiceUtil.increment());
+		}	
+		hydrographicNotedata.setGeneralLocality(generalLocality);
+		hydrographicNotedata.setChartAffected(chartAffected);
+		hydrographicNotedata.setEditionNumber(editionNumber);
+		hydrographicNotedata.setEncAffected(encAffected);
+		hydrographicNotedata.setLatestUpdateHeld(latestUpdateHeld);
+		hydrographicNotedata.setDateTimeOfObservation(dateTimeOfObservation);
+		hydrographicNotedata.setDetailsOfChanges(detailsOfChanges);
+		hydrographicNotedata.setPositionOfDangerLatitude(positionOfDangerLatitude);
+		hydrographicNotedata.setPositionOfDangerLongitude(positionOfDangerLongitude);
+		hydrographicNotedata.setDatum(datum);
+		hydrographicNotedata.setNameAndAddress(nameAndAddress);
+		hydrographicNotedata.setFaxNum(faxNum);
+		hydrographicNotedata.setEmail(email);
+		hydrographicNotedata.setPhoneNumber(phoneNumber);
+		AbridgedHydrographicNoteLocalServiceUtil.updateAbridgedHydrographicNote(hydrographicNotedata);
 		return false;
 	}
-
 }

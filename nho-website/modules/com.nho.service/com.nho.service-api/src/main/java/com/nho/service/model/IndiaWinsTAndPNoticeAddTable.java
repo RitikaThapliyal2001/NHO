@@ -13,7 +13,7 @@ import java.sql.Types;
 import java.util.Date;
 
 /**
- * The table class for the &quot;nbp_india_wins_t_and_p_add&quot; database table.
+ * The table class for the &quot;nho_india_wins_t_and_p_add&quot; database table.
  *
  * @author Brian Wing Shun Chan
  * @see IndiaWinsTAndPNoticeAdd
@@ -67,7 +67,7 @@ public class IndiaWinsTAndPNoticeAddTable
 			Column.FLAG_DEFAULT);
 
 	private IndiaWinsTAndPNoticeAddTable() {
-		super("nbp_india_wins_t_and_p_add", IndiaWinsTAndPNoticeAddTable::new);
+		super("nho_india_wins_t_and_p_add", IndiaWinsTAndPNoticeAddTable::new);
 	}
 
 }
