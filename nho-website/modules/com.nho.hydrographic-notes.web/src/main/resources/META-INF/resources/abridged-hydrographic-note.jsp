@@ -109,7 +109,7 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="upload-doc" class="form-label">Accompanying plots/photographs (if any)</label>
-                    <input type="file" id="upload-doc" name="upload-doc" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" required>
+                    <input type="file" id="upload-doc" name="<portlet:namespace/>upload-doc" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" required>
                 </div>
             </div>
 
@@ -141,7 +141,6 @@
     </div>
 <script>
 function abridgedHydrographicNoteData(){
-	debugger;
 	generalLocality = $("#general-locality").val();
 	chartAffected = $("#chart-affected").val();
 	editionNumber = $("#edition-num").val();
@@ -176,6 +175,9 @@ function abridgedHydrographicNoteData(){
 			"<portlet:namespace/>phoneNumber" : phoneNumber,
 		},
 		success : function(data) {
+			   var result = data.APP_DATA;
+		       var abridgedHydrographicNoteId = result["primaryKey"];
+		       uplaodDocumentInHydrographicNotes('upload-doc','Accompanying plots',abridgedHydrographicNoteId)
 			window.location.reload();
 		},
 	});

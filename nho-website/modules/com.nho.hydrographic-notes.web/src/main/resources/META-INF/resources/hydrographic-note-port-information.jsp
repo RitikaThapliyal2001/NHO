@@ -538,8 +538,8 @@
             <div class="section-title"> VIEWS</div>
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <label for="upload-doc" class="form-label">Photographs (Duly annotated) of the approaches, leading marks, the entrance to the harbour etc.</label>
-                    <input type="file" id="upload-doc" name="upload-doc" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" required>
+                    <label for="photographs-duly-annotated" class="form-label">Photographs (Duly annotated) of the approaches, leading marks, the entrance to the harbour etc.</label>
+                    <input type="file" id="photographs-duly-annotated" name="<portlet:namespace/>photographs-duly-annotated" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" required>
                 </div>
             </div>
 
@@ -554,8 +554,8 @@
             <div class="section-title">SIGNATURE OF THE OBSERVER / REPORTER / MASTER</div>
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <label for="upload-doc" class="form-label">Signature</label>
-                    <input type="file" id="upload-doc" name="upload-doc" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" required>
+                    <label for="signature" class="form-label">Signature</label>
+                    <input type="file" id="signature" name="<portlet:namespace/>signature" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" required>
                 </div>
             </div>
             <div class="btn-outer-side">
@@ -730,8 +730,13 @@
 			"<portlet:namespace/>placesOfInterest" : placesOfInterest,
 			"<portlet:namespace/>anyOtherInformation" : anyOtherInformation,
 		},
+		 async: false,
 		success : function(data) {
-			window.location.reload();
+	   var result = data.APP_DATA;
+       var hydrographicNoteForPortId = result["primaryKey"];
+       uplaodDocumentInHydrographicNotes('photographs-duly-annotated','Hydrographic Notes Photographs Duly',hydrographicNoteForPortId)
+       uplaodDocumentInHydrographicNotes('signature','Hydrographic Notes Signature',hydrographicNoteForPortId)
+	   window.location.reload();
 		},
 	});
 }

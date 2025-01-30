@@ -1,15 +1,21 @@
 package com.nho.hydrographic.notes.web.portlet;
 
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
+import com.liferay.portal.kernel.util.WebKeys;
 import com.nho.hydrographic.notes.web.constants.ComNhoHydrographicNotesWebPortletKeys;
 import com.nho.service.model.HydrographicNoteIh;
 import com.nho.service.service.HydrographicNoteIhLocalServiceUtil;
+
+import java.io.IOException;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -27,7 +33,9 @@ public class HydrographicNoteIhDataResourceCommand implements MVCResourceCommand
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		_log.info("started HydrographicNoteIhDataResourceCommand--------------------------");
-		
+		JSONObject jsonFeed = JSONFactoryUtil.createJSONObject();
+		JSONObject jsonOBJ = JSONFactoryUtil.createJSONObject();
+		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 		String date = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "date"));
 		String refNumber = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "refNumber"));
 		String address = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "address"));
@@ -54,6 +62,7 @@ public class HydrographicNoteIhDataResourceCommand implements MVCResourceCommand
 		if(Validator.isNull(hydrographicNoteIhData)) {
 			hydrographicNoteIhData=HydrographicNoteIhLocalServiceUtil.createHydrographicNoteIh(CounterLocalServiceUtil.increment());
 		}
+		hydrographicNoteIhData.setUserName(themeDisplay.getUser().getFullName());
 		hydrographicNoteIhData.setDate(date);
 		hydrographicNoteIhData.setRefNumber(refNumber);
 		hydrographicNoteIhData.setAddress(address);
@@ -76,7 +85,14 @@ public class HydrographicNoteIhDataResourceCommand implements MVCResourceCommand
 		hydrographicNoteIhData.setDetails(details);
 		hydrographicNoteIhData.setLimitationsReporting(limitationsReporting);
 		HydrographicNoteIhLocalServiceUtil.updateHydrographicNoteIh(hydrographicNoteIhData);
+		jsonOBJ.put("primaryKey", hydrographicNoteIhData.getHydrographicNoteIhId());
+		jsonFeed.put("APP_DATA", jsonOBJ);
+		resourceResponse.setContentType("application/json");
+		try {
+			resourceResponse.getWriter().write(jsonFeed.toString());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 		return false;
 	}
-
 }
