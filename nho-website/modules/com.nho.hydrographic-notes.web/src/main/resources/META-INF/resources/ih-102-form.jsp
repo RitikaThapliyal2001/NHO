@@ -232,8 +232,8 @@
 
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <label for="upload-doc" class="form-label">Signature of the Master/Reporter/Observer</label>
-                    <input type="file" id="upload-doc" name="upload-doc" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" required>
+                    <label for="signature-of-master" class="form-label">Signature of the Master/Reporter/Observer</label>
+                    <input type="file" id="signature-of-master" name="<portlet:namespace/>signature-of-master" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" required>
                 </div>
             </div>
 
@@ -306,7 +306,10 @@ function hydrographicNoteIhData(){
 			"<portlet:namespace/>limitationsReporting" : limitationsReporting,
 		},
 		success : function(data) {
-			window.location.reload();
+		   var result = data.APP_DATA;
+	       var hydrographicNoteIhId = result["primaryKey"];
+	       uplaodDocumentInHydrographicNotes('signature-of-master','Hydro Ih Signature of master',hydrographicNoteIhId)
+		   window.location.reload();
 		},
 	});
 }

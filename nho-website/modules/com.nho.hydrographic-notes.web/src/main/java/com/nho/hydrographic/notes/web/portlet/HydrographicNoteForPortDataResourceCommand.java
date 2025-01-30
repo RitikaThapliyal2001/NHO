@@ -1,15 +1,21 @@
 package com.nho.hydrographic.notes.web.portlet;
 
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
+import com.liferay.portal.kernel.util.WebKeys;
 import com.nho.hydrographic.notes.web.constants.ComNhoHydrographicNotesWebPortletKeys;
 import com.nho.service.model.HydrographicNoteForPort;
 import com.nho.service.service.HydrographicNoteForPortLocalServiceUtil;
+
+import java.io.IOException;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -27,7 +33,9 @@ public class HydrographicNoteForPortDataResourceCommand implements MVCResourceCo
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		_log.info("-----------------started HydrographicNoteForPortDataResourceCommand-----------------");
-		
+		JSONObject jsonFeed = JSONFactoryUtil.createJSONObject();
+		JSONObject jsonOBJ = JSONFactoryUtil.createJSONObject();
+		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 		String date = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "date"));
 		String referenceNumber = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "referenceNumber"));
 		String nameOfShip = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "nameOfShip"));
@@ -113,6 +121,7 @@ public class HydrographicNoteForPortDataResourceCommand implements MVCResourceCo
 		if(Validator.isNull(hydrographicNoteForPortData)) {
 			hydrographicNoteForPortData=HydrographicNoteForPortLocalServiceUtil.createHydrographicNoteForPort(CounterLocalServiceUtil.increment());
 		}
+		hydrographicNoteForPortData.setUserName(themeDisplay.getUser().getFullName());
 		hydrographicNoteForPortData.setDate(date);
 		hydrographicNoteForPortData.setReferenceNumber(referenceNumber);
 		hydrographicNoteForPortData.setNameOfShip(nameOfShip);
@@ -194,6 +203,14 @@ public class HydrographicNoteForPortDataResourceCommand implements MVCResourceCo
 		hydrographicNoteForPortData.setPlacesOfInterest(placesOfInterest);
 		hydrographicNoteForPortData.setAnyOtherInformation(anyOtherInformation);
 		HydrographicNoteForPortLocalServiceUtil.updateHydrographicNoteForPort(hydrographicNoteForPortData);
+		jsonOBJ.put("primaryKey", hydrographicNoteForPortData.getHydrographicNoteForPortId());
+		jsonFeed.put("APP_DATA", jsonOBJ);
+		resourceResponse.setContentType("application/json");
+		try {
+			resourceResponse.getWriter().write(jsonFeed.toString());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 		return false;
 	}
 }
