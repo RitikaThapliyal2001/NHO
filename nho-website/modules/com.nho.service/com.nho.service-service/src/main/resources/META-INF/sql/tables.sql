@@ -436,3 +436,18 @@ create table nho_oc_enc (
 	longTo VARCHAR(75) null,
 	status VARCHAR(75) null
 );
+
+create table nho_registration_form (
+	registrationFormId LONG not null primary key,
+	groupId LONG,
+	companyId LONG,
+	userId LONG,
+	userName VARCHAR(75) null,
+	createDate DATE null,
+	modifiedDate DATE null,
+	nameOfTheShip VARCHAR(75) null,
+	address VARCHAR(75) null,
+	emailAddress VARCHAR(75) null,
+	mobileNumber VARCHAR(75) null,
+	registrationNumber VARCHAR(75) null
+);

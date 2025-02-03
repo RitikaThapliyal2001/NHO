@@ -37,6 +37,7 @@ import com.nho.service.service.persistence.IntmSingleNoticePersistence;
 import com.nho.service.service.persistence.NauticalPublicationPersistence;
 import com.nho.service.service.persistence.OcChartPersistence;
 import com.nho.service.service.persistence.OcEncPersistence;
+import com.nho.service.service.persistence.RegistrationFormPersistence;
 
 import javax.sql.DataSource;
 
@@ -183,6 +184,9 @@ public abstract class IntmChartIntServiceBaseImpl
 
 	@Reference
 	protected OcEncPersistence ocEncPersistence;
+
+	@Reference
+	protected RegistrationFormPersistence registrationFormPersistence;
 
 	@Reference
 	protected com.liferay.counter.kernel.service.CounterLocalService
