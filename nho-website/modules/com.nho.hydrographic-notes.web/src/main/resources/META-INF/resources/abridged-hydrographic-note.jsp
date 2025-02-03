@@ -47,7 +47,7 @@
             background-color: #0045a4;
         }
     </style>
-    <div class="container hydrographic-form-container">
+    <div class="container hydrographic-form-container hide" id="abridgedHydrographicFormContainer">
         <form class="hydrographic-form" method="post">
             <h1>Abridged Hydrographic Note</h1>
             <p>(For Reporting Navigational Dangers/ Changes observed at Sea by Mariners)</p>
@@ -178,7 +178,6 @@ function abridgedHydrographicNoteData(){
 			   var result = data.APP_DATA;
 		       var abridgedHydrographicNoteId = result["primaryKey"];
 		       uplaodDocumentInHydrographicNotes('upload-doc','Accompanying plots',abridgedHydrographicNoteId)
-			window.location.reload();
 		},
 	});
 }

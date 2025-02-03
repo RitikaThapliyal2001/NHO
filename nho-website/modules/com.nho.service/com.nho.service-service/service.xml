@@ -724,4 +724,31 @@
 			<column name="anyOtherInformation" type="String"></column>
 			
 		</entity>
+		<entity name="RegistrationForm" local-service="true"
+			table="nho_registration_form">
+
+			<!-- PK fields -->
+
+			<column name="registrationFormId" primary="true"
+				type="long">
+			</column>
+
+			<!-- Group instance -->
+
+			<column name="groupId" type="long"></column>
+
+			<!-- Audit fields -->
+
+			<column name="companyId" type="long"></column>
+			<column name="userId" type="long"></column>
+			<column name="userName" type="String"></column>
+			<column name="createDate" type="Date"></column>
+			<column name="modifiedDate" type="Date"></column>
+			<!-- other fields -->
+			<column name="nameOfTheShip" type="String"></column>
+			<column name="address" type="String"></column>
+			<column name="emailAddress" type="String"></column>
+			<column name="mobileNumber" type="String"></column>
+			<column name="registrationNumber" type="String"></column>
+		</entity>
 </service-builder>

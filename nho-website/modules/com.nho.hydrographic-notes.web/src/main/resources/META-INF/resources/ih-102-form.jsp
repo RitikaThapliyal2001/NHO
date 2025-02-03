@@ -51,7 +51,7 @@
             font-weight: 500;
         }
     </style>
-    <div class="container ih102-form-container">
+    <div class="container ih102-form-container hide">
         <form method="post">
             <h1>HYDROGRAPHIC NOTE IH.102</h1>
             <p>For Forwarding Information for Indian Charts, ENCs and Publications and Reporting of ENC Related Issues</p>

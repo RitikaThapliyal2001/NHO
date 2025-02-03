@@ -422,4 +422,18 @@
 		<field name="longTo" type="String" />
 		<field name="status" type="String" />
 	</model>
+	<model name="com.nho.service.model.RegistrationForm">
+		<field name="registrationFormId" type="long" />
+		<field name="groupId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="userId" type="long" />
+		<field name="userName" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="nameOfTheShip" type="String" />
+		<field name="address" type="String" />
+		<field name="emailAddress" type="String" />
+		<field name="mobileNumber" type="String" />
+		<field name="registrationNumber" type="String" />
+	</model>
 </model-hints>
