@@ -51,7 +51,7 @@ public class ChartDataResourceCommand implements MVCResourceCommand {
 		ocChart=OcChartLocalServiceUtil.getOcChart(ocChartId);
 		}catch (Exception e) {
 		}
-		if(ocChart==null) {
+		if(Validator.isNull(ocChart)) {
 			ocChart = OcChartLocalServiceUtil.createOcChart(CounterLocalServiceUtil.increment());
 		}
 		ocChart.setChartNo(chartNum);

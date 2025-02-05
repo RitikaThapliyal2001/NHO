@@ -298,10 +298,8 @@ margin-bottom:0;
 		});
 
     });
-        
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
  async function indiaWinsNavTexData(indiaWinsNavtexId,applicationType) {
-	 debugger;
 		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();
     	coditionForLoop=counterInIndiaWinsNavTexForAdd*4;
 		feature = $("input[name='feature']:checked").val();
@@ -408,7 +406,6 @@ margin-bottom:0;
 						"<portlet:namespace/>indiaWinsNavtexId": indiaWinsNavtexId,
 					},
 					success : function(data) {
-						debugger;
 					var result = data.APP_DATA;
 					$("#primaryKey").val(result["primaryKey"]);
 					var primaryKey=$("#primaryKey").val();
@@ -437,7 +434,6 @@ margin-bottom:0;
     } else {
         $(".radius").addClass("hide");
     }
-
     // Handling #addMoreButton visibility
     if (featureValue == "circle") {
         $("#addMoreButton").addClass("hide");
@@ -467,17 +463,14 @@ function addNavtexDataCounter(){
 					"<portlet:namespace/>indiawinsCounter": indiawinsCounter,
             },
 		    success: function (data) {
-		    	/* $("#crop-box").append(data);*/
 		    	indiawinsCounter++;
 		    	$("#indiawinsNavtexCounter").val(indiawinsCounter);
 		    },
 		    error: function (data) {},
 		  });
 }
- 
  /*save data of multile add longitude and latitude  */
  function addindiawinsNavtexData(primaryKey,applicationType) {
-	 debugger;
 	    var indiawinsCounter ="";
 	    if(applicationType=='submit'){
 	    	indiawinsCounter=$("#indiawinsNavtexCounter").val();
@@ -511,107 +504,104 @@ function addNavtexDataCounter(){
 	}}
  
  /*function to add multile rows in latitude and longitude   */
- let counterForNavtex = 2; // Start the counter from 2
+var counterForNavtex = "";
+var applicationType = $("#applicationType").val();
+if (applicationType == "update") {
+    let indiawinsCounter = $("#indiawinsNavtexCounterInUpdate").val();
+    counterForNavtex = parseInt(indiawinsCounter, 10) + 1;
+} else {
+    counterForNavtex = 2; 
+}
+$("#indiawinsNavtexCounterInUpdate").val(counterForNavtex);
 
- function addInputFields() {
-     let iwCounter = counterForNavtex; // Use the main counter for the row ID
-     
-     // Increment the counter by 1 for each new row
-     counterForNavtex++;
+// Function to add input fields dynamically
+function addInputFields() {
+    let iwCounter = counterForNavtex; // Use the main counter for the row ID
+    counterForNavtex++;
+    // Create new row
+    const row = document.createElement("div");
+    row.setAttribute("class", "input-row row mt-3");
+    row.setAttribute("id", "latLonCordinates" + iwCounter); // Dynamically set the ID for the row
 
-     const row = document.createElement("div");
-     row.setAttribute("class", "input-row row mt-3");
-     row.setAttribute("id", "latLonCordinates" + iwCounter); // Dynamically set the ID for the row
+    // Create col-5 containers for the inputs
+    const col1 = document.createElement("div");
+    col1.setAttribute("class", "col-5");
 
-     // Create two col-5 containers
-     const col1 = document.createElement("div");
-     col1.setAttribute("class", "col-5");
+    const col2 = document.createElement("div");
+    col2.setAttribute("class", "col-5");
 
-     const col2 = document.createElement("div");
-     col2.setAttribute("class", "col-5");
+    const col3 = document.createElement("div");
+    col3.setAttribute("class", "col-2");
 
-     const col3 = document.createElement("div");
-     col3.setAttribute("class", "col-2");
+    const placeholders = ["Degree", "Minute", "Degree", "Minute"];
 
-     const placeholders = ["Degree", "Minute", "Degree", "Minute"];
+    // Create four input fields with unique IDs based on the counter
+    for (let i = 0; i < 4; i++) {
+        let iwId = '';
+        if (i == 0) {
+            iwId = 'latitute';
+        } else if (i == 1) {
+            iwId = 'latitude-minute';
+        } else if (i == 2) {
+            iwId = 'longitude';
+        } else if (i == 3) {
+            iwId = 'longitude-minute';
+        }
 
-     // Create four input fields with unique IDs based on the main counter
-     for (let i = 0; i < 4; i++) {
-         let iwId = '';
-         if (i == 0) {
-             iwId = 'latitute';
-         } else if (i == 1) {
-             iwId = 'latitude-minute';
-         } else if (i == 2) {
-             iwId = 'longitude';
-         } else if (i == 3) {
-             iwId = 'longitude-minute';
-         }
+        const inputId = iwId + iwCounter; // Use the main counter for the input ID
+        const input = document.createElement("input");
 
-         const inputId = iwId + iwCounter; // Use the main counter for the input ID
-         const input = document.createElement("input");
+        input.setAttribute("type", "text");
+        input.setAttribute("id", inputId);
+        input.setAttribute("class", "input-field");
+        input.setAttribute("placeholder", placeholders[i]);
 
-         input.setAttribute("type", "text");
-         input.setAttribute("id", inputId);
-         input.setAttribute("class", "input-field");
-         input.setAttribute("placeholder", placeholders[i]);
+        if (i < 2) {
+            col1.appendChild(input);
+        } else {
+            col2.appendChild(input);
+        }
+    }
 
-         if (i < 2) {
-             col1.appendChild(input);
-         } else {
-             col2.appendChild(input);
-         }
-     }
-
-     // Create remove button
-     const removeButton = document.createElement("button");
-     removeButton.classList.add('btn', 'btn-primary', 'ml-3', 'removebtn');
-     var removeIcon = document.createElement('i');
-     removeIcon.classList.add('fas', 'fa-times');
-     removeButton.appendChild(removeIcon);
-     removeButton.onclick = function() {
-         removeRow(row); // Remove the row when the remove button is clicked
-     };
-     col3.appendChild(removeButton);
-
-     // Append columns to the row
-     row.appendChild(col1);
-     row.appendChild(col2);
-
-     // Append the remove button to the row
-     row.appendChild(col3);
-
-     // Append the row to the container
-     document.getElementById('inputrow').appendChild(row);
- }
-
+    // Create remove button
+    const removeButton = document.createElement("button");
+    removeButton.classList.add('btn', 'btn-primary', 'ml-3', 'removebtn');
+    var removeIcon = document.createElement('i');
+    removeIcon.classList.add('fas', 'fa-times');
+    removeButton.appendChild(removeIcon);
+    removeButton.onclick = function() {
+        removeRow(row); // Remove the row when the remove button is clicked
+    };
+    col3.appendChild(removeButton);
+    // Append columns to the row
+    row.appendChild(col1);
+    row.appendChild(col2);
+    // Append the remove button to the row
+    row.appendChild(col3);
+    // Append the row to the container
+    document.getElementById('inputrow').appendChild(row);
+}
  function removeRow(row) {
 	    // Find all input elements inside the row
 	    const inputs = row.querySelectorAll('input');
-
 	    // Clear the IDs of the input fields
 	    inputs.forEach(input => {
 	        input.removeAttribute('id'); // Remove the 'id' attribute
 	    });
-
 	    // Remove the row from the DOM
 	    row.remove();
-
 	    // After removal, update the IDs of all remaining rows
 	    updateRowIds();
 	}
-
 
  function updateRowIds() {
 	 indiawinsNavtexCounter=$("#indiawinsNavtexCounter").val();
 	 $("#indiawinsNavtexCounter").val(indiawinsNavtexCounter-1);
      const rows = document.querySelectorAll('.input-row');
-
      // Loop through each row and renumber the IDs to be sequential
      rows.forEach((row, index) => {
          const newRowId = "latLonCordinates" + (index + 2); // Start from 2 instead of 1
          row.setAttribute("id", newRowId);
-
          // Loop through the input fields in this row and update their IDs
          const inputs = row.querySelectorAll('input');
          inputs.forEach(input => {
@@ -620,9 +610,7 @@ function addNavtexDataCounter(){
              input.setAttribute('id', newId);
          });
      });
-
-     // Update the global counter after removal, ensuring it's aligned with the number of rows
      const totalRows = rows.length;
-     counterForNavtex = totalRows + 2; // Adjust the global counter to start from 2 and match the total rows
+     counterForNavtex = totalRows + 2; 
  }
 </script>

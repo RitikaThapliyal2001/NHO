@@ -6,6 +6,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.Validator;
 import com.nho.indiawins.navtex.constants.IndiaWinsNavtexPortletKeys;
 import com.nho.service.model.IndiaWinsNavtexAdd;
 import com.nho.service.service.IndiaWinsNavtexAddLocalServiceUtil;
@@ -25,9 +26,7 @@ public class AddIndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 	@Override
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
-
 		_log.info("IndiaWins NavTex add Resource Command Started");
-
 		String latitute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latitute"));
 		String latitudeMinute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "latitudeMinute"));
 		String longitude = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longitude"));
@@ -35,23 +34,21 @@ public class AddIndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		String indiawinsCounter = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "indiawinsCounter"));
 		long addIndiaWinsNavtexId = ParamUtil.getLong(resourceRequest, "addIndiaWinsNavtexId");
 		long primaryKeyOfIndiaWinsNavTexData = ParamUtil.getLong(resourceRequest, "primaryKey");
-		String applicationType = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "applicationType"));
 		// Convert the string counter value to long
 		long DeleteCounter = Long.parseLong(indiawinsCounter);
 		IndiaWinsNavtexAdd addIndiaWinsData = null;
-
-		if (DeleteCounter==1){
+		if (DeleteCounter == 1) {
 			try {
 				// Call the method to remove all records created by this unique ID
 				IndiaWinsNavtexAddLocalServiceUtil.removeAllByIndiaWinsNavtexId(primaryKeyOfIndiaWinsNavTexData);
-				_log.info("Successfully deleted all records created by indiaWinsNavtexId: " + primaryKeyOfIndiaWinsNavTexData);
+				_log.info("Successfully deleted all records created by indiaWinsNavtexId: "
+						+ primaryKeyOfIndiaWinsNavTexData);
 			} catch (Exception e) {
 				_log.error("Error deleting records with indiaWinsNavtexId: " + addIndiaWinsNavtexId, e);
 			}
 		}
-
 		// If the data is null
-		if (addIndiaWinsData == null) {
+		if (Validator.isNull(addIndiaWinsData)) {
 			addIndiaWinsData = IndiaWinsNavtexAddLocalServiceUtil.createIndiaWinsNavtexAdd(CounterLocalServiceUtil.increment());
 		}
 		// Set the new data
@@ -61,7 +58,6 @@ public class AddIndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		addIndiaWinsData.setLongitudeMinute(longitudeMinute);
 		addIndiaWinsData.setCounter(indiawinsCounter);
 		addIndiaWinsData.setIndiaWinsNavtexId(primaryKeyOfIndiaWinsNavTexData);
-
 		// Update or add the new data
 		IndiaWinsNavtexAddLocalServiceUtil.updateIndiaWinsNavtexAdd(addIndiaWinsData);
 		_log.info("IndiaWins NavTex add Resource Command ended with the updated values");
