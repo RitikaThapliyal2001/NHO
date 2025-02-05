@@ -7,7 +7,6 @@ import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
-import com.nho.enc.data.web.constants.EncDataWorkflowConstants;
 import com.nho.enc.data.web.constants.EncsDataPortletKeys;
 import com.nho.service.model.OcEnc;
 import com.nho.service.service.OcEncLocalServiceUtil;
@@ -45,11 +44,11 @@ public class EncDataResourceCommad implements MVCResourceCommand {
 		long ocEncId=ParamUtil.getLong(resourceRequest, "ocEncId");
 
 		OcEnc encData = null;
-		if(encData==null) {
+		if(Validator.isNull(encData)) {
 		encData = OcEncLocalServiceUtil.createOcEnc(CounterLocalServiceUtil.increment());
 		}
 		try {
-			encData=OcEncLocalServiceUtil.getOcEnc(ocEncId);
+		encData=OcEncLocalServiceUtil.getOcEnc(ocEncId);
 		} catch (Exception e) {
 		}
 		encData.setEncNum(encNum);
@@ -57,9 +56,9 @@ public class EncDataResourceCommad implements MVCResourceCommand {
 		encData.setName(name);
 		encData.setScale(scale);
 		try {
-			if(Validator.isNotNull(dpub)) {
-			encData.setDpub(new SimpleDateFormat("yyyy-MM-dd").parse(dpub));
-			}
+		if(Validator.isNotNull(dpub)) {
+		encData.setDpub(new SimpleDateFormat("yyyy-MM-dd").parse(dpub));
+		}
 		} catch (ParseException e) {
 		}
 		encData.setCategory(category);
@@ -68,7 +67,6 @@ public class EncDataResourceCommad implements MVCResourceCommand {
 		encData.setLongFrom(longFrom);
 		encData.setLatTo(latTo);
 		encData.setLongTo(longTo);
-//		encData.setStatus(EncDataWorkflowConstants.SUBMITTED_Label);
 		OcEncLocalServiceUtil.updateOcEnc(encData);
 		_log.info("Enc Resource Command ended with the updated values");
 		return false;

@@ -63,7 +63,7 @@
 			<td>
 				<div class="d-flex">
 					<span>
-					<div onClick="editFormDataInIndiawinsNavtex('<%=counter%>','<%=data.getIndiaWinsNavtexId()%>')" id="edit_button" class="action-btn">
+					<div onClick="editFormDataInIndiawinsNavtex('<%=counter%>','<%=data.getIndiaWinsNavtexId()%>','update')" id="edit_button" class="action-btn">
 					<svg width="16" height="16" viewBox="0 0 16 16" fill="none"
 							xmlns="http://www.w3.org/2000/svg">
 							<g clip-path="url(#clip0_5435_1776)">
@@ -147,7 +147,8 @@
         });
         
         /*for Edit form data code by ritika thapliyal*/
-        function editFormDataInIndiawinsNavtex(counter,indiaWinsNavtexId){
+        function editFormDataInIndiawinsNavtex(counter,indiaWinsNavtexId,applicationType){
+        	$('#applicationType').val(applicationType);
             $
             .ajax({
                 type : "POST",
