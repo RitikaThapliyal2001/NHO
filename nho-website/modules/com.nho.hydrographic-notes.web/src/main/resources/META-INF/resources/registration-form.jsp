@@ -249,8 +249,8 @@
     </div>
 </div>
 
-<!-- Bootstrap Modal for Registration Success (Centered) -->
-<div class="modal fade" id="registrationSuccessModal" tabindex="-1" aria-labelledby="registrationSuccessModalLabel" aria-hidden="true">
+<!-- Registration Success Modal -->
+<div class="modal fade" id="registrationSuccessModal" tabindex="-1" aria-labelledby="registrationSuccessModalLabel" aria-hidden="true" style="display: none;">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
@@ -269,8 +269,8 @@
     </div>
 </div>
 
-<!-- Bootstrap Modal for Invalid Registration ID (Large) -->
-<div class="modal fade" id="invalidRegistrationIdModal" tabindex="-1" aria-labelledby="invalidRegistrationIdModalLabel" aria-hidden="true">
+<!-- Invalid Registration ID Modal -->
+<div class="modal fade" id="invalidRegistrationIdModal" tabindex="-1" aria-labelledby="invalidRegistrationIdModalLabel" aria-hidden="true" style="display: none;">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
@@ -295,72 +295,82 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
 
 <script>
-    $(document).ready(function() {
-        // Toggle between registration and login forms
-        $('#show-login').click(function(e) {
-            e.preventDefault();
-            $('#registration-form').hide();
-            $('#login-form').show();
-        });
-        $('#show-registration').click(function(e) {
-            e.preventDefault();
-            $('#login-form').hide();
-            $('#registration-form').show();
-        });
+$(document).ready(function() {
+    // Toggle between registration and login forms
+    $('#show-login').click(function(e) {
+        e.preventDefault();
+        $('#registration-form').hide();
+        $('#login-form').show();
     });
 
-    function registrationFormData(event) {
-        event.preventDefault(); // Prevent form submission
-        var nameOfTheShip = $("#registration-ship-name").val();
-        var address = $("#registration-address").val();
-        var emailAddress = $("#registration-email").val();
-        var mobileNumber = $("#registration-mobile").val();
+    $('#show-registration').click(function(e) {
+        e.preventDefault();
+        $('#login-form').hide();
+        $('#registration-form').show();
+    });
 
-        $.ajax({
-            type: "POST",
-            url: "${registrationFormDataUrl}",
-            data: {
-                "<portlet:namespace/>nameOfTheShip": nameOfTheShip,
-                "<portlet:namespace/>address": address,
-                "<portlet:namespace/>emailAddress": emailAddress,
-                "<portlet:namespace/>mobileNumber": mobileNumber,
-            },
-            success: function(data) {
-                // Show the success modal
-                $('#registrationSuccessModal').modal('show');
-                // Optionally, reset the form
-                $(".registration-form")[0].reset();
-            },
-            error: function() {
-                alert("An error occurred. Please try again.");
-            }
-        });
-    }
+    // Ensure modals are properly closed when clicking outside or pressing ESC
+    $('#registrationSuccessModal').on('hidden.bs.modal', function () {
+        console.log("Registration Success Modal Closed");
+    });
 
-    function checkRegistrationId(event) {
-        event.preventDefault(); // Prevent form submission
-        var registrationId = $("#check-registartion-id").val();
-        $.ajax({
-            type: "POST",
-            url: "${checkRegistrationIdUrl}",
-            data: {
-                "<portlet:namespace/>registrationId": registrationId
-            },
-            success: function(data) {
-                var result = data.APP_DATA;
-                if (data.isRegistered) {
-                    // If the registration ID exists, show the registration form
-                    $("#abridgedHydrographicFormContainer").removeClass("hide");
-                    $("#registrationForm").addClass("hide");
-                } else {
-                    // Show the invalid registration ID modal
-                    $('#invalidRegistrationIdModal').modal('show');
-                }
-            },
-            error: function() {
-                // Show the invalid registration ID modal in case of an error
+    $('#invalidRegistrationIdModal').on('hidden.bs.modal', function () {
+        console.log("Invalid Registration ID Modal Closed");
+    });
+});
+
+function registrationFormData(event) {
+    event.preventDefault(); // Prevent form submission
+    var nameOfTheShip = $("#registration-ship-name").val();
+    var address = $("#registration-address").val();
+    var emailAddress = $("#registration-email").val();
+    var mobileNumber = $("#registration-mobile").val();
+
+    $.ajax({
+        type: "POST",
+        url: "${registrationFormDataUrl}",
+        data: {
+            "<portlet:namespace/>nameOfTheShip": nameOfTheShip,
+            "<portlet:namespace/>address": address,
+            "<portlet:namespace/>emailAddress": emailAddress,
+            "<portlet:namespace/>mobileNumber": mobileNumber,
+        },
+        success: function(data) {
+            // Show the success modal
+            $('#registrationSuccessModal').modal('show');
+            // Optionally, reset the form
+            $(".registration-form")[0].reset();
+        },
+        error: function() {
+            alert("An error occurred. Please try again.");
+        }
+    });
+}
+
+function checkRegistrationId(event) {
+    event.preventDefault(); // Prevent form submission
+    var registrationId = $("#check-registartion-id").val();
+    $.ajax({
+        type: "POST",
+        url: "${checkRegistrationIdUrl}",
+        data: {
+            "<portlet:namespace/>registrationId": registrationId
+        },
+        success: function(data) {
+            var result = data.APP_DATA;
+            if (data.isRegistered) {
+                // If the registration ID exists, show the registration form
+                $("#abridgedHydrographicFormContainer").removeClass("hide");
+                $("#registrationForm").addClass("hide");
+            } else {
+                // Show the invalid registration ID modal
                 $('#invalidRegistrationIdModal').modal('show');
             }
-        });
-    }
+        },
+        error: function() {
+            // Show the invalid registration ID modal in case of an error
+            $('#invalidRegistrationIdModal').modal('show');
+        }
+    });
+}
 </script>
