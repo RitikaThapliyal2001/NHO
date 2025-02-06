@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.StringUtil;
@@ -117,10 +118,10 @@ public class IndiaWinsNavtexModelImpl
 		"drop table nho_India_wins_navtex";
 
 	public static final String ORDER_BY_JPQL =
-		" ORDER BY indiaWinsNavtex.indiaWinsNavtexId ASC";
+		" ORDER BY indiaWinsNavtex.createDate DESC";
 
 	public static final String ORDER_BY_SQL =
-		" ORDER BY nho_India_wins_navtex.indiaWinsNavtexId ASC";
+		" ORDER BY nho_India_wins_navtex.createDate DESC";
 
 	public static final String DATA_SOURCE = "liferayDataSource";
 
@@ -151,6 +152,13 @@ public class IndiaWinsNavtexModelImpl
 	 */
 	@Deprecated
 	public static final long STATUSOFNAVTEX_COLUMN_BITMASK = 8L;
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *		#getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long CREATEDATE_COLUMN_BITMASK = 16L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -1123,17 +1131,18 @@ public class IndiaWinsNavtexModelImpl
 
 	@Override
 	public int compareTo(IndiaWinsNavtex indiaWinsNavtex) {
-		long primaryKey = indiaWinsNavtex.getPrimaryKey();
+		int value = 0;
 
-		if (getPrimaryKey() < primaryKey) {
-			return -1;
+		value = DateUtil.compareTo(
+			getCreateDate(), indiaWinsNavtex.getCreateDate());
+
+		value = value * -1;
+
+		if (value != 0) {
+			return value;
 		}
-		else if (getPrimaryKey() > primaryKey) {
-			return 1;
-		}
-		else {
-			return 0;
-		}
+
+		return 0;
 	}
 
 	@Override

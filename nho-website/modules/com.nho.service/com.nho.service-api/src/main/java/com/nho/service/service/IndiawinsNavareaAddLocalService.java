@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
+import com.nho.service.exception.NoSuchIndiawinsNavareaAddException;
 import com.nho.service.model.IndiawinsNavareaAdd;
 
 import java.io.Serializable;
@@ -238,6 +239,10 @@ public interface IndiawinsNavareaAddLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getIndiawinsNavareaAddsCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiawinsNavareaAdd> getlatitude_longitude(
+		long indiaWinsNavareaId);
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -252,6 +257,9 @@ public interface IndiawinsNavareaAddLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	public void removeAllByIndiaWinsNavareaId(long indiaWinsNavareaId)
+		throws NoSuchIndiawinsNavareaAddException;
 
 	/**
 	 * Updates the indiawins navarea add in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

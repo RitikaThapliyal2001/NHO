@@ -302,6 +302,14 @@ public class IndiaWinsTAndPNoticeAddLocalServiceWrapper
 			getIndiaWinsTAndPNoticeAddsCount();
 	}
 
+	@Override
+	public java.util.List<com.nho.service.model.IndiaWinsTAndPNoticeAdd>
+		getlatitude_longitude(long indiaWinsTAndPNoticesId) {
+
+		return _indiaWinsTAndPNoticeAddLocalService.getlatitude_longitude(
+			indiaWinsTAndPNoticesId);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -322,6 +330,15 @@ public class IndiaWinsTAndPNoticeAddLocalServiceWrapper
 
 		return _indiaWinsTAndPNoticeAddLocalService.getPersistedModel(
 			primaryKeyObj);
+	}
+
+	@Override
+	public void removeAllByIndiaWinsTAndPNoticeAddId(
+			long indiaWinsTAndPNoticesId)
+		throws com.nho.service.exception.NoSuchIndiawinsNavareaAddException {
+
+		_indiaWinsTAndPNoticeAddLocalService.
+			removeAllByIndiaWinsTAndPNoticeAddId(indiaWinsTAndPNoticesId);
 	}
 
 	/**

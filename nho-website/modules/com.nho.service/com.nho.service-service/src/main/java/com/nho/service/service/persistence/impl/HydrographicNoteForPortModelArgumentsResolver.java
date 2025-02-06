@@ -13,6 +13,8 @@ import com.nho.service.model.HydrographicNoteForPortTable;
 import com.nho.service.model.impl.HydrographicNoteForPortImpl;
 import com.nho.service.model.impl.HydrographicNoteForPortModelImpl;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import org.osgi.service.component.annotations.Component;
@@ -53,7 +55,9 @@ public class HydrographicNoteForPortModelArgumentsResolver
 
 		if (!checkColumn ||
 			_hasModifiedColumns(
-				hydrographicNoteForPortModelImpl, columnNames)) {
+				hydrographicNoteForPortModelImpl, columnNames) ||
+			_hasModifiedColumns(
+				hydrographicNoteForPortModelImpl, _ORDER_BY_COLUMNS)) {
 
 			return _getValue(
 				hydrographicNoteForPortModelImpl, columnNames, original);
@@ -115,6 +119,16 @@ public class HydrographicNoteForPortModelArgumentsResolver
 		}
 
 		return false;
+	}
+
+	private static final String[] _ORDER_BY_COLUMNS;
+
+	static {
+		List<String> orderByColumns = new ArrayList<String>();
+
+		orderByColumns.add("createDate");
+
+		_ORDER_BY_COLUMNS = orderByColumns.toArray(new String[0]);
 	}
 
 }

@@ -1,3 +1,4 @@
+<%@page import="com.nho.service.model.IndiaWinsTAndPNoticeAdd"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
@@ -7,11 +8,24 @@
 <%@page import="java.util.List"%>
 <%@ include file="/init.jsp" %>
 <portlet:resourceURL var ="indiaWinsTAndPNoticesDataUrl" id="/india/wins/t/and/p/notices/data"></portlet:resourceURL>
+<portlet:resourceURL var ="addPAndTDataCounterUrl" id="/add/p/and/t/data/counter"></portlet:resourceURL>
+<portlet:resourceURL var ="addIndiawinsPAndTDataUrl" id="/add/p/and/t/data"></portlet:resourceURL>
 <%
 IndiaWinsTAndPNotices dataForEdit=null;
+List<IndiaWinsTAndPNoticeAdd> dataOfNoticeAdd=null;
+int noticeCounter=1;
+
 if(Validator.isNotNull(request.getAttribute("dataForEdit"))){
 	dataForEdit=(IndiaWinsTAndPNotices)request.getAttribute("dataForEdit");
-} %>
+} 
+if(Validator.isNotNull(request.getAttribute("indiawinsCounter"))){
+	noticeCounter=(int)request.getAttribute("indiawinsCounter");
+}
+if (Validator.isNotNull(request.getAttribute("dataOfTAndPNoticeAdd"))) {
+	dataOfNoticeAdd  = (List<IndiaWinsTAndPNoticeAdd>) request.getAttribute("dataOfTAndPNoticeAdd");
+	System.out.println("dataOfNoticeAdd is ------------------"+dataOfNoticeAdd);
+}
+%>
 <style>
 .indiaWinsNotice .form-group .input-group.latlonginput input{
     width:100%;
@@ -51,6 +65,8 @@ width:100% !important;
 
 </style>
     <div class="INTM-Monthly-Data postbox indiaWinsNotice">
+    <input id="indiawinsPAndTCounter" type="hidden" name="indiawinsPAndTCounter" value="1">
+    <input id="primaryKey" type="hidden" name="primaryKey" value="">
         <div id="hb_navarea_form_meta_box" class="postbox ">
             <div class="inside">
             <div id="navarea-from-table">
@@ -103,13 +119,28 @@ width:100% !important;
                     <p class="tab-form-sub-heading fieldAlert hide" id="identifierValidation" style="color: red;">Please Enter Identifier</p>
                     </div>
                 </div>
+              <%if(Validator.isNotNull(dataOfNoticeAdd)){
+                	 String noticeUpdateCount = "";
+                     int maxCounter = 0; 
+                for (IndiaWinsTAndPNoticeAdd noticeAdd : dataOfNoticeAdd) {
+                	String counter = noticeAdd.getCounter();
+                    try {
+                        int currentCounter = Integer.parseInt(counter);
+                        if (currentCounter > maxCounter) {
+                            maxCounter = currentCounter; // Update maxCounter if current counter is greater
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                
+                %>
                 <div class="row clearfix" id="coordinates">
                     <div class="col-sm-5">
                         <div class="form-group form-float">
                             <label for="latitude" style="display: block;">Latitude</label>
                             <div class="input-group latlonginput">
-                                <input name="lat_degree[]" type="number" id="latitute" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
-                                <input name="lat_minute[]" type="text" id="latitude-minute" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
+                                <input name="lat_degree[]" type="number" id="latitute<%=noticeCounter%>" value="<%=Validator.isNotNull(noticeAdd)&&Validator.isNotNull(noticeAdd.getLatitude())?noticeAdd.getLatitude():""%>" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
+                                <input name="lat_minute[]" type="text" id="latitude-minute<%=noticeCounter%>" value="<%=Validator.isNotNull(noticeAdd)&&Validator.isNotNull(noticeAdd.getLatitudeMinute())?noticeAdd.getLatitudeMinute():""%>" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
                                 
                             </div>
                         </div>
@@ -118,15 +149,20 @@ width:100% !important;
                         <div class="form-group form-float longitudeTab">
                             <label for="longitude" style="display: block;">Longitude</label>
                             <div class="input-group latlonginput">
-                                <input name="lng_degree[]" type="number" id="longitude" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
-                                <input name="lng_minute[]" type="text" id="longitude-minute" required="" placeholder="Minute" fdprocessedid="zz791" required>
+                                <input name="lng_degree[]" type="number" id="longitude<%=noticeCounter%>" value="<%=Validator.isNotNull(noticeAdd)&&Validator.isNotNull(noticeAdd.getLongitude())?noticeAdd.getLongitude():""%>" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
+                                <input name="lng_minute[]" type="text" id="longitude-minute<%=noticeCounter%>"  value="<%=Validator.isNotNull(noticeAdd)&&Validator.isNotNull(noticeAdd.getLongitudeMinute())?noticeAdd.getLongitudeMinute():""%>" required="" placeholder="Minute" fdprocessedid="zz791" required>
                                 
                             </div>
                         </div>
                     </div>
+                     <%
+                     noticeCounter =noticeCounter+1;
+                }
+                %>
+                  <input id="indiawinsPAndTCounterInUpdate" type="hidden" name="indiawinsPAndTCounterInUpdate" value="<%=maxCounter%>">
                     <div class="col-md-2">
                     <div class="d-flex  align-items-center h-100">
-                    <a class="btn btn-primary mb-3 mt-5" onclick="addInputFields()" id="addMoreButton">Add more
+                    <a class="btn btn-primary mb-3 mt-5" onclick="addInputFields();addPAndTDataCounter();" id="addMoreButton">Add more
                     <span class="input-group-addon">
                                     <span class="add_content_file" ><i class="fas fa-plus"></i></span>
                                 </span>
@@ -136,7 +172,44 @@ width:100% !important;
                     <div class="col-md-12 input_fields_wrap" id="inputrow">
                     </div>
                 </div>
-
+                 <%
+                }else{%> 
+                  <div class="row clearfix" id="coordinates">
+                    <div class="col-sm-5">
+                        <div class="form-group form-float">
+                            <label for="latitude" style="display: block;">Latitude</label>
+                            <div class="input-group latlonginput">
+                                <input name="lat_degree[]" type="number" id="latitute<%=noticeCounter%>" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
+                                <input name="lat_minute[]" type="text" id="latitude-minute<%=noticeCounter%>" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="form-group form-float longitudeTab">
+                            <label for="longitude" style="display: block;">Longitude</label>
+                            <div class="input-group latlonginput">
+                                <input name="lng_degree[]" type="number" id="longitude<%=noticeCounter%>" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
+                                <input name="lng_minute[]" type="text" id="longitude-minute<%=noticeCounter%>" required="" placeholder="Minute" fdprocessedid="zz791" required>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="d-flex  align-items-center h-100">
+                    <a class="btn btn-primary mb-3 mt-5" onclick="addInputFields();addPAndTDataCounter();" id="addMoreButton">Add more
+                    <span class="input-group-addon">
+                              <span class="add_content_file" ><i class="fas fa-plus"></i></span>
+                    </span>
+                            </a>
+                    </div>
+                    </div>
+                    <div class="col-md-12 input_fields_wrap" id="inputrow">
+                    </div>
+                  </div>
+              <%
+        noticeCounter =noticeCounter+1;
+                  }%>
                     <div class="row clearfix">
                      <div class="col-sm-6">
                         <label for="dtg">Place*</label>
@@ -166,7 +239,6 @@ width:100% !important;
                         <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please Select Charts</p>
 								</div>
 							</div>
-						
 					</div>
                 </div>
                 <div class="row clearfix">
@@ -194,9 +266,9 @@ width:100% !important;
 					</div>
                     <input id="numberOfPandTForAdd" type="hidden" name="numberOfPandTForAdd" value="">
                   <%if(dataForEdit==null){ %>
-                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
+                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>','submit');" class="button-primary" name="submit" fdprocessedid="9osca">Save</button>
                   <%}if(dataForEdit!=null){ %>
-                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>');" class="button-primary" name="submit" fdprocessedid="9osca">Update</button>
+                <button class="btn btn-primary" type="submit" value="Save" id="submit" onclick="indiaWinsTAndPNoticesData('<%=Validator.isNotNull(dataForEdit)&&Validator.isNotNull(dataForEdit.getIndiaWinsTAndPNoticesId())?dataForEdit.getIndiaWinsTAndPNoticesId():"" %>','update');" class="button-primary" name="submit" fdprocessedid="9osca">Update</button>
                 <button type="button" class="btn btn-primary sub" id="PandTNoticeDataCancle">
 							Cancel
 				</button>
@@ -207,7 +279,6 @@ width:100% !important;
     </div>
     </div>
     </div>
-
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
     <script>
@@ -224,7 +295,7 @@ width:100% !important;
 	        });
 	    });
         /*for fetch the value from jQuery for backend ritika thapliyal*/
-       function indiaWinsTAndPNoticesData(indiaWinsTAndPNoticesId) {
+       function indiaWinsTAndPNoticesData(indiaWinsTAndPNoticesId,applicationType) {
       	counterInPandTForAdd=$("#numberOfPandTForAdd").val();
       	coditionForLoop=counterInPandTForAdd*4;
    		feature = $("input[name='feature']:checked").val();
@@ -334,37 +405,115 @@ width:100% !important;
 						"<portlet:namespace/>indiaWinsTAndPNoticesId": indiaWinsTAndPNoticesId,
    					},
    					success : function(data) {
-   					   $(".add-new-button").removeClass("hide");
-   					   $(".INTM-Monthly-Data").addClass("hide");
-   					   $(".table-nowrap").removeClass("hide");
-   					   window.location.reload();
+   					 var result = data.APP_DATA;
+   					 $("#primaryKey").val(result["primaryKey"]);
+   				     var primaryKey=$("#primaryKey").val();
+  					 $(".add-new-button").removeClass("hide");
+  					 $(".INTM-Monthly-Data").addClass("hide");
+  					 $(".table-nowrap").removeClass("hide");
+  					 addIndiawinsPAndTData(primaryKey,applicationType);
+   					 window.location.reload();
    					},
    				});
    	}}
-       let counterInPandTNotice = 1; // To keep track of the number of added input fields
+      function addPAndTDataCounter(){
+         	var indiawinsCounter = $("#indiawinsPAndTCounter").val();
+         	 $.ajax({
+         		    type: "POST",
+         		    url: "${addPAndTDataCounterUrl}",
+         		    data: {
+         					"<portlet:namespace/>indiawinsCounter": indiawinsCounter,
+                     },
+         		    success: function (data) {
+         		    	indiawinsCounter++;
+         		    	$("#indiawinsPAndTCounter").val(indiawinsCounter);
+         		    },
+         		    error: function (data) {},
+         		  });
+        }
+      
+       /*save data of multile add longitude and latitude  */
+       function addIndiawinsPAndTData(primaryKey,applicationType) {
+    	   debugger;
+     	    var indiawinsCounter ="";
+     	    if(applicationType=='submit'){
+     	    	indiawinsCounter=$("#indiawinsPAndTCounter").val();
+     	    }else if(applicationType=='update'){
+     	    	indiawinsCounter=$("#indiawinsPAndTCounterInUpdate").val();
+     	    }
+       	    var indiawinsPAndTCounterInUpdate = $("#indiawinsPAndTCounterInUpdate").val();
+       	    for (var i = 1; i <=indiawinsCounter; i++) {
+       	        var latitute = $("#latitude"+i).val(); 
+       	        var latitudeMinute = $("#latitude-minute"+i).val(); 
+       	        var longitude = $("#longitude"+i).val(); 
+       	        var longitudeMinute = $("#longitude-minute"+i).val();
+       	    $.ajax({
+       	        type: "POST",
+       	        url: "${addIndiawinsPAndTDataUrl}",  // Replace with actual URL
+       	        data: {
+       	            "<portlet:namespace/>latitute": latitute,
+       	            "<portlet:namespace/>latitudeMinute": latitudeMinute,
+       	            "<portlet:namespace/>longitude": longitude,
+       	            "<portlet:namespace/>longitudeMinute": longitudeMinute,
+       	            "<portlet:namespace/>indiawinsCounter": i,
+       	            "<portlet:namespace/>primaryKey": primaryKey,
+       	            "<portlet:namespace/>applicationType": applicationType,
+       	        },
+       	        async: false, 
+       	        success: function(response) {
+       	        },
+       	        error: function(error) {
+       	        }
+       	    });
+       	}} 
+       
+       var counterInPandTNotice = "";
+       var applicationType = $("#applicationType").val();
+       if (applicationType == "update") {
+           let indiawinsCounter = $("#indiawinsPAndTCounterInUpdate").val();
+           counterInPandTNotice = parseInt(indiawinsCounter, 10) + 1;
+       } else {
+    	   counterInPandTNotice = 2; 
+       }
+       $("#indiawinsPAndTCounterInUpdate").val(counterInPandTNotice);
+
+       // Function to add input fields dynamically
        function addInputFields() {
-          counterInPandTForAdd=$("#numberOfPandTForAdd").val();
-          counterInPandTForAdd++;
-          $("#numberOfPandTForAdd").val(counterInPandTForAdd);
-          
-          const row = document.createElement("div");
-          row.setAttribute("class", "input-row row mt-3"); // Ensure the row uses Bootstrap's row class and adds some margin-top
+           let iwCounter = counterInPandTNotice; // Use the main counter for the row ID
+           counterInPandTNotice++;
+           // Create new row
+           const row = document.createElement("div");
+           row.setAttribute("class", "input-row row mt-3");
+           row.setAttribute("id", "latLonCordinates" + iwCounter); // Dynamically set the ID for the row
 
-          // Create two col-6 containers
-          const col1 = document.createElement("div");
-          col1.setAttribute("class", "col-5");
+           // Create col-5 containers for the inputs
+           const col1 = document.createElement("div");
+           col1.setAttribute("class", "col-5");
 
-          const col2 = document.createElement("div");
-          col2.setAttribute("class", "col-5");
-          
-          const col3 = document.createElement("div");
-          col3.setAttribute("class", "col-2 align-items-center d-flex");
-          const placeholders = ["Degree", "Minute", "Degree", "Minute"];
+           const col2 = document.createElement("div");
+           col2.setAttribute("class", "col-5");
 
-           // Create four input fields with unique IDs
+           const col3 = document.createElement("div");
+           col3.setAttribute("class", "col-2");
+
+           const placeholders = ["Degree", "Minute", "Degree", "Minute"];
+
+           // Create four input fields with unique IDs based on the counter
            for (let i = 0; i < 4; i++) {
+               let iwId = '';
+               if (i == 0) {
+                   iwId = 'latitude';
+               } else if (i == 1) {
+                   iwId = 'latitude-minute';
+               } else if (i == 2) {
+                   iwId = 'longitude';
+               } else if (i == 3) {
+                   iwId = 'longitude-minute';
+               }
+
+               const inputId = iwId + iwCounter; // Use the main counter for the input ID
                const input = document.createElement("input");
-               const inputId = "inputField_" + (counterInPandTNotice + i);
+
                input.setAttribute("type", "text");
                input.setAttribute("id", inputId);
                input.setAttribute("class", "input-field");
@@ -375,27 +524,56 @@ width:100% !important;
                    col2.appendChild(input);
                }
            }
+           // Create remove button
            const removeButton = document.createElement("button");
-           removeButton.classList.add('btn','btn-primary','ml-3', 'removebtn');
-    	    var removeIcon =document.createElement('i');
-    	    removeIcon.classList.add('fas','fa-times');
+           removeButton.classList.add('btn', 'btn-primary', 'ml-3', 'removebtn');
+           var removeIcon = document.createElement('i');
+           removeIcon.classList.add('fas', 'fa-times');
            removeButton.appendChild(removeIcon);
            removeButton.onclick = function() {
-           inputrow.removeChild(row); // Remove the row when the remove button is clicked
+               removeRow(row); // Remove the row when the remove button is clicked
            };
            col3.appendChild(removeButton);
            // Append columns to the row
            row.appendChild(col1);
            row.appendChild(col2);
-
            // Append the remove button to the row
            row.appendChild(col3);
-
            // Append the row to the container
            document.getElementById('inputrow').appendChild(row);
-           counterInPandTNotice = counterInPandTNotice + 4; // Increment the counter for next set of input fields
        }
-       
+        function removeRow(row) {
+       	    // Find all input elements inside the row
+       	    const inputs = row.querySelectorAll('input');
+       	    // Clear the IDs of the input fields
+       	    inputs.forEach(input => {
+       	        input.removeAttribute('id'); // Remove the 'id' attribute
+       	    });
+       	    // Remove the row from the DOM
+       	    row.remove();
+       	    // After removal, update the IDs of all remaining rows
+       	    updateRowIds();
+       	}
+
+        function updateRowIds() {
+        	indiawinsPAndTCounter=$("#indiawinsPAndTCounter").val();
+       	 $("#indiawinsPAndTCounter").val(indiawinsPAndTCounter-1);
+            const rows = document.querySelectorAll('.input-row');
+            // Loop through each row and renumber the IDs to be sequential
+            rows.forEach((row, index) => {
+                const newRowId = "latLonCordinates" + (index + 2); // Start from 2 instead of 1
+                row.setAttribute("id", newRowId);
+                // Loop through the input fields in this row and update their IDs
+                const inputs = row.querySelectorAll('input');
+                inputs.forEach(input => {
+                    const currentId = input.getAttribute('id');
+                    const newId = currentId.replace(/\d+$/, (index + 2)); // Replace the last digit with the new index
+                    input.setAttribute('id', newId);
+                });
+            });
+            const totalRows = rows.length;
+            indiawinsPAndTCounter = totalRows + 2; 
+        }
 
        /*for showing radius field in click of circle and arc by ritika thapliyal*/
    		$("input[name='feature']").change(function() {

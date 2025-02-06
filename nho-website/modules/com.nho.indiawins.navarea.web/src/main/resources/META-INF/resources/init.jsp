@@ -10,3 +10,4 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 <liferay-theme:defineObjects />
 
 <portlet:defineObjects />
+<input id="applicationType" type="hidden" name="applicationType" value="">

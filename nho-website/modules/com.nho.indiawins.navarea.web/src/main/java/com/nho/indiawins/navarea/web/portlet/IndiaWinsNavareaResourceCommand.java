@@ -16,6 +16,7 @@ import com.nho.service.model.IndiaWinsNavtex;
 import com.nho.service.service.IndiaWinsNavareaLocalServiceUtil;
 import com.nho.service.service.IndiaWinsNavtexLocalServiceUtil;
 
+import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -37,6 +38,8 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		_log.info("IndiaWins NavArea Resource Command Startred");
+		JSONObject jsonFeed = JSONFactoryUtil.createJSONObject();
+		JSONObject jsonOBJ = JSONFactoryUtil.createJSONObject();
 		String feature = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "feature"));
 		String typeOfNavArea = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "typeOfNavArea"));
 		String dateOfCreation = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "dateOfCreation"));
@@ -94,7 +97,7 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 			navAreaData = IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavarea(indiaWinsNavareaId);
 		} catch (Exception e) {
 		}
-		if(navAreaData==null) {
+		if(Validator.isNull(navAreaData)){
 			navAreaData = IndiaWinsNavareaLocalServiceUtil.createIndiaWinsNavarea(CounterLocalServiceUtil.increment());
 		}
 		navAreaData.setFeature(feature);
@@ -138,8 +141,6 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 			} catch (Exception e) {
 			}	
 		}
-		
-		
 		navAreaData.setDtg(dtg);
 		navAreaData.setIdentifier(identifier);
 		navAreaData.setGeneralArea(generalArea);
@@ -154,8 +155,14 @@ public class IndiaWinsNavareaResourceCommand implements MVCResourceCommand {
 		navAreaData.setStatusOfNavarea(status);
 		navAreaData.setRadius(radius);
 		navAreaData.setCoordinates(jsoArray.toString());
-//		navAreaData.setStatus(IndiawinsNavareaWorkflowConstants.SUBMITTED_Label);
 		IndiaWinsNavareaLocalServiceUtil.updateIndiaWinsNavarea(navAreaData);
+		jsonOBJ.put("primaryKey", navAreaData.getIndiaWinsNavareaId());
+		jsonFeed.put("APP_DATA", jsonOBJ);
+		resourceResponse.setContentType("application/json");
+		try {
+			resourceResponse.getWriter().write(jsonFeed.toString());
+		} catch (IOException e) {
+		}
 		_log.info("IndiaWins NavArea Resource Command ended with the updated values");
 		return false;
 	}

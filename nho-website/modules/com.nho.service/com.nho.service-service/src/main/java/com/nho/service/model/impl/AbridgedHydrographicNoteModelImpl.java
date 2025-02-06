@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
@@ -111,10 +112,10 @@ public class AbridgedHydrographicNoteModelImpl
 		"drop table nho_abridged_hydro_note";
 
 	public static final String ORDER_BY_JPQL =
-		" ORDER BY abridgedHydrographicNote.abridgedHydrographicNoteId ASC";
+		" ORDER BY abridgedHydrographicNote.createDate DESC";
 
 	public static final String ORDER_BY_SQL =
-		" ORDER BY nho_abridged_hydro_note.abridgedHydrographicNoteId ASC";
+		" ORDER BY nho_abridged_hydro_note.createDate DESC";
 
 	public static final String DATA_SOURCE = "liferayDataSource";
 
@@ -127,7 +128,7 @@ public class AbridgedHydrographicNoteModelImpl
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long ABRIDGEDHYDROGRAPHICNOTEID_COLUMN_BITMASK = 1L;
+	public static final long CREATEDATE_COLUMN_BITMASK = 1L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -954,17 +955,18 @@ public class AbridgedHydrographicNoteModelImpl
 
 	@Override
 	public int compareTo(AbridgedHydrographicNote abridgedHydrographicNote) {
-		long primaryKey = abridgedHydrographicNote.getPrimaryKey();
+		int value = 0;
 
-		if (getPrimaryKey() < primaryKey) {
-			return -1;
+		value = DateUtil.compareTo(
+			getCreateDate(), abridgedHydrographicNote.getCreateDate());
+
+		value = value * -1;
+
+		if (value != 0) {
+			return value;
 		}
-		else if (getPrimaryKey() > primaryKey) {
-			return 1;
-		}
-		else {
-			return 0;
-		}
+
+		return 0;
 	}
 
 	@Override

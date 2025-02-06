@@ -141,7 +141,7 @@ margin-bottom:0;
                         if (currentCounter > maxCounter) {
                             maxCounter = currentCounter; // Update maxCounter if current counter is greater
                         }
-                    } catch (NumberFormatException e) {
+                    } catch (Exception e) {
                         e.printStackTrace(); // Handle parsing exception
                     }
                 
@@ -183,9 +183,9 @@ margin-bottom:0;
                 </div>
                 <div class="col-md-12 input_fields_wrap" id="inputrow">
                 </div>
+                </div>
                     <%
                 }else{%>
-                </div>
                    <div class="row clearfix" id="coordinates">
                     <div class="col-sm-5">
                         <div class="form-group form-float">
@@ -220,7 +220,7 @@ margin-bottom:0;
                     </div>
                     <%
                     navtexCounter =navtexCounter+1;
-                }%>
+                  }%>
                 </div>
                     <div class="row clearfix">
                     <div class="col-sm-6">
@@ -290,14 +290,17 @@ margin-bottom:0;
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
      <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
     <script>
+    $(function () {
+        $("#charts-data-in-navtex").selectize();
+    });
     
   $(document).ready(function () {
     	var selector = $('#charts-data-in-navtex');
 		selector.selectize({
 		  plugins: ['remove_button']
 		});
-
-    });
+  });
+  
     /*for fetch the value from jQuery for backend code by ritika thapliyal*/
  async function indiaWinsNavTexData(indiaWinsNavtexId,applicationType) {
 		counterInIndiaWinsNavTexForAdd=$("#numberOfNavTexForAdd").val();

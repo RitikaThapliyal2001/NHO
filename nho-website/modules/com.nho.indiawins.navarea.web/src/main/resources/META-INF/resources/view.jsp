@@ -65,7 +65,7 @@
 			<td>
 				<div class="d-flex">
 					<span>
-						<div onClick="editFormDataInIndiawinsNavarea('<%=counter%>','<%=data.getIndiaWinsNavareaId()%>')" class="action-btn">
+						<div onClick="editFormDataInIndiawinsNavarea('<%=counter%>','<%=data.getIndiaWinsNavareaId()%>','update')" class="action-btn">
 							<svg width="16" height="16" viewBox="0 0 16 16" fill="none"
 									xmlns="http://www.w3.org/2000/svg">
 									<g clip-path="url(#clip0_5435_1776)">
@@ -149,7 +149,8 @@
        });
  		
  		 /*for Edit form data code by ritika thapliyal*/
-        function editFormDataInIndiawinsNavarea(counter,indiaWinsNavareaId){
+        function editFormDataInIndiawinsNavarea(counter,indiaWinsNavareaId,applicationType){
+        	$('#applicationType').val(applicationType);
             $
             .ajax({
                 type : "POST",

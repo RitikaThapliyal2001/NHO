@@ -41,8 +41,7 @@ public class EditFormDataInIndiawinsNavtexResourceCommand implements MVCResource
 			e.printStackTrace();
 		}
 		resourceRequest.setAttribute("dataOfIndiawinsNavtex", dataOfIndiawinsNavtex);
-		 resourceRequest.setAttribute("dataOfIndiawinsNavtexAdd",dataOfIndiawinsNavtexAdd);
-		
+		resourceRequest.setAttribute("dataOfIndiawinsNavtexAdd",dataOfIndiawinsNavtexAdd);
 		try {
 			resourceRequest.getPortletContext().getRequestDispatcher("/addIndiawinsNavtex.jsp").include(resourceRequest,
 					resourceResponse);

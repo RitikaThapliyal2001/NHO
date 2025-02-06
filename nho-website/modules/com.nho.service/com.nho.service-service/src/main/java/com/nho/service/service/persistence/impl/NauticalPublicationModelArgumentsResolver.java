@@ -70,6 +70,14 @@ public class NauticalPublicationModelArgumentsResolver
 					nauticalPublicationModelImpl.getColumnBitmask(columnName);
 			}
 
+			if (finderPath.isBaseModelResult() &&
+				(NauticalPublicationPersistenceImpl.
+					FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION ==
+						finderPath.getCacheName())) {
+
+				finderPathColumnBitmask |= _ORDER_BY_COLUMNS_BITMASK;
+			}
+
 			_finderPathColumnBitmasksCache.put(
 				finderPath, finderPathColumnBitmask);
 		}
@@ -117,5 +125,16 @@ public class NauticalPublicationModelArgumentsResolver
 
 	private static final Map<FinderPath, Long> _finderPathColumnBitmasksCache =
 		new ConcurrentHashMap<>();
+
+	private static final long _ORDER_BY_COLUMNS_BITMASK;
+
+	static {
+		long orderByColumnsBitmask = 0;
+
+		orderByColumnsBitmask |= NauticalPublicationModelImpl.getColumnBitmask(
+			"createDate");
+
+		_ORDER_BY_COLUMNS_BITMASK = orderByColumnsBitmask;
+	}
 
 }
