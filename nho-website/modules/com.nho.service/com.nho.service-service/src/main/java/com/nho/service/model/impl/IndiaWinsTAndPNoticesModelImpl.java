@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.StringUtil;
@@ -114,10 +115,10 @@ public class IndiaWinsTAndPNoticesModelImpl
 		"drop table nho_india_wins_t_and_p_notice";
 
 	public static final String ORDER_BY_JPQL =
-		" ORDER BY indiaWinsTAndPNotices.indiaWinsTAndPNoticesId ASC";
+		" ORDER BY indiaWinsTAndPNotices.createDate DESC";
 
 	public static final String ORDER_BY_SQL =
-		" ORDER BY nho_india_wins_t_and_p_notice.indiaWinsTAndPNoticesId ASC";
+		" ORDER BY nho_india_wins_t_and_p_notice.createDate DESC";
 
 	public static final String DATA_SOURCE = "liferayDataSource";
 
@@ -148,6 +149,13 @@ public class IndiaWinsTAndPNoticesModelImpl
 	 */
 	@Deprecated
 	public static final long STATUSOFTANDPNOTICE_COLUMN_BITMASK = 8L;
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *		#getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long CREATEDATE_COLUMN_BITMASK = 16L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -1057,17 +1065,18 @@ public class IndiaWinsTAndPNoticesModelImpl
 
 	@Override
 	public int compareTo(IndiaWinsTAndPNotices indiaWinsTAndPNotices) {
-		long primaryKey = indiaWinsTAndPNotices.getPrimaryKey();
+		int value = 0;
 
-		if (getPrimaryKey() < primaryKey) {
-			return -1;
+		value = DateUtil.compareTo(
+			getCreateDate(), indiaWinsTAndPNotices.getCreateDate());
+
+		value = value * -1;
+
+		if (value != 0) {
+			return value;
 		}
-		else if (getPrimaryKey() > primaryKey) {
-			return 1;
-		}
-		else {
-			return 0;
-		}
+
+		return 0;
 	}
 
 	@Override

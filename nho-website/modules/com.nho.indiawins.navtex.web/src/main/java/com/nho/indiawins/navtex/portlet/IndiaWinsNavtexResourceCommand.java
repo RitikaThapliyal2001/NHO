@@ -55,8 +55,6 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		String status = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "status"));
 		String valueOfData = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "valueOfData"));
 		long indiaWinsNavtexId=ParamUtil.getLong(resourceRequest, "indiaWinsNavtexId");
-		String applicationType = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "applicationType"));
-		
 		String[] dataOfAddedFields = valueOfData.split(",");
 		double[] doubles = new double[dataOfAddedFields.length];
 		JSONArray jsoArray = new JSONFactoryUtil().createJSONArray();
@@ -124,7 +122,6 @@ public class IndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		navTexData.setCoordinates(jsoArray.toString());
 		IndiaWinsNavtexLocalServiceUtil.updateIndiaWinsNavtex(navTexData);
 		jsonOBJ.put("primaryKey", navTexData.getIndiaWinsNavtexId());
-		jsonOBJ.put("applicationType", applicationType);
 		jsonFeed.put("APP_DATA", jsonOBJ);
 		resourceResponse.setContentType("application/json");
 		try {

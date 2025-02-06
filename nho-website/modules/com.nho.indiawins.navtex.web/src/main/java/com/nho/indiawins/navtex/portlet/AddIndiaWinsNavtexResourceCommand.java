@@ -32,7 +32,6 @@ public class AddIndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 		String longitude = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longitude"));
 		String longitudeMinute = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "longitudeMinute"));
 		String indiawinsCounter = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "indiawinsCounter"));
-		long addIndiaWinsNavtexId = ParamUtil.getLong(resourceRequest, "addIndiaWinsNavtexId");
 		long primaryKeyOfIndiaWinsNavTexData = ParamUtil.getLong(resourceRequest, "primaryKey");
 		// Convert the string counter value to long
 		long DeleteCounter = Long.parseLong(indiawinsCounter);
@@ -44,7 +43,6 @@ public class AddIndiaWinsNavtexResourceCommand implements MVCResourceCommand {
 				_log.info("Successfully deleted all records created by indiaWinsNavtexId: "
 						+ primaryKeyOfIndiaWinsNavTexData);
 			} catch (Exception e) {
-				_log.error("Error deleting records with indiaWinsNavtexId: " + addIndiaWinsNavtexId, e);
 			}
 		}
 		// If the data is null

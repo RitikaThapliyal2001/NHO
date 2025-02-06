@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
+import com.nho.service.exception.NoSuchIndiawinsNavareaAddException;
 import com.nho.service.model.IndiaWinsTAndPNoticeAdd;
 
 import java.io.Serializable;
@@ -238,6 +239,10 @@ public interface IndiaWinsTAndPNoticeAddLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getIndiaWinsTAndPNoticeAddsCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<IndiaWinsTAndPNoticeAdd> getlatitude_longitude(
+		long indiaWinsTAndPNoticesId);
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -252,6 +257,10 @@ public interface IndiaWinsTAndPNoticeAddLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	public void removeAllByIndiaWinsTAndPNoticeAddId(
+			long indiaWinsTAndPNoticesId)
+		throws NoSuchIndiawinsNavareaAddException;
 
 	/**
 	 * Updates the india wins t and p notice add in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

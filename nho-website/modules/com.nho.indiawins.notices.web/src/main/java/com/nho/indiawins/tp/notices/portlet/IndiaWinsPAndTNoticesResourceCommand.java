@@ -11,10 +11,10 @@ import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.nho.indiawins.tp.notices.constants.IndiaWinsTPNoticesPortletKeys;
-import com.nho.indiawins.tp.notices.constants.IndiaWinsTPNoticesWorkflowConstants;
 import com.nho.service.model.IndiaWinsTAndPNotices;
 import com.nho.service.service.IndiaWinsTAndPNoticesLocalServiceUtil;
 
+import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -36,6 +36,8 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		_log.info("inside IndiaWinsPAndTNotices  Resource Command Startred");
+		JSONObject jsonFeed = JSONFactoryUtil.createJSONObject();
+		JSONObject jsonOBJ = JSONFactoryUtil.createJSONObject();
 		String feature = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "feature"));
 		String radius = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "radius"));
 		String dateOfCreation = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "dateOfCreation"));
@@ -122,6 +124,13 @@ public class IndiaWinsPAndTNoticesResourceCommand implements MVCResourceCommand 
 		noticeData.setMessage(message);
 		noticeData.setCoordinates(jsoArray.toString());
 		IndiaWinsTAndPNoticesLocalServiceUtil.updateIndiaWinsTAndPNotices(noticeData);
+		jsonOBJ.put("primaryKey", noticeData.getIndiaWinsTAndPNoticesId());
+		jsonFeed.put("APP_DATA", jsonOBJ);
+		resourceResponse.setContentType("application/json");
+		try {
+			resourceResponse.getWriter().write(jsonFeed.toString());
+		} catch (IOException e) {
+		}
 		_log.info("IndiaWinsPAndTNotices Resource Command ended with the updated values");
 		return false;
 	}
