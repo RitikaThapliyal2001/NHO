@@ -150,10 +150,10 @@ height: 1.3rem;
 <div class="row" >
 <div class="col-12">
 
-				<div class="card">
+		<div class="card">
 			<div class="card-heading">
 			</div>
-			<div id="newdiv">
+		 <div id="newdiv">
 				<table id="data-table" class="table table-striped">
 					<thead>
 						<tr>
@@ -167,7 +167,7 @@ height: 1.3rem;
 						<!-- Data rows will be inserted here dynamically -->
 					</tbody>
 				</table>
-			</div>
+		 </div>
 		</div>
 		</div>
 		<div class="col-12">
@@ -267,7 +267,6 @@ var cursor = chart.set("cursor", am5xy.XYCursor.new(root, {
   behavior: "none"
 }));
 cursor.lineY.set("visible", false);
-
 
 // Generate random data
 var date = new Date();
@@ -415,8 +414,8 @@ function getStartDateAndEndDate(){
 function getCountOfActiveUserByCountry() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
-	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'test');
+	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -802,7 +801,6 @@ function getCountOfActiveUserByCity() {
   });
 }
 
-
 function fetchActiveUsers() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
@@ -859,7 +857,6 @@ function fetchSessionsCount() {
 	  });
 }
 
-
 function fetchPageviewsCount() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
@@ -887,7 +884,8 @@ function fetchPageviewsCount() {
 	    console.error('Error fetching pageviews count:', error);
 	    document.getElementById('pageviewsCount').textContent = 'Error fetching data';
 	  });
-	}
+}
+	  
 /*fetch data of API's in Tabular form*/	
 	/*fetch Data of Active User by city */
 function activeUserByCitydPopulateIntoTable() {
@@ -926,29 +924,22 @@ function activeUserByCitydPopulateIntoTable() {
             activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
         })).sort((a, b) => b.activeUsers - a.activeUsers);
 
-        // Populate the table with the fetched data
-        const tableBody = document.querySelector('#data-table tbody');
-        tableBody.innerHTML = ''; // Clear any existing rows
+        // Initialize DataTable or clear and repopulate
+        const table = $('#data-table').DataTable();
 
+        // Clear any existing data in the table
+        table.clear();
+
+        // Add new rows to the table
         dataArray.forEach(item => {
-            const row = document.createElement('tr');
-
-            const serialNoCell = document.createElement('td');
-            serialNoCell.textContent = item.serialNo;
-            row.appendChild(serialNoCell);
-
-            const cityCell = document.createElement('td');
-            cityCell.textContent = item.city;
-            row.appendChild(cityCell);
-
-            const activeUsersCell = document.createElement('td');
-            activeUsersCell.textContent = item.activeUsers;
-            row.appendChild(activeUsersCell);
-
-            // Add more columns as needed
-
-            tableBody.appendChild(row);
+            table.row.add([
+                item.serialNo,
+                item.city,
+                item.activeUsers
+            ]);
         });
+        // Redraw the table to reflect the new data
+        table.draw();
     })
     .catch(error => {
         console.error('Error fetching active users by city:', error);
@@ -980,11 +971,9 @@ function activeUserByCountryPopulateIntoTable() {
         if (typeof activeUsersByCountry === 'string') {
             activeUsersByCountry = JSON.parse(activeUsersByCountry);
         }
-
         if (!activeUsersByCountry.rows) {
             throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountry));
         }
-
         // Map data and sort by activeUsers in descending order
         const dataArray = activeUsersByCountry.rows.map((row, index) => ({
             serialNo: index + 1,
@@ -992,29 +981,22 @@ function activeUserByCountryPopulateIntoTable() {
             activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
         })).sort((a, b) => b.activeUsers - a.activeUsers);
 
-        // Populate the table with the fetched data
-        const tableBody = document.querySelector('#data-table-in-country tbody');
-        tableBody.innerHTML = ''; // Clear any existing rows
+        // Initialize DataTable or clear and repopulate
+        const table = $('#data-table-in-country').DataTable();
 
+        // Clear any existing data in the table
+        table.clear();
+
+        // Add new rows to the table
         dataArray.forEach(item => {
-            const row = document.createElement('tr');
-
-            const serialNoCell = document.createElement('td');
-            serialNoCell.textContent = item.serialNo;
-            row.appendChild(serialNoCell);
-
-            const countryCell = document.createElement('td');
-            countryCell.textContent = item.country;
-            row.appendChild(countryCell);
-
-            const activeUsersCell = document.createElement('td');
-            activeUsersCell.textContent = item.activeUsers;
-            row.appendChild(activeUsersCell);
-
-            // Add more columns as needed
-
-            tableBody.appendChild(row);
+            table.row.add([
+                item.serialNo,
+                item.country,
+                item.activeUsers
+            ]);
         });
+        // Redraw the table to reflect the new data
+        table.draw();
     })
     .catch(error => {
         console.error('Error fetching active users by country:', error);
@@ -1050,7 +1032,6 @@ function activeUserOfCountryLast30MinPopulateIntoTable() {
         if (!activeUsersByCountryLast30Minutes.rows) {
             throw new Error('Unexpected data format: ' + JSON.stringify(activeUsersByCountryLast30Minutes));
         }
-
         // Map data and sort by activeUsers in descending order
         const dataArray = activeUsersByCountryLast30Minutes.rows.map((row, index) => ({
             serialNo: index + 1,
@@ -1058,57 +1039,40 @@ function activeUserOfCountryLast30MinPopulateIntoTable() {
             activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
         })).sort((a, b) => b.activeUsers - a.activeUsers);
 
-        // Populate the table with the fetched data
-        const tableBody = document.querySelector('#data-table-in-country-last-30-min tbody');
-        tableBody.innerHTML = ''; // Clear any existing rows
+        // Initialize DataTable or clear and repopulate
+        const table = $('#data-table-in-country-last-30-min').DataTable();
 
+        // Clear any existing data
+        table.clear();
+
+        // Add new rows
         dataArray.forEach(item => {
-            const row = document.createElement('tr');
-
-            const serialNoCell = document.createElement('td');
-            serialNoCell.textContent = item.serialNo;
-            row.appendChild(serialNoCell);
-
-            const countryCell = document.createElement('td');
-            countryCell.textContent = item.country;
-            row.appendChild(countryCell);
-
-            const activeUsersCell = document.createElement('td');
-            activeUsersCell.textContent = item.activeUsers;
-            row.appendChild(activeUsersCell);
-
-            // Add more columns as needed
-
-            tableBody.appendChild(row);
+            table.row.add([
+                item.serialNo,
+                item.country,
+                item.activeUsers
+            ]);
         });
-    })
+        // Redraw the table to reflect the new data
+        table.draw();
+     })
     .catch(error => {
         console.error('Error fetching active users CountryLast30Minutes:', error);
     });
 }
-
-
-
 function toggleDivs() {
     var card = document.getElementById('cardRow');
     var table = document.getElementById('tableRow');
     var button = document.getElementById('viewBtn');
     var icon = button.querySelector('i');
-
     if (card.style.display === 'block') {
     	card.style.display = 'none';
     	table.style.display = 'block';
     	icon.className = 'fa-solid fa-id-card';
-    } else {
-    	card.style.display = 'block';
+    }else {
+    	card.style.display = 'block'; 
     	table.style.display = 'none';
     	icon.className = 'fa-solid fa-table';
     }
-    
 }
-
-
-
-
-
 </script>
