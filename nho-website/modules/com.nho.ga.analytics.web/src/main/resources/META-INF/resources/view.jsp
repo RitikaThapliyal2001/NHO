@@ -6,145 +6,135 @@
 <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
-.card{
- box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
- padding:15px;
+.card {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    padding: 15px;
+    border-radius: 8px;
 }
 .card table.dataTable {
     width: 100% !important;
     margin: 0 auto;
     border-spacing: 0;
 }
-.card-heading{ 
-padding:15px;
-
+.card-heading {
+    padding: 15px;
+    font-weight: bold;
 }
-.count-data{
-	display: flex;
+.count-data {
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 100px;
-   border-bottom: 1px solid;
+    gap: 50px;
+    border-bottom: 1px solid;
+    padding-bottom: 10px;
 }
-.count-data p{
-	font-size: 12px;
-    font-weight: 800;
+.count-data p {
+    font-size: 14px;
+    font-weight: 700;
 }
-#semichartdiv{
- width: 100%;
-  max-width:100%;
-  height: 300px;
+#semichartdiv, #chartdiv, #sidechartdiv, #piechartdiv, #legendpiechartdiv {
+    width: 100%;
+    height: 350px;
 }
-#chartdiv, #sidechartdiv{
-  width: 100%;
-  max-width:100%;
-  height: 250px;
+.date-section {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
 }
-#piechartdiv, #legendpiechartdiv {
-  width: 100%;
-  max-width:100%;
-  height: 300px;
+.date-section .date-fields {
+    display: flex;
+    gap: 15px;
+    align-items: center;
 }
-.date-section{
-display:flex;
-gap:20px;
-justify-content: space-between;
-align-items:center;
+.date-section .date-fields input {
+    height: 2rem;
+    width: 150px;
+    border-radius: 5px;
+    padding: 5px;
 }
-.date-section .date-fields{
-display:flex;
-gap:10px;
-align-items:center;
+#cardRow {
+    display: block;
 }
-.date-section .date-fields input{
-height: 1.3rem;
-    width: 130px;
+.chart-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
-
-
-#cardRow, #tableRow {
-            display: none;
-        }
-        #cardRow{
-            display: block; /* Initially visible */
-        }
+.chart-container .chart-card {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 400px;
+}
+.full-width {
+    flex: 1 1 100%;
+}
+.am5-label {
+    font-size: 12px !important;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 80px;
+}
 </style>
 <div class="row">
-<div class="col-12">
-	<div class="date-section mb-2">
-		<div class="date-fields">
-			<div class="form-group mb-0">
-				<label for="start-date" class="mb-0">Start Date</label>
-				<input type="date" class="form-control" id="start-date"
-					placeholder="DD-MM-YYYY"/>
-			</div>
-			<div class="form-group mb-0">
-				<label for="end-date" class="mb-0">End Date</label>
-				<input type="date"id="end-date"
-					placeholder="DD-MM-YYYY" onchange="getStartDateAndEndDate()"/>
-			</div>
-			</div>
-	<div class="button-section">
-			<button class="btn btn-primary" onclick="toggleDivs()" id="viewBtn"><i class="fa-solid fa-table"></i></button>
-			
-			</div>
-		
-		</div>
-</div>
+    <div class="col-12">
+        <div class="date-section mb-2">
+            <div class="date-fields">
+                <div class="form-group mb-0">
+                    <label for="start-date" class="mb-0">Start Date</label>
+                    <input type="date" class="form-control" id="start-date" placeholder="DD-MM-YYYY"/>
+                </div>
+                <div class="form-group mb-0">
+                    <label for="end-date" class="mb-0">End Date</label>
+                    <input type="date" id="end-date" class="form-control" placeholder="DD-MM-YYYY" onchange="getStartDateAndEndDate()"/>
+                </div>
+            </div>
+            <div class="button-section">
+                <button class="btn btn-primary" onclick="toggleDivs()" id="viewBtn"><i class="fa-solid fa-table"></i></button>
+            </div>
+        </div>
+    </div>
 </div>
 <div id="cardRow">
-<div class="row" >
-	<div class="col-md-7">	
-	<div class="card">
-			<div class="card-heading">
-				<h5>Google Analytics Overview</h5>
-			</div>
-			<div class="count-data">
-				<div class="text-center">
-				<h3 id="pageviewsCount">34,67</h3>
-				<p> PAGEVIEWS</p>
-				</div>
-				<div class="text-center">
-				<h3 id="sessionsCount">455,67</h3>
-				<p>SESSIONS</p>
-				</div>
-				<div class="text-center">
-				<h3 id="activeUsers">344,67</h3>
-				<p>USERS</p>
-				</div>
-			</div>
-			<div id="chartdiv"></div>
-	</div>
-	<div class="card">
-		<div class="card-heading">
-			<h5>Active User By City</h5>
-		</div>
-		<div id="semichartdiv"></div>
-	</div>
-	<div class="card">
-		<div class="card-heading">
-			<h5>Active User In Last 30 Minutes by Country</h5>
-		</div>
-		<div id="legendpiechartdiv"></div>
-	</div>
-
-	</div>
-	<div class="col-md-5">	
-	<div class="card">
-		<div class="card-heading">
-			<h5>Active user count by Country</h5>
-		</div>
-		<div id="piechartdiv"></div>
-	</div>
-	
-	<div class="card">
-		<div class="card-heading">
-			<h5>Google Analytics Demographics</h5>
-		</div>
-		<div id="sidechartdiv"></div>
-	</div>
-	</div>
-</div>
+    <div class="chart-container">
+        <div class="chart-card card">
+            <div class="card-heading"><h5>Google Analytics Overview</h5></div>
+            <div class="count-data">
+                <div class="text-center">
+                    <h3 id="pageviewsCount">34,67</h3>
+                    <p>PAGEVIEWS</p>
+                </div>
+                <div class="text-center">
+                    <h3 id="sessionsCount">455,67</h3>
+                    <p>SESSIONS</p>
+                </div>
+                <div class="text-center">
+                    <h3 id="activeUsers">344,67</h3>
+                    <p>USERS</p>
+                </div>
+            </div>
+            <div id="chartdiv"></div>
+        </div>
+        <div class="chart-card card">
+            <div class="card-heading"><h5>Active User In Last 30 Minutes by Country</h5></div>
+            <div id="legendpiechartdiv"></div>
+        </div>
+        <div class="chart-card card">
+            <div class="card-heading"><h5>Active user count by Country</h5></div>
+            <div id="piechartdiv"></div>
+        </div>
+        <div class="chart-card card">
+            <div class="card-heading"><h5>Google Analytics Demographics</h5></div>
+            <div id="sidechartdiv"></div>
+        </div>
+        <div class="full-width card">
+            <div class="card-heading"><h5>Active User By City</h5></div>
+            <div id="semichartdiv"></div>
+        </div>
+    </div>
 </div>
 <div id="tableRow">
 <div class="row" >
@@ -414,8 +404,8 @@ function getStartDateAndEndDate(){
 function getCountOfActiveUserByCountry() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -494,8 +484,8 @@ function getCountOfActiveUserByCountry() {
 function getActiveUsersByCountryLast30Minutes() {
   const startDate = $("#start-date").val();
   const endDate = $("#end-date").val();
-  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
-  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
+  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 
   fetch(apiEndpoint, {
     headers: {
@@ -698,8 +688,8 @@ chart.appear(1000, 100);
 function getCountOfActiveUserByCity() {
   const startDate = $("#start-date").val();
   const endDate = $("#end-date").val();
-  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
-  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
+  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 
   fetch(apiEndpoint, {
     headers: {
@@ -725,10 +715,15 @@ function getCountOfActiveUserByCity() {
     }
 
     // Map data and sort by activeUsers in descending order
-    const dataArray = activeUsersByCity.rows.map(row => ({
-      city: row.dimensionValues[0].value,
-      activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
-    })).sort((a, b) => b.activeUsers - a.activeUsers);
+    const dataArray = activeUsersByCity.rows.map(row => {
+      const fullCityName = row.dimensionValues[0].value;
+      const shortCityName = fullCityName.length > 4 ? fullCityName.substring(0, 4) + '.' : fullCityName; // Shorten city names
+      return {
+        city: shortCityName,
+        fullCity: fullCityName, // Store full name for tooltip
+        activeUsers: row.metricValues[0].value ? parseInt(row.metricValues[0].value) : 0 // Validate data
+      };
+    }).sort((a, b) => b.activeUsers - a.activeUsers);
 
     // Take top 10 entries or less if there are fewer than 10
     const top10Data = dataArray.slice(0, 10);
@@ -766,13 +761,15 @@ function getCountOfActiveUserByCity() {
 
     series.slices.template.setAll({
       cornerRadius: 5,
-      tooltipText: "{category}: {value}"
+      tooltipText: "{fullCity}: {value}"
     });
 
     series.labels.template.setAll({
       textType: "circular",
       radius: 10,
-      inside: true
+      inside: true,
+      maxWidth: 40, // Ensuring text does not overlap
+      oversizedBehavior: "truncate"
     });
 
     series.ticks.template.setAll({
@@ -801,11 +798,12 @@ function getCountOfActiveUserByCity() {
   });
 }
 
+
 function fetchActiveUsers() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsers?'+'startDate='+startDate+'&endDate='+endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsers?'+'startDate='+startDate+'&endDate='+endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 	  fetch(apiEndpoint, {
 	    headers: {
 	      'Authorization': authHeader
@@ -832,8 +830,8 @@ function fetchActiveUsers() {
 function fetchSessionsCount() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/sessionsCount?'+'startDate='+startDate+'&endDate='+endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/sessionsCount?'+'startDate='+startDate+'&endDate='+endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 	  fetch(apiEndpoint, {
 	    headers: {
 	      'Authorization': authHeader
@@ -860,8 +858,8 @@ function fetchSessionsCount() {
 function fetchPageviewsCount() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/pageviewsCount?'+'startDate='+startDate+'&endDate='+endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/pageviewsCount?'+'startDate='+startDate+'&endDate='+endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -891,8 +889,8 @@ function fetchPageviewsCount() {
 function activeUserByCitydPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
-    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 
     fetch(apiEndpoint, {
         headers: {
@@ -950,8 +948,8 @@ function activeUserByCitydPopulateIntoTable() {
 function activeUserByCountryPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
-    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 
     fetch(apiEndpoint, {
         headers: {
@@ -1007,8 +1005,8 @@ function activeUserByCountryPopulateIntoTable() {
 function activeUserOfCountryLast30MinPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
-    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Giks@123');
 
     fetch(apiEndpoint, {
         headers: {
