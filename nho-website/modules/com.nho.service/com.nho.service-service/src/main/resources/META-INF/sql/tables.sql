@@ -449,5 +449,6 @@ create table nho_registration_form (
 	address VARCHAR(75) null,
 	emailAddress VARCHAR(75) null,
 	mobileNumber VARCHAR(75) null,
-	registrationNumber VARCHAR(75) null
+	registrationNumber VARCHAR(75) null,
+	status VARCHAR(75) null
 );

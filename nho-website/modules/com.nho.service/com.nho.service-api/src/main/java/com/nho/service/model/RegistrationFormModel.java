@@ -251,6 +251,21 @@ public interface RegistrationFormModel
 	 */
 	public void setRegistrationNumber(String registrationNumber);
 
+	/**
+	 * Returns the status of this registration form.
+	 *
+	 * @return the status of this registration form
+	 */
+	@AutoEscape
+	public String getStatus();
+
+	/**
+	 * Sets the status of this registration form.
+	 *
+	 * @param status the status of this registration form
+	 */
+	public void setStatus(String status);
+
 	@Override
 	public RegistrationForm cloneWithOriginalValues();
 

@@ -223,7 +223,7 @@
                             <label for="mobile" class="form-label">Mobile Number</label>
                             <input type="tel" id="registration-mobile" name="mobile" class="form-control" placeholder="Enter mobile number" required>
                         </div>
-                        <button type="submit" class="btn btn-register" onClick="registrationFormData(event)">Register</button>
+                        <button type="submit" class="btn btn-register" onClick="registrationFormData(event,'submit')">Register</button>
                     </form>
                     <div class="form-footer">
                         Already Registered? <a href="#" id="show-login">Login here</a>
@@ -290,7 +290,7 @@
 </div>
 
 <!-- Bootstrap JS and dependencies -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
 
@@ -319,7 +319,7 @@ $(document).ready(function() {
     });
 });
 
-function registrationFormData(event) {
+function registrationFormData(event,status) {
     event.preventDefault(); // Prevent form submission
     var nameOfTheShip = $("#registration-ship-name").val();
     var address = $("#registration-address").val();
@@ -334,8 +334,11 @@ function registrationFormData(event) {
             "<portlet:namespace/>address": address,
             "<portlet:namespace/>emailAddress": emailAddress,
             "<portlet:namespace/>mobileNumber": mobileNumber,
+            "<portlet:namespace/>status": status,
         },
         success: function(data) {
+        	debugger;
+        	var result = data.APP_DATA;
             // Show the success modal
             $('#registrationSuccessModal').modal('show');
             // Optionally, reset the form

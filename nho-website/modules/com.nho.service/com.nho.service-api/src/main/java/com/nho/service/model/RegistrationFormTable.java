@@ -56,6 +56,8 @@ public class RegistrationFormTable extends BaseTable<RegistrationFormTable> {
 		createColumn(
 			"registrationNumber", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
+	public final Column<RegistrationFormTable, String> status = createColumn(
+		"status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private RegistrationFormTable() {
 		super("nho_registration_form", RegistrationFormTable::new);

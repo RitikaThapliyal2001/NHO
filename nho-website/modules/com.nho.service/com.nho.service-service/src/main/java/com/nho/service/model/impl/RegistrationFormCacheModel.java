@@ -56,7 +56,7 @@ public class RegistrationFormCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(25);
+		StringBundler sb = new StringBundler(27);
 
 		sb.append("{registrationFormId=");
 		sb.append(registrationFormId);
@@ -82,6 +82,8 @@ public class RegistrationFormCacheModel
 		sb.append(mobileNumber);
 		sb.append(", registrationNumber=");
 		sb.append(registrationNumber);
+		sb.append(", status=");
+		sb.append(status);
 		sb.append("}");
 
 		return sb.toString();
@@ -152,6 +154,13 @@ public class RegistrationFormCacheModel
 			registrationFormImpl.setRegistrationNumber(registrationNumber);
 		}
 
+		if (status == null) {
+			registrationFormImpl.setStatus("");
+		}
+		else {
+			registrationFormImpl.setStatus(status);
+		}
+
 		registrationFormImpl.resetOriginalValues();
 
 		return registrationFormImpl;
@@ -174,6 +183,7 @@ public class RegistrationFormCacheModel
 		emailAddress = objectInput.readUTF();
 		mobileNumber = objectInput.readUTF();
 		registrationNumber = objectInput.readUTF();
+		status = objectInput.readUTF();
 	}
 
 	@Override
@@ -230,6 +240,13 @@ public class RegistrationFormCacheModel
 		else {
 			objectOutput.writeUTF(registrationNumber);
 		}
+
+		if (status == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(status);
+		}
 	}
 
 	public long registrationFormId;
@@ -244,5 +261,6 @@ public class RegistrationFormCacheModel
 	public String emailAddress;
 	public String mobileNumber;
 	public String registrationNumber;
+	public String status;
 
 }
