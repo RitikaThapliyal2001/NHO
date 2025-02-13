@@ -305,10 +305,11 @@ function hydrographicNoteIhData(){
 			"<portlet:namespace/>details" : details,
 			"<portlet:namespace/>limitationsReporting" : limitationsReporting,
 		},
+		async: false,
 		success : function(data) {
 		   var result = data.APP_DATA;
 	       var hydrographicNoteIhId = result["primaryKey"];
-	       uplaodDocumentInHydrographicNotes('signature-of-master','Hydro Ih Signature of master',hydrographicNoteIhId)
+	       uplaodDocumentInHydrographicNotes('signature-of-master','Hydro Ih Signature of master',hydrographicNoteIhId);
 		   window.location.reload();
 		},
 	});

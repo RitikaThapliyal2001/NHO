@@ -734,8 +734,8 @@
 		success : function(data) {
 	   var result = data.APP_DATA;
        var hydrographicNoteForPortId = result["primaryKey"];
-       uplaodDocumentInHydrographicNotes('photographs-duly-annotated','Hydrographic Notes Photographs Duly',hydrographicNoteForPortId)
-       uplaodDocumentInHydrographicNotes('signature','Hydrographic Notes Signature',hydrographicNoteForPortId)
+       uplaodDocumentInHydrographicNotes('photographs-duly-annotated','Hydrographic Notes Photographs Duly',hydrographicNoteForPortId);
+       uplaodDocumentInHydrographicNotes('signature','Hydrographic Notes Signature',hydrographicNoteForPortId);
 	   window.location.reload();
 		},
 	});

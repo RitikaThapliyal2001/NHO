@@ -68,7 +68,8 @@ public class RegistrationFormModelImpl
 		{"userName", Types.VARCHAR}, {"createDate", Types.TIMESTAMP},
 		{"modifiedDate", Types.TIMESTAMP}, {"nameOfTheShip", Types.VARCHAR},
 		{"address", Types.VARCHAR}, {"emailAddress", Types.VARCHAR},
-		{"mobileNumber", Types.VARCHAR}, {"registrationNumber", Types.VARCHAR}
+		{"mobileNumber", Types.VARCHAR}, {"registrationNumber", Types.VARCHAR},
+		{"status", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -87,10 +88,11 @@ public class RegistrationFormModelImpl
 		TABLE_COLUMNS_MAP.put("emailAddress", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("mobileNumber", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("registrationNumber", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("status", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table nho_registration_form (registrationFormId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,nameOfTheShip VARCHAR(75) null,address VARCHAR(75) null,emailAddress VARCHAR(75) null,mobileNumber VARCHAR(75) null,registrationNumber VARCHAR(75) null)";
+		"create table nho_registration_form (registrationFormId LONG not null primary key,groupId LONG,companyId LONG,userId LONG,userName VARCHAR(75) null,createDate DATE null,modifiedDate DATE null,nameOfTheShip VARCHAR(75) null,address VARCHAR(75) null,emailAddress VARCHAR(75) null,mobileNumber VARCHAR(75) null,registrationNumber VARCHAR(75) null,status VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table nho_registration_form";
@@ -247,6 +249,7 @@ public class RegistrationFormModelImpl
 				"mobileNumber", RegistrationForm::getMobileNumber);
 			attributeGetterFunctions.put(
 				"registrationNumber", RegistrationForm::getRegistrationNumber);
+			attributeGetterFunctions.put("status", RegistrationForm::getStatus);
 
 			_attributeGetterFunctions = Collections.unmodifiableMap(
 				attributeGetterFunctions);
@@ -313,6 +316,10 @@ public class RegistrationFormModelImpl
 				"registrationNumber",
 				(BiConsumer<RegistrationForm, String>)
 					RegistrationForm::setRegistrationNumber);
+			attributeSetterBiConsumers.put(
+				"status",
+				(BiConsumer<RegistrationForm, String>)
+					RegistrationForm::setStatus);
 
 			_attributeSetterBiConsumers = Collections.unmodifiableMap(
 				(Map)attributeSetterBiConsumers);
@@ -552,6 +559,26 @@ public class RegistrationFormModelImpl
 		_registrationNumber = registrationNumber;
 	}
 
+	@JSON
+	@Override
+	public String getStatus() {
+		if (_status == null) {
+			return "";
+		}
+		else {
+			return _status;
+		}
+	}
+
+	@Override
+	public void setStatus(String status) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_status = status;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -620,6 +647,7 @@ public class RegistrationFormModelImpl
 		registrationFormImpl.setEmailAddress(getEmailAddress());
 		registrationFormImpl.setMobileNumber(getMobileNumber());
 		registrationFormImpl.setRegistrationNumber(getRegistrationNumber());
+		registrationFormImpl.setStatus(getStatus());
 
 		registrationFormImpl.resetOriginalValues();
 
@@ -654,6 +682,8 @@ public class RegistrationFormModelImpl
 			this.<String>getColumnOriginalValue("mobileNumber"));
 		registrationFormImpl.setRegistrationNumber(
 			this.<String>getColumnOriginalValue("registrationNumber"));
+		registrationFormImpl.setStatus(
+			this.<String>getColumnOriginalValue("status"));
 
 		return registrationFormImpl;
 	}
@@ -810,6 +840,14 @@ public class RegistrationFormModelImpl
 			registrationFormCacheModel.registrationNumber = null;
 		}
 
+		registrationFormCacheModel.status = getStatus();
+
+		String status = registrationFormCacheModel.status;
+
+		if ((status != null) && (status.length() == 0)) {
+			registrationFormCacheModel.status = null;
+		}
+
 		return registrationFormCacheModel;
 	}
 
@@ -885,6 +923,7 @@ public class RegistrationFormModelImpl
 	private String _emailAddress;
 	private String _mobileNumber;
 	private String _registrationNumber;
+	private String _status;
 
 	public <T> T getColumnValue(String columnName) {
 		Function<RegistrationForm, Object> function =
@@ -926,6 +965,7 @@ public class RegistrationFormModelImpl
 		_columnOriginalValues.put("emailAddress", _emailAddress);
 		_columnOriginalValues.put("mobileNumber", _mobileNumber);
 		_columnOriginalValues.put("registrationNumber", _registrationNumber);
+		_columnOriginalValues.put("status", _status);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -962,6 +1002,8 @@ public class RegistrationFormModelImpl
 		columnBitmasks.put("mobileNumber", 1024L);
 
 		columnBitmasks.put("registrationNumber", 2048L);
+
+		columnBitmasks.put("status", 4096L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

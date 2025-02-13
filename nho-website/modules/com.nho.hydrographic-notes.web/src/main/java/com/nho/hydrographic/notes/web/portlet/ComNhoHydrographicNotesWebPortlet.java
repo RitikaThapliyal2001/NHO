@@ -1,8 +1,7 @@
 package com.nho.hydrographic.notes.web.portlet;
 
-import com.nho.hydrographic.notes.web.constants.ComNhoHydrographicNotesWebPortletKeys;
-
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
+import com.nho.hydrographic.notes.web.constants.ComNhoHydrographicNotesWebPortletKeys;
 
 import javax.portlet.Portlet;
 
@@ -17,7 +16,7 @@ import org.osgi.service.component.annotations.Component;
 		"com.liferay.portlet.display-category=category.sample",
 		"com.liferay.portlet.header-portlet-css=/css/main.css",
 		"com.liferay.portlet.header-portlet-javascript=/js/main.js",
-		"com.liferay.portlet.instanceable=true",
+		"com.liferay.portlet.instanceable=false",
 		"javax.portlet.display-name=ComNhoHydrographicNotesWeb",
 		"javax.portlet.init-param.template-path=/",
 		"javax.portlet.init-param.view-template=/view.jsp",

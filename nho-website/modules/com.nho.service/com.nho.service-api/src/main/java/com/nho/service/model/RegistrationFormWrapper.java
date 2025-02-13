@@ -45,6 +45,7 @@ public class RegistrationFormWrapper
 		attributes.put("emailAddress", getEmailAddress());
 		attributes.put("mobileNumber", getMobileNumber());
 		attributes.put("registrationNumber", getRegistrationNumber());
+		attributes.put("status", getStatus());
 
 		return attributes;
 	}
@@ -122,6 +123,12 @@ public class RegistrationFormWrapper
 
 		if (registrationNumber != null) {
 			setRegistrationNumber(registrationNumber);
+		}
+
+		String status = (String)attributes.get("status");
+
+		if (status != null) {
+			setStatus(status);
 		}
 	}
 
@@ -238,6 +245,16 @@ public class RegistrationFormWrapper
 	@Override
 	public String getRegistrationNumber() {
 		return model.getRegistrationNumber();
+	}
+
+	/**
+	 * Returns the status of this registration form.
+	 *
+	 * @return the status of this registration form
+	 */
+	@Override
+	public String getStatus() {
+		return model.getStatus();
 	}
 
 	/**
@@ -383,6 +400,16 @@ public class RegistrationFormWrapper
 	@Override
 	public void setRegistrationNumber(String registrationNumber) {
 		model.setRegistrationNumber(registrationNumber);
+	}
+
+	/**
+	 * Sets the status of this registration form.
+	 *
+	 * @param status the status of this registration form
+	 */
+	@Override
+	public void setStatus(String status) {
+		model.setStatus(status);
 	}
 
 	/**

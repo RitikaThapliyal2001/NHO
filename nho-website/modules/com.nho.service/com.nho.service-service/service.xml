@@ -814,6 +814,7 @@
 			<column name="emailAddress" type="String"></column>
 			<column name="mobileNumber" type="String"></column>
 			<column name="registrationNumber" type="String"></column>
+			<column name="status" type="String"></column>
 			
 			<!-- Order -->
 			<order by="desc">
