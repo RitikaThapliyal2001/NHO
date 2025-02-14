@@ -177,7 +177,7 @@ function abridgedHydrographicNoteData(){
 		success : function(data) {
 			   var result = data.APP_DATA;
 		       var abridgedHydrographicNoteId = result["primaryKey"];
-		       uplaodDocumentInHydrographicNotes('upload-doc','Accompanying plots',abridgedHydrographicNoteId)
+		       uplaodDocumentInHydrographicNotes('upload-doc','Accompanying plots',abridgedHydrographicNoteId);
 		},
 	});
 }

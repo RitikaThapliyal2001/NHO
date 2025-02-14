@@ -54,7 +54,7 @@
          margin-bottom: 20px;
         }
     </style>
-    <div class="container port-info-form-container hide">
+    <div class="container port-info-form-container ">
         <form class="port-info-form" method="post">
             <h1>Hydrographic Note for Port Information</h1>
             <p>(To accompany Form IH.102)</p>
@@ -732,6 +732,7 @@
 		},
 		 async: false,
 		success : function(data) {
+		debugger;
 	   var result = data.APP_DATA;
        var hydrographicNoteForPortId = result["primaryKey"];
        uplaodDocumentInHydrographicNotes('photographs-duly-annotated','Hydrographic Notes Photographs Duly',hydrographicNoteForPortId);
