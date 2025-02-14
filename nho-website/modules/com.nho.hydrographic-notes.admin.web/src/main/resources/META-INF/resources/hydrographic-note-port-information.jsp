@@ -102,7 +102,10 @@
                  }
               	var dataOfNotePort =data.APP_DATA;
               	 console.log("dataOfNotePort is-----"+dataOfNotePort);
-              	   var parsedData =   typeof dataOfNotePort === "string" ? JSON.parse(dataOfNotePort) : dataOfNotePort;
+              	 var parsedData = typeof dataOfNotePort.hydrographicNoteForPortData === "string"
+                     ? JSON.parse(dataOfNotePort.hydrographicNoteForPortData)
+                     : dataOfNotePort.hydrographicNoteForPortData;
+                     console.log("parsedData is-------", parsedData);
 	                $("#date").val(parsedData.date);
 	                $("#ref-no").val(parsedData.referenceNumber);
 	                $("#ship-name").val(parsedData.nameOfShip);
@@ -183,10 +186,16 @@
 	                $("#foreign-exchange-banks").val(parsedData.foreignExchangeFirms);
 	                $("#places-of-interest").val(parsedData.placesOfInterest);
 	                /*document it is */
-	                /* $("#photographs-duly-annotated").val(parsedData.latestUpdateHeld); */
-	                $("#additional-details").val(parsedData.anyOtherInformation);
+	                $("#photographs-duly-annotated-link")
+	                .attr("href", dataOfNotePort.documentURL1) 
+	                .text("Download Signature")
+	                .show();
+	                $("#additional-details-link").val(parsedData.anyOtherInformation);
 	                /*document it is   */
-	                /* $("#signature").val(parsedData.detailsOfChanges); */
+	                  $("#signature-link")
+	                .attr("href", dataOfNotePort.documentURL2) 
+	                .text("Download Signature")
+	                .show();
               },
                error : function(data) {
                },

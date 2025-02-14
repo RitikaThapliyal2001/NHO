@@ -70,7 +70,6 @@
             </tbody>
         </table>
         <%@ include file="/preview/abridged-hydrographic-note-preview.jsp" %>
-        
         <!-- Initialize DataTable -->
         <script type="text/javascript">
             $(document).ready(function() {
@@ -100,8 +99,10 @@
                      console.log('Element #abridged-hydrographic-content-box not found');
                  }
               	var dataOfAbridged =data.APP_DATA;
-              	 console.log("dataOfAbridged is-----"+dataOfAbridged);
-              	   var parsedData =   typeof dataOfAbridged === "string" ? JSON.parse(dataOfAbridged) : dataOfAbridged;
+              	 var parsedData = typeof dataOfAbridged.abridgedHydrographicNoteData === "string"
+                     ? JSON.parse(dataOfAbridged.abridgedHydrographicNoteData)
+                     : dataOfAbridged.abridgedHydrographicNoteData;
+                     console.log("dataOfAbridged is-----"+parsedData);
 	                $("#general-locality").val(parsedData.generalLocality);
 	                $("#chart-affected").val(parsedData.chartAffected);
 	                $("#edition-num").val(parsedData.editionNumber);
@@ -112,6 +113,10 @@
 	                $("#latitude").val(parsedData.positionOfDangerLatitude);
 	                $("#longitude").val(parsedData.positionOfDangerLongitude);
 	                $("#datum").val(parsedData.datum);
+	                $("#upload-doc-link")
+	                .attr("href", dataOfAbridged.documentURL) 
+	                .text("Download Signature")
+	                .show();
 	                /* $("#upload-doc").val(parsedData.datumUsed); */
 	                $("#name-ship").val(parsedData.nameAndAddress);
 	                $("#fax").val(parsedData.faxNum);
@@ -122,7 +127,6 @@
                },
            });
        } 
-        
        </script>
     </div>
 <%

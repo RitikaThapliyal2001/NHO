@@ -109,8 +109,16 @@
                 <div class="col-md-6">
                     <label for="upload-doc" class="form-label">Accompanying plots/photographs (if any)</label>
                     <input type="file" id="upload-doc" name="<portlet:namespace/>upload-doc" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" disabled>
+                     <a id="upload-doc-link" href="#" target="_blank" style="display:none;">Download Signature</a>
                 </div>
             </div>
+            
+  <%--    <div class="row mb-3">
+        <label for="signature-of-master" class="form-label">Signature of the Master/Reporter/Observer</label>
+        <input type="file" id="signature-of-master" name="<portlet:namespace/>signature-of-master" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" disabled>
+        <!-- Link will appear here -->
+        <a id="signature-of-master-link" href="#" target="_blank" style="display:none;">Download Signature</a>
+    </div> --%>
 
             <div class="row mb-3">
                 <div class="col-md-6">

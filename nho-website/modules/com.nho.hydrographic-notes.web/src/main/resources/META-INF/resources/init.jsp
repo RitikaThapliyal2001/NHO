@@ -9,6 +9,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 <portlet:resourceURL var="uplaodDocumentInHydrographicNotesUrl" id="/uplaod/document/in/hydrographic/notes"></portlet:resourceURL>
 <script>
 function uplaodDocumentInHydrographicNotes(fileID,folderName,primaryKey){
+	debugger;
     $.ajaxFileUpload({
         secureuri: false,
         method: "POST",

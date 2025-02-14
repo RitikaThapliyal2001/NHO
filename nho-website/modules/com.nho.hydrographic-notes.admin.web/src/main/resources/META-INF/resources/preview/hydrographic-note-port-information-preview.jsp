@@ -539,6 +539,7 @@
                 <div class="col-md-6">
                     <label for="photographs-duly-annotated" class="form-label">Photographs (Duly annotated) of the approaches, leading marks, the entrance to the harbour etc.</label>
                     <input type="file" id="photographs-duly-annotated" name="<portlet:namespace/>photographs-duly-annotated" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" disabled>
+               <a id="photographs-duly-annotated-link" href="#" target="_blank" style="display:none;">Download Signature</a>
                 </div>
             </div>
 
@@ -555,6 +556,7 @@
                 <div class="col-md-6">
                     <label for="signature" class="form-label">Signature</label>
                     <input type="file" id="signature" name="<portlet:namespace/>signature" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif" disabled>
+               <a id="signature-link" href="#" target="_blank" style="display:none;">Download Signature</a>
                 </div>
             </div>
         </form>
