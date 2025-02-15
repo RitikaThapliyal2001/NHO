@@ -3,9 +3,14 @@ package com.nho.intm.single.notice.web.commands;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.document.library.kernel.model.DLFileEntry;
 import com.liferay.document.library.kernel.model.DLFolder;
+import com.liferay.document.library.kernel.model.DLFolderConstants;
 import com.liferay.document.library.kernel.service.DLAppLocalService;
+import com.liferay.document.library.kernel.service.DLAppLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFileEntryLocalService;
+import com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFileVersionLocalService;
+import com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil;
+import com.liferay.document.library.util.DLURLHelperUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -69,6 +74,26 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 		File[] fileList = uploadPortletRequest.getFiles(fileID);
 		DLFolder dlFolder = null;
 		int counter = 0;
+//		get file which is uploaded 
+		DLFolder supportingDocumentsParentFolder = null;
+		DLFolder supportingDocumentsUniqueKeyFolder = null;
+		List<DLFileEntry> fileEntry = new ArrayList<DLFileEntry>();
+		String documentURL = null;
+		try {
+			supportingDocumentsParentFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(),
+					DLFolderConstants.DEFAULT_PARENT_FOLDER_ID, "Intm Sigle Notice Supported Documents");
+			supportingDocumentsUniqueKeyFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(),
+					supportingDocumentsParentFolder.getFolderId(), String.valueOf(intmSingleNoticeId));
+			fileEntry = DLFileEntryLocalServiceUtil.getFileEntries(themeDisplay.getScopeGroupId(),
+					supportingDocumentsUniqueKeyFolder.getFolderId());
+			for (DLFileEntry dlFileEntry : fileEntry) {
+				FileEntry fileEntry1 = DLAppLocalServiceUtil.getFileEntry(dlFileEntry.getFileEntryId());
+				documentURL = DLURLHelperUtil.getDownloadURL(fileEntry1, fileEntry1.getFileVersion(), themeDisplay,
+						StringPool.BLANK, false, true);
+				System.out.println("documentURL of intm monthly document resource command is ----------" + documentURL);
+			}
+		} catch (Exception e) {
+		}
 		if (Validator.isNotNull(fileList) && fileList.length > 0) {
 			dlFolder = IntmSingleNoticeApplicationUtil.createSubFolder(themeDisplay.getUserId(),
 					themeDisplay.getScopeGroupId(), folderName, "Intm Sigle Notice Supported Documents",
@@ -77,7 +102,6 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 				_commonUtil.updateFolderPermissionGuest(dlFolder);
 				_log.info("update View as guest permission");
 			} catch (Exception e1) {
-				e1.printStackTrace();
 			}
 			List<Long> fileEntryList = new ArrayList<Long>();
 			for (File fileItem : fileList) {
@@ -88,6 +112,15 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 						title = fileNames[counter];
 						serviceContext = ServiceContextFactory.getInstance(DLFileEntry.class.getName(),
 								resourceRequest);
+						if (documentURL != null && !documentURL.equals("null")) {
+						    for (DLFileEntry dlFileEntry : fileEntry) {
+						        FileEntry fileEntry1 = DLAppLocalServiceUtil.getFileEntry(dlFileEntry.getFileEntryId());
+						            _dlAppLocalService.deleteFileEntry(fileEntry1.getFileEntryId());
+						            _log.info("Deleted existing file: " + fileEntry1.getFileName());
+						    }
+						    System.out.println("If download URL already exists, deleting the existing file entry.");
+						}
+//						file upload code 
 						FileEntry addFileEntry = _dlAppLocalService.addFileEntry(
 								fileName + dlFolder.getFolderId() + CounterLocalServiceUtil.increment(),
 								themeDisplay.getUserId(), themeDisplay.getScopeGroupId(), dlFolder.getFolderId(),
@@ -116,7 +149,6 @@ public class IntmSingleNoticeDocumentResourceCommand implements MVCResourceComma
 		_log.info("File upload end-----------------------");
 		return false;
 	}
-
 	@Reference
 	DLFileEntryLocalService _dlFileEntryLocalService;
 
