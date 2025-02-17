@@ -57,6 +57,7 @@ public class HydrographicNoteIhDataResourceCommand implements MVCResourceCommand
 		String detailsOfDocuments = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "detailsOfDocuments"));
 		String details = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "details"));
 		String limitationsReporting = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "limitationsReporting"));
+		String nameOfShip = HtmlUtil.escape(ParamUtil.getString(resourceRequest, "nameOfShip"));
 		
 		HydrographicNoteIh hydrographicNoteIhData=null;
 		if(Validator.isNull(hydrographicNoteIhData)) {
@@ -65,6 +66,7 @@ public class HydrographicNoteIhDataResourceCommand implements MVCResourceCommand
 		hydrographicNoteIhData.setUserName(themeDisplay.getUser().getFullName());
 		hydrographicNoteIhData.setDate(date);
 		hydrographicNoteIhData.setRefNumber(refNumber);
+		hydrographicNoteIhData.setNameOfShip(nameOfShip);
 		hydrographicNoteIhData.setAddress(address);
 		hydrographicNoteIhData.setTelFaxEmailAddress(telFaxEmailAddress);
 		hydrographicNoteIhData.setObservationDataAndTime(observationDataAndTime);

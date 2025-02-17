@@ -54,7 +54,7 @@
          margin-bottom: 20px;
         }
     </style>
-    <div class="container port-info-form-container ">
+    <div class="container port-info-form-container hide">
         <form class="port-info-form" method="post">
             <h1>Hydrographic Note for Port Information</h1>
             <p>(To accompany Form IH.102)</p>

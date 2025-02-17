@@ -1,65 +1,135 @@
+ 
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
     <style>
-        .port-info-form-container {
-            max-width: 1366px;
-            margin: 2rem auto;
-            padding: 2rem;
-            background-color: #f8f9fa;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
+/* Modal Header */
+.modal-header-custom {
+    background-color: #002E72;
+    color: white;
+    border-bottom: none;
+    padding: 1rem;
+}
 
-        .port-info-form h1 {
-            font-size: 1.8rem;
-            color: #002E72;
-            text-align: center;
-        }
+.modal-title-custom {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
 
-        .port-info-form .section-title {
-            font-size: 1.2rem;
-            color: #002E72;
-            margin-top: 1.5rem;
-            margin-bottom: 1rem;
-        }
+/* Form Container */
+.modal-form-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
 
-        .port-info-form .form-label {
-            font-weight: 500;
-        }
+.modal-form-container h1 {
+    font-size: 1.8rem;
+    color: #002E72;
+    text-align: center;
+    margin-bottom: 1rem;
+}
 
-        .port-info-form .btn {
-            background-color: #002E72;
-            color: #fff;
-            border: none;
-            padding: 10px 25px;
-            font-size: 15px;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        .port-info-form .btn-outer-side{
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding-top: 25px;
-        }
+.modal-form-container p {
+    font-size: 15px;
+    font-weight: 500;
+    color: #002E72;
+    text-align: center;
+    margin-bottom: 2rem;
+}
 
-        .port-info-form .btn:hover {
-            background-color: #0045a4;
-        }
-        .port-info-form p{
-         font-size: 15px;
-         font-weight: 500;
-         color: #002E72;
-         text-align: center;
-         margin-bottom: 20px;
-        }
+.modal-form-container .btn-custom {
+    background-color: #002E72;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-form-container .btn-custom:hover {
+    background-color: #004099;
+}
+
+.modal-form-container .form-control-custom::placeholder {
+    color: #6c757d;
+}
+
+.modal-form-container .form-label-custom {
+    font-weight: 500;
+}
+
+/* Modal Footer */
+.modal-footer-custom {
+    border-top: none;
+    background-color: #f8f9fa;
+    padding: 1rem;
+}
+
+/* Customizing scrollbar only inside the modal */
+.modal-body-custom::-webkit-scrollbar {
+    width: 6px; /* Thin scrollbar */
+}
+
+.modal-body-custom::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Light gray background */
+    border-radius: 6px;
+}
+
+.modal-body-custom::-webkit-scrollbar-thumb {
+    background: #888; /* Darker gray for scrollbar handle */
+    border-radius: 6px;
+}
+
+.modal-body-custom::-webkit-scrollbar-thumb:hover {
+    background: #555; /* Slightly darker on hover */
+}
+
+/* Targeting specific modal IDs */
+#hydrographic-date,
+#hydrographic-ref-no,
+#hydrographic-ship-name,
+#hydrographic-address,
+#hydrographic-tel-fax-email,
+#hydrographic-port-name {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 8px;
+    border-radius: 4px;
+    width: 100%;
+}
+
+#hydrographic-date:disabled,
+#hydrographic-ref-no:disabled,
+#hydrographic-ship-name:disabled,
+#hydrographic-address:disabled,
+#hydrographic-tel-fax-email:disabled,
+#hydrographic-port-name:disabled {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
     </style>
-    <div class="container port-info-form-container hide" id="hydrographic-note-port">
-        <form class="port-info-form" method="post">
-            <h1>Hydrographic Note for Port Information</h1>
-            <p>(To accompany Form IH.102)</p>
+   <div class="modal fade hide" id="hydrographicModal" tabindex="-1" aria-labelledby="hydrographicModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title modal-title-custom" id="hydrographicModalLabel">Hydrographic Note for Port Information</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
 
-            <!-- Section: General Information -->
-            <div class="section-title">General Information</div>
+            <!-- Modal Body -->
+            <div class="modal-body modal-body-custom">
+                <div class="modal-form-container">
+                    <h1>Hydrographic Note for Port Information</h1>
+
+                    <!-- Section: General Information -->
+                    <div class="section-title-custom">General Information</div>
             <div class="row mb-3">
                   <div class="col-md-6">
                     <label for="date" class="form-label">Date</label>
@@ -559,5 +629,16 @@
                <a id="signature-link" href="#" target="_blank" style="display:none;">Download Signature</a>
                 </div>
             </div>
-        </form>
     </div>
+    </div>
+    <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+</div>
+  <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
+    

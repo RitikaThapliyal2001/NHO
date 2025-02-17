@@ -88,7 +88,7 @@
             <div class="row mb-3">
               <div class="col-md-6">
                     <label for="date-time" class="form-label">Date/Time of Observation</label>
-                    <input type="datetime-local" id="date-time" name="date-time" class="form-control" required>
+                    <input type="datetime-local" id="date-time-in-ih" name="date-time-in-ih" class="form-control" required>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Object of Changes Observed</label>
@@ -119,11 +119,11 @@
                 <div class="col-md-6">
                     <label for="latitude" class="form-label">
                         Geographical Position Latitude</label>
-                    <input type="text" id="latitude" class="form-control" placeholder="Enter latitude">
+                    <input type="text" id="latitudeInIh" class="form-control" placeholder="Enter latitude">
                 </div>
                 <div class="col-md-6">
                     <label for="longitude" class="form-label">Geographical Position Longitude</label>
-                    <input type="text" id="longitude" class="form-control" placeholder="Enter longitude">
+                    <input type="text" id="longitudeInIh" class="form-control" placeholder="Enter longitude">
                 </div>
             </div>
 
@@ -249,14 +249,14 @@ function hydrographicNoteIhData(){
 	nameOfShip = $("#shipName").val();
 	address = $("#address").val();
 	telFaxEmailAddress = $("#tel").val();
-	observationDataAndTime = $("#date-time").val();
+	observationDataAndTime = $("#date-time-in-ih").val();
 	var objectOfChanges= new Array();
 	$("input:checkbox[name=objectOfChanges]:checked").each(function(){
 		objectOfChanges.push($(this).val());
 	});
 	var objectOfChangesObserved = objectOfChanges.toString();
-	geographicalPositionLatitude=$("#latitude").val();
-	geographicalPositionLongitude = $("#longitude").val();
+	geographicalPositionLatitude=$("#latitudeInIh").val();
+	geographicalPositionLongitude = $("#longitudeInIh").val();
 	var positionMethodData= new Array();
 	$("input:checkbox[name=positionMethod]:checked").each(function(){
 		positionMethodData.push($(this).val());

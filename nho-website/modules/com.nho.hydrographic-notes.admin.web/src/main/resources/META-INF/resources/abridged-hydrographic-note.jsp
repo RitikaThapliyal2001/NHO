@@ -6,6 +6,8 @@
 <%@page import="com.liferay.portal.kernel.util.WebKeys"%>
 <%@page import="com.liferay.portal.kernel.theme.ThemeDisplay"%>
 <%@ page import="com.liferay.portal.kernel.util.PortalUtil" %>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
+<script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
 <%
     ThemeDisplay themeDisplayInAbridged = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
     Layout layoutInAbridgedForm = themeDisplayInAbridged.getLayout(); 
@@ -16,8 +18,7 @@
 %>
 <div id="content-box" class="container py-4">
 <div id="abridged-hydrographic-content-box"></div>
-        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
-        <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+
 
         <div class="row mb-4">
             <h2 class="col-auto heading-color">Abridged Hydrographic form</h2>
@@ -69,7 +70,7 @@
                 %>
             </tbody>
         </table>
-        <%@ include file="/preview/abridged-hydrographic-note-preview.jsp" %>
+<%--         <%@ include file="/preview/abridged-hydrographic-note-preview.jsp" %> --%>
         <!-- Initialize DataTable -->
         <script type="text/javascript">
             $(document).ready(function() {
@@ -122,6 +123,8 @@
 	                $("#fax").val(parsedData.faxNum);
 	                $("#email").val(parsedData.email);
 	                $("#phone").val(parsedData.phoneNumber);
+	                $("#abridgedHydrographicModal").removeClass('hide');
+	                $("#abridgedHydrographicModal").modal('show');
              },
                error : function(data) {
                },

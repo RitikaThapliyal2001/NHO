@@ -8,6 +8,8 @@
 <%@page import="com.liferay.portal.kernel.util.WebKeys"%>
 <%@page import="com.liferay.portal.kernel.theme.ThemeDisplay"%>
 <%@ page import="com.liferay.portal.kernel.util.PortalUtil" %>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
+        <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
 <%
     ThemeDisplay themeDisplayInNotePort = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
     Layout layoutInNotePortForm = themeDisplayInNotePort.getLayout(); 
@@ -18,8 +20,7 @@
 %>
 <div id="content-box" class="container py-4">
 <div id="note-port-content-box"></div>
-        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
-        <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+        
 
         <div class="row mb-4">
             <h2 class="col-auto heading-color">Hydrographic Note for Port Information</h2>
@@ -71,7 +72,7 @@
                 %>
             </tbody>
         </table>
-        <%@ include file="/preview/hydrographic-note-port-information-preview.jsp" %>
+       <%--  <%@ include file="/preview/hydrographic-note-port-information-preview.jsp" %> --%>
         <!-- Initialize DataTable -->
         <script type="text/javascript">
             $(document).ready(function() {
@@ -91,7 +92,6 @@
                    "<portlet:namespace/>hydrographicNoteForPortId" : hydrographicNoteForPortId,
                },
                success : function(data) {
-              	 debugger;
               	 if ($('#note-port-content-box').length) {
                      $('#content-box').empty();
                      $('#note-port-content-box').html(data);
@@ -196,6 +196,8 @@
 	                .attr("href", dataOfNotePort.documentURL2) 
 	                .text("Download Signature")
 	                .show();
+	                  $("#hydrographicModal").removeClass('hide');
+	                  $("#hydrographicModal").modal('show');
               },
                error : function(data) {
                },

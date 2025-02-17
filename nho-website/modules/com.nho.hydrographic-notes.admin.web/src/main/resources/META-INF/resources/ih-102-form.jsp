@@ -10,6 +10,10 @@
 <%@ page import="java.util.List"%>
 <%@ page import="com.liferay.portal.kernel.util.PortalUtil"%>
 <%@ page import="com.liferay.portal.kernel.model.Layout"%>
+<link rel="stylesheet" type="text/css"
+		href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
+	<script type="text/javascript"
+		src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
 <%
     ThemeDisplay themeDisplayInIh = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
     Layout layoutInIh102Form = themeDisplayInIh.getLayout(); 
@@ -19,11 +23,6 @@
 %>
 <div id="content-box" class="container py-4">
 	<div id="ih-hydrographic-content-box"></div>
-	<link rel="stylesheet" type="text/css"
-		href="https://cdn.datatables.net/2.0.7/css/dataTables.dataTables.css">
-	<script type="text/javascript"
-		src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
-
 	<div class="row mb-4">
 		<h2 class="col-auto heading-color">Ih 102 form</h2>
 	</div>
@@ -76,7 +75,11 @@
                 %>
 		</tbody>
 	</table>
-	<%@ include file="/preview/ih-102-form-preview.jsp"%>
+	<%-- <%@ include file="/preview/ih-102-form-preview.jsp"%> --%>
+	</div>
+<%
+    }
+%>
 
 	<!-- Initialize DataTable -->
 	<script type="text/javascript">
@@ -99,7 +102,7 @@
         },
         success: function(data) {
             if ($('#ih-hydrographic-content-box').length) {
-                $('#content-box').empty();
+                /* $('#content-box').empty(); */
                 // Insert the new HTML into the content box
                 $('#ih-hydrographic-content-box').html(data);
                 $('.ih102-form-container').removeClass("hide");
@@ -182,6 +185,8 @@
                 .attr("href", dataOfhydro.documentURL) 
                 .text("Download Signature")
                 .show();
+            $("#ih102Modal").removeClass('hide');
+            $("#ih102Modal").modal('show');
         },
         error: function(data) {
             console.log("Error:", data);
@@ -189,7 +194,3 @@
     });
 }
         </script>
-</div>
-<%
-    }
-%>
