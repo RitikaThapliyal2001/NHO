@@ -109,7 +109,6 @@
         text-align: center;
     }
 
- 
     #registrationSuccessModal .modal-content,
     #invalidRegistrationIdModal .modal-content {
         border-radius: 12px;
@@ -196,6 +195,7 @@
         }
     }
 </style>
+
 <!-- Registration Form -->
 <div class="container" id="registrationForm">
     <div class="registration-container">
@@ -206,24 +206,28 @@
             </div>
             <div class="registration-form-container">
                 <div id="registration-form">
-                    <form class="registration-form" method="post">
+                    <form class="registration-form needs-validation" method="post" novalidate>
                         <div class="mb-4">
-                            <label for="ship-name" class="form-label">Name of the Ship or Sender</label>
+                            <label for="registration-ship-name" class="form-label">Name of the Ship or Sender</label>
                             <input type="text" id="registration-ship-name" name="ship-name" class="form-control" placeholder="Enter name" required>
+                            <div class="invalid-feedback">Please enter the name of the ship or sender.</div>
                         </div>
                         <div class="mb-4">
-                            <label for="address" class="form-label">Address</label>
+                            <label for="registration-address" class="form-label">Address</label>
                             <textarea id="registration-address" name="address" class="form-control" rows="3" placeholder="Enter address" required></textarea>
+                            <div class="invalid-feedback">Please enter an address.</div>
                         </div>
                         <div class="mb-4">
-                            <label for="email" class="form-label">E-mail Address</label>
+                            <label for="registration-email" class="form-label">E-mail Address</label>
                             <input type="email" id="registration-email" name="email" class="form-control" placeholder="Enter email" required>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
                         </div>
                         <div class="mb-4">
-                            <label for="mobile" class="form-label">Mobile Number</label>
-                            <input type="tel" id="registration-mobile" name="mobile" class="form-control" placeholder="Enter mobile number" required>
+                            <label for="registration-mobile" class="form-label">Mobile Number</label>
+                            <input type="tel" id="registration-mobile" name="mobile" class="form-control" placeholder="Enter mobile number" required pattern="[0-9]{10}">
+                            <div class="invalid-feedback">Please enter a valid 10-digit mobile number.</div>
                         </div>
-                        <button type="submit" class="btn btn-register" onClick="registrationFormData(event,'submit')">Register</button>
+                        <button type="submit" class="btn btn-register">Register</button>
                     </form>
                     <div class="form-footer">
                         Already Registered? <a href="#" id="show-login">Login here</a>
@@ -232,12 +236,13 @@
                 <div id="login-form" style="display: none;">
                     <div class="login-form-container">
                         <h2 class="registration-heading">Login</h2>
-                        <form>
+                        <form class="needs-validation" novalidate>
                             <div class="mb-4">
                                 <label class="form-label">Registered ID</label>
-                                <input type="text" id="check-registartion-id" class="form-control" required>
+                                <input type="text" id="check-registration-id" class="form-control" required>
+                                <div class="invalid-feedback">Please enter your registered ID.</div>
                             </div>
-                            <button class="btn btn-register" onClick='checkRegistrationId(event);'>Login</button>
+                            <button class="btn btn-register">Login</button>
                         </form>
                         <div class="form-footer">
                             <a href="#" id="show-registration">Back to Registration</a>
@@ -250,7 +255,7 @@
 </div>
 
 <!-- Registration Success Modal -->
-<div class="modal fade" id="registrationSuccessModal" tabindex="-1" aria-labelledby="registrationSuccessModalLabel" aria-hidden="true" style="display: none;">
+<div class="modal fade hide" id="registrationSuccessModal" tabindex="-1" aria-labelledby="registrationSuccessModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
@@ -270,7 +275,7 @@
 </div>
 
 <!-- Invalid Registration ID Modal -->
-<div class="modal fade" id="invalidRegistrationIdModal" tabindex="-1" aria-labelledby="invalidRegistrationIdModalLabel" aria-hidden="true" style="display: none;">
+<div class="modal fade hide" id="invalidRegistrationIdModal" tabindex="-1" aria-labelledby="invalidRegistrationIdModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
@@ -290,7 +295,7 @@
 </div>
 
 <!-- Bootstrap JS and dependencies -->
-<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
 
@@ -317,63 +322,80 @@ $(document).ready(function() {
     $('#invalidRegistrationIdModal').on('hidden.bs.modal', function () {
         console.log("Invalid Registration ID Modal Closed");
     });
-});
 
-function registrationFormData(event,status) {
-    event.preventDefault(); // Prevent form submission
-    var nameOfTheShip = $("#registration-ship-name").val();
-    var address = $("#registration-address").val();
-    var emailAddress = $("#registration-email").val();
-    var mobileNumber = $("#registration-mobile").val();
+    // Form validation and submission
+    (function () {
+        'use strict';
+        var forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                } else {
+                    event.preventDefault();
+                    if (form.classList.contains('registration-form')) {
+                        registrationFormData(event);
+                    } else {
+                        checkRegistrationId(event);
+                    }
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
 
-    $.ajax({
-        type: "POST",
-        url: "${registrationFormDataUrl}",
-        data: {
-            "<portlet:namespace/>nameOfTheShip": nameOfTheShip,
-            "<portlet:namespace/>address": address,
-            "<portlet:namespace/>emailAddress": emailAddress,
-            "<portlet:namespace/>mobileNumber": mobileNumber,
-            "<portlet:namespace/>status": status,
-        },
-        success: function(data) {
-        	debugger;
-        	var result = data.APP_DATA;
-            // Show the success modal
-            $('#registrationSuccessModal').modal('show');
-            // Optionally, reset the form
-            $(".registration-form")[0].reset();
-        },
-        error: function() {
-            alert("An error occurred. Please try again.");
-        }
-    });
-}
+    function registrationFormData(event) {
+        var nameOfTheShip = $("#registration-ship-name").val();
+        var address = $("#registration-address").val();
+        var emailAddress = $("#registration-email").val();
+        var mobileNumber = $("#registration-mobile").val();
 
-function checkRegistrationId(event) {
-    event.preventDefault(); // Prevent form submission
-    var registrationId = $("#check-registartion-id").val();
-    $.ajax({
-        type: "POST",
-        url: "${checkRegistrationIdUrl}",
-        data: {
-            "<portlet:namespace/>registrationId": registrationId
-        },
-        success: function(data) {
-            var result = data.APP_DATA;
-            if (data.isRegistered) {
-                // If the registration ID exists, show the registration form
-                $("#abridgedHydrographicFormContainer").removeClass("hide");
-                $("#registrationForm").addClass("hide");
-            } else {
-                // Show the invalid registration ID modal
+        $.ajax({
+            type: "POST",
+            url: "${registrationFormDataUrl}",
+            data: {
+                "<portlet:namespace/>nameOfTheShip": nameOfTheShip,
+                "<portlet:namespace/>address": address,
+                "<portlet:namespace/>emailAddress": emailAddress,
+                "<portlet:namespace/>mobileNumber": mobileNumber,
+                "<portlet:namespace/>status": "pending",
+            },
+            success: function(data) {
+                var result = data.APP_DATA;
+                $('#registrationSuccessModal').removeClass('hide');
+                $('#registrationSuccessModal').modal('show');
+                $(".registration-form")[0].reset();
+            },
+            error: function() {
+                alert("An error occurred. Please try again.");
+            }
+        });
+    }
+
+    function checkRegistrationId(event) {
+        var registrationId = $("#check-registration-id").val();
+        $.ajax({
+            type: "POST",
+            url: "${checkRegistrationIdUrl}",
+            data: {
+                "<portlet:namespace/>registrationId": registrationId
+            },
+            success: function(data) {
+                var result = data.APP_DATA;
+                if (data.isRegistered) {
+                    $("#abridgedHydrographicFormContainer").removeClass("hide");
+                    $("#registrationForm").addClass("hide");
+                } else {
+                	$('#invalidRegistrationIdModal').removeClass('hide');
+                    $('#invalidRegistrationIdModal').modal('show');
+                }
+            },
+            error: function() {
+            	$('#invalidRegistrationIdModal').removeClass('hide');
                 $('#invalidRegistrationIdModal').modal('show');
             }
-        },
-        error: function() {
-            // Show the invalid registration ID modal in case of an error
-            $('#invalidRegistrationIdModal').modal('show');
-        }
-    });
-}
+        });
+    }
+});
 </script>

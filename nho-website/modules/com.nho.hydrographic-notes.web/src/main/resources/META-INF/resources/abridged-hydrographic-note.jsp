@@ -81,14 +81,14 @@
                 </div>
                 <div class="col-md-6">
                     <label for="date-time" class="form-label">Date/Time of Observation</label>
-                    <input type="datetime-local" id="date-time" name="date-time" class="form-control" required>
+                    <input type="datetime-local" id="date-time-in-abridged" name="date-time-in-abridged" class="form-control" required>
                 </div>
             </div>
 
             <div class="row mb-3">
                 <div class="col-md-12">
                     <label for="details" class="form-label">Details of Changes / Dangers Observed</label>
-                    <textarea id="details" name="details" class="form-control" rows="4" placeholder="Describe changes or dangers observed" required></textarea>
+                    <textarea id="details-in-abridged" name="details-in-abridged" class="form-control" rows="4" placeholder="Describe changes or dangers observed" required></textarea>
                 </div>
             </div>
 
@@ -146,8 +146,8 @@ function abridgedHydrographicNoteData(){
 	editionNumber = $("#edition-num").val();
 	encAffected = $("#enc-affected").val();
 	latestUpdateHeld = $("#latest-update-held").val();
-	dateTimeOfObservation = $("#date-time").val();
-	detailsOfChanges = $("#details").val();
+	dateTimeOfObservation = $("#date-time-in-abridged").val();
+	detailsOfChanges = $("#details-in-abridged").val();
 	positionOfDangerLatitude = $("#latitude").val();
 	positionOfDangerLongitude = $("#longitude").val();
 	datum  = $("#datum").val();
