@@ -4,14 +4,14 @@ export const params = {
     grant_type:"client_credentials"
   };
 
-export const appURL = "http://nho.giksindia.com";
+export const appURL = "https://nho.giksindia.com";
 
 export const googleMapsApiKey = "AIzaSyARU2rr8X3qHbrz72oVswps5VMjldNFHW4";
 
-export const navareaIndicator = "http://nho.giksindia.com/documents/d/asset-library-77782/orange-circle";
-export const navtexIndicator = "http://nho.giksindia.com/documents/d/asset-library-77782/green-circle";
-export const tnpIndicator = "http://nho.giksindia.com/documents/d/asset-library-77782/white-circle";
-export const logo = "http://nho.giksindia.com/documents/d/guest/nho-png";
+export const navareaIndicator = "https://nho.giksindia.com/documents/d/asset-library-77782/orange-circle";
+export const navtexIndicator = "https://nho.giksindia.com/documents/d/asset-library-77782/green-circle";
+export const tnpIndicator = "https://nho.giksindia.com/documents/d/asset-library-77782/white-circle";
+export const logo = "https://nho.giksindia.com/documents/d/guest/nho-png";
 
 export const navareaLineOne = [
 	{ lat: -10.500000, lng: 40.500000 },

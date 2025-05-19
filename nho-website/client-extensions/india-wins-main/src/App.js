@@ -40,6 +40,7 @@ function App() {
   useEffect(()=>{
     let token = cookies.get('X-ACCESS-TOKEN')
     if(token){
+      console.log('Token from cookie:', token);
       getWarningsData(token);
     }
     else{
@@ -397,7 +398,7 @@ function App() {
               <button type='button' className='refresh-btn btn' onClick={()=>{window.location.reload()}}>Refresh</button>
             </div>
             <div className='text-center'>
-              <a href='http://nho.giksindia.com' className='refresh-btn btn' >Back to Website</a>
+              <a href='https://nho.giksindia.com' className='refresh-btn btn' >Back to Website</a>
             </div>
           </div>
           <div className='copyright-section'>
