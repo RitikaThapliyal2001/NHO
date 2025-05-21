@@ -53,7 +53,7 @@ public class ShowActiveUserByCity {
 
             // Check for successful response
             int statusCode = response.getStatusLine().getStatusCode();
-            System.out.println("statusCode*************" + statusCode);
+            System.out.println("statusCode show active user by city*************" + statusCode);
             if (statusCode != 200) {
                 String errorMsg = "Error response from GA4 API: " + statusCode;
                 System.out.println("errorMsg******" + errorMsg);

@@ -136,7 +136,7 @@
         </div>
     </div>
 </div>
-<div id="tableRow">
+<div id="tableRow" class="hide">
 <div class="row" >
 <div class="col-12">
 
@@ -394,6 +394,7 @@ function getStartDateAndEndDate(){
 	getCountOfActiveUserByCountry();
 	getCountOfActiveUserByCity();
 	getActiveUsersByCountryLast30Minutes();
+	getActiveUsersByGender();
 	fetchActiveUsers();
 	fetchSessionsCount();
 	fetchPageviewsCount(); 
@@ -404,8 +405,8 @@ function getStartDateAndEndDate(){
 function getCountOfActiveUserByCountry() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -484,8 +485,8 @@ function getCountOfActiveUserByCountry() {
 function getActiveUsersByCountryLast30Minutes() {
   const startDate = $("#start-date").val();
   const endDate = $("#end-date").val();
-  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
-  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
+  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 
   fetch(apiEndpoint, {
     headers: {
@@ -560,136 +561,103 @@ function getActiveUsersByCountryLast30Minutes() {
     console.error('Error fetching active users by CountryLast30Minutes:', error);
   });
 }
-	//side chart
-	
-	
-	am5.ready(function() {
+
+/*show Active User By Gender*/
+function getActiveUsersByGender() {
+	  const startDate = $("#start-date").val();
+	  const endDate = $("#end-date").val();
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByGender?' + 'startDate=' + startDate + '&endDate=' + endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
+	 
+	  fetch(apiEndpoint, {
+	    headers: {
+	      'Authorization': authHeader
+	    }
+	  })
+	    .then(response => response.json())
+	    .then(data => {
+	      const total = (data.male || 0) + (data.female || 0) + (data.unknown || 0);
+	 
+	      // Clear previous chart or message
+	      document.getElementById("sidechartdiv").innerHTML = "";
+	 
+	      if (total === 0) {
+	        // Show "No data" message
+	        const msg = document.createElement("div");
+	        msg.innerText = "No active users by gender for selected date range.";
+	        msg.style.textAlign = "center";
+	        msg.style.marginTop = "100px";
+	        msg.style.color = "#555";
+	        msg.style.fontSize = "16px";
+	        document.getElementById("sidechartdiv").appendChild(msg);
+	        return;
+	      }
+	 
+	      // Prepare data for AMCharts
+	      const chartData = [];
+	 
+	      if (data.male > 0) {
+	        chartData.push({ gender: "Male", value: data.male });
+	      }
+	      if (data.female > 0) {
+	        chartData.push({ gender: "Female", value: data.female });
+	      }
+	      if (data.unknown > 0) {
+	        chartData.push({ gender: "Unknown", value: data.unknown });
+	      }
+	 
+	      // Create root element
+	      var root = am5.Root.new("sidechartdiv");
+	 
+	      // Set themes
+	      root.setThemes([am5themes_Animated.new(root)]);
+	 
+	      // Create chart
+	      var chart = root.container.children.push(
+	        am5percent.PieChart.new(root, {
+	          layout: root.verticalLayout
+	        })
+	      );
+	 
+	      // Create series
+	      var series = chart.series.push(
+	        am5percent.PieSeries.new(root, {
+	          name: "Gender",
+	          categoryField: "gender",
+	          valueField: "value",
+	          legendLabelText: "{category}",
+	          legendValueText: "{value}"
+	        })
+	      );
+	 
+	      series.data.setAll(chartData);
+	 
+	      // Add legend
+	      var legend = chart.children.push(
+	        am5.Legend.new(root, {
+	          centerX: am5.percent(50),
+	          x: am5.percent(50),
+	          layout: root.horizontalLayout
+	        })
+	      );
+	 
+	      legend.data.setAll(series.dataItems);
+	    })
+	    .catch(error => {
+	      console.error("Failed to fetch gender data:", error);
+	    });
+	}
 
 
-// Create root element
-// https://www.amcharts.com/docs/v5/getting-started/#Root_element
-var root = am5.Root.new("sidechartdiv");
 
-
-// Set themes
-// https://www.amcharts.com/docs/v5/concepts/themes/
-root.setThemes([
-  am5themes_Animated.new(root)
-]);
-
-
-// Create chart
-// https://www.amcharts.com/docs/v5/charts/xy-chart/
-var chart = root.container.children.push(am5xy.XYChart.new(root, {
-  panX: true,
-  panY: false,
-  wheelX: "panX",
-  wheelY: "zoomX",
-  pinchZoomX:true
-}));
-
-
-// Add cursor
-// https://www.amcharts.com/docs/v5/charts/xy-chart/cursor/
-var cursor = chart.set("cursor", am5xy.XYCursor.new(root, {
-  behavior: "none"
-}));
-cursor.lineY.set("visible", false);
-
-// Generate random data
-var date = new Date();
-date.setHours(0, 0, 0, 0);
-var value = 1;
-
-function generateData() {
-  value = Math.round((Math.random() * 10 - 5) + value);
-  if (date.getDay() == 5) {
-    am5.time.add(date, "day", 3);
-  } else {
-    am5.time.add(date, "day", 1);
-  }
-
-  return {
-    date: date.getTime(),
-    value: value
-  };
-}
-
-function generateDatas(count) {
-  var data = [];
-  for (var i = 0; i < count; ++i) {
-    data.push(generateData());
-  }
-  return data;
-}
-
-
-// Create axes
-// https://www.amcharts.com/docs/v5/charts/xy-chart/axes/
-// https://www.amcharts.com/docs/v5/charts/xy-chart/axes/category-date-axis/
-var xRenderer = am5xy.AxisRendererX.new(root, {});
-xRenderer.labels.template.set("minPosition", 0.01);
-xRenderer.labels.template.set("maxPosition", 0.99);
-
-var xAxis = chart.xAxes.push(
-  am5xy.CategoryDateAxis.new(root, {
-    categoryField: "date",
-    baseInterval: {
-      timeUnit: "day",
-      count: 1
-    },
-    renderer: xRenderer,
-    tooltip: am5.Tooltip.new(root, {})
-  })
-);
-
-var yAxis = chart.yAxes.push(
-  am5xy.ValueAxis.new(root, {
-    renderer: am5xy.AxisRendererY.new(root, {})
-  })
-);
-
-
-// Add series
-// https://www.amcharts.com/docs/v5/charts/xy-chart/series/
-var series = chart.series.push(am5xy.LineSeries.new(root, {
-  name: "Series",
-  xAxis: xAxis,
-  yAxis: yAxis,
-  valueYField: "value",
-  categoryXField: "date"
-}));
-
-var tooltip = series.set("tooltip", am5.Tooltip.new(root, {}));
-tooltip.label.set("text", "{valueY}");
-
-// Add scrollbar
-// https://www.amcharts.com/docs/v5/charts/xy-chart/scrollbars/
-chart.set("scrollbarX", am5.Scrollbar.new(root, {
-  orientation: "horizontal"
-}));
-
-
-// Set data
-var data = generateDatas(200);
-series.data.setAll(data);
-xAxis.data.setAll(data);
-
-
-// Make stuff animate on load
-// https://www.amcharts.com/docs/v5/concepts/animations/
-series.appear(1000);
-chart.appear(1000, 100);
-
-}); // end am5.ready()
 
 // semicircle
 /*get count by city   */
 function getCountOfActiveUserByCity() {
   const startDate = $("#start-date").val();
   const endDate = $("#end-date").val();
-  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
-  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
+  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 
   fetch(apiEndpoint, {
     headers: {
@@ -802,8 +770,8 @@ function getCountOfActiveUserByCity() {
 function fetchActiveUsers() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsers?'+'startDate='+startDate+'&endDate='+endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsers?'+'startDate='+startDate+'&endDate='+endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 	  fetch(apiEndpoint, {
 	    headers: {
 	      'Authorization': authHeader
@@ -830,8 +798,8 @@ function fetchActiveUsers() {
 function fetchSessionsCount() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/sessionsCount?'+'startDate='+startDate+'&endDate='+endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/sessionsCount?'+'startDate='+startDate+'&endDate='+endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 	  fetch(apiEndpoint, {
 	    headers: {
 	      'Authorization': authHeader
@@ -858,8 +826,8 @@ function fetchSessionsCount() {
 function fetchPageviewsCount() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/pageviewsCount?'+'startDate='+startDate+'&endDate='+endDate;
-	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/pageviewsCount?'+'startDate='+startDate+'&endDate='+endDate;
+	  const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -889,8 +857,8 @@ function fetchPageviewsCount() {
 function activeUserByCitydPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
-    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 
     fetch(apiEndpoint, {
         headers: {
@@ -948,8 +916,8 @@ function activeUserByCitydPopulateIntoTable() {
 function activeUserByCountryPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
-    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 
     fetch(apiEndpoint, {
         headers: {
@@ -1005,8 +973,8 @@ function activeUserByCountryPopulateIntoTable() {
 function activeUserOfCountryLast30MinPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
-    const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
+    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const authHeader = 'Basic ' + btoa('test@liferay.com' + ':' + 'Test');
 
     fetch(apiEndpoint, {
         headers: {
@@ -1059,6 +1027,7 @@ function activeUserOfCountryLast30MinPopulateIntoTable() {
     });
 }
 function toggleDivs() {
+	$("#tableRow").removeClass("hide");
     var card = document.getElementById('cardRow');
     var table = document.getElementById('tableRow');
     var button = document.getElementById('viewBtn');

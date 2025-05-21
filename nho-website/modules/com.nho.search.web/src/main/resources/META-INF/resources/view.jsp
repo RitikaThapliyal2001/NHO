@@ -255,7 +255,7 @@ background-color:#002e72;
                 },
             });
         }
-        function showSearchByIntNoSearchResults(){
+       function showSearchByIntNoSearchResults(){
             var intNumber = $("#intNumber").val();
                 $
                 .ajax({
@@ -275,7 +275,7 @@ background-color:#002e72;
                     },
                 });
         }
-                function showSearchByNoticeYearSearchResults(){
+       function showSearchByNoticeYearSearchResults(){
                     var noticeNumber = $("#noticeNumber").val();
                      var bi_year = $("#bi_year").val();
                         $

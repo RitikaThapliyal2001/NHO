@@ -42,6 +42,7 @@ public class ShowActiveUserByCountryLast30Minutes {
         // Execute the request
         HttpResponse response = client.execute(request);
         int statusCode = response.getStatusLine().getStatusCode();
+        System.out.println("statusCode in active user by country last 30 minutes*************" + statusCode);
         if (statusCode != 200) {
             String errorMsg = "Error response from GA4 API: " + statusCode;
             HttpEntity errorEntity = response.getEntity();
