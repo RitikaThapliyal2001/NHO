@@ -104,19 +104,19 @@
             <div class="card-heading"><h5>Google Analytics Overview</h5></div>
             <div class="count-data">
                 <div class="text-center">
-                    <h3 id="pageviewsCount">34,67</h3>
+                    <h3 id="pageviewsCount">0</h3>
                     <p>PAGEVIEWS</p>
                 </div>
                 <div class="text-center">
-                    <h3 id="sessionsCount">455,67</h3>
+                    <h3 id="sessionsCount">0</h3>
                     <p>SESSIONS</p>
                 </div>
                 <div class="text-center">
-                    <h3 id="activeUsers">344,67</h3>
+                    <h3 id="activeUsers">0</h3>
                     <p>USERS</p>
                 </div>
             </div>
-            <div id="chartdiv"></div>
+            <!-- <div id="chartdiv"></div> -->
         </div>
         <div class="chart-card card">
             <div class="card-heading"><h5>Active User In Last 30 Minutes by Country</h5></div>
@@ -127,7 +127,7 @@
             <div id="piechartdiv"></div>
         </div>
         <div class="chart-card card">
-            <div class="card-heading"><h5>Google Analytics Demographics</h5></div>
+            <div class="card-heading"><h5>Active user count by Gender</h5></div>
             <div id="sidechartdiv"></div>
         </div>
         <div class="full-width card">
@@ -208,11 +208,38 @@
 <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
 <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
 <script>
+function isDateSelected() {
+	debugger;
+    const startDate = document.getElementById('start-date').value;
+    const endDate = document.getElementById('end-date').value;
+    return startDate !== "" && endDate !== "";
+}
+
+function showNoDateMessage(divId) {
+    document.getElementById(divId).innerHTML = "";
+    const msg = document.createElement("div");
+    msg.innerText = "Please select Start date and end date";
+    msg.style.textAlign = "center";
+    msg.style.marginTop = "100px";
+    msg.style.color = "#555";
+    msg.style.fontSize = "16px";
+    document.getElementById(divId).appendChild(msg);
+}
 $(document).ready(function() {
+	debugger;
     $('#data-table').DataTable();
     $('#data-table-in-country').DataTable();
     $('#data-table-in-country-last-30-min').DataTable();
-    
+    getCountOfActiveUserByCountry();
+    getCountOfActiveUserByCity();
+    getActiveUsersByCountryLast30Minutes();
+    getActiveUsersByGender();
+  /*   fetchActiveUsers();
+    fetchSessionsCount();
+    fetchPageviewsCount(); */
+    activeUserByCitydPopulateIntoTable();
+    activeUserByCountryPopulateIntoTable();
+    activeUserOfCountryLast30MinPopulateIntoTable(); 
 });
 
 am5.ready(function() {
@@ -403,6 +430,12 @@ function getStartDateAndEndDate(){
 	activeUserOfCountryLast30MinPopulateIntoTable();
 }
 function getCountOfActiveUserByCountry() {
+	debugger;
+	   if (!isDateSelected()) {
+	        showNoDateMessage('piechartdiv');
+	        return;
+	    }
+	   document.getElementById('piechartdiv').innerHTML = "";
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
 	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
@@ -483,6 +516,11 @@ function getCountOfActiveUserByCountry() {
 
 /*Active User In Last 30 Minutes by Country  */	
 function getActiveUsersByCountryLast30Minutes() {
+   if (!isDateSelected()) {
+        showNoDateMessage('legendpiechartdiv');
+        return;
+    }
+   document.getElementById('legendpiechartdiv').innerHTML = "";
   const startDate = $("#start-date").val();
   const endDate = $("#end-date").val();
   const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
@@ -564,6 +602,11 @@ function getActiveUsersByCountryLast30Minutes() {
 
 /*show Active User By Gender*/
 function getActiveUsersByGender() {
+	  if (!isDateSelected()) {
+	        showNoDateMessage('sidechartdiv');
+	        return;
+	    }
+	  document.getElementById('sidechartdiv').innerHTML = "";
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
 	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByGender?' + 'startDate=' + startDate + '&endDate=' + endDate;
@@ -654,6 +697,11 @@ function getActiveUsersByGender() {
 // semicircle
 /*get count by city   */
 function getCountOfActiveUserByCity() {
+	  if (!isDateSelected()) {
+	        showNoDateMessage('semichartdiv');
+	        return;
+	    }
+	  document.getElementById('semichartdiv').innerHTML = "";
   const startDate = $("#start-date").val();
   const endDate = $("#end-date").val();
   const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
