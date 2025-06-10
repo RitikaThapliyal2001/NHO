@@ -1,15 +1,11 @@
 package com.nho.service.bridge.application;
 
 import com.google.auth.oauth2.GoogleCredentials;
-import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.liferay.document.library.kernel.service.DLAppService;
 
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
@@ -20,7 +16,6 @@ import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.HttpClients;
-import org.osgi.service.component.annotations.Reference;
 
 public class ShowActiveUserByAge {
 	 private static final String PROPERTY_ID = "207535275";
@@ -57,7 +52,7 @@ public class ShowActiveUserByAge {
 
 	            // Check for successful response
 	            int statusCode = response.getStatusLine().getStatusCode();
-	            System.out.println("statusCode*************" + statusCode);
+	            System.out.println("statusCode in show active user by Age*************" + statusCode);
 	            if (statusCode != 200) {
 	                String errorMsg = "Error response from GA4 API: " + statusCode;
 	                System.out.println("errorMsg******" + errorMsg);

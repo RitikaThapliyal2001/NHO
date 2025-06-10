@@ -53,6 +53,7 @@ public class ShowActiveUserCount {
 
 	            // Check for successful response
 	            int statusCode = response.getStatusLine().getStatusCode();
+	            System.out.println("Response Status Code of active user: " + statusCode);
 	            if (statusCode != 200) {
 	                String errorMsg = "Error response from GA4 API: " + statusCode;
 	                HttpEntity errorEntity = response.getEntity();

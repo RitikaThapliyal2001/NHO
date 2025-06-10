@@ -40,7 +40,7 @@ public class FetchActiveUserCountResourceCommand implements MVCResourceCommand {
         try {
             // Hardcoded dates
 //            String apiUrl = "http://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes";
-            String apiUrl = "http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?startDate="+"2024-05-07" +"&endDate="+"2025-05-07";
+            String apiUrl = "https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?startDate="+"2024-05-07" +"&endDate="+"2025-05-07";
             _log.info("---inside the fetch user count-----------"+apiUrl);
             String apiResponse = callExternalApi(apiUrl);
 

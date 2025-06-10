@@ -324,7 +324,7 @@ public class NhoServiceBridgeImplApplication extends Application {
 	private String getAuthenticationToken() throws JSONException {
 		Unirest.setTimeouts(0, 0);
 		try {
-			HttpResponse<String> response = Unirest.post("http://nho.giksindia.com/o/oauth2/token")
+			HttpResponse<String> response = Unirest.post("https://nho.giksindia.com/o/oauth2/token")
 					.header("Content-Type", "application/x-www-form-urlencoded")
 					.field("client_id", "id-5e75518f-50b0-d798-cd87-47697def7a")
 					.field("client_secret", "secret-cbec6aa7-d95c-a9f7-748d-3a0e6289e8b")
