@@ -701,7 +701,7 @@ function getCountOfActiveUserByCountry() {
 	   document.getElementById('piechartdiv').innerHTML = "";
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
 	  fetch(apiEndpoint, {
@@ -786,7 +786,7 @@ function getActiveUsersByCountryLast30Minutes() {
    document.getElementById('legendpiechartdiv').innerHTML = "";
   const startDate = $("#start-date").val();
   const endDate = $("#end-date").val();
-  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
+  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
   const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
   fetch(apiEndpoint, {
@@ -872,7 +872,7 @@ function getActiveUsersByGender() {
 	  document.getElementById('sidechartdiv').innerHTML = "";
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByGender?' + 'startDate=' + startDate + '&endDate=' + endDate;
+	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByGender?' + 'startDate=' + startDate + '&endDate=' + endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 	 
 	  fetch(apiEndpoint, {
@@ -967,7 +967,7 @@ function getCountOfActiveUserByCity() {
 	  document.getElementById('semichartdiv').innerHTML = "";
   const startDate = $("#start-date").val();
   const endDate = $("#end-date").val();
-  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
+  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
   const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
   fetch(apiEndpoint, {
@@ -1081,7 +1081,7 @@ function getCountOfActiveUserByCity() {
 function fetchActiveUsers() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsers?'+'startDate='+startDate+'&endDate='+endDate;
+	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsers?'+'startDate='+startDate+'&endDate='+endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -1109,7 +1109,7 @@ function fetchActiveUsers() {
 function fetchSessionsCount() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/sessionsCount?'+'startDate='+startDate+'&endDate='+endDate;
+	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/sessionsCount?'+'startDate='+startDate+'&endDate='+endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 	  fetch(apiEndpoint, {
 	    headers: {
@@ -1137,7 +1137,7 @@ function fetchSessionsCount() {
 function fetchPageviewsCount() {
 	  const startDate = $("#start-date").val();
 	  const endDate = $("#end-date").val();
-	  const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/pageviewsCount?'+'startDate='+startDate+'&endDate='+endDate;
+	  const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/pageviewsCount?'+'startDate='+startDate+'&endDate='+endDate;
 	  const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
 	  fetch(apiEndpoint, {
@@ -1168,7 +1168,7 @@ function fetchPageviewsCount() {
 function activeUserByCitydPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCity?' + 'startDate=' + startDate + '&endDate=' + endDate;
     const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
     fetch(apiEndpoint, {
@@ -1227,7 +1227,7 @@ function activeUserByCitydPopulateIntoTable() {
 function activeUserByCountryPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountry?' + 'startDate=' + startDate + '&endDate=' + endDate;
     const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
     fetch(apiEndpoint, {
@@ -1284,7 +1284,7 @@ function activeUserByCountryPopulateIntoTable() {
 function activeUserOfCountryLast30MinPopulateIntoTable() {
     const startDate = document.getElementById('start-date').value;
     const endDate = document.getElementById('end-date').value;
-    const apiEndpoint = 'http://localhost:8080/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
+    const apiEndpoint = 'https://nho.giksindia.com/o/nho-headless/ga4/activeUsersByCountryLast30Minutes?' + 'startDate=' + startDate + '&endDate=' + endDate;
     const authHeader = 'Basic ' + btoa('nho@liferay.com' + ':' + 'Giks@2017');
 
     fetch(apiEndpoint, {
