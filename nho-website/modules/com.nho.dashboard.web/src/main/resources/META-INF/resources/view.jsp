@@ -45,7 +45,7 @@ hight:190px;
  			  <div class="card-body topcards">
  				<div class="row align-items-center">
  				  <div class="col-md-6">
- 					<div class="text-xs mb-1">Charts</div>
+ 					<div class="text-xs mb-1">CHARTS</div>
  					<div class="h5 card-data"><%=(OcChartLocalServiceUtil.getOcChartsCount()!=0)?OcChartLocalServiceUtil.getOcChartsCount():0%></div>
  				  </div>
  				  <div class="col-md-6">
@@ -92,7 +92,7 @@ hight:190px;
  			  <div class="card-body topcards">
  				<div class="row align-items-center">
  				  <div class="col-md-6">
- 					<div class="text-xs mb-1">Batches</div>
+ 					<div class="text-xs mb-1">NAVAREA</div>
  					<div class="h5 card-data"><%=(IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareasCount()!=0)?IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareasCount():0%></div>
  				  </div>
  				  <div class="col-md-6">
@@ -114,7 +114,7 @@ hight:190px;
  			  <div class="card-body topcards">
  				<div class="row align-items-center">
  				  <div class="col-md-6">
- 					<div class="text-xs mb-1">Batches</div>
+ 					<div class="text-xs mb-1">NAVTEX </div>
  					<div class="h5 card-data"><%=(IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexesCount()!=0)?IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexesCount():0%></div>
  				  </div>
  				  <div class="col-md-6">
@@ -155,7 +155,7 @@ hight:190px;
 					</defs>
 				</svg>
 				</span>
-				<h4 class="mt-3">Navarea</h4>
+				<h4 class="mt-3">NAVAREA</h4>
 				<p><%=(IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareasCount()!=0)?IndiaWinsNavareaLocalServiceUtil.getIndiaWinsNavareasCount():0 %></p>
 				</div>
 			</div>
@@ -190,7 +190,7 @@ hight:190px;
 				</svg>
 
 				</span>
-				<h4 class="mt-3">Navtex</h4>
+				<h4 class="mt-3">NAVTEX </h4>
 				<p><%=(IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexesCount()!=0)?IndiaWinsNavtexLocalServiceUtil.getIndiaWinsNavtexesCount():0 %></p>
 				</div>
 			</div>
@@ -205,7 +205,7 @@ hight:190px;
 
 				</span>
 				<h4 class="mt-3">Total</h4>
-				<p>24 Upgraded Boxed</p>
+				<p>2489</p>
 				</div>
 			</div>
 			</div>
