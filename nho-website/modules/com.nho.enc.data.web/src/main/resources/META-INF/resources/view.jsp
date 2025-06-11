@@ -8,7 +8,12 @@
      <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
     <div class="add-new-button d-flex justify-content-between py-3">
 	<h2 class="heading-color">OC ENCs</h2> 
-	<button class="btn btn-primary" type="button" id="add-new">Add new</button>
+	<button class="btn btn-primary addbtn-here" type="button" id="add-new">
+    <svg class="lexicon-icon lexicon-icon-plus" focusable="false" role="presentation" viewBox="0 0 512 512" style="margin-right: 8px;">
+        <path d="M480 224H288V32c0-17.673-14.327-32-32-32s-32 14.327-32 32v192H32c-17.673 0-32 14.327-32 32s14.327 32 32 32h192v192c0 17.673 14.327 32 32 32s32-14.327 32-32V288h192c17.673 0 32-14.327 32-32s-14.327-32-32-32z"></path>
+    </svg>
+    Add new
+</button>
     </div>
 
      <portlet:resourceURL var="deleteRowInOcEncUrl" id="/delete/row/in/oc/enc"></portlet:resourceURL>
@@ -21,6 +26,76 @@
       }catch(Exception e){
       }
 %>
+<style>
+
+#ocEnc_wrapper .dt-layout-row:first-child {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.addbtn-here{
+ border-radius:5px;
+}
+#ocEnc_wrapper .dt-length {
+  display: flex;
+  font-size: 14px;
+  gap: 8px;
+}
+
+#ocEnc_wrapper .dt-length label {
+  margin: 0;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  align-items: normal !important;
+}
+
+#ocEnc_wrapper .dt-length select {
+  padding: 4px 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 0px !important;
+}
+
+
+#ocEnc_wrapper .dt-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+#ocEnc_wrapper .dt-search label {
+  margin: 0;
+  font-weight: 500;
+  color: #333;
+}
+
+#ocEnc_wrapper .dt-search input[type="search"] {
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 200px;
+}
+
+
+#ocEnc_wrapper table.dataTable th.dt-type-numeric, 
+#ocEnc_wrapper table.dataTable th.dt-type-date, 
+#ocEnc_wrapper table.dataTable td.dt-type-numeric, 
+#ocEnc_wrapper table.dataTable td.dt-type-date {
+  text-align: left !important;
+}
+
+
+#ocEnc_wrapper .dt-layout-row label {
+  margin-bottom: 0px !important;
+}
+</style>
+
 
 <table id="ocEnc" class="show-quick-actions-on-hover table table-autofit table-list table-nowrap">
 	<thead>
@@ -69,6 +144,13 @@
 						</svg>
 					</div>
 					</span>
+					<span>
+					<div class="action-btn">
+					    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 3.5C4.75 3.5 2.015 5.4425 0.5 8.25C2.015 11.0575 4.75 13 8 13C11.25 13 13.985 11.0575 15.5 8.25C13.985 5.4425 11.25 3.5 8 3.5ZM8 11.125C6.2075 11.125 4.75 9.6675 4.75 7.875C4.75 6.0825 6.2075 4.625 8 4.625C9.7925 4.625 11.25 6.0825 11.25 7.875C11.25 9.6675 9.7925 11.125 8 11.125ZM8 6C7.035 6 6.25 6.785 6.25 7.75C6.25 8.715 7.035 9.5 8 9.5C8.965 9.5 9.75 8.715 9.75 7.75C9.75 6.785 8.965 6 8 6Z" fill="#fff"/>
+                        </svg>
+					</div>
+					</span>
 				</div>
 
 			</td>
@@ -83,7 +165,9 @@
      <script type="text/javascript">
      
          $(document).ready(function() {
-             $('#ocEnc').DataTable();
+             $('#ocEnc').DataTable({
+            	  autoWidth: false 
+             });
          });
 
          /*for delete row code by ritika thapliyal*/
