@@ -30,7 +30,7 @@ body {
 .dt-containerr .dt-layout-row:first-child {
   display: flex;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 12px 3px;
   background-color: #f9f9f9;
   border-bottom: 1px solid #ddd;
   flex-wrap: wrap;

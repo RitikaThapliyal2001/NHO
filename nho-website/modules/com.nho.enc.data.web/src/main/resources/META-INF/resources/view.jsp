@@ -31,7 +31,7 @@
 #ocEnc_wrapper .dt-layout-row:first-child {
   display: flex;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 12px 3px;
   flex-wrap: wrap;
   gap: 10px;
 }
