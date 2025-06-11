@@ -11,7 +11,12 @@
      <script type="text/javascript" src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
     <div class="add-new-button  d-flex justify-content-between py-3">
         <h2 class="heading-color">OC Chart</h2>
-        <button class="btn btn-primary" type="button" id="add-new">Add new</button>
+        	<button class="btn btn-primary addbtn-here" type="button" id="add-new">
+    <svg class="lexicon-icon lexicon-icon-plus" focusable="false" role="presentation" viewBox="0 0 512 512" style="margin-right: 8px;">
+        <path d="M480 224H288V32c0-17.673-14.327-32-32-32s-32 14.327-32 32v192H32c-17.673 0-32 14.327-32 32s14.327 32 32 32h192v192c0 17.673 14.327 32 32 32s32-14.327 32-32V288h192c17.673 0 32-14.327 32-32s-14.327-32-32-32z"></path>
+    </svg>
+    Add new
+</button>
     </div>
 
      <portlet:resourceURL var="deleteRowInOcChartUrl" id="/delete/row/in/oc/chart"></portlet:resourceURL>
@@ -36,6 +41,12 @@
 
      
  %>
+ <style>
+
+ .addbtn-here{
+ border-radius:5px;
+}
+ </style>
      <table id="ocCharts"  class="show-quick-actions-on-hover table table-autofit table-lis table-nowrap">
         <thead>
             <tr>
