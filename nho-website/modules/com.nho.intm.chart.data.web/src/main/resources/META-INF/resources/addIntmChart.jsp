@@ -7,168 +7,271 @@
 <%
 IntmChartInt data=null;
 if(Validator.isNotNull(request.getAttribute("data"))){
-	data=(IntmChartInt)request.getAttribute("data");
+    data=(IntmChartInt)request.getAttribute("data");
 } %>
 
 <style>
-.chart-int-top-heading {
-	position: relative;
-	min-width: 255px;
-	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
-	background: #fff;
-	text-align: left;
-}
-
-.chart-int {
-	margin: 0 auto;
-	padding: 20px;
-	border: 1px solid #ccc;
-	border-radius: 5px;
-}
-
-  .nho-btn-group{
-    gap:10px;        
+    .chart-int-form-container {
+        padding: 2rem;
+        margin-bottom: 2rem;
     }
-
+    
+    .chart-int-form-header {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #4a5568;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.625rem 0.75rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: #4a5568;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.375rem;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    
+    .form-control:focus {
+        color: #4a5568;
+        background-color: #fff;
+        border-color: #4299e1;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+    }
+    
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.375rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        cursor: pointer;
+        transition: all 0.15s ease-in-out;
+    }
+    
+    .btn-primary {
+        color: #fff;
+        background-color: #002E72;
+        border: 1px solid #002E72;
+    }
+    
+    .btn-primary:hover {
+        background-color: #00235d;
+        border-color: #001a47;
+    }
+    
+    .btn-secondary {
+        color: #2d3748;
+        background-color: #edf2f7;
+        border: 1px solid #e2e8f0;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #e2e8f0;
+    }
+    
+    .btn-group {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+    
+    .validation-error {
+        margin-top: 0.25rem;
+        font-size: 0.75rem;
+        color: #e53e3e;
+        display: none;
+    }
+    
+    .is-invalid {
+        border-color: #e53e3e;
+    }
+    
+    .is-invalid:focus {
+        border-color: #e53e3e;
+        box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2);
+    }
+    
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-right: -0.75rem;
+        margin-left: -0.75rem;
+    }
+    
+    .form-col {
+        flex: 0 0 50%;
+        max-width: 50%;
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+    
+    select.form-control {
+        height: calc(2.25rem + 2px);
+    }
+    
+    @media (max-width: 767px) {
+        .form-col {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
 </style>
 
-<div class="chart-int">
-	<h2 class="chart-int-top-heading">CHART INT Data</h2>
-		<div id="hb_enc_form_meta_box" class="postbox">
-			<div class="inside">
-
-				<div class="row">
-					<div class="col-6">
-						<label for="chartr_no">Chart No*</label> <input id="chart_no"
-							name="chart_no" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getChartNum())?data.getChartNum():""%>" size="50"
-							class="code" placeholder="Chart No" fdprocessedid="4neohg"><input
-							name="act" id="act" type="hidden">
-							 <p class="tab-form-sub-heading fieldAlert hide" id="chartNoValidation" style="color: red;">Please Enter ChartNo</p>
-
-					</div>
-					<div class="col-6">
-
-
-						<label for="int_no">INT No*</label> <input id="int_no"
-							name="int_no" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntNum())?data.getIntNum():""%>" size="50"
-							class="code" placeholder="INT No" fdprocessedid="e0eqxi">
-							<p class="tab-form-sub-heading fieldAlert hide" id="intNumValidation" style="color: red;">Please Enter ChartNo</p>
-
-					</div>
-					<div class="col-6">
-
-						<label for="edition">Edition Title*</label> <input id="edition"
-							name="edition" type="text" style="width: 95%" value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getEditionTitle())?data.getEditionTitle():""%>" size="50"
-							class="code" placeholder="Edition Title" fdprocessedid="u64nyo">
-							<p class="tab-form-sub-heading fieldAlert hide" id="editionTitleValidation" style="color: red;">Please Enter Edition Title</p>
-
-					</div>
-					<div class="col-6">
-
-
-						<label for="edate">Published On*</label> <input id="edate"
-							name="edate" type="date" style="width: 95%" value="<%=data!=null&&data.getPublishedOn()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getPublishedOn()):StringPool.BLANK %>"
-							size="50" class="code" placeholder="Published On"
-							fdprocessedid="ult11">
-							<p class="tab-form-sub-heading fieldAlert hide" id="publishedOnValidation" style="color: red;">Please Enter Published On Date</p>
-
-					</div>
-					<div class="col-6">
-
-						<label for="status">Status</label> <select id="status"
-							name="status" style="width: 95%" fdprocessedid="sedw2e">
-							<option value="1"<%=data!=null &&data.getStatusInChartInt().equals("1")?"selected":""%>>Activate</option>
-							<option value="0"<%=data!=null &&data.getStatusInChartInt().equals("0")?"selected":""%>>Deactivate</option>
-						</select>
-
-					</div>
-				<div class="col-6">
-					<%
-						if (data == null) {
-					%>
-					<button type="submit" value="Save" id="submit"
-						onClick="chartIntData('<%=Validator.isNotNull(data) && Validator.isNotNull(data.getIntmChartIntId())
-						? data.getIntmChartIntId()
-						: ""%>');"
-						class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
-					<%}if (data != null) {
-					%>
-					<button type="submit" value="Save" id="submit"
-						onClick="chartIntData('<%=Validator.isNotNull(data) && Validator.isNotNull(data.getIntmChartIntId())
-						? data.getIntmChartIntId()
-						: ""%>');"
-						class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
-					<button type="button" class="btn btn-primary sub"
-						id="intmChartDataCancle">Cancel</button>
-					<%
-						}
-					%>
-				</div>
-			</div>
-
-
-			</div>
-		</div>
+<div class="chart-int-form-container">
+    <h2 class="chart-int-form-header">CHART INT Data</h2>
+    
+    <div class="form-row">
+        <!-- Chart No -->
+        <div class="form-group form-col">
+            <label for="chart_no" class="form-label">Chart No*</label>
+            <input type="text" class="form-control" id="chart_no" name="chart_no" 
+                   value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getChartNum())?data.getChartNum():""%>"
+                   placeholder="Chart No">
+            <div class="validation-error" id="chartNoValidation">Please Enter Chart No</div>
+        </div>
+        
+        <!-- INT No -->
+        <div class="form-group form-col">
+            <label for="int_no" class="form-label">INT No*</label>
+            <input type="text" class="form-control" id="int_no" name="int_no" 
+                   value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getIntNum())?data.getIntNum():""%>"
+                   placeholder="INT No">
+            <div class="validation-error" id="intNumValidation">Please Enter INT No</div>
+        </div>
+        
+        <!-- Edition Title -->
+        <div class="form-group form-col">
+            <label for="edition" class="form-label">Edition Title*</label>
+            <input type="text" class="form-control" id="edition" name="edition" 
+                   value="<%=Validator.isNotNull(data)&&Validator.isNotNull(data.getEditionTitle())?data.getEditionTitle():""%>"
+                   placeholder="Edition Title">
+            <div class="validation-error" id="editionTitleValidation">Please Enter Edition Title</div>
+        </div>
+        
+        <!-- Published On -->
+        <div class="form-group form-col">
+            <label for="edate" class="form-label">Published On*</label>
+            <input type="date" class="form-control" id="edate" name="edate" 
+                   value="<%=data!=null&&data.getPublishedOn()!=null?new SimpleDateFormat("yyyy-MM-dd").format(data.getPublishedOn()):StringPool.BLANK %>"
+                   placeholder="Published On">
+            <div class="validation-error" id="publishedOnValidation">Please Enter Published On Date</div>
+        </div>
+        
+        <!-- Status -->
+        <div class="form-group form-col">
+            <label for="status" class="form-label">Status</label>
+            <select class="form-control" id="status" name="status">
+                <option value="1"<%=data!=null &&data.getStatusInChartInt().equals("1")?"selected":""%>>Activate</option>
+                <option value="0"<%=data!=null &&data.getStatusInChartInt().equals("0")?"selected":""%>>Deactivate</option>
+            </select>
+        </div>
+        
+        <!-- Buttons -->
+        <div class="form-group form-col">
+            <div class="btn-group">
+                <% if (data == null) { %>
+                    <button type="button" class="btn btn-primary" 
+                            onclick="chartIntData('<%=Validator.isNotNull(data) && Validator.isNotNull(data.getIntmChartIntId())
+                            ? data.getIntmChartIntId()
+                            : ""%>');">
+                        Save
+                    </button>
+                <% } else { %>
+                    <button type="button" class="btn btn-primary" 
+                            onclick="chartIntData('<%=Validator.isNotNull(data) && Validator.isNotNull(data.getIntmChartIntId())
+                            ? data.getIntmChartIntId()
+                            : ""%>');">
+                        Update
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="intmChartDataCancle">Cancel</button>
+                <% } %>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
 /*for fetch the value from jQuery for backend ritika thapliyal*/
 function chartIntData(intmChartIntId){
-	chartNum= $("#chart_no").val();
-	intNum= $("#int_no").val();
-	editionTitle= $("#edition").val();
-	publishedOn= $("#edate").val();
-	status=$("#status").val();
-	submitForm= true;
-	if(!chartNum){
-		$("#chartNoValidation").removeClass("hide");
-		$("#chart_no").focus();
-		submitForm= false;
-	}else{
-		$("#chartNoValidation").addClass("hide");
-	}
-	if(!intNum){
-		$("#intNumValidation").removeClass("hide");
-		$("#intNum").focus();
-		submitForm= false;
-	}else{
-		$("#intNumValidation").addClass("hide");
-	}
-	if(!editionTitle){
-		$("#editionTitleValidation").removeClass("hide");
-		$("#edition").focus();
-		submitForm= false;
-	}else{
-		$("#editionTitleValidation").addClass("hide");
-	}
-	if(!publishedOn){
-		$("#publishedOnValidation").removeClass("hide");
-		$("#edate").focus();
-		submitForm= false;
-	}else{
-		$("#publishedOnValidation").addClass("hide");
-	}
-	if(submitForm){
-	 $.ajax({
-	   type: "POST",
-	   url: "${chartIntDataUrl}",
-	   data: {
-		   "<portlet:namespace/>chartNum": chartNum,
-		   "<portlet:namespace/>intNum": intNum,
-		   "<portlet:namespace/>editionTitle": editionTitle,
-		   "<portlet:namespace/>publishedOn": publishedOn,
-		   "<portlet:namespace/>status": status,
-		   "<portlet:namespace/>intmChartIntId": intmChartIntId,
-	   },
-	   success: function (data) {
-       $(".add-new-button").removeClass("hide");
-	   $(".chart-int").addClass("hide");
-	   $(".table-nowrap").removeClass("hide");
-	   window.location.reload();
-	    },});
-}}
+    chartNum= $("#chart_no").val();
+    intNum= $("#int_no").val();
+    editionTitle= $("#edition").val();
+    publishedOn= $("#edate").val();
+    status=$("#status").val();
+    submitForm= true;
+    
+    // Reset validation
+    $(".form-control").removeClass("is-invalid");
+    $(".validation-error").hide();
+    
+    if(!chartNum){
+        $("#chart_no").addClass("is-invalid");
+        $("#chartNoValidation").show();
+        $("#chart_no").focus();
+        submitForm= false;
+    }
+    if(!intNum){
+        $("#int_no").addClass("is-invalid");
+        $("#intNumValidation").show();
+        if(submitForm) $("#int_no").focus();
+        submitForm= false;
+    }
+    if(!editionTitle){
+        $("#edition").addClass("is-invalid");
+        $("#editionTitleValidation").show();
+        if(submitForm) $("#edition").focus();
+        submitForm= false;
+    }
+    if(!publishedOn){
+        $("#edate").addClass("is-invalid");
+        $("#publishedOnValidation").show();
+        if(submitForm) $("#edate").focus();
+        submitForm= false;
+    }
+    
+    if(submitForm){
+        $.ajax({
+            type: "POST",
+            url: "${chartIntDataUrl}",
+            data: {
+                "<portlet:namespace/>chartNum": chartNum,
+                "<portlet:namespace/>intNum": intNum,
+                "<portlet:namespace/>editionTitle": editionTitle,
+                "<portlet:namespace/>publishedOn": publishedOn,
+                "<portlet:namespace/>status": status,
+                "<portlet:namespace/>intmChartIntId": intmChartIntId,
+            },
+            success: function (data) {
+                $(".add-new-button").removeClass("hide");
+                $(".chart-int-form-container").addClass("hide");
+                $(".table-nowrap").removeClass("hide");
+                window.location.reload();
+            },
+        });
+    }
+}
 
 $("#intmChartDataCancle").click(function () {
-	window.location.reload();
+    window.location.reload();
 });
 </script>
