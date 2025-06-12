@@ -97,7 +97,6 @@ if(attachedFileEntry != null) {
     padding: 10px 25px;
     font-size: 1rem;
     border-radius: 5px;
-    text-transform: uppercase;
     font-weight: bold;
     cursor: pointer;
     margin-top: 20px;

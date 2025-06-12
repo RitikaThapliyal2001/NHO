@@ -30,50 +30,309 @@ if(Validator.isNotNull(request.getAttribute("indiawinsCounter"))){
 }
 %>
 <style>
-.radio-garoup-in{
-align-items:center;
-gap:10px;
+/* Modern Form Styling */
+.indiaWinsNavTexDataform {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 25px;
+    margin-bottom: 30px;
 }
-.radio-garoup-in label{
-margin-bottom:0;
+
+.indiaWinsNavTexDataform .form-group {
+    margin-bottom: 1.5rem;
 }
-    .nho-btn-group{
-    gap:10px;        
+
+.indiaWinsNavTexDataform label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    display: block;
+    font-size: 14px;
+}
+
+.indiaWinsNavTexDataform input[type="text"],
+.indiaWinsNavTexDataform input[type="number"],
+.indiaWinsNavTexDataform input[type="date"],
+.indiaWinsNavTexDataform select {
+   width: 100%;
+    padding: 8px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.3s;
+    background-color: #f8f9fa;
+}
+
+.indiaWinsNavTexDataform input[type="text"]:focus,
+.indiaWinsNavTexDataform input[type="number"]:focus,
+.indiaWinsNavTexDataform input[type="date"]:focus,
+.indiaWinsNavTexDataform select:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+    background-color: #fff;
+}
+
+/* Radio Button Styling */
+.radioGroup {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    justify-content:space-between;
+}
+
+.radioGroup label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.radioGroup input[type="radio"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ced4da;
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.radioGroup input[type="radio"]:checked {
+    border-color: #007bff;
+}
+
+.radioGroup input[type="radio"]:checked::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #007bff;
+}
+
+/* Coordinate Input Styling */
+.latlonginput {
+    display: flex;
+    gap: 10px;
+}
+
+.latlonginput input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Add More Button Styling */
+#addMoreButton {
+    background: #002E72;
+    color: #ffF;
+    border: 1px solid #007bff;
+    padding: 8px 15px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+#addMoreButton:hover {
+    background: #235399;
+    color: #fff;
+}
+
+/* Remove Button Styling */
+.removebtn {
+    background-color: #fff;
+    color: #dc3545;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease-in-out;
+    cursor: pointer;
+}
+
+.removebtn i {
+    font-size: 16px;
+}
+
+.removebtn:hover {
+    background-color: #dc3545;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+.modified-box{
+ display:flex;
+ gap:8px;
+ align-items: center;
+}
+
+
+/* Input Fields Wrapper */
+.input_fields_wrap {
+    margin-top: 15px;
+}
+
+.input-row {
+      padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+/* Button Styling */
+.btn-primary {
+    background-color: #003366;
+    border-color: #003366;
+    color: #fff;
+    padding: 8px 20px;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+}
+
+.nho-btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Validation Error Styling */
+.fieldAlert {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* CKEditor Styling */
+.ck.ck-editor {
+    margin-top: 10px;
+}
+
+.ck.ck-editor__main>.ck-editor__editable {
+    min-height: 150px;
+    border: 1px solid #e0e0e0 !important;
+}
+
+/* Selectize Styling */
+.selectize-control.multi .selectize-input {
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background: #f8f9fa;
+    min-height: 44px;
+}
+
+.selectize-control.multi .selectize-input.has-items {
+    padding: 7px 15px;
+}
+
+.selectize-control.multi .selectize-input > div {
+    background: #007bff;
+    color: white;
+    border-radius: 3px;
+    padding: 2px 6px;
+    margin: 2px;
+}
+
+.selectize-dropdown {
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 0 0 4px 4px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+/* Hide powered by CKEditor */
+.ck.ck-powered-by {
+    display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .radioGroup {
+        flex-direction: column;
+        gap: 8px;
     }
+    
+    .latlonginput {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .nho-btn-group {
+        flex-direction: column;
+    }
+    
+    .btn-primary {
+        width: 100%;
+    }
+}
 </style>
-    <div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
+
+<div class="INTM-Monthly-Data postbox indiaWinsNavTexDataUrl indiaWinsNavTexDataform">
     <input id="indiawinsNavtexCounter" type="hidden" name="indiawinsNavtexCounter" value="1">
     <input id="primaryKey" type="hidden" name="primaryKey" value="">
-        <div id="hb_navarea_form_meta_box" class="postbox ">
-            <div class="inside">
+    
+    <div id="hb_navarea_form_meta_box" class="postbox">
+        <div class="inside">
             <div id="navarea-from-table">
-                <div class="row clearfix">
+                <!-- Feature and Type Section -->
+                <div class="row">
                     <div class="col-md-6">
-                        <label for="feature">Feature</label>
-                        <div class="form-group form-float d-flex radio-garoup-in">
-                            <input value="misc" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("misc")?"checked":StringPool.BLANK%> id="misc" class="radio-field" name="feature">
-                            <label for="misc">Misc</label>
-
-                            <input  value="point" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("point")?"checked":StringPool.BLANK%> class="radio-field" id="Point" name="feature"/><label for="point">Point</label>
-
-                            <input  value="circle" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("circle")? "checked":StringPool.BLANK%>  class="radio-field" id="circle" name="feature"/><label for="circle">Circle</label>
-
-                            <input  value="polygon" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("polygon")? "checked":StringPool.BLANK%>  class="radio-field" id="polygon" name="feature"/><label for="polygon">Polygon</label>
-
-                            <input value="arc" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("arc")? "checked":StringPool.BLANK%>  class="radio-field" id="arc" name="feature"/><label for="arc">ARC</label>
-
+                        <div class="form-group">
+                            <label for="feature">Feature</label>
+                            <div class="radioGroup">
+                                <div>
+                                    <input value="misc" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("misc")?"checked":StringPool.BLANK%> id="misc" class="radio-field" name="feature">
+                                    <label for="misc">Misc</label>
+                                </div>
+                                <div>
+                                    <input value="point" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("point")?"checked":StringPool.BLANK%> class="radio-field" id="Point" name="feature"/>
+                                    <label for="point">Point</label>
+                                </div>
+                                <div>
+                                    <input value="circle" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("circle")? "checked":StringPool.BLANK%> class="radio-field" id="circle" name="feature"/>
+                                    <label for="circle">Circle</label>
+                                </div>
+                                <div>
+                                    <input value="polygon" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("polygon")? "checked":StringPool.BLANK%> class="radio-field" id="polygon" name="feature"/>
+                                    <label for="polygon">Polygon</label>
+                                </div>
+                                <div>
+                                    <input value="arc" type="radio"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getFeature().equals("arc")? "checked":StringPool.BLANK%> class="radio-field" id="arc" name="feature"/>
+                                    <label for="arc">ARC</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group radius hide">
+                            <label for="radius">Radius (for circle/arc)</label>
+                            <input type="text" class="form-control" id="radius" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getRadius())?dataOfIndiawinsNavtex.getRadius():""%>" placeholder="Enter radius">
                         </div>
                     </div>
-              <div class="col-md-6 hide radius">
-				<div class="form-group">
-					<p class="tab-form-main-heading">radius</p>
-					<input type="text" class="form-control" id="radius" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getRadius())?dataOfIndiawinsNavtex.getRadius():""%>" placeholder=""/>	
-				</div>
-			 </div>
-                    <div class="col-sm-6">
-                        <label for="types">Type*</label>
-                        <div class="form-group form-float">
-                            <select name="types" style="width:100%;" fdprocessedid="tkoymn" id="navtex-type">
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="types">Type*</label>
+                            <select name="types" class="form-control" id="navtex-type">
                                 <option value="" hidden="">Select Type</option>
                                 <option value="Survey Operation"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Survey Operation")?"selected":""%>>Survey Operation</option>
                                 <option value="Firing"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Firing")?"selected":""%>>Firing</option>
@@ -88,36 +347,40 @@ margin-bottom:0;
                                 <option value="Buoy"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Buoy")?"selected":""%>>Buoy</option>
                                 <option value="Light"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getTypeOfNavTex().equals("Light")?"selected":""%>>Light</option>
                             </select>
-                            <p class="tab-form-sub-heading fieldAlert hide" id="typeValidation" style="color: red;">Please Select Type</p>
+                            <p class="tab-form-sub-heading fieldAlert hide" id="typeValidation" style="color: red;">Please select a type</p>
                         </div>
                     </div>
                 </div>
-                <div class="row clearfix">
-                    <div class="col-sm-6">
-                        <label for="date">Date*</label>
-                        <div class="form-group form-float">
-                            <input id="datedatepicker" name="date" type="date" style="width: 100%" value="<%=dataOfIndiawinsNavtex!=null&&dataOfIndiawinsNavtex.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(dataOfIndiawinsNavtex.getDateOfCreation()):StringPool.BLANK %>" class="code">
-                       <p class="tab-form-sub-heading fieldAlert hide" id="dateValidation" style="color: red;">Please Enter Date</p>
+                
+                <!-- Date and B-Char Section -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="datedatepicker">Date*</label>
+                            <input id="datedatepicker" name="date" type="date" class="form-control" value="<%=dataOfIndiawinsNavtex!=null&&dataOfIndiawinsNavtex.getDateOfCreation()!=null?new SimpleDateFormat("yyyy-MM-dd").format(dataOfIndiawinsNavtex.getDateOfCreation()):StringPool.BLANK %>">
+                            <p class="tab-form-sub-heading fieldAlert hide" id="dateValidation" style="color: red;">Please enter a date</p>
                         </div>
                     </div>
-                    <div class="col-sm-6">
-                        <label for="dtg">B-Char</label>
-                        <div class="form-group form-float">
-                            <input id="b_char" name="b_char" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getBChar())?dataOfIndiawinsNavtex.getBChar():""%>" size="50" class="code" placeholder="" fdprocessedid="ch9x5w">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="b_char">B-Char</label>
+                            <input id="b_char" name="b_char" type="text" class="form-control" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getBChar())?dataOfIndiawinsNavtex.getBChar():""%>" placeholder="Enter B-Char">
                         </div>
                     </div>
                 </div>
-                <div class="row clearfix">
-                    <div class="col-sm-6">
-                        <label for="identifier">Identifier</label>
-                        <div class="form-group form-float">
-                        <input id="identifier" name="identifier" type="text" style="width: 100%" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIdentifier())?dataOfIndiawinsNavtex.getIdentifier():""%>" size="50" class="code" fdprocessedid="ql58m">
+                
+                <!-- Identifier and Station Section -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="identifier">Identifier</label>
+                            <input id="identifier" name="identifier" type="text" class="form-control" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIdentifier())?dataOfIndiawinsNavtex.getIdentifier():""%>" placeholder="Enter identifier">
                         </div>
                     </div>
-                    <div class="col-sm-6">
-                        <label for="general_area">Station*</label>
-                        <div class="form-group form-float">
-                            <select name="general_area" id="station" style="width: 100%; max-width: 100%" fdprocessedid="ghokoe">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="station">Station*</label>
+                            <select name="general_area" id="station" class="form-control">
                                 <option value="" hidden="">Select Station</option>
                                 <option value="Indian East Coast"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Indian East Coast")?"selected":""%>>Indian East Coast</option>
                                 <option value="Indian West Coast"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Indian West Coast")?"selected":""%>>Indian West Coast</option>
@@ -127,165 +390,161 @@ margin-bottom:0;
                                 <option value="Indian Ocean"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Indian Ocean")?"selected":""%>>Indian Ocean</option>
                                 <option value="Lakshadweep Sea"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStation().equals("Lakshadweep Sea")?"selected":""%>>Lakshadweep Sea</option>
                             </select>
-                            <p class="tab-form-sub-heading fieldAlert hide" id="stationValidation" style="color: red;">Please Select Station</p>
+                            <p class="tab-form-sub-heading fieldAlert hide" id="stationValidation" style="color: red;">Please select a station</p>
                         </div>
                     </div>
                 </div>
-                <%if(Validator.isNotNull(dataOfIndiawinsNavtexAdd)){
-                	 String navUpdateCount = "";
-                     int maxCounter = 0; 
-                for (IndiaWinsNavtexAdd navtexAdd : dataOfIndiawinsNavtexAdd) {
-                	String counter = navtexAdd.getCounter();
-                    try {
-                        int currentCounter = Integer.parseInt(counter);
-                        if (currentCounter > maxCounter) {
-                            maxCounter = currentCounter; // Update maxCounter if current counter is greater
-                        }
-                    } catch (Exception e) {
-                        e.printStackTrace(); // Handle parsing exception
-                    }
                 
+                <!-- Coordinates Section -->
+                <%if(Validator.isNotNull(dataOfIndiawinsNavtexAdd)){
+                    String navUpdateCount = "";
+                    int maxCounter = 0; 
+                    for (IndiaWinsNavtexAdd navtexAdd : dataOfIndiawinsNavtexAdd) {
+                        String counter = navtexAdd.getCounter();
+                        try {
+                            int currentCounter = Integer.parseInt(counter);
+                            if (currentCounter > maxCounter) {
+                                maxCounter = currentCounter;
+                            }
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
                 %>
                 <div class="row clearfix" id="coordinates">
-                    <div class="col-sm-5">
-                        <div class="form-group form-float">
-                            <label for="latitude" style="display: block;">Latitude</label>
-                            <div class="input-group latlonginput">
-                                <input name="lat_degree[]" type="number" id="latitute<%=navtexCounter%>" value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLatitude())?navtexAdd.getLatitude():""%>" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
-                                <input name="lat_minute[]" type="text" id="latitude-minute<%=navtexCounter%>" value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLatitudeMinute())?navtexAdd.getLatitudeMinute():""%>" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
-                                
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="latitude">Latitude</label>
+                            <div class="latlonginput">
+                                <input name="lat_degree[]" type="number" id="latitute<%=navtexCounter%>" value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLatitude())?navtexAdd.getLatitude():""%>" placeholder="Degree" required>
+                                <input name="lat_minute[]" type="text" id="latitude-minute<%=navtexCounter%>" value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLatitudeMinute())?navtexAdd.getLatitudeMinute():""%>" placeholder="Minute" required>
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-5">
-                        <div class="form-group form-float longitudeTab">
-                            <label for="longitude" style="display: block;">Longitude</label>
-                            <div class="input-group latlonginput">
-                                <input name="lng_degree[]" type="number" class="w-30" id="longitude<%=navtexCounter%>"  value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLongitude())?navtexAdd.getLongitude():""%>" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
-                                <input name="lng_minute[]" type="text" class="w-30" id="longitude-minute<%=navtexCounter%>"  value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLongitudeMinute())?navtexAdd.getLongitudeMinute():""%>" required="" placeholder="Minute" fdprocessedid="zz791" required>
-                                
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="longitude">Longitude</label>
+                            <div class="latlonginput">
+                                <input name="lng_degree[]" type="number" id="longitude<%=navtexCounter%>" value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLongitude())?navtexAdd.getLongitude():""%>" placeholder="Degree" required>
+                                <input name="lng_minute[]" type="text" id="longitude-minute<%=navtexCounter%>" value="<%=Validator.isNotNull(navtexAdd)&&Validator.isNotNull(navtexAdd.getLongitudeMinute())?navtexAdd.getLongitudeMinute():""%>" placeholder="Minute" required>
                             </div>
                         </div>
                     </div>
                     <%
                     navtexCounter =navtexCounter+1;
-                }
-                %>
-                <input id="indiawinsNavtexCounterInUpdate" type="hidden" name="indiawinsNavtexCounterInUpdate" value="<%=maxCounter%>">
-                <div class="col-md-2">
-                    <div class="d-flex justify-content-end align-items-center h-100 mt-">
-                    <a class="btn btn-primary mb-3" onclick="addInputFields();addNavtexDataCounter();" id="addMoreButton">Add more
-                    <span class="input-group-addon">
-                                    <span class="add_content_file" ><i class="fas fa-plus"></i></span>
-                                </span>
+                    }
+                    %>
+                    <input id="indiawinsNavtexCounterInUpdate" type="hidden" name="indiawinsNavtexCounterInUpdate" value="<%=maxCounter%>">
+                    <div class="col-md-2">
+                        <div class="d-flex justify-content-end align-items-center h-100">
+                            <a class="btn btn-outline-primary" onclick="addInputFields();addNavtexDataCounter();" id="addMoreButton">
+                                <i class="fas fa-plus"></i> Add more
                             </a>
+                        </div>
                     </div>
+                    <div class="col-md-12 input_fields_wrap" id="inputrow"></div>
                 </div>
-                <div class="col-md-12 input_fields_wrap" id="inputrow">
-                </div>
-                </div>
-                    <%
-                }else{%>
-                   <div class="row clearfix" id="coordinates">
-                    <div class="col-sm-5">
-                        <div class="form-group form-float">
-                            <label for="latitude" style="display: block;">Latitude</label>
-                            <div class="input-group latlonginput">
-                                <input name="lat_degree[]" type="number" id="latitute<%=navtexCounter%>" required="" placeholder="Degree" fdprocessedid="1b0g1" required>
-                                <input name="lat_minute[]" type="text" id="latitude-minute<%=navtexCounter%>" required="" placeholder="Minute" fdprocessedid="kv5e1" required>
-                                
+                <%} else { %> 
+                <div class="row clearfix" id="coordinates">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="latitude">Latitude</label>
+                            <div class="latlonginput">
+                                <input name="lat_degree[]" type="number" id="latitute<%=navtexCounter%>" placeholder="Degree" required>
+                                <input name="lat_minute[]" type="text" id="latitude-minute<%=navtexCounter%>" placeholder="Minute" required>
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-5">
-                        <div class="form-group form-float longitudeTab">
-                            <label for="longitude" style="display: block;">Longitude</label>
-                            <div class="input-group latlonginput">
-                                <input name="lng_degree[]" type="number" class="w-30" id="longitude<%=navtexCounter%>" required="" placeholder="Degree" fdprocessedid="1jsjpq" required>
-                                <input name="lng_minute[]" type="text" class="w-30" id="longitude-minute<%=navtexCounter%>" required="" placeholder="Minute" fdprocessedid="zz791" required>
-                                
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="longitude">Longitude</label>
+                            <div class="latlonginput">
+                                <input name="lng_degree[]" type="number" id="longitude<%=navtexCounter%>" placeholder="Degree" required>
+                                <input name="lng_minute[]" type="text" id="longitude-minute<%=navtexCounter%>" placeholder="Minute" required>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-2">
-                    <div class="d-flex justify-content-end align-items-center h-100 mt-">
-                    <a class="btn btn-primary mb-3" onclick="addInputFields();addNavtexDataCounter();" id="addMoreButton">Add more
-                    <span class="input-group-addon">
-                                    <span class="add_content_file" ><i class="fas fa-plus"></i></span>
-                                </span>
+                        <div class="d-flex justify-content-end align-items-center h-100">
+                            <a class="btn btn-outline-primary" onclick="addInputFields();addNavtexDataCounter();" id="addMoreButton">
+                                <i class="fas fa-plus"></i> Add more
                             </a>
-                    </div>
-                    </div>
-                    <div class="col-md-12 input_fields_wrap" id="inputrow">
-                    </div>
-                    <%
-                    navtexCounter =navtexCounter+1;
-                  }%>
-                </div>
-                    <div class="row clearfix">
-                    <div class="col-sm-6">
-                        <label for="place">Place*</label>
-                        <div class="form-group form-float">
-                        <input type="text" name="place" id="place" style="width: 100%" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getPlace())?dataOfIndiawinsNavtex.getPlace():""%>" size="50" class="code" fdprocessedid="cfs1nb">
-                        <p class="tab-form-sub-heading fieldAlert hide" id="placeValidation" style="color: red;">Please Enter Place</p>
                         </div>
                     </div>
-                     
-						<div class="col-md-6">
-							<div class="form-group">
-								<p class="tab-form-main-heading">Charts*</p>
-								<div class="select-wrapper position-relative">
-								 <select id="charts-data-in-navtex" name="charts-data-in-navtex" class="form-control selectpicker" multiple>
-								
-								 
-								<option value="">Please Select</option>
-                                                       <%
-                    List<OcChart> ocChartDatas =null;
-                    try{
-                    	ocChartDatas=OcChartLocalServiceUtil.getOcCharts(-1, -1);
-                    	     for(OcChart data:ocChartDatas){%>
-                                                        <option value="<%=data.getOcChartId()%>"><%=data.getOcChartId()%> -- <%=data.getName()%></option>
-                                                        <% }
-                    }catch(Exception e){
-                    }%> 
-                                </select>
-                                <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please Select Charts</p>
-								</div>
-							</div>
-						</div>
-					
+                    <div class="col-md-12 input_fields_wrap" id="inputrow"></div>
                 </div>
-                <div class="row clearfix">
+                <%
+                navtexCounter =navtexCounter+1;
+                }%>
+                
+                <!-- Place and Charts Section -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="place">Place*</label>
+                            <input type="text" name="place" id="place" class="form-control" value="<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getPlace())?dataOfIndiawinsNavtex.getPlace():""%>" placeholder="Enter place">
+                            <p class="tab-form-sub-heading fieldAlert hide" id="placeValidation" style="color: red;">Please enter a place</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="charts-data-in-navtex">Charts*</label>
+                            <select id="charts-data-in-navtex" name="charts-data-in-navtex" class="form-control" multiple>
+                                <option value="">Please Select</option>
+                                <%
+                                List<OcChart> ocChartDatas =null;
+                                try{
+                                    ocChartDatas=OcChartLocalServiceUtil.getOcCharts(-1, -1);
+                                    for(OcChart data:ocChartDatas){%>
+                                    <option value="<%=data.getOcChartId()%>"><%=data.getOcChartId()%> -- <%=data.getName()%></option>
+                                <% }
+                                }catch(Exception e){
+                                }%> 
+                            </select>
+                            <p class="tab-form-sub-heading fieldAlert hide" id="chartsValidation" style="color: red;">Please select charts</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Message and Status Section -->
+                <div class="row">
                     <div class="col-md-12">
-							<div class="form-group">
-								<label for="message">Message</label>
-								<div id="message"><%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getMessage())?dataOfIndiawinsNavtex.getMessage():"" %></div>
-							</div>
-					</div>
-                    <div class="col-sm-12">
-                        <label for="status">Status</label>
-                        <div class="form-group form-float">
-                            <select name="status" id="status" style="width:100%" fdprocessedid="u2nasv">
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <div id="message"><%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getMessage())?dataOfIndiawinsNavtex.getMessage():"" %></div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select name="status" id="status" class="form-control">
                                 <option value="Active"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStatusofNavtex().equals("Active")?"selected":""%>>Active</option>
                                 <option value="Inactive"<%=dataOfIndiawinsNavtex!=null &&dataOfIndiawinsNavtex.getStatusofNavtex().equals("Inactive")?"selected":""%>>Inactive</option>
                             </select>
                         </div>
                     </div>
-                     <input id=numberOfNavTexForAdd type="hidden" name="numberOfNavTexForAdd" value="">
-            </div>
+                </div>
+                
+                <input id="numberOfNavTexForAdd" type="hidden" name="numberOfNavTexForAdd" value="">
             </div>
         </div>
     </div>
-    <%if(dataOfIndiawinsNavtex==null){%>
-     <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>','submit');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Save</button>
-     <%}if(dataOfIndiawinsNavtex!=null){%>
-      <button type="submit" value="Save" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>','update');" class="btn btn-primary" name="submit" fdprocessedid="9osca">Update</button>
-      <button type="button" class="btn btn-primary sub" id="navtexDataCancle">
-							Cancel
-	  </button>
-	<%}%>
-   </div>
-
+    
+    <!-- Form Buttons -->
+    <div class="nho-btn-group">
+        <%if(dataOfIndiawinsNavtex==null){%>
+        <button type="submit" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>','submit');" class="btn btn-primary" name="submit">
+            <i class="fas fa-save"></i> Save
+        </button>
+        <%} if(dataOfIndiawinsNavtex!=null){%>
+        <button type="submit" id="submit" onclick="indiaWinsNavTexData('<%=Validator.isNotNull(dataOfIndiawinsNavtex)&&Validator.isNotNull(dataOfIndiawinsNavtex.getIndiaWinsNavtexId())?dataOfIndiawinsNavtex.getIndiaWinsNavtexId():"" %>','update');" class="btn btn-primary" name="submit">
+            <i class="fas fa-sync-alt"></i> Update
+        </button>
+        <button type="button" class="btn btn-outline-secondary" id="navtexDataCancle">
+            <i class="fas fa-times"></i> Cancel
+        </button>
+        <%}%>
+    </div>
+</div>
      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
      <script src="https://s.cdpn.io/55638/selectize.min.0.6.9.js"></script>
      <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
@@ -568,7 +827,7 @@ function addInputFields() {
 
     // Create remove button
     const removeButton = document.createElement("button");
-    removeButton.classList.add('btn', 'btn-primary', 'ml-3', 'removebtn');
+    removeButton.classList.add('removebtn');
     var removeIcon = document.createElement('i');
     removeIcon.classList.add('fas', 'fa-times');
     removeButton.appendChild(removeIcon);
